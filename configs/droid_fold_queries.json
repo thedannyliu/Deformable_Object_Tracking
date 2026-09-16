@@ -1,0 +1,8 @@
+[
+ {"point_id":"c0","frame_id":0,"x":283,"y":224,"role":"object","description":"cloth far left corner; model-selected visual query, not human GT"},
+ {"point_id":"c1","frame_id":0,"x":263,"y":249,"role":"object","description":"cloth near left corner"},
+ {"point_id":"c2","frame_id":0,"x":497,"y":259,"role":"object","description":"cloth far right corner"},
+ {"point_id":"c3","frame_id":0,"x":510,"y":293,"role":"object","description":"cloth near right corner"},
+ {"point_id":"s0","frame_id":0,"x":462,"y":253,"role":"object","description":"blue stripe meets far edge"},
+ {"point_id":"s1","frame_id":0,"x":472,"y":287,"role":"object","description":"blue stripe meets near edge"}
+]

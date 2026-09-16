@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>材料點標註</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f4;color:#172d3a;font:15px system-ui,sans-serif}header{padding:20px 28px;background:#132e3c;color:white}h1{margin:0 0 7px;font-size:24px}header p{margin:0;color:#cbdce3}main{padding:18px;max-width:1460px;margin:auto}.bar,.panel{background:white;border:1px solid #d5dfe3;border-radius:10px;padding:14px;margin-bottom:12px}button,select,input{font:inherit;padding:8px;margin:3px;border:1px solid #b5c4cc;border-radius:5px}button{background:#f5f8fa;cursor:pointer}button.primary{background:#006b75;color:white;border:0}button:disabled{opacity:.45;cursor:default}button.active{outline:2px solid #008e98}.layout{display:grid;grid-template-columns:minmax(640px,1fr) 290px;gap:14px}.viewport{overflow:auto;max-height:75vh;background:#192b34;min-height:240px}canvas{display:block;cursor:crosshair}#anchor{width:256px;height:192px}#slider{width:100%;margin:8px 0}#points button{display:block;width:100%;text-align:left}#status{font-weight:600;color:#006b75}small,.muted{color:#607783;line-height:1.55}#notice{background:#fff4ce;padding:10px;border-radius:6px;min-height:38px}#meter{height:18px;width:100%}label{display:inline-block}#description{width:100%;margin:6px 0}details{line-height:1.8}summary{cursor:pointer;font-weight:600}a{color:#007680}#unsaved{color:#735716;font-size:13px}@media(max-width:1000px){.layout{grid-template-columns:1fr}.viewport{max-height:65vh}}
+</style>
+<header><h1 id="title">材料點標註</h1><p>選定同一塊材料 → 固定 query → 標可見位置或遮擋。此頁不載入任何 tracker predictions。</p></header>
+<main><div class="bar"><label>標註者 ID <input id="annotator" value="annotator_A" size="14"></label><button id="newSession">切換／載入此 ID</button><button id="import">匯入 queries／備份</button><input type="file" id="file" accept=".json" hidden><button id="backup">下載工作備份 JSON</button><button id="exportCsv" class="primary">匯出 reference CSV</button><div id="unsaved">位置只存於此瀏覽器；離開前下載備份與 CSV。</div></div>
+<div class="layout"><div>
+<div class="panel"><div id="notice"></div><div class="viewport" id="viewport"><canvas id="frame"></canvas></div>
+<input id="slider" type="range" min="0" value="0"><div id="frameInfo"></div>
+<button id="gotoQuery">回 query 影格</button><button id="nextPoint">換下一個點，回起點</button><button id="prev">← 1 幀</button><button id="next">1 幀 →</button><button id="prevSample">上一取樣</button><button id="nextSample" class="primary">下一取樣（0.2秒）</button><button id="play">播放／暫停</button><label>放大 <select id="zoom"><option value="1">100%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+</div>
+<div class="panel" id="labelPanel"><strong>點擊影像＝此點可見、位置已人工確認</strong><p><button data-state="occluded">O：遮擋</button><button data-state="out_of_frame">F：出畫面</button><button data-state="ambiguous">A：不可辨識</button><button id="clear">清除此幀標註</button><button id="undo">復原上一步</button></p><label><input type="checkbox" id="advance">標完後自動到下一取樣</label><p id="status"></p><progress id="meter" max="100" value="0"></progress><p class="muted">未標影格保持空白。遮擋不猜 x/y；ambiguous 不等於 occluded。遮擋進出與再出現附近，用左右鍵逐幀補標。</p></div>
+</div><aside>
+<div class="panel"><strong id="stage">① 選 query</strong><p id="help">在同一個清楚的影格點 3–4 個可辨識點。布角、縫線交點、圖案端點都可以。不要選移動的摺痕或無紋理內部。</p><label>新增點角色 <select id="role"><option value="object">材料點（主指標）</option><option value="gripper">夾爪（對照）</option><option value="background">背景（對照）</option></select></label><div id="points"></div><input id="description" placeholder="所選點描述，如：標籤右下角"><button id="deletePoint">刪除所選 query</button><button class="primary" id="lock">鎖定 queries，開始標註</button><button id="exportQueries">下載共用 queries JSON</button><button id="reset">重設此 ID 的工作</button></div>
+<div class="panel"><strong>固定 query 參考圖</strong><canvas id="anchor"></canvas><p class="muted">橘圈是所選 query。標未來影格時，始終追同一個物理材料點。看不到便標狀態，不能改追另一個角。</p></div>
+<div class="panel"><details><summary>第一次怎麼做？</summary><ol><li>先播放，了解物件如何移動。</li><li>挑一個清楚的起始影格，選 3–4 個點，填點位描述。</li><li>鎖定 queries，下載共用 JSON。</li><li>選 p0，點未來位置，再按「下一取樣」。標完整段後換 p1。</li><li>遇遮擋按 O；不確定身分按 A。</li><li>下載 CSV 與工作備份。</li></ol><p>第二位標註者用另一個 ID／瀏覽器，只匯入 queries JSON，不匯入第一人的 reference 備份。</p><p>鍵盤：←/→ 單幀；Shift+←/→ 上／下一取樣；O/F/A 狀態；Ctrl+Z 復原。評分不包含 query 當幀。</p></details></div>
+</aside></div></main>
+<script>
+const D=__PAYLOAD__;const $=id=>document.getElementById(id),canvas=$('frame'),ctx=canvas.getContext('2d'),anchor=$('anchor'),actx=anchor.getContext('2d');
+const [W,H]=D.meta.working_wh,T=D.frames.length,stride=D.meta.sparse_stride_frames;canvas.width=anchor.width=W;canvas.height=anchor.height=H;$('title').textContent=D.meta.title;$('slider').max=T-1;
+anchor.style.height=(256*H/W)+'px';
+function frameSource(i){return D.external_frames?D.frames[i]:'data:image/png;base64,'+D.frames[i]}
+let user='annotator_A',state={queries:[],records:{},locked:false,frame:0,selected:0},history=[],timer=null,token=0,shown=-1;
+const diskKey=()=>`material_reference_v2:${D.protocol_id}:${user}`;const rowKey=(t=state.frame,p=state.selected)=>`${state.queries[p]?.point_id}:${t}`;
+function persist(){try{localStorage.setItem(diskKey(),JSON.stringify(state));$('unsaved').textContent='已暫存於此瀏覽器。离開前仍請下載 JSON 備份與 CSV。'}catch(e){$('unsaved').textContent='瀏覽器暫存失敗，請立即下載 JSON 備份。'}}
+function stash(){history.push(JSON.stringify(state));if(history.length>30)history.shift()}
+function flash(text){$('notice').textContent=text}
+function load(){stop();try{const old=JSON.parse(localStorage.getItem(diskKey())||'null');state=old||{queries:[],records:{},locked:false,frame:0,selected:0}}catch(e){state={queries:[],records:{},locked:false,frame:0,selected:0}}history=[];draw()}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+function samples(){const q=state.queries[state.selected];if(!q)return [0];const out=[];for(let i=q.frame_id;i<T;i+=stride)out.push(i);if(out.at(-1)!==T-1)out.push(T-1);return out}
+function move(n){stop();state.frame=Math.max(0,Math.min(T-1,state.frame+n));persist();draw()}
+function sampleMove(dir){stop();const a=samples();state.frame=dir>0?(a.find(x=>x>state.frame)??T-1):([...a].reverse().find(x=>x<state.frame)??a[0]);persist();draw()}
+function circle(context,x,y,color,r=5){context.strokeStyle=color;context.lineWidth=2;context.beginPath();context.arc(x,y,r,0,Math.PI*2);context.stroke()}
+function draw(){
+ const ticket=++token,t=state.frame,q=state.queries[state.selected];shown=-1;$('slider').value=t;
+ $('frameInfo').textContent=`片段影格 ${t} / ${T-1} ｜ 原始影格 ${D.mapping[t].source_frame_id} ｜ 來源 ${Number(D.mapping[t].source_time_sec).toFixed(3)} 秒 ｜ ${W}×${H}`;
+ $('stage').textContent=state.locked?'② 標同一材料點':'① 選 query';$('lock').disabled=state.locked||!state.queries.length;$('deletePoint').disabled=state.locked||!q;$('exportQueries').disabled=!state.locked;$('exportCsv').disabled=!state.locked;$('description').disabled=!q||state.locked;
+ $('role').disabled=state.locked;$('description').value=q?.description||'';
+ flash(state.locked?`正在標 ${q?.point_id}：${q?.description||''}。点影像或選狀態。`:'先選共同 query 影格，再點 3–4 個材料點；選完按「鎖定 queries」。');
+ $('points').replaceChildren();state.queries.forEach((p,i)=>{const b=document.createElement('button');b.textContent=`${p.point_id} · ${p.description||p.role}`;b.className=i===state.selected?'active':'';b.onclick=()=>{stop();state.selected=i;persist();draw()};$('points').append(b)});
+ const image=new Image();image.onload=()=>{if(ticket!==token)return;ctx.drawImage(image,0,0);shown=t;
+  if(!state.locked){state.queries.forEach((p,i)=>{if(p.frame_id===t){circle(ctx,p.x,p.y,i===state.selected?'#ffae00':'#e7ff00');ctx.fillStyle='#ffae00';ctx.fillText(p.point_id,p.x+8,p.y-8)}})}
+  else {for(let i=0;i<state.queries.length;i++){const r=state.records[rowKey(t,i)];if(r?.position_labeled){circle(ctx,r.x,r.y,i===state.selected?'#00fa65':'#00b5bf');ctx.fillStyle='#00fa65';ctx.fillText(r.point_id,r.x+8,r.y-8)}}}
+ };image.src=frameSource(t);
+ actx.clearRect(0,0,W,H);if(q){const ai=new Image();ai.onload=()=>{if(ticket!==token)return;actx.drawImage(ai,0,0);circle(actx,q.x,q.y,'#ffae00',8)};ai.src=frameSource(q.frame_id)}
+ const targets=q?samples().filter(t=>t>q.frame_id):[];const done=targets.filter(t=>state.records[rowKey(t)]).length;const r=state.records[rowKey()];
+ $('status').textContent=`此幀：${r?.state||'未標'} ｜ 所選點取樣進度：${done}/${targets.length} ｜ 共 ${Object.keys(state.records).length} 筆（含額外逐幀標註）`;$('meter').value=targets.length?100*done/targets.length:0;
+}
+function mark(status,x='',y=''){
+ stop();const q=state.queries[state.selected];if(!state.locked||!q)return flash('請先選點並鎖定 queries。');if(state.frame<=q.frame_id)return flash('query 當幀已固定，不計入未來 reference。請前往下一取樣。');
+ stash();const t=state.frame;state.records[rowKey()]={clip_id:D.meta.clip_id,point_id:q.point_id,frame_id:t,query_frame_id:q.frame_id,query_x:q.x,query_y:q.y,source_frame_id:Number(D.mapping[t].source_frame_id),source_time_sec:Number(D.mapping[t].source_time_sec),x,y,state:status,position_labeled:status==='visible',visibility_labeled:status!=='ambiguous',role:q.role,annotator:user,uncertainty_px:'',protocol_id:D.protocol_id,position_reviewed:status==='visible',annotation_method:'manual_click_or_state'};persist();if($('advance').checked)sampleMove(1);else draw()
+}
+canvas.onclick=e=>{stop();if(shown!==state.frame)return;const box=canvas.getBoundingClientRect(),x=(e.clientX-box.left)*W/box.width,y=(e.clientY-box.top)*H/box.height;if(x<0||x>=W||y<0||y>=H)return;
+ if(state.locked)return mark('visible',x,y);
+ if(state.queries.length && state.queries[0].frame_id!==state.frame)return flash('第一輪使用同一 query 影格。請回到已選的影格，或重設工作再選。');
+ stash();let id=0;while(state.queries.some(q=>q.point_id==='p'+id))id++;
+ state.queries.push({point_id:'p'+id,frame_id:state.frame,x,y,role:$('role').value,description:'',clip_id:D.meta.clip_id,protocol_id:D.protocol_id,source_sha256:D.meta.source_sha256});state.selected=state.queries.length-1;persist();draw();$('description').focus()
+};
+$('description').onchange=()=>{if(!state.locked && state.queries[state.selected]){stash();state.queries[state.selected].description=$('description').value.trim();persist();draw()}};
+$('lock').onclick=()=>{if(!state.queries.length)return;if(state.queries.some(q=>!q.description))return flash('請為每個點填簡短描述，例如「縫線與下邊緣交點」，以便認同一物理點。');stash();state.locked=true;state.frame=state.queries[0].frame_id;persist();draw()};
+$('deletePoint').onclick=()=>{if(state.locked)return;stash();state.queries.splice(state.selected,1);state.selected=Math.max(0,state.selected-1);persist();draw()};
+$('gotoQuery').onclick=()=>{stop();state.frame=state.queries[state.selected]?.frame_id??0;persist();draw()};
+$('nextPoint').onclick=()=>{stop();if(!state.queries.length)return;state.selected=(state.selected+1)%state.queries.length;state.frame=state.queries[state.selected].frame_id;persist();draw()};
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('prevSample').onclick=()=>sampleMove(-1);$('nextSample').onclick=()=>sampleMove(1);$('slider').oninput=e=>{stop();state.frame=+e.target.value;persist();draw()};
+$('zoom').onchange=()=>{canvas.style.width=W*Number($('zoom').value)+'px';canvas.style.height=H*Number($('zoom').value)+'px'};
+$('play').onclick=()=>{if(timer)return stop();timer=setInterval(()=>{if(state.frame>=T-1)return stop();state.frame++;draw()},1000/D.meta.fps)};
+for(const b of document.querySelectorAll('[data-state]'))b.onclick=()=>mark(b.dataset.state);
+$('clear').onclick=()=>{stash();delete state.records[rowKey()];persist();draw()};$('undo').onclick=()=>{stop();if(history.length){state=JSON.parse(history.pop());persist();draw()}};
+$('newSession').onclick=()=>{const n=$('annotator').value.trim();if(!n)return flash('標註者 ID 不可空白。');persist();user=n;load()};
+$('reset').onclick=()=>{if(!confirm('重設這個標註者的 queries 和標註？請先下載備份。'))return;stash();state={queries:[],records:{},locked:false,frame:0,selected:0};persist();draw()};
+function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('backup').onclick=()=>download(`${D.meta.clip_id}_${user}_backup.json`,JSON.stringify({schema:'material_reference_v2',protocol_id:D.protocol_id,clip_id:D.meta.clip_id,annotator:user,state},null,2),'application/json');
+$('exportQueries').onclick=()=>{if(state.locked)download(`${D.meta.clip_id}_queries.json`,JSON.stringify(state.queries,null,2),'application/json')};
+$('exportCsv').onclick=()=>{if(!state.locked)return;const fields=['clip_id','point_id','frame_id','query_frame_id','query_x','query_y','source_frame_id','source_time_sec','x','y','state','position_labeled','visibility_labeled','role','annotator','uncertainty_px','protocol_id','position_reviewed','annotation_method'];const esc=x=>'"'+String(x).replaceAll('"','""')+'"';const rows=Object.values(state.records).sort((a,b)=>a.point_id.localeCompare(b.point_id)||a.frame_id-b.frame_id);download(`${D.meta.clip_id}_${user}.csv`,fields.join(',')+'\n'+rows.map(r=>fields.map(f=>esc(r[f])).join(',')).join('\n'),'text/csv')};
+function validQueries(qs){if(!Array.isArray(qs)||!qs.length)throw Error('沒有 queries');const ids=new Set();let qt=qs[0].frame_id;for(const q of qs){if(q.clip_id!==D.meta.clip_id||q.protocol_id!==D.protocol_id||q.source_sha256!==D.meta.source_sha256)throw Error('queries 的影片／片段版本不符');if(!Number.isInteger(q.frame_id)||q.frame_id<0||q.frame_id>=T||q.frame_id!==qt||!Number.isFinite(q.x)||!Number.isFinite(q.y)||q.x<0||q.x>=W||q.y<0||q.y>=H||!['object','gripper','background'].includes(q.role)||!/^p\d+$/.test(q.point_id)||ids.has(q.point_id)||typeof q.description!=='string')throw Error('query 格式不正確');ids.add(q.point_id)}return ids}
+$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{stop();try{const file=e.target.files[0];if(!file)return;const obj=JSON.parse(await file.text());let next;
+ if(Array.isArray(obj)){validQueries(obj);next={queries:obj,records:{},locked:true,frame:obj[0].frame_id,selected:0}}
+ else {if(obj.schema!=='material_reference_v2'||obj.protocol_id!==D.protocol_id||obj.annotator!==user)throw Error('備份片段或標註者不同；第二人請只匯入 queries');const s=obj.state;if(s.queries.length)validQueries(s.queries);if(!Number.isInteger(s.frame)||s.frame<0||s.frame>=T||!Number.isInteger(s.selected)||s.selected<0||s.selected>=Math.max(1,s.queries.length)||typeof s.locked!=='boolean')throw Error('備份狀態無效');for(const [k,r] of Object.entries(s.records)){const q=s.queries.find(q=>q.point_id===r.point_id);if(!q||r.clip_id!==D.meta.clip_id||r.annotator!==user||r.protocol_id!==D.protocol_id||!Number.isInteger(r.frame_id)||r.frame_id<=q.frame_id||r.frame_id>=T||k!==`${r.point_id}:${r.frame_id}`||!['visible','occluded','out_of_frame','ambiguous'].includes(r.state)||r.position_labeled!==(r.state==='visible')||r.visibility_labeled!==(r.state!=='ambiguous'))throw Error('備份標註無效');if(r.position_labeled&&(!Number.isFinite(r.x)||!Number.isFinite(r.y)||r.x<0||r.x>=W||r.y<0||r.y>=H))throw Error('備份座標無效')}next=s}
+ if((state.queries.length||Object.keys(state.records).length)&&!confirm('匯入會替換此 ID 的目前工作。已下載備份？'))return;stash();state=next;persist();draw()
+ }catch(err){flash('匯入失敗：'+err.message)}finally{e.target.value=''}};
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(e.ctrlKey&&e.key.toLowerCase()==='z'){e.preventDefault();$('undo').click();return}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;e.shiftKey?sampleMove(d):move(d)}const k=e.key.toLowerCase();if(k==='o')mark('occluded');if(k==='f')mark('out_of_frame');if(k==='a')mark('ambiguous')});
+load();
+</script></html>
