@@ -1,6 +1,7 @@
 """Frozen 20-sequence LSFOdyssey pilot; subprocesses isolate external model packages."""
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -119,7 +120,8 @@ def run_sequence(source, rescore=False):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--start',type=int,default=0);p.add_argument('--count',type=int,default=20);p.add_argument('--rescore',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--start',type=int,default=0);p.add_argument('--count',type=int,default=20);p.add_argument('--rescore',action='store_true');p.add_argument('--array-task',action='store_true');a=p.parse_args()
+    if a.array_task:a.start=int(os.environ['SLURM_ARRAY_TASK_ID']);a.count=1
     manifest=json.loads((ROOT/'docs/experiments/2026-09-16/lsfodyssey_manifest.json').read_text())
     for rel in manifest['pilot'][a.start:a.start+a.count]:run_sequence(ROOT/rel,a.rescore)
 

@@ -1,0 +1,33 @@
+{
+  "interpretation": "Equal weight per video. GT UV and GT trajectory depth are used only by the evaluator; these are depth consistency diagnostics, not tracker scores.",
+  "results": {
+    "512_bilinear_bilinear_query": {
+      "sequences": 20,
+      "within_5pct": 0.6037654596073987,
+      "within_10pct": 0.6214113859349121,
+      "absolute_mean": 5.710679370969517,
+      "absolute_median": 3.45405510984515
+    },
+    "512_nearest_exact_bilinear_query": {
+      "sequences": 20,
+      "within_5pct": 0.7538324744559406,
+      "within_10pct": 0.7632958915213097,
+      "absolute_mean": 5.4795185602809475,
+      "absolute_median": 1.4363661908705392
+    },
+    "native_bilinear": {
+      "sequences": 20,
+      "within_5pct": 0.8449310149389907,
+      "within_10pct": 0.847352846926662,
+      "absolute_mean": 4.15722446474946,
+      "absolute_median": 0.045450127124786376
+    },
+    "native_nearest": {
+      "sequences": 20,
+      "within_5pct": 0.9438643700993751,
+      "within_10pct": 0.946170246689988,
+      "absolute_mean": 4.170161827661852,
+      "absolute_median": 0.029785189032554626
+    }
+  }
+}

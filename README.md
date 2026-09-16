@@ -1,5 +1,7 @@
 # μ₀ cloth tracking audit
 
+**2026-09-16 inference-only 3D audit:** [English results](docs/experiments/2026-09-16/RESULTS.md) · [Execution log](docs/EXPERIMENT_LOG.md) · [Reproduction commands](docs/experiments/2026-09-16/RUNBOOK.md) · [Interactive 3D views and videos](results/3d_audit/index.html). Includes the existing six clips, official TrackDeform3D samples, LSFOdyssey depth interventions, and one DOT material-reference diagnostic. Completion counts are recorded in the results; queued jobs are not counted as completed experiments.
+
 **GDrive sharing:** [23-slide lightweight PPT, static video posters (~6 MB)](results/presentation_v3/sharing/Trackers_Audit_EN_6clips_Posters.pptx) · [7-slide core PPT (~0.83 MB)](results/presentation_v3/sharing/Trackers_Audit_EN_6clips_Core.pptx) · [90 named videos, organized by object group and clip](results/video_upload/Tracking_Audit_Videos.zip). Extract the ZIP and upload the entire video folder separately.
 
 **Latest English presentation (6 clips):** [PowerPoint with 48 embedded videos](results/presentation_v3/Trackers_Audit_EN_6clips.pptx) · [Static PDF preview](results/presentation_v3/Trackers_Audit_EN_6clips_Preview.pdf) · [All six clips, results and overlays](results/audit_6clips.html). 7 core slides + 16 video slides; desktop PowerPoint for playback. [Previous three-clip deck](results/presentation_v2/Trackers_Audit_EN_3clips.pptx) and [two-clip deck](results/presentation/Mu0_Tracking_Audit_EN.pptx) are preserved.

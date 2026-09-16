@@ -41,6 +41,7 @@ def main():
         fig,axes=plt.subplots(1,2,figsize=(10,4))
         for kind in ['fabric','cloth']:
             rows=sorted([r for r in common_rows if r['object']==kind],key=lambda r:r['input_fps'])
+            if not rows:continue
             for ax,key in zip(axes,['edge_rmse_mm','chamfer_mm']):ax.plot([r['input_fps'] for r in rows],[r[key] for r in rows],'-o',label=kind)
         for ax,title in zip(axes,['Edge-length RMSE (mm)','Input-cloud Chamfer (mm)']):ax.set(xlabel='Input FPS',ylabel=title);ax.legend();ax.grid(alpha=.25)
         fig.suptitle('TrackDeform3D: shape agreement at common timestamps (not material accuracy)');fig.tight_layout();fig.savefig(OUT/'frequency_shape.png',dpi=160);plt.close(fig)
@@ -67,10 +68,42 @@ def main():
         lines.append(f"| {d['object']} | {d['mode']} | {d['input_fps']:g} | {d['repeat']} | {d['core_fps']:.2f} | {d['update_p95_ms']:.1f} | {d['successful_metric_frames']}/{d['total_postinit_frames']} | {d['edge_rmse_mm_mean'] if d['edge_rmse_mm_mean'] is not None else 'NA'} | {d['chamfer_mm_mean'] if d['chamfer_mm_mean'] is not None else 'NA'} |")
     lines += ['', '**These are shape-consistency metrics against the input geometry, not independent material-point tracking accuracy.** Repeat runs on each object use the same requested CPU host; cross-object speed differences include point count/topology and host differences.','',
       'Frequency comparisons must use the common-timestamp table; full-run means above sample different timestamps at different FPS.','',
+      'Upstream Chamfer evaluation samples clouds/surfaces; different frame strides can change random samples. Small Chamfer differences should not be interpreted as deterministic accuracy gains.','']
+    if common_rows:
+        lines += ['Matched timestamps (49 post-initialization source frames per run):','',
+          '| Object | Input FPS | Edge RMSE mm | Chamfer mm |','|---|---:|---:|---:|']
+        for d in sorted(common_rows,key=lambda r:(r['object'],-r['input_fps'])):
+            lines.append(f"| {d['object']} | {d['input_fps']:g} | {d['edge_rmse_mm']:.3f} | {d['chamfer_mm']:.3f} |")
+        lines += ['']
+    lines += [
       '## LSFOdyssey depth intervention','',f'Completed sequences: {len(lsfo)}/20. All groups use reference cameras; estimated depth receives one first-frame-only reference scale. Scores are descriptive development-pilot results. 3D errors use dataset units.','',
       '| Method | Videos | 2D delta avg | Mean 3D EPE | Mean of per-video 3D medians | Finite 3D fraction |','|---|---:|---:|---:|---:|---:|']
     for name,d in summary.items():lines.append(f"| {name} | {d['sequences']} | {d['delta_avg']:.4f} | {d['epe3d']:.5f} | {d['epe3d_video_median']:.5f} | {d['finite_3d']:.4f} |")
     lines += ['', 'Reference-depth quality: supplied depth and trajectory depth disagree at some visible GT points. Bilinear resizing can mix foreground and distant background. Full results remain primary; per-sequence JSON also reports a 5% native-and-working depth consistency stratum. That stratum was introduced after inspecting the first pilot and is exploratory. It must not be presented as a pre-registered clean-test score.']
+    depth_summary=DOC/'reference_depth_summary.json'
+    if depth_summary.exists():
+        lines += ['', '| Depth sampling diagnostic | Videos | Within 5% of trajectory depth |','|---|---:|---:|']
+        for method,d in json.loads(depth_summary.read_text())['results'].items():
+            lines.append(f"| {method} | {d['sequences']} | {d['within_5pct']:.1%} |")
+        lines += ['', 'Equal weight per video. This establishes that resampling contributes substantially to the reference condition; current results do not isolate correspondence under perfect geometry. Native nearest sampling also has disagreement, so resolution alone is not a complete explanation.']
+    paired=DOC/'lsfodyssey_paired_diagnostics.json'
+    if paired.exists():
+        lines += ['', 'Paired source-group diagnostics (left minus right; positive 2D delta is better):','',
+          '| Subset | Comparison | Source groups | 2D delta difference | Exploratory bootstrap 95% interval |','|---|---|---:|---:|---|']
+        for d in json.loads(paired.read_text())['rows']:
+            if d['metric']!='delta_avg':continue
+            lo,hi=d['exploratory_cluster_bootstrap_95pct']
+            lines.append(f"| {d['subset']} | {d['left']} − {d['right']} | {d['source_groups']} | {d['group_weighted_difference']:.4f} | [{lo:.4f}, {hi:.4f}] |")
+        lines += ['', 'Adjacent clips and camera variants are grouped by source name before resampling. Few source groups, development-set selection and post hoc stratification limit inference; these intervals are not confirmatory significance tests. Raw paired 3D statistics are in `lsfodyssey_paired_diagnostics.json`.']
+    sample_results=[]
+    for p in sorted((OUT/'sample_baselines').glob('*/*/shape_comparison.json')):
+        sample_results.append(json.loads(p.read_text()))
+    lines += ['', '## Sensor-sample neural baselines','',f'Completed object/frame-rate settings: {len(sample_results)}/8. All methods share the finite first-frame official graph nodes (fabric 36; T-shirt 57). TAPIP3D receives their initial 3D positions; RGB trackers receive their projections. Future depth holes remain invalid. TrackDeform3D also receives masks/topology and EE association.','',
+      '| Object | Input FPS | Method | Finite nodes | Edge RMSE mm | Point-to-input-cloud mm |','|---|---:|---|---:|---:|---:|']
+    for d in sample_results:
+        for method,m in d['metrics'].items():
+            lines.append(f"| {d['object']} | {d['input_fps']:g} | {method} | {m['finite_fraction']:.1%} | {m['edge_rmse_mm']:.3f} | {m['point_to_surface_mm']:.3f} |")
+    lines += ['', 'Point-to-input-cloud distance is not symmetric Chamfer and is not independent material accuracy. GPU timings are single inference calls including their first update, not repeated warmed measurements; model loading and rendering are excluded from recorded core forward time. Hardware differs from CPU graph tracking.']
     lines += ['', 'GT-2D lifting is an evaluator-only diagnostic. Missing predictions remain failures in PCK; EPE is conditional on finite predictions and is accompanied by coverage. Occluded TAPIP3D errors are stored separately.','', '## DOT C01 material-coordinate diagnostic','']
     dotfile=DOC/'dot_C01_material_diagnostic.json'
     if dotfile.exists():
@@ -86,6 +119,13 @@ def main():
         fig=go.Figure(data=frames[0].data,frames=frames)
         fig.update_layout(title='DOT C01: material reference vs prediction (reference-derived geometry)',scene=dict(aspectmode='data'),sliders=[dict(steps=[dict(method='animate',args=[[f.name],dict(mode='immediate',frame=dict(duration=0,redraw=True),transition=dict(duration=0))],label=f.name) for f in frames])])
         fig.write_html(OUT/'dot/C01/material_3d_viewer.html',include_plotlyjs=True)
+        roles=DOC/'dot_C01_node_roles.json'
+        if roles.exists():
+            role_metrics=json.loads(roles.read_text())
+            lines += ['Material errors by graph role (descriptive, same single sequence):','',
+              '| Role | Nodes | Mean EPE (PLY units) |','|---|---:|---:|']
+            for name,value in role_metrics.items():lines.append(f"| {name} | {len(value['nodes'])} | {value['mean']:.3f} |")
+            lines += ['', 'Corner nodes have larger errors in this diagnostic. This motivates checking whether re-detected geometric corners preserve material identity; it is not yet evidence of a general failure mechanism.','']
     else:lines.append('Not yet completed.')
     lines += ['## Interpretation limits','',
       '- The original six scenes are development evidence, not a matched material-effect experiment.','- Sample shape agreement cannot prove material identity.','- LSFOdyssey tests geometry sensitivity outside a dedicated cloth setting.','- No forecasting improvement or training-supervision causal claim is supported by this inference-only batch.','',
@@ -94,6 +134,12 @@ def main():
     (DOC/'RESULTS.md').write_text('\n'.join(lines))
     body=['<!doctype html><meta charset="utf-8"><title>3D tracking audit</title><style>body{font:16px system-ui;max-width:1100px;margin:30px auto;line-height:1.5}pre{white-space:pre-wrap}a{color:#16698c}video{max-width:600px}</style><h1>3D tracking audit</h1>']
     body += ['<p><a href="dot/C01/material_3d_viewer.html">Interactive DOT C01 material reference</a> | <a href="dot/C01/material_reference_overlay.mp4">DOT GT/prediction overlay</a></p>']
+    body += ['<h2>Existing six clips: estimated 3D comparison</h2><p>Uncalibrated VGGT units; no 3D ground truth.</p><ul>']
+    for p in sorted((OUT/'six_clip_lifting').glob('*/comparison_3d.html')):body.append(f'<li><a href="{p.relative_to(OUT)}">{html.escape(p.parent.name)}</a></li>')
+    body.append('</ul><h2>LSFOdyssey independent reference overlays</h2><ul>')
+    for p in sorted((OUT/'lsfodyssey').glob('*/*/comparison_2d.mp4')):
+        name=f'{p.parent.parent.name}/{p.parent.name}';body.append(f'<li>{name}: <a href="{p.relative_to(OUT)}">GT + prediction video</a> | <a href="{(p.parent/"trajectories_3d.html").relative_to(OUT)}">3D trajectories</a></li>')
+    body.append('</ul>')
     if common_rows:body.append('<img width="100%" src="frequency_shape.png" alt="Shape agreement versus input FPS">')
     for kind in ['fabric','cloth','dlo']:
         clips=list((OUT/'trackdeform'/kind/'official_30fps_rep0').glob('clip_*/tracking_*.mp4'))

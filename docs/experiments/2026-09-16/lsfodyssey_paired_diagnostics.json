@@ -1,0 +1,419 @@
+{
+  "interpretation": "Left minus right; higher delta_avg and lower EPE are better. Descriptive development pilot. Groups merge camera suffixes and adjacent clips; few groups limit uncertainty estimates. No multiplicity correction or confirmatory significance claim.",
+  "rows": [
+    {
+      "subset": "results",
+      "left": "tapip3d_reference",
+      "right": "tapip3d_estimated",
+      "metric": "delta_avg",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": -0.060042357562143045,
+      "exploratory_cluster_bootstrap_95pct": [
+        -0.10658796864911463,
+        -0.01662435208119062
+      ],
+      "per_group": {
+        "animal4_s": -0.03442915392456691,
+        "animal_rabbit": -0.03949864498644984,
+        "cab_e": 0.020125385187546363,
+        "dancingroom1": -0.17518314090328965,
+        "dancingroom3": -0.14233766233766243,
+        "egobody": -0.0635844498133098,
+        "scene_d78": 0.023560598027780655,
+        "seminar_g110_0315": -0.06899179174719276
+      }
+    },
+    {
+      "subset": "results",
+      "left": "tapip3d_reference",
+      "right": "tapip3d_estimated",
+      "metric": "epe3d_mean",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": 1.3348111195179322,
+      "exploratory_cluster_bootstrap_95pct": [
+        0.1489652258693241,
+        2.7620849989665053
+      ],
+      "per_group": {
+        "animal4_s": 0.8890221118927002,
+        "animal_rabbit": 0.4831371009349823,
+        "cab_e": -0.11941880732774734,
+        "dancingroom1": -0.9744702180226644,
+        "dancingroom3": 5.5002399533987045,
+        "egobody": 2.9101880490779877,
+        "scene_d78": 0.21284421533346176,
+        "seminar_g110_0315": 1.776946550856034
+      }
+    },
+    {
+      "subset": "results",
+      "left": "tapip3d_reference",
+      "right": "tapip3d_estimated",
+      "metric": "epe3d_median",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": -0.49859702684140456,
+      "exploratory_cluster_bootstrap_95pct": [
+        -1.787346244052363,
+        0.30277397086125946
+      ],
+      "per_group": {
+        "animal4_s": -0.047091834247112274,
+        "animal_rabbit": -0.012011438608169556,
+        "cab_e": -0.04074160382151604,
+        "dancingroom1": -4.774775425593059,
+        "dancingroom3": 0.8895750194787979,
+        "egobody": -0.17133687436580658,
+        "scene_d78": -0.01123732328414917,
+        "seminar_g110_0315": 0.17884326570977768
+      }
+    },
+    {
+      "subset": "results",
+      "left": "alltracker_reference",
+      "right": "tapip3d_reference",
+      "metric": "delta_avg",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": 0.08235944062979186,
+      "exploratory_cluster_bootstrap_95pct": [
+        0.0393053132748509,
+        0.12576424386150328
+      ],
+      "per_group": {
+        "animal4_s": 0.09857288481141702,
+        "animal_rabbit": 0.03525293586269196,
+        "cab_e": -0.0022739347571990587,
+        "dancingroom1": 0.18196802280887978,
+        "dancingroom3": 0.13389610389610385,
+        "egobody": 0.14419064353173727,
+        "scene_d78": 0.007994910401866173,
+        "seminar_g110_0315": 0.059273958482837896
+      }
+    },
+    {
+      "subset": "results",
+      "left": "alltracker_reference",
+      "right": "tapip3d_reference",
+      "metric": "epe3d_mean",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": 1.1093985157231685,
+      "exploratory_cluster_bootstrap_95pct": [
+        0.007778660076761523,
+        2.6399426388462732
+      ],
+      "per_group": {
+        "animal4_s": 5.81974607973533,
+        "animal_rabbit": 0.6383606824104986,
+        "cab_e": 0.06211297757095116,
+        "dancingroom1": 2.5114168704867486,
+        "dancingroom3": 0.15893141009158462,
+        "egobody": 0.18517790813595436,
+        "scene_d78": 0.16623344945532081,
+        "seminar_g110_0315": -0.6667912521010392
+      }
+    },
+    {
+      "subset": "results",
+      "left": "alltracker_reference",
+      "right": "tapip3d_reference",
+      "metric": "epe3d_median",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": 0.10796162277596111,
+      "exploratory_cluster_bootstrap_95pct": [
+        -0.6720835087929897,
+        1.0291559309486562
+      ],
+      "per_group": {
+        "animal4_s": -0.013919020653631348,
+        "animal_rabbit": 0.0025475788127712062,
+        "cab_e": 0.01575928078541826,
+        "dancingroom1": 2.796095207259619,
+        "dancingroom3": -0.14879224451891981,
+        "egobody": -0.0012378410070624651,
+        "scene_d78": 0.0037617605979983204,
+        "seminar_g110_0315": -1.7905217390685042
+      }
+    },
+    {
+      "subset": "results",
+      "left": "alltracker_estimated",
+      "right": "tapip3d_estimated",
+      "metric": "delta_avg",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": 0.022317083067648815,
+      "exploratory_cluster_bootstrap_95pct": [
+        0.0018859775129686975,
+        0.045922175791943666
+      ],
+      "per_group": {
+        "animal4_s": 0.0641437308868501,
+        "animal_rabbit": -0.004245709123757879,
+        "cab_e": 0.017851450430347304,
+        "dancingroom1": 0.006784881905590123,
+        "dancingroom3": -0.008441558441558583,
+        "egobody": 0.08060619371842748,
+        "scene_d78": 0.03155550842964683,
+        "seminar_g110_0315": -0.009717833264354861
+      }
+    },
+    {
+      "subset": "results",
+      "left": "alltracker_estimated",
+      "right": "tapip3d_estimated",
+      "metric": "epe3d_mean",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": 0.010274610853818778,
+      "exploratory_cluster_bootstrap_95pct": [
+        -0.01901864064942896,
+        0.03637550779995874
+      ],
+      "per_group": {
+        "animal4_s": -0.02832380086429931,
+        "animal_rabbit": 0.06144384541119152,
+        "cab_e": 0.014151329374367472,
+        "dancingroom1": -0.07146264063883064,
+        "dancingroom3": 0.04738017607971845,
+        "egobody": 0.0012200443851370646,
+        "scene_d78": 0.03759561191292751,
+        "seminar_g110_0315": 0.020192321170338146
+      }
+    },
+    {
+      "subset": "results",
+      "left": "alltracker_estimated",
+      "right": "tapip3d_estimated",
+      "metric": "epe3d_median",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": -0.0343215624889062,
+      "exploratory_cluster_bootstrap_95pct": [
+        -0.11386991465176687,
+        0.01016766989135779
+      ],
+      "per_group": {
+        "animal4_s": -0.020383098718688375,
+        "animal_rabbit": 0.007791633338307388,
+        "cab_e": 0.006831923346665103,
+        "dancingroom1": -0.3053010770838435,
+        "dancingroom3": 0.008952435292542998,
+        "egobody": 0.0037118483641906397,
+        "scene_d78": 0.0005295910863827302,
+        "seminar_g110_0315": 0.023294244463193434
+      }
+    },
+    {
+      "subset": "reference_consistent_results",
+      "left": "tapip3d_reference",
+      "right": "tapip3d_estimated",
+      "metric": "delta_avg",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": -0.04405935375341245,
+      "exploratory_cluster_bootstrap_95pct": [
+        -0.09558926500141965,
+        0.0029093793608167915
+      ],
+      "per_group": {
+        "animal4_s": -0.017959436445270205,
+        "animal_rabbit": -0.03272599036087931,
+        "cab_e": 0.02146766447001003,
+        "dancingroom1": -0.16540004778079584,
+        "dancingroom3": -0.14391283751776418,
+        "egobody": 0.033218489807636975,
+        "scene_d78": 0.02601884436371904,
+        "seminar_g110_0315": -0.07318151656395615
+      }
+    },
+    {
+      "subset": "reference_consistent_results",
+      "left": "tapip3d_reference",
+      "right": "tapip3d_estimated",
+      "metric": "epe3d_mean",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": 0.1884451021129886,
+      "exploratory_cluster_bootstrap_95pct": [
+        -1.598366278130561,
+        1.8086772109381852
+      ],
+      "per_group": {
+        "animal4_s": 0.2063090205192566,
+        "animal_rabbit": 0.24373534321784973,
+        "cab_e": -0.11485825479030609,
+        "dancingroom1": -4.938723246256511,
+        "dancingroom3": 4.486370138823986,
+        "egobody": 0.3519350737333298,
+        "scene_d78": -0.03283492475748062,
+        "seminar_g110_0315": 1.305627666413784
+      }
+    },
+    {
+      "subset": "reference_consistent_results",
+      "left": "tapip3d_reference",
+      "right": "tapip3d_estimated",
+      "metric": "epe3d_median",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": -0.851679045551767,
+      "exploratory_cluster_bootstrap_95pct": [
+        -2.660605992500981,
+        0.12516967890163264
+      ],
+      "per_group": {
+        "animal4_s": -0.04307345673441887,
+        "animal_rabbit": -0.011220559477806091,
+        "cab_e": -0.04086965322494507,
+        "dancingroom1": -7.094424471259117,
+        "dancingroom3": 0.3567078113555908,
+        "egobody": -0.15056804567575455,
+        "scene_d78": -0.012639187276363373,
+        "seminar_g110_0315": 0.18265519787867865
+      }
+    },
+    {
+      "subset": "reference_consistent_results",
+      "left": "alltracker_reference",
+      "right": "tapip3d_reference",
+      "metric": "delta_avg",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": 0.06424248080973399,
+      "exploratory_cluster_bootstrap_95pct": [
+        0.027514318822228274,
+        0.10384022704229384
+      ],
+      "per_group": {
+        "animal4_s": 0.08447128038396023,
+        "animal_rabbit": 0.02713059833078646,
+        "cab_e": -0.007840947168546775,
+        "dancingroom1": 0.1619456238641942,
+        "dancingroom3": 0.12813832306963524,
+        "egobody": 0.053689348262991765,
+        "scene_d78": 0.0019525485299124457,
+        "seminar_g110_0315": 0.06445307120493833
+      }
+    },
+    {
+      "subset": "reference_consistent_results",
+      "left": "alltracker_reference",
+      "right": "tapip3d_reference",
+      "metric": "epe3d_mean",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": -0.9537879623706743,
+      "exploratory_cluster_bootstrap_95pct": [
+        -2.9493825945987444,
+        0.9330665315399678
+      ],
+      "per_group": {
+        "animal4_s": 3.7096492473640597,
+        "animal_rabbit": 0.3889644183277591,
+        "cab_e": 0.04963625910691688,
+        "dancingroom1": -6.746180479411165,
+        "dancingroom3": -2.557905114425575,
+        "egobody": -0.24748500432351117,
+        "scene_d78": 0.05196682969705203,
+        "seminar_g110_0315": -2.2789498553009313
+      }
+    },
+    {
+      "subset": "reference_consistent_results",
+      "left": "alltracker_reference",
+      "right": "tapip3d_reference",
+      "metric": "epe3d_median",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": -0.9943843546669319,
+      "exploratory_cluster_bootstrap_95pct": [
+        -2.5189874073761436,
+        -0.0047975624001637025
+      ],
+      "per_group": {
+        "animal4_s": -0.013881669768568451,
+        "animal_rabbit": 0.0022373946393309113,
+        "cab_e": 0.013227525808527846,
+        "dancingroom1": -6.092633210665223,
+        "dancingroom3": -0.35415283269757747,
+        "egobody": -0.0016834124793586105,
+        "scene_d78": 0.0027928752024362485,
+        "seminar_g110_0315": -1.5109815073750223
+      }
+    },
+    {
+      "subset": "reference_consistent_results",
+      "left": "alltracker_estimated",
+      "right": "tapip3d_estimated",
+      "metric": "delta_avg",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": 0.020183127056321533,
+      "exploratory_cluster_bootstrap_95pct": [
+        -0.00230690435890099,
+        0.04676755640016519
+      ],
+      "per_group": {
+        "animal4_s": 0.06651184393869003,
+        "animal_rabbit": -0.0055953920300928495,
+        "cab_e": 0.013626717301463254,
+        "dancingroom1": -0.003454423916601631,
+        "dancingroom3": -0.01577451444812894,
+        "egobody": 0.08690783807062874,
+        "scene_d78": 0.027971392893631486,
+        "seminar_g110_0315": -0.008728445359017808
+      }
+    },
+    {
+      "subset": "reference_consistent_results",
+      "left": "alltracker_estimated",
+      "right": "tapip3d_estimated",
+      "metric": "epe3d_mean",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": 0.006040424311980026,
+      "exploratory_cluster_bootstrap_95pct": [
+        -0.0329176617561466,
+        0.03028730659901498
+      ],
+      "per_group": {
+        "animal4_s": -0.12291376343352467,
+        "animal_rabbit": 0.03053763700791029,
+        "cab_e": 0.008727279124904175,
+        "dancingroom1": 0.028167846890789477,
+        "dancingroom3": 0.033851373120834,
+        "egobody": 0.004029413559561851,
+        "scene_d78": 0.03603370438089415,
+        "seminar_g110_0315": 0.02988990384447093
+      }
+    },
+    {
+      "subset": "reference_consistent_results",
+      "left": "alltracker_estimated",
+      "right": "tapip3d_estimated",
+      "metric": "epe3d_median",
+      "source_groups": 8,
+      "clips": 12,
+      "group_weighted_difference": 0.0009595064227168699,
+      "exploratory_cluster_bootstrap_95pct": [
+        -0.005003886021519643,
+        0.006128711658338343
+      ],
+      "per_group": {
+        "animal4_s": -0.013182520903962464,
+        "animal_rabbit": 0.00798781141838148,
+        "cab_e": 0.006424377324201008,
+        "dancingroom1": -0.010632064050065893,
+        "dancingroom3": 0.008066764920481542,
+        "egobody": -0.00037399250584535526,
+        "scene_d78": 0.0003233541922064431,
+        "seminar_g110_0315": 0.009062320986338197
+      }
+    }
+  ]
+}

@@ -19,7 +19,7 @@ from lift_cached_tracks import lift_sequence, sha
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument('--clip', required=True); p.add_argument('--geometry', required=True); p.add_argument('--output', required=True)
+    p = argparse.ArgumentParser(); p.add_argument('--clip', required=True); p.add_argument('--geometry', required=True); p.add_argument('--output', required=True); p.add_argument('--query-xyz', help='Explicit common first-frame initialization, only for official sensor-sample graph comparison')
     a = p.parse_args(); clip = Path(a.clip); out = Path(a.output); out.mkdir(parents=True, exist_ok=True)
     assert not (out/'predictions.npz').exists()
     rgb = np.load(clip/'rgb.npy'); meta = json.loads((clip/'metadata.json').read_text())
@@ -28,7 +28,16 @@ def main():
     assert np.isfinite(d).all() and (d >= 0).all() and (query[:, 0] == 0).all()
     T, H, W = d.shape
     xyz0, _, valid, _, _ = lift_sequence(query[None, :, 1:], d[:1], k[:1], e[:1], meta['working_wh'])
-    assert valid.all(), 'Invalid initial depth: use the shared, predeclared query subset'
+    query_policy='sampled from condition input; no GT query-depth injection'
+    if a.query_xyz:
+        xyz0=np.load(a.query_xyz)[None]
+        assert xyz0.shape==(1,len(query),3) and np.isfinite(xyz0).all()
+        initial_uv,_=project(xyz0,k[:1],e[:1])
+        initial_uv=transform_uv(initial_uv,np.linalg.inv(resize_matrix(meta['working_wh'],[W,H])))
+        np.testing.assert_allclose(initial_uv[0],query[:,1:],atol=1e-3,rtol=0)
+        query_policy='explicit common first-frame official graph nodes; no future material reference; source '+a.query_xyz
+    else:
+        assert valid.all(), 'Invalid initial depth: use the shared, predeclared query subset'
     torch.manual_seed(0); torch.set_num_threads(int(os.environ.get('SLURM_CPUS_PER_TASK',8)))
     ck = torch.load(ROOT/'checkpoints/tapip3d_final.pth', map_location='cpu', weights_only=False)
     cfg = copy.deepcopy(ck['cfg']); cfg['model']['encoder']['pretrained'] = False
@@ -51,7 +60,7 @@ def main():
     np.savez_compressed(out/'predictions.npz', tracks=uv, coords_world=xyz, visible=visible, visibility_score=score, point_ids=np.array([q['point_id'] for q in qs]), queries=query)
     result = dict(model='TAPIP3D fixed-camera depth intervention', geometry=a.geometry, input_metadata=meta, seconds=seconds,
                   peak_gpu_gib=torch.cuda.max_memory_allocated()/2**30, gpu=torch.cuda.get_device_name(), job_id=os.environ.get('SLURM_JOB_ID'),
-                  filtering='none in both depth conditions; zero-depth pixels remain invalid', query_depth='sampled from condition input; no GT query-depth injection',
+                  filtering='none; zero-depth pixels remain invalid', query_depth=query_policy,
                   checkpoint_sha256=sha(ROOT/'checkpoints/tapip3d_final.pth'),
                   repo_commit=subprocess.check_output(['git','-C',str(ROOT/'external/TAPIP3D'),'rev-parse','HEAD'],text=True).strip(),
                   runner_sha256=sha(Path(__file__)),allocated_cpu_threads=int(os.environ.get('SLURM_CPUS_PER_TASK',8)),

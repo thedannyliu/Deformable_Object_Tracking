@@ -72,12 +72,19 @@ def evaluate(kind,out,clip):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--object',choices=['fabric','cloth'],required=True);p.add_argument('--strides',default='1,2,3,6');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--object',choices=['fabric','cloth'],required=True);p.add_argument('--strides',default='1,2,3,6');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
     for stride in map(int,a.strides.split(',')):
         out=ROOT/'results/3d_audit/sample_baselines'/a.object/f'{30/stride:g}fps';out.mkdir(parents=True,exist_ok=True);clip=prepare(a.object,out,stride)
+        geom=np.load(clip/'geometry.npz');q=json.loads((clip/'queries.json').read_text());meta=json.loads((clip/'metadata.json').read_text())
+        _,_,valid,_,_=lift_sequence(np.array([[[r['x'],r['y']] for r in q]]),geom['depths'][:1],geom['intrinsics'][:1],geom['extrinsics'][:1],meta['working_wh'])
+        graph=np.load(clip/'graph.npz')
+        np.save(clip/'initial_queries_world.npy',graph['initial_mm'][graph['nodes']]*.001)
+        (clip/'initialization_audit.json').write_text(json.dumps(dict(queries=len(q),sampleable_resized_depth=int(valid.sum()),
+            policy='Keep all finite official graph nodes; TAPIP3D receives that shared first-frame 3D graph directly. RGB baselines receive its projection. No future material-point GT is used. Depth holes are retained and reported.'),indent=2))
+        if a.prepare_only:continue
         for model in ['alltracker','cotracker3_online']:
             if not (out/model/'predictions.npz').exists():run('run_rgb_tracker.py','--model',model,'--clip',clip,'--queries',clip/'queries.json','--output',out/model)
-        if not (out/'tapip3d/predictions.npz').exists():run('run_controlled_tapip3d.py','--clip',clip,'--geometry',clip/'geometry.npz','--output',out/'tapip3d')
+        if not (out/'tapip3d/predictions.npz').exists():run('run_controlled_tapip3d.py','--clip',clip,'--geometry',clip/'geometry.npz','--query-xyz',clip/'initial_queries_world.npy','--output',out/'tapip3d')
         evaluate(a.object,out,clip)
 
 

@@ -14,32 +14,86 @@ The first 300 source frames are used. Raw predictions are scored. Upstream video
 
 | Object | Mode | Input FPS | Repeat | Core FPS | p95 update ms | Valid metric frames | Edge RMSE mm | Chamfer mm |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| cloth | observation | 30 | 0 | 1.00 | 1022.8 | 299/299 | 1.8929008156061236 | 4.662940672964702 |
+| cloth | official | 10 | 0 | 0.91 | 1242.7 | 99/99 | 3.1445841895036977 | 4.917720544214965 |
+| cloth | official | 15 | 0 | 0.83 | 1244.1 | 149/149 | 2.905296311323616 | 4.87752350558745 |
 | cloth | official | 30 | 0 | 0.98 | 1033.7 | 299/299 | 1.8929008156061236 | 4.662940672964702 |
 | cloth | official | 30 | 1 | 0.99 | 1027.5 | 299/299 | 1.8929008156061236 | 4.662940672964702 |
+| cloth | official | 30 | 2 | 0.91 | 1206.9 | 299/299 | 1.8929008156061236 | 4.662940672964702 |
+| cloth | official | 5 | 0 | 0.94 | 1074.9 | 49/49 | 7.687890401880282 | 6.024016544971561 |
 | dlo | official | 30 | 0 | 30.90 | 34.6 | 299/299 | 1.2727541430051916 | 4.668782160808511 |
 | fabric | observation | 30 | 0 | 1.80 | 598.3 | 299/299 | 2.337811994614456 | 7.281371418689062 |
+| fabric | official | 10 | 0 | 1.87 | 581.3 | 99/99 | 2.259183538458058 | 7.350527699775731 |
+| fabric | official | 15 | 0 | 1.87 | 582.8 | 149/149 | 2.2482350312128383 | 7.351637559107228 |
 | fabric | official | 30 | 0 | 1.87 | 584.5 | 299/299 | 2.2307393346080504 | 7.332305363681572 |
 | fabric | official | 30 | 1 | 1.89 | 581.7 | 299/299 | 2.2307393346080504 | 7.332305363681572 |
 | fabric | official | 30 | 2 | 1.88 | 582.7 | 299/299 | 2.2307393346080504 | 7.332305363681572 |
+| fabric | official | 5 | 0 | 1.84 | 581.3 | 49/49 | 2.298868495775865 | 7.382780598111871 |
 
 **These are shape-consistency metrics against the input geometry, not independent material-point tracking accuracy.** Repeat runs on each object use the same requested CPU host; cross-object speed differences include point count/topology and host differences.
 
 Frequency comparisons must use the common-timestamp table; full-run means above sample different timestamps at different FPS.
 
+Upstream Chamfer evaluation samples clouds/surfaces; different frame strides can change random samples. Small Chamfer differences should not be interpreted as deterministic accuracy gains.
+
+Matched timestamps (49 post-initialization source frames per run):
+
+| Object | Input FPS | Edge RMSE mm | Chamfer mm |
+|---|---:|---:|---:|
+| cloth | 30 | 1.947 | 4.665 |
+| cloth | 15 | 2.942 | 4.818 |
+| cloth | 10 | 3.205 | 4.809 |
+| cloth | 5 | 7.688 | 6.024 |
+| fabric | 30 | 2.243 | 7.347 |
+| fabric | 15 | 2.264 | 7.347 |
+| fabric | 10 | 2.264 | 7.361 |
+| fabric | 5 | 2.299 | 7.383 |
+
 ## LSFOdyssey depth intervention
 
-Completed sequences: 2/20. All groups use reference cameras; estimated depth receives one first-frame-only reference scale. Scores are descriptive development-pilot results. 3D errors use dataset units.
+Completed sequences: 12/20. All groups use reference cameras; estimated depth receives one first-frame-only reference scale. Scores are descriptive development-pilot results. 3D errors use dataset units.
 
 | Method | Videos | 2D delta avg | Mean 3D EPE | Mean of per-video 3D medians | Finite 3D fraction |
 |---|---:|---:|---:|---:|---:|
-| tapip3d_estimated | 2 | 0.7361 | 0.44860 | 0.08557 | 1.0000 |
-| tapip3d_reference | 2 | 0.6992 | 1.13468 | 0.05602 | 1.0000 |
-| alltracker_estimated | 2 | 0.7661 | 0.46516 | 0.07928 | 0.9989 |
-| alltracker_reference | 2 | 0.7661 | 4.36373 | 0.05034 | 0.9989 |
-| gt2d_estimated | 2 | 1.0000 | 0.27386 | 0.05689 | 1.0000 |
-| gt2d_reference | 2 | 1.0000 | 0.89386 | 0.01642 | 1.0000 |
+| tapip3d_estimated | 12 | 0.8877 | 4.70187 | 4.68927 | 1.0000 |
+| tapip3d_reference | 12 | 0.8070 | 5.72549 | 3.59088 | 1.0000 |
+| alltracker_estimated | 12 | 0.9021 | 4.70017 | 4.61939 | 0.9995 |
+| alltracker_reference | 12 | 0.9021 | 6.77252 | 3.83045 | 0.9995 |
+| gt2d_estimated | 12 | 1.0000 | 4.66504 | 4.65052 | 1.0000 |
+| gt2d_reference | 12 | 1.0000 | 5.61799 | 3.46773 | 1.0000 |
 
 Reference-depth quality: supplied depth and trajectory depth disagree at some visible GT points. Bilinear resizing can mix foreground and distant background. Full results remain primary; per-sequence JSON also reports a 5% native-and-working depth consistency stratum. That stratum was introduced after inspecting the first pilot and is exploratory. It must not be presented as a pre-registered clean-test score.
+
+| Depth sampling diagnostic | Videos | Within 5% of trajectory depth |
+|---|---:|---:|
+| 512_bilinear_bilinear_query | 20 | 60.4% |
+| 512_nearest_exact_bilinear_query | 20 | 75.4% |
+| native_bilinear | 20 | 84.5% |
+| native_nearest | 20 | 94.4% |
+
+Equal weight per video. This establishes that resampling contributes substantially to the reference condition; current results do not isolate correspondence under perfect geometry. Native nearest sampling also has disagreement, so resolution alone is not a complete explanation.
+
+Paired source-group diagnostics (left minus right; positive 2D delta is better):
+
+| Subset | Comparison | Source groups | 2D delta difference | Exploratory bootstrap 95% interval |
+|---|---|---:|---:|---|
+| results | tapip3d_reference − tapip3d_estimated | 8 | -0.0600 | [-0.1066, -0.0166] |
+| results | alltracker_reference − tapip3d_reference | 8 | 0.0824 | [0.0393, 0.1258] |
+| results | alltracker_estimated − tapip3d_estimated | 8 | 0.0223 | [0.0019, 0.0459] |
+| reference_consistent_results | tapip3d_reference − tapip3d_estimated | 8 | -0.0441 | [-0.0956, 0.0029] |
+| reference_consistent_results | alltracker_reference − tapip3d_reference | 8 | 0.0642 | [0.0275, 0.1038] |
+| reference_consistent_results | alltracker_estimated − tapip3d_estimated | 8 | 0.0202 | [-0.0023, 0.0468] |
+
+Adjacent clips and camera variants are grouped by source name before resampling. Few source groups, development-set selection and post hoc stratification limit inference; these intervals are not confirmatory significance tests. Raw paired 3D statistics are in `lsfodyssey_paired_diagnostics.json`.
+
+## Sensor-sample neural baselines
+
+Completed object/frame-rate settings: 0/8. All methods share the finite first-frame official graph nodes (fabric 36; T-shirt 57). TAPIP3D receives their initial 3D positions; RGB trackers receive their projections. Future depth holes remain invalid. TrackDeform3D also receives masks/topology and EE association.
+
+| Object | Input FPS | Method | Finite nodes | Edge RMSE mm | Point-to-input-cloud mm |
+|---|---:|---|---:|---:|---:|
+
+Point-to-input-cloud distance is not symmetric Chamfer and is not independent material accuracy. GPU timings are single inference calls including their first update, not repeated warmed measurements; model loading and rendering are excluded from recorded core forward time. Hardware differs from CPU graph tracking.
 
 GT-2D lifting is an evaluator-only diagnostic. Missing predictions remain failures in PCK; EPE is conditional on finite predictions and is accompanied by coverage. Occluded TAPIP3D errors are stored separately.
 
@@ -50,6 +104,16 @@ Completed first 120 frames, 36 graph nodes, observation-only TrackDeform3D. Mean
 Depth and masks are rasterized from the released UV-derived mesh. Material reference uses fixed first-frame triangle IDs and barycentric weights; future predictions are never reassigned to their nearest surface point. This is one privileged-geometry diagnostic, not a real RGB-D sensor benchmark or a method ranking.
 
 Release inconsistency: C01 correspondence TXT 3D coordinates are exactly half the PLY mesh coordinates. The fixed ×2 conversion was checked on every selected frame; the tracker and evaluation both use PLY units. The metric scale remains unverified. Calibration reprojection P99 is 1.34 source pixels. Other scenes require separate calibration/scale checks.
+
+Material errors by graph role (descriptive, same single sequence):
+
+| Role | Nodes | Mean EPE (PLY units) |
+|---|---:|---:|
+| corners | 4 | 7.651 |
+| boundary_without_corners | 16 | 0.973 |
+| interior | 16 | 0.739 |
+
+Corner nodes have larger errors in this diagnostic. This motivates checking whether re-detected geometric corners preserve material identity; it is not yet evidence of a general failure mechanism.
 
 ## Interpretation limits
 

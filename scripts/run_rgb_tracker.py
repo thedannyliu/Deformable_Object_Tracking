@@ -17,15 +17,18 @@ def cotracker(rgb,q,checkpoint):
     def capture(module,args,out):latest['score']=(out[1][0,:,:N]*out[2][0,:,:N]).detach().cpu().numpy()
     hook=model.model.register_forward_hook(capture)
     def tensor(s,e):return torch.from_numpy(np.array(rgb[s:e])).permute(0,3,1,2)[None].float().cuda()
+    update_seconds=[]
     with torch.inference_mode():
         model(tensor(0,1),is_first_step=True,queries=torch.from_numpy(q)[None].cuda(),add_support_grid=True)
         for s in range(0,len(rgb),model.step):
+            torch.cuda.synchronize();update_start=time.perf_counter()
             end=min(s+2*model.step,len(rgb));tracks,visible=model(tensor(s,end),add_support_grid=True)
+            torch.cuda.synchronize();update_seconds.append(time.perf_counter()-update_start)
             if s%160==0:print('CoTracker frames processed',end,flush=True)
             if end==len(rgb):break
     hook.remove()
     assert tracks.shape[1]==len(rgb),'Online tail mapping mismatch'
-    return tracks[0].cpu().numpy(),visible[0].cpu().numpy(),latest['score'],dict(internal_hw=list(model.interp_shape),visibility_threshold=.6,visibility_rule='official visibility * confidence > 0.6',tracking_mode='online_window16_step8',support_grid=6,precision='FP32',temporal_protocol='official online state retained across overlapping windows; end repetition padding only; cumulative final predictions'),{}
+    return tracks[0].cpu().numpy(),visible[0].cpu().numpy(),latest['score'],dict(internal_hw=list(model.interp_shape),visibility_threshold=.6,visibility_rule='official visibility * confidence > 0.6',tracking_mode='online_window16_step8',support_grid=6,precision='FP32',temporal_protocol='official online state retained across overlapping windows; end repetition padding only; cumulative final predictions',core_forward_seconds=sum(update_seconds),core_update_seconds=update_seconds,core_timing_scope='synchronized online updates, includes tensor transfers and hooks; excludes model/query initialization; first update included'),{}
 
 def bootstapir(rgb,q,checkpoint):
     sys.path.insert(0,str(ROOT/'external/tapnet'))
@@ -50,7 +53,9 @@ def alltracker(rgb,q,checkpoint):
     a=resize_matrix([W,H],[w,h]);uv=transform_uv(q[:,1:],a).astype(np.float32)
     video=np.stack([cv2.resize(np.asarray(f),(w,h),interpolation=cv2.INTER_LINEAR) for f in rgb])
     tensor=torch.from_numpy(video).permute(0,3,1,2)[None].float().cuda()
+    torch.cuda.synchronize();forward_start=time.perf_counter()
     with torch.inference_mode():flows,visconf,_,_=model.forward_sliding(tensor,iters=4,sw=None,is_training=False)
+    torch.cuda.synchronize();forward_seconds=time.perf_counter()-forward_start
     assert flows.shape==(1,T,2,h,w) and visconf.shape==flows.shape
     # Dense correspondence is sampled at the exact frozen floating-point query;
     # never select a nearby point based on its prediction or GT trajectory.
@@ -62,7 +67,7 @@ def alltracker(rgb,q,checkpoint):
         conf=F.grid_sample(visconf[0,s:s+16].cpu(),g,align_corners=True).squeeze(-1).permute(0,2,1).numpy()
         samples.append(transform_uv(flow+uv,np.linalg.inv(a)));scores.append(conf[...,0]*conf[...,1]);vc.append(conf)
     score=np.concatenate(scores)
-    return np.concatenate(samples),score>=.6,score,dict(internal_hw=[h,w],visibility_threshold=.6,visibility_rule='official evaluation visibility * confidence >= 0.6',tracking_mode='dense_sliding_window16_step8',precision='FP32',support_grid='dense all pixels',temporal_protocol='official forward_sliding; fixed frame-zero anchor; no external trajectory resets',dense_query_sampling='bilinear at exact subpixel input query; differs from official benchmark integer rounding'),dict(visibility_and_confidence=np.concatenate(vc))
+    return np.concatenate(samples),score>=.6,score,dict(internal_hw=[h,w],visibility_threshold=.6,visibility_rule='official evaluation visibility * confidence >= 0.6',tracking_mode='dense_sliding_window16_step8',precision='FP32',support_grid='dense all pixels',temporal_protocol='official forward_sliding; fixed frame-zero anchor; no external trajectory resets',dense_query_sampling='bilinear at exact subpixel input query; differs from official benchmark integer rounding',core_forward_seconds=forward_seconds,core_timing_scope='synchronized forward_sliding, first call included; excludes model load, input preparation and sparse extraction'),dict(visibility_and_confidence=np.concatenate(vc))
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--model',choices=['cotracker3_online','bootstapir','alltracker'],required=True)

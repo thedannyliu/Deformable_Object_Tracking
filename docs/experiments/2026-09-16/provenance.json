@@ -1,0 +1,506 @@
+{
+  "recorded_utc": "2026-09-16T23:54:23.680588+00:00",
+  "repository_commit": "48b00834f0a99f41421949b08bfc4502f7a4b535",
+  "interpretation": "Current source snapshot and input identity; not a claim that all historical jobs executed this exact revision. See execution log for integration fixes. Unchanged large input hashes are reused only when byte size and modification time match.",
+  "upstream_commits": {
+    "dinov2": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "co-tracker": "82e02e8029753ad4ef13cf06be7f4fc5facdda4d",
+    "trackDeform3D": "9920060a76f7d750f98e429bd1e0f172150c9ffa",
+    "tapnet": "c2cbab81cc06092b5f05bfe2da7bfec54e2079c9",
+    "mu0": "68dd89de03c1b2afca8ce998c7510231d2412bd8",
+    "TAPIP3D": "4cb7e69a1687f67d56ec3e506768f51f2c581b46",
+    "vggt": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+    "alltracker": "e7553135e7b361590dbccd10e2b274b024f41cd6"
+  },
+  "files": {
+    "checkpoints/dinov2_vitb14_pretrain.pth": {
+      "bytes": 346378731,
+      "mtime_ns": 1788762905000000000,
+      "sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73"
+    },
+    "checkpoints/scaled_offline.pth": {
+      "bytes": 101890938,
+      "mtime_ns": 1788581226000000000,
+      "sha256": "2670d4562ed69326dda775a26e54883925cd11b6fc9b24cb7aa9f8078bce7834"
+    },
+    "checkpoints/tapip3d_final.pth": {
+      "bytes": 309417450,
+      "mtime_ns": 1788628536000000000,
+      "sha256": "3a9514d526559838e6158360af2b857da596d064b06a94fae7fd3b85134b2b1e"
+    },
+    "checkpoints/alltracker.pth": {
+      "bytes": 66005722,
+      "mtime_ns": 1788632284000000000,
+      "sha256": "ffd9ebcfb6d206d594b646999a150540f92c049cf9b2bf940facf7123f62aa1d"
+    },
+    "checkpoints/scaled_online.pth": {
+      "bytes": 101695610,
+      "mtime_ns": 1788632267000000000,
+      "sha256": "205d34789f19699d64b22cf93f9b697f15f28d4025240e31532e504109837218"
+    },
+    "checkpoints/bootstapir_checkpoint_v2.pt": {
+      "bytes": 218886140,
+      "mtime_ns": 1788632279000000000,
+      "sha256": "8493c7a69e02c85b9382fbb3c7b8b539b36bc08ede744b9e99feb739a0129f4b"
+    },
+    "checkpoints/vggt_model.pt": {
+      "bytes": 5026874952,
+      "mtime_ns": 1788628888000000000,
+      "sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+    },
+    "data/LSFOdyssey/test/animal4_s/000000/rgb.mp4": {
+      "bytes": 825487,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "035e784d398fb727a3929a3156e79b0a724990da959b84b79b17046247fda077"
+    },
+    "data/LSFOdyssey/test/animal4_s/000000/deps.npz": {
+      "bytes": 1016576,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "6165a50dbbdb8ac06a2c6013b5b5b8316c7a712b91a4dcb5f75d1db9bd20352a"
+    },
+    "data/LSFOdyssey/test/animal4_s/000000/intris.npz": {
+      "bytes": 1268,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "d162c09648c4f5771e88372a31da415d003beee1da819ea6e9ef304daeb8ec6e"
+    },
+    "data/LSFOdyssey/test/animal4_s/000000/track.npz": {
+      "bytes": 79594,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "e32ef8491182bf5c96baf352ad03a9f72654b732444726bd8d03a12370d12b48"
+    },
+    "data/LSFOdyssey/test/animal_rabbit/000000/rgb.mp4": {
+      "bytes": 1188504,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "266dc686eeae22e8b0199b07dd0bd32cf56b40c3d6b6b44230f76657c7d93ed8"
+    },
+    "data/LSFOdyssey/test/animal_rabbit/000000/deps.npz": {
+      "bytes": 1170646,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "ad0e6e10aebaa7643fb5e7ed6e8409bdebf707f588551ccec02b8b2141a5f896"
+    },
+    "data/LSFOdyssey/test/animal_rabbit/000000/intris.npz": {
+      "bytes": 1457,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "b733a80cb3457b318ace638bc1ebc4d5ef49ec4261055d43fe11775666b697a6"
+    },
+    "data/LSFOdyssey/test/animal_rabbit/000000/track.npz": {
+      "bytes": 81143,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "db23ac130af73d33912051e3ce9fec55677d065fc973d55a3619411671f40c6b"
+    },
+    "data/LSFOdyssey/test/cab_e_3rd/000000/rgb.mp4": {
+      "bytes": 1085045,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "6fc7d6ec661aee28ef22a35a17115bfd04e72e133be23f8cbb55d96f2dc0dd1b"
+    },
+    "data/LSFOdyssey/test/cab_e_3rd/000000/deps.npz": {
+      "bytes": 2229941,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "a5b1990b2991150c7795549eeb03e475e94901d5d3e096bb7cd9e6b62dad9f02"
+    },
+    "data/LSFOdyssey/test/cab_e_3rd/000000/intris.npz": {
+      "bytes": 1455,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "938a60f446e86bf532689bfb82c165136d50413004d27b76e960ff295bc56945"
+    },
+    "data/LSFOdyssey/test/cab_e_3rd/000000/track.npz": {
+      "bytes": 85360,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "6c200de3020a01ae190e03d562c8028a14a705b6e4525723057c97ba34039ac0"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd/000000/rgb.mp4": {
+      "bytes": 308947,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "b8d8ba8c0894b8c64320cd80259db08ec57363e312ed982950c613b381a8e933"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd/000000/deps.npz": {
+      "bytes": 7768516,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "364f1a48291590dbc97931c4347a076004644ef9af1e4b98348f8952890b1d9e"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd/000000/intris.npz": {
+      "bytes": 510,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "09d2656bea7b68502f84c2a5d4d5fcc65b88c79d29fa64c82b7f27e72b6af3d5"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd/000000/track.npz": {
+      "bytes": 24910,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "23820496299cb22a21a62e53d4020bd03a965c6620f5064f8208324d2f807688"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd1/000000/rgb.mp4": {
+      "bytes": 310985,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "8fce8bc35956d32eb1b2d1d3837f39b9b4d0add0872085623b21762679944eb8"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd1/000000/deps.npz": {
+      "bytes": 8165629,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "df99969962682f1c55c04d57bbf89ab5c9474e84197b676235265ad1274eba25"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd1/000000/intris.npz": {
+      "bytes": 1400,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "e1c275fbc6c8d2b919e67df6182d1286ccc184b1631ab3f4c4b7b0a8c5a1c398"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd1/000000/track.npz": {
+      "bytes": 79262,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "ec1397f45c8ecde1479ddef070a9486a3e5c18e4609cfe6b985b3d4ac5466a89"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd2/000000/rgb.mp4": {
+      "bytes": 406034,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "32bf70a78ce98e5c877648153a7d69f8c29103742ea917ae75a54b8241bb5a90"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd2/000000/deps.npz": {
+      "bytes": 8808693,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "57bc82e64a8b18397878eaabb11443489e7d19c019a1dd2a364dc2dd821d87bd"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd2/000000/intris.npz": {
+      "bytes": 1427,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "08d5b078cf1fcbaf80a6be84f381d2ba0f900f41e3db534796e24c08b8cbb752"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd2/000000/track.npz": {
+      "bytes": 86513,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "ddfd75880cda4a26bca4672f9b7c6cfddc0a275d9e7ab05ea4b6d4b50fd8e8e3"
+    },
+    "data/LSFOdyssey/test/dancingroom3_3rd/000000/rgb.mp4": {
+      "bytes": 598360,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "f813bbb49e044b1fa9c555694c96011a4a6ed4052fbd93e17a6a97cdc40fbc15"
+    },
+    "data/LSFOdyssey/test/dancingroom3_3rd/000000/deps.npz": {
+      "bytes": 4817364,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "e2688a3f70af76ea1f169b05d1f3216ed674006731a5145c366a73d0b2647096"
+    },
+    "data/LSFOdyssey/test/dancingroom3_3rd/000000/intris.npz": {
+      "bytes": 1400,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "e1c275fbc6c8d2b919e67df6182d1286ccc184b1631ab3f4c4b7b0a8c5a1c398"
+    },
+    "data/LSFOdyssey/test/dancingroom3_3rd/000000/track.npz": {
+      "bytes": 82768,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "94fc801a82ac8dfd6f11eabcf7491ed730d4b0be80cdcf29fe145c8aca87f2c1"
+    },
+    "data/LSFOdyssey/test/egobody_egocentric/000000/rgb.mp4": {
+      "bytes": 518262,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "ec9839b24df1224cc441e8125bb9d480842c6a45a615c16fc92f1f366fd50357"
+    },
+    "data/LSFOdyssey/test/egobody_egocentric/000000/deps.npz": {
+      "bytes": 1120764,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "c1c1fcdb64204f820d04499eb0149df71543b3bc7fc58818f5c0d88ddd090953"
+    },
+    "data/LSFOdyssey/test/egobody_egocentric/000000/intris.npz": {
+      "bytes": 1673,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "df90efba7a8ddcebc8a23de6fe7164ac0ecee71d4790cdc607b52f970ac51b2a"
+    },
+    "data/LSFOdyssey/test/egobody_egocentric/000000/track.npz": {
+      "bytes": 87358,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "b2c033b4a46c756c403ec887d727b45f2e8eea5932a09f9cc762c89d70a739c5"
+    },
+    "data/LSFOdyssey/test/scene_d78_3rd/000000/rgb.mp4": {
+      "bytes": 504202,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "0342d6088669175417722f3409f6643a1b49d70cd236b69d4f757ac5a5a23e33"
+    },
+    "data/LSFOdyssey/test/scene_d78_3rd/000000/deps.npz": {
+      "bytes": 2727794,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "e9fce6bc6e6e0010dde0bdf7cde34d9435b495e48db679e9c3fc53004f2848bd"
+    },
+    "data/LSFOdyssey/test/scene_d78_3rd/000000/intris.npz": {
+      "bytes": 1007,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "3797486ad1421e23430beaa1bb5230d6a985a4cea7219947e6bb5dabc2f16dc6"
+    },
+    "data/LSFOdyssey/test/scene_d78_3rd/000000/track.npz": {
+      "bytes": 81865,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "7a4d565ea4cac731fa2c09c5dd09e1ac1568d2d314466a48aa2c29d056a43669"
+    },
+    "data/LSFOdyssey/test/seminar_g110_0315_3rd/000000/rgb.mp4": {
+      "bytes": 575685,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "a52fafd21690ef5a15e4687f7a63877ef8321874642a7a20b1bfcbf372db04e2"
+    },
+    "data/LSFOdyssey/test/seminar_g110_0315_3rd/000000/deps.npz": {
+      "bytes": 1991059,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "13428d6b8fd50904a7dea8d36acac71940edb762f70c3293f6ec3fb1a333d40b"
+    },
+    "data/LSFOdyssey/test/seminar_g110_0315_3rd/000000/intris.npz": {
+      "bytes": 1374,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "9051aa0d5a8ca65d58cf8f0b2797eca033c89c8897ebc1e5dac21f5efdf20785"
+    },
+    "data/LSFOdyssey/test/seminar_g110_0315_3rd/000000/track.npz": {
+      "bytes": 73694,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "914eb38254712d135607058a6df2fa7205e0c899dd5ec7d7b440a11ad00f9ecd"
+    },
+    "data/LSFOdyssey/test/seminar_g110_0315_ego1/000000/rgb.mp4": {
+      "bytes": 853720,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "764b4f5ca19b31d2184a9e7ea26a1558bcac712088ac2a8317266a93f0ae6fde"
+    },
+    "data/LSFOdyssey/test/seminar_g110_0315_ego1/000000/deps.npz": {
+      "bytes": 1694785,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "3b15981bd4fb1af2f19c16d7e1545ec85dd141f0dd9e63996a43714ee3ced5d6"
+    },
+    "data/LSFOdyssey/test/seminar_g110_0315_ego1/000000/intris.npz": {
+      "bytes": 1745,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "c9af1dc925b3720c263aed86c2962c71c59dab441af42f805179172baab878bc"
+    },
+    "data/LSFOdyssey/test/seminar_g110_0315_ego1/000000/track.npz": {
+      "bytes": 89907,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "6c3a7706e9b579b0a076224906f93f595bee3714f542626b28e0a9ca65948759"
+    },
+    "data/LSFOdyssey/test/seminar_g110_0315_ego2/000000/rgb.mp4": {
+      "bytes": 809835,
+      "mtime_ns": 1710577627000000000,
+      "sha256": "3bc789ec6099d025b036aec8aa094d9de5a54e61c4b9c5534a15a83345c0543b"
+    },
+    "data/LSFOdyssey/test/seminar_g110_0315_ego2/000000/deps.npz": {
+      "bytes": 6380952,
+      "mtime_ns": 1710577627000000000,
+      "sha256": "94d8e9987e103ca3bb3d4c8b59f330c9ba0f8a109d7b90e88b85bf3e841c641f"
+    },
+    "data/LSFOdyssey/test/seminar_g110_0315_ego2/000000/intris.npz": {
+      "bytes": 1659,
+      "mtime_ns": 1710577627000000000,
+      "sha256": "f70d25a0020d96434f94474b06a8b0b822e0a9d6975014fd55061f50a40b7f8e"
+    },
+    "data/LSFOdyssey/test/seminar_g110_0315_ego2/000000/track.npz": {
+      "bytes": 89005,
+      "mtime_ns": 1710577627000000000,
+      "sha256": "9d15e7a8337ecc1c24e7d01b968c95860dcce3a413439eea54e9673a4c3875df"
+    },
+    "data/LSFOdyssey/test/animal4_s/000001/rgb.mp4": {
+      "bytes": 902435,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "5ef303e68d8394ecfebc028f5a82428b401cf69c50a86f084996e9ff63a39fa6"
+    },
+    "data/LSFOdyssey/test/animal4_s/000001/deps.npz": {
+      "bytes": 1023120,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "ecc96e4a6814c382e75f4bf5a2d03927b9ea659970cce86f073b19bc9c07b9e6"
+    },
+    "data/LSFOdyssey/test/animal4_s/000001/intris.npz": {
+      "bytes": 1133,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "6adf3d76fba245cada591e24328677df4a9e13384f0f31c62a244e4ce3c17d00"
+    },
+    "data/LSFOdyssey/test/animal4_s/000001/track.npz": {
+      "bytes": 85350,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "df6ab142e0d004d00035a2a7ba21e583c80080d4047283671642690b3d6ad40c"
+    },
+    "data/LSFOdyssey/test/animal_rabbit/000001/rgb.mp4": {
+      "bytes": 1374364,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "a02b40d4087ed233c469440036264120a761f72925cb6b32eafadd3f118acba1"
+    },
+    "data/LSFOdyssey/test/animal_rabbit/000001/deps.npz": {
+      "bytes": 1065911,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "e3ee0f4ad4d59e7c55aee551521408fb36c25d90abbdef7b8fc15c8a62aa0dae"
+    },
+    "data/LSFOdyssey/test/animal_rabbit/000001/intris.npz": {
+      "bytes": 1447,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "0143b57108081bc253fd4d6df9ef818782481f50706650c47b5e5ad1d147462c"
+    },
+    "data/LSFOdyssey/test/animal_rabbit/000001/track.npz": {
+      "bytes": 80475,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "28a1021c2979d48c31633a0aa0cfb7fb6e0f83eca137541f23a7aa54692a8850"
+    },
+    "data/LSFOdyssey/test/cab_e_3rd/000001/rgb.mp4": {
+      "bytes": 873902,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "30110bc11be4f0c2666cb20ebffd7c735a5539602b742655a83e322225519ba3"
+    },
+    "data/LSFOdyssey/test/cab_e_3rd/000001/deps.npz": {
+      "bytes": 1830822,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "0e2ecb913d9401e0ce1c2a3742626c359a5652d9e6218d16d64f17325ae9d800"
+    },
+    "data/LSFOdyssey/test/cab_e_3rd/000001/intris.npz": {
+      "bytes": 1579,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "f22aa513d6dbec9a6b4341dd9219c45256fe5a051a1beab6045dd6f7f455460c"
+    },
+    "data/LSFOdyssey/test/cab_e_3rd/000001/track.npz": {
+      "bytes": 83933,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "9514f4a09c2e378778755443330f4eaf7b85399fdcb384ce7610d7ec9bf2f782"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd/000001/rgb.mp4": {
+      "bytes": 447171,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "19dec1c0cd774488c01ae315e90a44e8d150db17bfb882bd2906e73aeff5f7d3"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd/000001/deps.npz": {
+      "bytes": 7940770,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "97da989749dacaef956a2214ac4a74adafca9ae2da977cb44ba656668fc170e4"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd/000001/intris.npz": {
+      "bytes": 510,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "09d2656bea7b68502f84c2a5d4d5fcc65b88c79d29fa64c82b7f27e72b6af3d5"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd/000001/track.npz": {
+      "bytes": 40224,
+      "mtime_ns": 1710577629000000000,
+      "sha256": "6fdb776deea5bf6a778bc0e9317801806741a0a6daa80623b814b632d389f4f6"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd1/000002/rgb.mp4": {
+      "bytes": 508376,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "881c76a30b8c5c0f9c179f418543be57d0e198d693715e0eeeb0f63be5cba3a4"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd1/000002/deps.npz": {
+      "bytes": 8858827,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "a4c5a62dacf19eaf9569cfef4f29db2e2ff35120e3579458a62ac46fb02e6cc9"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd1/000002/intris.npz": {
+      "bytes": 1590,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "c8f77449e6f0e51246ed23f2db09021371315d624ceaf9ce196c40f4e8ed5ae6"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd1/000002/track.npz": {
+      "bytes": 84422,
+      "mtime_ns": 1710577628000000000,
+      "sha256": "8d6104b0ba840efc77117caeaf560759f864200174213d990c1fc4a79b287b37"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd2/000002/rgb.mp4": {
+      "bytes": 396663,
+      "mtime_ns": 1710577627000000000,
+      "sha256": "23ee5c15c618c4ca2e7959b4ef16181171bbb9685c233f4795d1276a9a0064f1"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd2/000002/deps.npz": {
+      "bytes": 8370380,
+      "mtime_ns": 1710577627000000000,
+      "sha256": "aff119605b32d39ecdede467a164ef6b92aa137c201af0df91fe51b12991c550"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd2/000002/intris.npz": {
+      "bytes": 1613,
+      "mtime_ns": 1710577627000000000,
+      "sha256": "b54a366d55248429de6ce2700d413706869fdcbd1d1577daa92ae6c4bda8cf99"
+    },
+    "data/LSFOdyssey/test/dancingroom1_3rd2/000002/track.npz": {
+      "bytes": 92513,
+      "mtime_ns": 1710577627000000000,
+      "sha256": "63f531ff92d60dc227855a54a1742d4559fd661db2a6904ea9b4d01340354233"
+    },
+    "data/LSFOdyssey/test/dancingroom3_3rd/000001/rgb.mp4": {
+      "bytes": 895036,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "9c73553833ec38be25d7b33fa51c821f0fbd09ea77aedaf3e3f153e73ebc35bf"
+    },
+    "data/LSFOdyssey/test/dancingroom3_3rd/000001/deps.npz": {
+      "bytes": 4951011,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "e8ea5f9961e0482901d002bce082727f017541b1d0bfab483225d22056e83ff0"
+    },
+    "data/LSFOdyssey/test/dancingroom3_3rd/000001/intris.npz": {
+      "bytes": 1775,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "006041b128180ea6d122a961de9db6bffd6be94db6e8be9e175d4e3932122a4a"
+    },
+    "data/LSFOdyssey/test/dancingroom3_3rd/000001/track.npz": {
+      "bytes": 88549,
+      "mtime_ns": 1710577630000000000,
+      "sha256": "cdcf1218d82f84074cf5795d7873c17789a4dc03d04051457d39829eb602d255"
+    },
+    "data/LSFOdyssey/test/egobody_egocentric/000001/rgb.mp4": {
+      "bytes": 468459,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "dc70577ada08e0e8990a4901d7c86bc143ab2f907a481cf1d42e6a78e843b20a"
+    },
+    "data/LSFOdyssey/test/egobody_egocentric/000001/deps.npz": {
+      "bytes": 1049419,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "8af096fa93f2e3b7e6cc9a60ef50c699b79c4d38b641d63b2c78463ee9cdc8bf"
+    },
+    "data/LSFOdyssey/test/egobody_egocentric/000001/intris.npz": {
+      "bytes": 1476,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "88e246b811d1cb967a8faf86696785e9ca3c4d2de076ec5d366f927204586a63"
+    },
+    "data/LSFOdyssey/test/egobody_egocentric/000001/track.npz": {
+      "bytes": 85206,
+      "mtime_ns": 1710577631000000000,
+      "sha256": "5c7e1f38683afb1b7e9c1f66eaf6f0dc6999f3481b5b123ca267d65e6ab4aa43"
+    }
+  },
+  "scripts": {
+    "scripts/audit_dot_cloth.py": "2208caa98ca9cd6fba75009c6636b40115952685736647dbb06ec23b31b864f7",
+    "scripts/audit_reference_depth.py": "4cc53038f96b4535b16525e801cb013cbcc9a3ec0508d6c7b297224a76f75263",
+    "scripts/audit_timestamps.py": "6cace8c0a77f1b0b9ed9c42c9b3624817662629e8b0cf78482d95ef98a84de0e",
+    "scripts/build_3d_audit_report.py": "527f4f376b8377beca1a9fcb3b4a3f38390a931f480a81dd6a41c8f6e63dee91",
+    "scripts/build_dino_report.py": "39c044678882c4bceed223c64d635e93f8faa6397a1147536cd73f98478c97f5",
+    "scripts/build_reference_pages.py": "c380579beb8165cda19cc20929b8585727c44ac3e33c8647e96df84006a24d00",
+    "scripts/build_results_index.py": "9044e98866aeb420d6e53f1c12c84813976a884164857f1fd4818b7e23b97539",
+    "scripts/build_shareable_presentation.py": "67f4452585179edf7e9c1b62bdaeb97a25983703b7f90cf43ee35d354f9551a7",
+    "scripts/build_six_clip_summary.py": "b4b090df03a9461c57673401d13aa36372167380a89df305f7569c2d60cd34e9",
+    "scripts/build_tracking_presentation.py": "bb5fab944efbc5a924ec0976d4e1edb1ad8c19d71d83a3df785f349d67f1f1de",
+    "scripts/build_tracking_presentation_v2.py": "f00ceb20157ddf1c1f012937cad84374f4a885813554ee152239d3ea4214fd2d",
+    "scripts/build_tracking_presentation_v3.py": "8b55165c5dde921a80ec7d57f452f327ff087abc82f1ebfd65da5cb04b437a2c",
+    "scripts/compare_models.py": "02b4bbad836d28428f634a0ab7cf4a97f491ee9be68c1e869c36305a39015acc",
+    "scripts/compare_reference.py": "6d56b33044bacb2d115a372b37ec46473d53a378871490bafe2c6b4f86be82e2",
+    "scripts/download_aloha.py": "7d379f9ef67b61565d269011a0f0ab3c8890bc0982e810d0eded15c70fb0caa4",
+    "scripts/download_droid_subset.py": "370f9d155fab1b130cf4eb4fcfaedcdb3e5e560de863452192757c521fead70e",
+    "scripts/download_robotap_shard.py": "7ec605288038c9f54c0a58b1ac90bda38e191c3e54ffd2d305cdf04fb6abf288",
+    "scripts/download_trackdeform_samples.py": "cbb37d81ffa8494e4a1d42210530f4bfbe0dcbfb6709963efe380c998d529298",
+    "scripts/download_unitree_subset.py": "b909da1e5e1e1a953bcbb98acbb7e96b636aaaf908e10c5c42ea703789d4adcb",
+    "scripts/finish_dino_audit.py": "90751911c87dca05c716526d948790f8cf9356547d9c750ea2321111c8196f45",
+    "scripts/geometry_bridge.py": "0836d74d9b13e40b7b1ee9a7cd14b592786cd8cc1c7f7451e536e7b1ef7eb6e7",
+    "scripts/inspect_data.py": "00fd8abee5fd2871c2a96d39a8826ca421ceff9fe88c141fbeb3ceb9b869d719",
+    "scripts/inspect_unitree.py": "59b69ce41995bdaba1dc29adedf4945e50249f0bcf608c722cfcfb76f3f468aa",
+    "scripts/lift_cached_tracks.py": "26f527d476af57d294e49581cdc54d02cb282b2d93033e89c32f0f61e5a04ed7",
+    "scripts/make_annotation_page.py": "0a897d72e05d2e459cb06a5195caf2a6d7f593b7999d6eab82a174b37fbb227e",
+    "scripts/metrics.py": "8bc66666eb62c8a6a96cd44db2c989c218785f3cce02d4c21bf86c29c403e976",
+    "scripts/package_tracking_videos.py": "a124e553913179b9d83fd9c660f3f2487b7535e6bfb5a9b3a793cba2b26d919a",
+    "scripts/plot_tracking_diagnostics.py": "e2aa4523bd023941d6f24cb57efa3d86c4087c5155b5ea12d5791b5e3597dbeb",
+    "scripts/prepare_droid.py": "97c7812e87df75876455c0eb178fea13a80e7f97704f2e984ff5fe0deb93b141",
+    "scripts/prepare_reference_pilot.py": "88e3267c43199c571f8344ca7260c077c458b62e4387cfa6bd360c06aea19909",
+    "scripts/prepare_rigid_annotation.py": "079bd21d0dd536aabb3dec64457b198731d41bd5c6e9299512898888acba0437",
+    "scripts/prepare_youtube_annotation.py": "0f379e71576493c0bed9ef5ac0a8a76347502e50578ca495d3963e3263a7c0f8",
+    "scripts/query_timeline.py": "38e84836466bb405e47734d8585049897602917cd314bab4e70a8a192fdf9428",
+    "scripts/record_3d_provenance.py": "0beaf5d1f5918828d69da596f5ffc15b28d7d7e56f0d70fd61b9f8e2619e7cbc",
+    "scripts/render_3d_audit_overlays.py": "b27656e0ffd1df2a7463f97dcba9744b704ea8fe3647cac74c8854f20c25719e",
+    "scripts/run_controlled_tapip3d.py": "07e3ad786c323692a1dfaaa1d63edc1a2d579e9b8bbb1e3ebb57c797cbd54d47",
+    "scripts/run_cotracker.py": "d57d953cc605173202c84929a9cdcc5f50d2f4d1a91a91a87129ba7306b8d760",
+    "scripts/run_lsfodyssey_pilot.py": "2b928e434bbeaab1a2c8830ad539433c638cade3e857dcfadab40aa84265234b",
+    "scripts/run_rgb_tracker.py": "dbc20af7d4f760457d53c6e76cf8a2fe289f7769d86be99703bf860645ded2dd",
+    "scripts/run_robotap_pilot.py": "e20caafb158bcce02f7ae50b8f0e930e7ec29f070bc8751cdcbac75c2f7a0589",
+    "scripts/run_sample_baselines.py": "b213adfea157f668d1f06efb08a6f2db24ef62218c6ee2302c78ddc17e99dc29",
+    "scripts/run_tapip3d_geometry.py": "196bf98f1299097288673e0a3015a777fcf3f83cf08f3fbda2ccdb7f3dd7c2fb",
+    "scripts/run_trackdeform_audit.py": "8db29b670d637ad3513f68d9659b11b747c5a6047be9e0ab8b93bacfed40ae14",
+    "scripts/run_vggt_geometry.py": "10994627edc61a348a40dcf84b55e506bd58aac341f175afb094689b77aa723a",
+    "scripts/score_reference.py": "798ac852f354c36e00e4e17a51f85572752454adf55a3ef544169e53325c09c9",
+    "scripts/select_dino_queries.py": "07b148bfcefaaa750efd3fbe0e7727dde12e72d25dc8006be616979013886e07",
+    "scripts/submit_dino_comparison.py": "6495a8638dd65f2ec18db2391658593b436ea8a9903f3cbc263e2e045b5cfe84",
+    "scripts/submit_rigid_comparison.py": "796bd25d5cf273b6494d0893e496a6a66bebaac96306f6db9215310247e7b818",
+    "scripts/summarize_3d_diagnostics.py": "241415ab192a6c61af12248a123a16df298fc4e7cebd0a0b5aa631c7446c80d8",
+    "scripts/uniform_support_audit.py": "da6c3684effebf901ca2ae41004bceb83cda28b70f4e2ea967b54064b2e3f291",
+    "scripts/validate_annotation_exports.py": "776bcc2fbcf91b8da2032bce77f22862ad1821c08289e5d32a2ba4d7df47e007",
+    "scripts/validate_six_clip_results.py": "447d9eae05d1924ba203352350abbd60b51ad69c2eddd9b89a851d22d7e97291"
+  }
+}
