@@ -40,6 +40,7 @@ sbatch scripts/run_3d_cpu.sbatch .venv-trackdeform/bin/python scripts/audit_refe
 
 # Generate overlays after model outputs exist.
 sbatch scripts/run_3d_cpu.sbatch .venv-trackdeform/bin/python scripts/render_3d_audit_overlays.py
+sbatch scripts/run_3d_cpu.sbatch .venv-trackdeform/bin/python scripts/render_sample_comparisons.py
 .venv-trackdeform/bin/python scripts/summarize_3d_diagnostics.py
 .venv-trackdeform/bin/python scripts/build_3d_audit_report.py
 
@@ -61,3 +62,7 @@ Runners skip complete cached runs. To deliberately change an inference protocol,
 All LSFOdyssey conditions share reference cameras and the same query protocol. Estimated depths receive one scale from frame zero, fixed for the whole sequence; predicted camera poses are discarded. This is a diagnostic privilege. The sensor-sample comparison instead provides all methods the same first-frame graph initialization; future sensor-depth holes are retained rather than dropping difficult boundary nodes.
 
 The 5% depth-consistent LSFOdyssey stratum and DOT graph-role analysis were introduced after examining pilot results. They are explicitly exploratory. Source-group bootstrap intervals do not turn the development pilot into a held-out or confirmatory test. No model ranking, deformability causal effect, or forecasting-supervision improvement follows from these experiments alone.
+
+## First-batch limits relative to the proposal
+
+Native-rate CPU tracker timing has three repetitions per cloth/fabric sample. Neural baseline timing is one inference call per setting and includes its first update; repeated warmed GPU latency remains unmeasured. Throughput with cached/supplied geometry does not include upstream mask/depth production and must not be reported as end-to-end deployable RGB latency. LSFOdyssey primary tables report position accuracy on visible points; hidden-point TAPIP3D errors are retained separately, while reappearance-specific and visibility/AJ analyses are not part of these initial tables. DOT is a single material-reference diagnostic, not the full cloth benchmark.

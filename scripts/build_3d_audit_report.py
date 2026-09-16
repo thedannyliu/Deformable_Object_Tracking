@@ -69,6 +69,7 @@ def main():
     lines += ['', '**These are shape-consistency metrics against the input geometry, not independent material-point tracking accuracy.** Repeat runs on each object use the same requested CPU host; cross-object speed differences include point count/topology and host differences.','',
       'Frequency comparisons must use the common-timestamp table; full-run means above sample different timestamps at different FPS.','',
       'Upstream Chamfer evaluation samples clouds/surfaces; different frame strides can change random samples. Small Chamfer differences should not be interpreted as deterministic accuracy gains.','']
+    lines += ['EE audit: T-shirt official and no-EE raw trajectories are exactly identical in this sample. The released `ClothTrackerFull._track` fixes four re-detected geometric corners directly rather than consulting the initialized EE mapping. Consequently, this is not evidence that an active EE constraint has no benefit. Fabric trajectories do change when EE input is removed.','']
     if common_rows:
         lines += ['Matched timestamps (49 post-initialization source frames per run):','',
           '| Object | Input FPS | Edge RMSE mm | Chamfer mm |','|---|---:|---:|---:|']
@@ -104,6 +105,21 @@ def main():
         for method,m in d['metrics'].items():
             lines.append(f"| {d['object']} | {d['input_fps']:g} | {method} | {m['finite_fraction']:.1%} | {m['edge_rmse_mm']:.3f} | {m['point_to_surface_mm']:.3f} |")
     lines += ['', 'Point-to-input-cloud distance is not symmetric Chamfer and is not independent material accuracy. GPU timings are single inference calls including their first update, not repeated warmed measurements; model loading and rendering are excluded from recorded core forward time. Hardware differs from CPU graph tracking.']
+    matched_file=DOC/'sample_baseline_common_frames.json'
+    if matched_file.exists():
+        matched=json.loads(matched_file.read_text())
+        if matched:
+            lines += ['', 'Sensor baselines at common source timestamps (use this table for frequency comparisons):','',
+              '| Object | FPS | Method | Timestamps | Finite nodes | Edge RMSE mm | Point-to-cloud mm |','|---|---:|---|---:|---:|---:|---:|']
+            for d in matched:
+                lines.append(f"| {d['object']} | {d['input_fps']:g} | {d['method']} | {d['common_timestamps']} | {d['finite_fraction']:.1%} | {d['edge_rmse_mm']:.3f} | {d['point_to_surface_mm']:.3f} |")
+    timing_file=DOC/'sample_baseline_timings.json'
+    if timing_file.exists():
+        timings=json.loads(timing_file.read_text())
+        if timings:
+            lines += ['', '| Object | Input FPS | GPU method | Core throughput FPS | GPU |','|---|---:|---|---:|---|']
+            for d in timings:
+                lines.append(f"| {d['object']} | {d['input_fps']:g} | {d['method']} | {d['frames_per_core_second']:.2f} | {d['gpu']} |")
     lines += ['', 'GT-2D lifting is an evaluator-only diagnostic. Missing predictions remain failures in PCK; EPE is conditional on finite predictions and is accompanied by coverage. Occluded TAPIP3D errors are stored separately.','', '## DOT C01 material-coordinate diagnostic','']
     dotfile=DOC/'dot_C01_material_diagnostic.json'
     if dotfile.exists():
@@ -139,6 +155,10 @@ def main():
     body.append('</ul><h2>LSFOdyssey independent reference overlays</h2><ul>')
     for p in sorted((OUT/'lsfodyssey').glob('*/*/comparison_2d.mp4')):
         name=f'{p.parent.parent.name}/{p.parent.name}';body.append(f'<li>{name}: <a href="{p.relative_to(OUT)}">GT + prediction video</a> | <a href="{(p.parent/"trajectories_3d.html").relative_to(OUT)}">3D trajectories</a></li>')
+    body.append('</ul>')
+    body.append('<h2>Sensor samples: common-node predictions (no material GT)</h2><ul>')
+    for p in sorted((OUT/'sample_baselines').glob('*/*/comparison_2d.mp4')):
+        body.append(f'<li><a href="{p.relative_to(OUT)}">{p.parent.parent.name}, {p.parent.name}</a></li>')
     body.append('</ul>')
     if common_rows:body.append('<img width="100%" src="frequency_shape.png" alt="Shape agreement versus input FPS">')
     for kind in ['fabric','cloth','dlo']:

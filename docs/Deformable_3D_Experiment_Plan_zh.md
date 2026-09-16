@@ -1,5 +1,7 @@
 # Deformable tracking：不訓練的 3D 診斷與 TrackDeform3D 評估計畫
 
+> Execution update (2026-09-16): The user approved this proposal. Its original planning text is preserved below; current English execution status, protocol adjustments and results are in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) and [RESULTS.md](experiments/2026-09-16/RESULTS.md).
+
 日期：2026-09-16。狀態：待使用者批准；本輪僅查核文件／原始碼，未安裝新模型、下載 benchmark 或提交實驗。
 
 ## 研究目標
