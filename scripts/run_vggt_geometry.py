@@ -1,5 +1,5 @@
 """VGGT sparse-global / dense-local geometry cache; explicit paper reconstruction choices."""
-import argparse, gc, hashlib, json, subprocess, sys, time
+import argparse, gc, hashlib, json, os, subprocess, sys, time
 from pathlib import Path
 import cv2, numpy as np, torch
 from PIL import Image
@@ -17,7 +17,7 @@ def main():
     rgb=np.load(Path(a.clip)/'rgb.npy',mmap_mode='r');rgb=rgb[:a.max_frames] if a.max_frames else rgb
     T,H,W,_=rgb.shape;vw=518;vh=round(H*(vw/W)/14)*14;assert vh<=518,'This adapter currently supports landscape without crop'
     tw=512;th=round(H*tw/W/4)*4
-    torch.manual_seed(0);torch.set_num_threads(8)
+    torch.manual_seed(0);torch.set_num_threads(int(os.environ.get('SLURM_CPUS_PER_TASK',8)))
     chunks=[(s,min(T,s+a.chunk_size)) for s in range(0,T,a.chunk_size)]
     anchors=sorted(set(t for s,e in chunks for t in [s,(s+e-1)//2,e-1]))
     ckpt=ROOT/'checkpoints/vggt_model.pt'

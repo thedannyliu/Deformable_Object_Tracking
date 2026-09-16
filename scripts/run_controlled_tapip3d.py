@@ -28,7 +28,7 @@ def main():
     T, H, W = d.shape
     xyz0, _, valid, _, _ = lift_sequence(query[None, :, 1:], d[:1], k[:1], e[:1], meta['working_wh'])
     assert valid.all(), 'Invalid initial depth: use the shared, predeclared query subset'
-    torch.manual_seed(0); torch.set_num_threads(8)
+    torch.manual_seed(0); torch.set_num_threads(int(os.environ.get('SLURM_CPUS_PER_TASK',8)))
     ck = torch.load(ROOT/'checkpoints/tapip3d_final.pth', map_location='cpu', weights_only=False)
     cfg = copy.deepcopy(ck['cfg']); cfg['model']['encoder']['pretrained'] = False
     model = models.from_config(cfg['model'], image_size=cfg['train_dataset']['resolution'])

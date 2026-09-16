@@ -77,7 +77,7 @@ def main():
     query_start=common_query_start(queries,len(rgb));local_queries=queries.copy();local_queries[:,0]-=query_start
     spec={'cotracker3_online':(cotracker,'scaled_online.pth','co-tracker','CoTracker3 scaled online'),'bootstapir':(bootstapir,'bootstapir_checkpoint_v2.pt','tapnet','BootsTAPIR'),'alltracker':(alltracker,'alltracker.pth','alltracker','AllTracker')}
     fn,ck,repo,label=spec[a.model];checkpoint=ROOT/'checkpoints'/ck
-    torch.set_num_threads(8);torch.manual_seed(0);np.random.seed(0);torch.cuda.reset_peak_memory_stats();torch.cuda.synchronize();start=time.perf_counter()
+    torch.set_num_threads(int(os.environ.get('SLURM_CPUS_PER_TASK',8)));torch.manual_seed(0);np.random.seed(0);torch.cuda.reset_peak_memory_stats();torch.cuda.synchronize();start=time.perf_counter()
     tracks,visible,score,details,extra=fn(rgb[query_start:],local_queries,checkpoint)
     torch.cuda.synchronize();elapsed=time.perf_counter()-start
     assert tracks.shape==(len(rgb)-query_start,len(qs),2) and visible.shape==score.shape==tracks.shape[:2]
