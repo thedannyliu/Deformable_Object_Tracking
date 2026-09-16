@@ -47,3 +47,23 @@ Implementation, job IDs, errors, corrections and measured results will be append
 - The release includes normal RGB views, camera calibration, indexed 2D/3D surface correspondences, and per-frame recovered meshes. It does not list native sensor depth.
 - Initial C01 first-frame reprojection check: median 0.108 px, maximum 0.286 px. C02 has a large mismatch under the first attempted interpretation (median 411 px); investigate view ordering/scaling rather than silently fitting trajectories to GT. Files and scenes are not assumed interchangeable.
 - A mesh-rendered depth evaluation would be explicitly labeled reference-derived geometry. No independent material-point tracking accuracy has yet been measured.
+
+### Completed: official samples and DOT diagnostic
+
+- Official first-300-frame runs completed: rope `5836818`, fabric `5836817`, T-shirt corrected wrapper `5836826`.
+- Measured core throughput (one initial run, 8 CPU threads): rope 30.90 FPS, fabric 1.87 FPS, T-shirt 0.98 FPS. These have different node counts/topologies and CPU hosts. All had 299/299 evaluable post-initialization frames; that is not a material-point accuracy score.
+- Frame-rate/EE ablations and two additional 30 FPS repetitions were submitted as `5836832` (fabric) and `5836833` (T-shirt), constrained to each object's original CPU host. Reports compare shape metrics on common original timestamps.
+- DOT C01 integration jobs `5836829` and `5836835` stopped on a PLY blank-line parser issue and a release coordinate-scale check, respectively. The parser was fixed; the data check revealed that the C01 TXT 3D coordinates are exactly half the PLY mesh coordinates. A fixed ×2 TXT-to-PLY conversion was verified on every selected frame. No model output was used to fit that conversion.
+- DOT C01 job `5836837` completed frames 1–120. Tracker input is reference-mesh depth/mask; RGB is normal lighting and used for the overlay. Material binding is fixed triangle IDs plus barycentric weights from frame one, with no subsequent nearest-neighbor reassignment.
+- C01 measured 3D EPE mean 1.611, median 0.787, P90 6.643 **PLY mesh units**, with 100% finite outputs. Mean 2D error is 0.887 px at 256-normalized resolution. Metric units and original FPS remain unverified; the overlay's 15 FPS is visualization playback only. This is a single privileged-geometry diagnostic, not a benchmark win.
+- C01 calibration reprojection median 0.157 px / P99 1.338 px across all 120 frames. Other C01–C10 scenes have differing release scale/calibration consistency and were not silently corrected or pooled.
+- Targeted plus existing project tests: 19 passed (`pytest -q tests`). Report generation must use `.venv-trackdeform/bin/python`, which contains Plotly; the original environment has no Plotly. A first report invocation in the original environment failed and was rerun in the dedicated environment.
+
+### LSFOdyssey smoke pilot and reference-depth gate
+
+- GPU job `5836814` completed the first two sequences on an L40S. Its requested duration was reduced to allow scheduler backfill; GPU runners now respect allocated CPU thread counts. Hardware/runtime are recorded per run.
+- On the first sequence, GT-2D + reference-depth lifting had mean EPE 1.503 but median 0.013 dataset units; GT-2D + estimated depth had mean 0.357 and median 0.070. Thus an error tail reverses conclusions based only on the mean.
+- Native supplied depth also disagrees with trajectory depth at some GT-visible points: first-sequence native relative discrepancy exceeds 10% for 3.22% of visible samples. Bilinear downsampling adds foreground/background mixing. Supplied depth must not be called a perfect oracle.
+- Temporarily held the remaining 18-sequence job `5836830` while adding explicit diagnostics. All-visible metrics remain primary; an additional stratum requires both native and working-depth samples at GT UV to agree with trajectory depth within 5%. This threshold was introduced after the first pilot inspection and is labeled exploratory. It does not affect inference or remove points from full results.
+- CPU job `5836852` rescored the two cached smoke runs with these diagnostics; `5836830` was released to continue the frozen remaining sequence list.
+- Common-query sensor-sample baselines and input strides 1/2/3/6 are queued as `5836841` (fabric) and `5836842` (T-shirt), after the LSFOdyssey pilot and their corresponding CPU frequency runs. They use AllTracker, CoTracker3 and TAPIP3D, with the same sensor depth/calibration and initial graph nodes.

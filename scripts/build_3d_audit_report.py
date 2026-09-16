@@ -51,7 +51,8 @@ def main():
     for method in ['tapip3d_estimated','tapip3d_reference','alltracker_estimated','alltracker_reference','gt2d_estimated','gt2d_reference']:
         rows=[r['results'][method] for r in lsfo]
         if rows:summary[method]=dict(sequences=len(rows),delta_avg=float(np.mean([r['delta_avg'] for r in rows])),
-          epe3d=float(np.mean([r['epe3d_dataset_units']['mean'] for r in rows if r['epe3d_dataset_units'] is not None])),finite_3d=float(np.mean([r['finite_3d'] for r in rows])))
+          epe3d=float(np.mean([r['epe3d_dataset_units']['mean'] for r in rows if r['epe3d_dataset_units'] is not None])),
+          epe3d_video_median=float(np.mean([r['epe3d_dataset_units']['median'] for r in rows if r['epe3d_dataset_units'] is not None])),finite_3d=float(np.mean([r['finite_3d'] for r in rows])))
     (DOC/'lsfodyssey_summary.json').write_text(json.dumps(summary,indent=2))
     lines=['# Inference-only 3D tracking audit','',
       'Status is based on completed artifacts, not submitted jobs. No tracker or world model was trained.','',
@@ -67,8 +68,9 @@ def main():
     lines += ['', '**These are shape-consistency metrics against the input geometry, not independent material-point tracking accuracy.** Repeat runs on each object use the same requested CPU host; cross-object speed differences include point count/topology and host differences.','',
       'Frequency comparisons must use the common-timestamp table; full-run means above sample different timestamps at different FPS.','',
       '## LSFOdyssey depth intervention','',f'Completed sequences: {len(lsfo)}/20. All groups use reference cameras; estimated depth receives one first-frame-only reference scale. Scores are descriptive development-pilot results. 3D errors use dataset units.','',
-      '| Method | Videos | 2D delta avg | Mean 3D EPE | Finite 3D fraction |','|---|---:|---:|---:|---:|']
-    for name,d in summary.items():lines.append(f"| {name} | {d['sequences']} | {d['delta_avg']:.4f} | {d['epe3d']:.5f} | {d['finite_3d']:.4f} |")
+      '| Method | Videos | 2D delta avg | Mean 3D EPE | Mean of per-video 3D medians | Finite 3D fraction |','|---|---:|---:|---:|---:|---:|']
+    for name,d in summary.items():lines.append(f"| {name} | {d['sequences']} | {d['delta_avg']:.4f} | {d['epe3d']:.5f} | {d['epe3d_video_median']:.5f} | {d['finite_3d']:.4f} |")
+    lines += ['', 'Reference-depth quality: supplied depth and trajectory depth disagree at some visible GT points. Bilinear resizing can mix foreground and distant background. Full results remain primary; per-sequence JSON also reports a 5% native-and-working depth consistency stratum. That stratum was introduced after inspecting the first pilot and is exploratory. It must not be presented as a pre-registered clean-test score.']
     lines += ['', 'GT-2D lifting is an evaluator-only diagnostic. Missing predictions remain failures in PCK; EPE is conditional on finite predictions and is accompanied by coverage. Occluded TAPIP3D errors are stored separately.','', '## DOT C01 material-coordinate diagnostic','']
     dotfile=DOC/'dot_C01_material_diagnostic.json'
     if dotfile.exists():

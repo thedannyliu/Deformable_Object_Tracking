@@ -3,6 +3,7 @@ import argparse
 import copy
 import json
 import os
+import subprocess
 from pathlib import Path
 import sys
 import time
@@ -14,7 +15,7 @@ sys.path.insert(0, str(ROOT/'external/TAPIP3D'))
 import models
 from utils.inference_utils import _inference_with_grid
 from geometry_bridge import project, resize_matrix, transform_uv
-from lift_cached_tracks import lift_sequence
+from lift_cached_tracks import lift_sequence, sha
 
 
 def main():
@@ -51,6 +52,9 @@ def main():
     result = dict(model='TAPIP3D fixed-camera depth intervention', geometry=a.geometry, input_metadata=meta, seconds=seconds,
                   peak_gpu_gib=torch.cuda.max_memory_allocated()/2**30, gpu=torch.cuda.get_device_name(), job_id=os.environ.get('SLURM_JOB_ID'),
                   filtering='none in both depth conditions; zero-depth pixels remain invalid', query_depth='sampled from condition input; no GT query-depth injection',
+                  checkpoint_sha256=sha(ROOT/'checkpoints/tapip3d_final.pth'),
+                  repo_commit=subprocess.check_output(['git','-C',str(ROOT/'external/TAPIP3D'),'rev-parse','HEAD'],text=True).strip(),
+                  runner_sha256=sha(Path(__file__)),allocated_cpu_threads=int(os.environ.get('SLURM_CPUS_PER_TASK',8)),
                   support_grid=16, num_iters=6, precision='bf16 autocast', depth_roi=roi.cpu().tolist())
     (out/'run.json').write_text(json.dumps(result,indent=2)); print(json.dumps(result),flush=True)
 

@@ -1,1 +1,44 @@
-{}
+{
+  "tapip3d_estimated": {
+    "sequences": 2,
+    "delta_avg": 0.7361471619303349,
+    "epe3d": 0.4485994428396225,
+    "epe3d_video_median": 0.08557352796196938,
+    "finite_3d": 1.0
+  },
+  "tapip3d_reference": {
+    "sequences": 2,
+    "delta_avg": 0.6991832624748265,
+    "epe3d": 1.1346790492534637,
+    "epe3d_video_median": 0.05602189153432846,
+    "finite_3d": 1.0
+  },
+  "alltracker_estimated": {
+    "sequences": 2,
+    "delta_avg": 0.766096172811881,
+    "epe3d": 0.4651594651130686,
+    "epe3d_video_median": 0.07927779527177889,
+    "finite_3d": 0.9989112238217184
+  },
+  "alltracker_reference": {
+    "sequences": 2,
+    "delta_avg": 0.766096172811881,
+    "epe3d": 4.363732430326378,
+    "epe3d_video_median": 0.05033617061389839,
+    "finite_3d": 0.9989112238217184
+  },
+  "gt2d_estimated": {
+    "sequences": 2,
+    "delta_avg": 1.0,
+    "epe3d": 0.27385840477823714,
+    "epe3d_video_median": 0.0568916812098372,
+    "finite_3d": 1.0
+  },
+  "gt2d_reference": {
+    "sequences": 2,
+    "delta_avg": 1.0,
+    "epe3d": 0.8938625535634164,
+    "epe3d_video_median": 0.01641752602773138,
+    "finite_3d": 1.0
+  }
+}
