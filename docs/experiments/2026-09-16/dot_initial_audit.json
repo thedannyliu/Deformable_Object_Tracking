@@ -1,0 +1,40 @@
+[
+  {
+    "scene": "C01",
+    "frames": 599,
+    "image_hw": [
+      1024,
+      1224
+    ],
+    "calibration_wh": [
+      1224.0,
+      1024.0
+    ],
+    "query_count": 225,
+    "firstframe_reprojection_median_px": 0.10751609093818751,
+    "firstframe_reprojection_max_px": 0.28584273473952737,
+    "scale_xy": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "scene": "C02",
+    "frames": 599,
+    "image_hw": [
+      512,
+      640
+    ],
+    "calibration_wh": [
+      640.0,
+      512.0
+    ],
+    "query_count": 225,
+    "firstframe_reprojection_median_px": 411.48801006844195,
+    "firstframe_reprojection_max_px": 535.285908560834,
+    "scale_xy": [
+      1.0,
+      1.0
+    ]
+  }
+]

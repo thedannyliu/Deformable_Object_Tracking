@@ -1,0 +1,95 @@
+{
+  "source": "https://drive.google.com/drive/folders/1emeePJieKG0wwYZt4PY1E7GW2_mIJVrk",
+  "files": [
+    {
+      "path": "data/trackdeform_samples/input_data/cloth/calibration/transform_ee_cam_world.npz",
+      "drive_id": "19L01vEyZPPSXHZm-BFJKelinn-SxfbEm",
+      "bytes": 2220,
+      "sha256": "ae834b623eb44def6e5a450fbfbfb8d64a34cc1bcaed14562dfad59f90dc48ca"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/cloth/chunk_0/fg_masks/masks.npz",
+      "drive_id": "13uxvJPOcIPfeW2MYkA28VaGqmIeDozyC",
+      "bytes": 594408,
+      "sha256": "b94c8f1f1e01eba8603fb0340f3bd8036ec93958bb40ff5e3bc47d67acd2b019"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/cloth/chunk_0/left_arm_poses.npz",
+      "drive_id": "1QsP0rSt-TeFrA_80ZpRvr17ERoL8Xgkr",
+      "bytes": 92516,
+      "sha256": "9a2ad9ec3af315202b9bebf07ee8130d61651e0a740ca2a08e503988991e982d"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/cloth/chunk_0/rgbd.npz",
+      "drive_id": "1WPheOMkbTxSYonAFaNDlp5fHAWqcKVXI",
+      "bytes": 1414656506,
+      "sha256": "19669f29b3228e283b89490cc9ef97e776c8f039a3e46e9ca41ee35ca141b2ae"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/cloth/chunk_0/right_arm_poses.npz",
+      "drive_id": "13W0nT2R7i6YV-PMMLUTKiBdreIHq3GsQ",
+      "bytes": 92516,
+      "sha256": "137564d065cf17dd859768bb3a88f0d3569645f9624b5b43603548ff98ec4484"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/dlo/calibration/transform_ee_cam_world.npz",
+      "drive_id": "1IyfgxnNhgfY7YZQUMvzCIgwY3evCI5Jm",
+      "bytes": 2220,
+      "sha256": "6fa7bcc61e9bf4befd30c966dac7686dfe381c67c191336414cc89604f9baf88"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/dlo/chunk_1/masks/masks.npz",
+      "drive_id": "1QVHWsDikDeMugyHkbaycNNRJz4jXo8Jf",
+      "bytes": 1055272,
+      "sha256": "9da8a03070211cb0b01f4288451b04a7cc5ce069046a1ea687de7ccecf45c2a0"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/dlo/chunk_1/left_arm_poses.npz",
+      "drive_id": "1xwr85pdULM94HsGcQgGJgx1T9hk1rvo8",
+      "bytes": 182814,
+      "sha256": "c59b5fbfaf94d1b6e56da7ae0de8f4c89e548bd7b08c5171c3fd3792cdbfdead"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/dlo/chunk_1/rgbd.npz",
+      "drive_id": "1gdWm-FnKSw_lggF8ToVR2F-bH3OZPvlT",
+      "bytes": 2792448582,
+      "sha256": "7d4d2ffc9be3b46bda6b5adc98b3bf18b55b704a180a0a04da5e3961d115bdf2"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/dlo/chunk_1/right_arm_poses.npz",
+      "drive_id": "1cw8bY6NyPyY0RX_4jGvhWsb8doEKanxz",
+      "bytes": 182814,
+      "sha256": "7a2bc19e3053598194b38e84440de5f15c9b96e28f1ce38e52eae25e42945a3b"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/fabric/calibration/transform_ee_cam_world.npz",
+      "drive_id": "14n6SeJwECBTC2oCFfvhfeGlccX5BoJ1m",
+      "bytes": 2220,
+      "sha256": "ae834b623eb44def6e5a450fbfbfb8d64a34cc1bcaed14562dfad59f90dc48ca"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/fabric/chunk_14/fg_mask.npz",
+      "drive_id": "1FNfYs1VIM9WYHGmeRd-oHQBvQJHRFdOj",
+      "bytes": 1968129,
+      "sha256": "231ad60b9110542e99a04239a42e1b217bbd62359c38664704974925e408510b"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/fabric/chunk_14/left_arm_poses.npz",
+      "drive_id": "1mPAmzarlrFoodWEdOfFBNabUUbqBvMMR",
+      "bytes": 192176,
+      "sha256": "de84469fe0da4f64632a453cc344d5758f071953aeb7f3fd7040266d6bf4496e"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/fabric/chunk_14/rgbd.npz",
+      "drive_id": "1iyNJm0YNoEZ9Nfoz12LDDaMU92Fmou25",
+      "bytes": 2935296582,
+      "sha256": "d0efce4716d307e7cbb6c591617907236d8b6222e902344613adb13f7379e1c7"
+    },
+    {
+      "path": "data/trackdeform_samples/input_data/fabric/chunk_14/right_arm_poses.npz",
+      "drive_id": "11hbXrSzRsuNnvRA0HQMtNByah8JtQuBm",
+      "bytes": 192176,
+      "sha256": "774681a55b7c6afea0fd367a1241a0d2e43c2e9e7b340e5b98e933208b783015"
+    }
+  ]
+}

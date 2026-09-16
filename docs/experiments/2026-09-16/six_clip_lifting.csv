@@ -1,0 +1,13 @@
+clip,group,method,output,point_count,frame_count,depth_valid_postquery,annotated_visible_count,depth_valid_at_annotated_visible,high_depth_span_at_annotated_visible,roundtrip_max_px,delta_avg_2d,average_jaccard_2d
+aloha_high_ep000_5to10,deformable,cotracker3_online,results/3d_audit/six_clip_lifting/aloha_high_ep000_5to10/cotracker3_online,4,250,1.0,79,1.0,0.012658227848101266,1.4434277836635195e-05,0.3037974683544304,0.18391153282159392
+youtube_cloth,deformable,cotracker3_online,results/3d_audit/six_clip_lifting/youtube_cloth/cotracker3_online,6,761,1.0,642,1.0,0.0,2.0754762247982396e-05,0.6186915887850467,0.5746306936901069
+youtube_wipe_table,deformable,cotracker3_online,results/3d_audit/six_clip_lifting/youtube_wipe_table/cotracker3_online,2,393,1.0,49,1.0,0.0,1.1615311237069311e-05,0.05714285714285714,0.0136986301369863
+rigid_yellow_block,rigid,cotracker3_online,results/3d_audit/six_clip_lifting/rigid_yellow_block/cotracker3_online,4,100,1.0,109,1.0,0.10091743119266056,8.989739742549219e-06,0.6256880733944954,0.4252492715006636
+rigid_patterned_tray,rigid,cotracker3_online,results/3d_audit/six_clip_lifting/rigid_patterned_tray/cotracker3_online,4,132,1.0,131,1.0,0.13740458015267176,1.4997637864578767e-05,0.47022900763358777,0.26824419829733326
+rigid_rubiks_cube,rigid,cotracker3_online,results/3d_audit/six_clip_lifting/rigid_rubiks_cube/cotracker3_online,3,100,1.0,91,1.0,0.3076923076923077,1.4166038855668215e-05,0.8373626373626373,0.6984999263668575
+aloha_high_ep000_5to10,deformable,alltracker,results/3d_audit/six_clip_lifting/aloha_high_ep000_5to10/alltracker,4,250,0.9307228915662651,79,1.0,0.0379746835443038,1.5109289261597758e-05,0.32151898734177214,0.22680332466547562
+youtube_cloth,deformable,alltracker,results/3d_audit/six_clip_lifting/youtube_cloth/alltracker,6,761,1.0,642,1.0,0.0,2.0688294260789583e-05,0.6102803738317757,0.5702607506043504
+youtube_wipe_table,deformable,alltracker,results/3d_audit/six_clip_lifting/youtube_wipe_table/alltracker,2,393,1.0,49,1.0,0.0,1.2499381528657617e-05,0.1346938775510204,0.0196078431372549
+rigid_yellow_block,rigid,alltracker,results/3d_audit/six_clip_lifting/rigid_yellow_block/alltracker,4,100,1.0,109,1.0,0.08256880733944955,8.928670763717012e-06,0.6165137614678899,0.4240381884644771
+rigid_patterned_tray,rigid,alltracker,results/3d_audit/six_clip_lifting/rigid_patterned_tray/alltracker,4,132,1.0,131,1.0,0.16030534351145037,1.4990734647221568e-05,0.47175572519083975,0.33128706848239087
+rigid_rubiks_cube,rigid,alltracker,results/3d_audit/six_clip_lifting/rigid_rubiks_cube/alltracker,3,100,1.0,91,1.0,0.2967032967032967,1.415758813442816e-05,0.7692307692307692,0.621612382639827

@@ -1,0 +1,283 @@
+{
+  "results": [
+    {
+      "clip": "aloha_high_ep000_5to10",
+      "group": "deformable",
+      "method": "cotracker3_online",
+      "output": "results/3d_audit/six_clip_lifting/aloha_high_ep000_5to10/cotracker3_online",
+      "point_count": 4,
+      "frame_count": 250,
+      "depth_valid_postquery": 1.0,
+      "annotated_visible_count": 79,
+      "depth_valid_at_annotated_visible": 1.0,
+      "high_depth_span_at_annotated_visible": 0.012658227848101266,
+      "roundtrip_max_px": 1.4434277836635195e-05,
+      "delta_avg_2d": 0.3037974683544304,
+      "average_jaccard_2d": 0.18391153282159392
+    },
+    {
+      "clip": "youtube_cloth",
+      "group": "deformable",
+      "method": "cotracker3_online",
+      "output": "results/3d_audit/six_clip_lifting/youtube_cloth/cotracker3_online",
+      "point_count": 6,
+      "frame_count": 761,
+      "depth_valid_postquery": 1.0,
+      "annotated_visible_count": 642,
+      "depth_valid_at_annotated_visible": 1.0,
+      "high_depth_span_at_annotated_visible": 0.0,
+      "roundtrip_max_px": 2.0754762247982396e-05,
+      "delta_avg_2d": 0.6186915887850467,
+      "average_jaccard_2d": 0.5746306936901069
+    },
+    {
+      "clip": "youtube_wipe_table",
+      "group": "deformable",
+      "method": "cotracker3_online",
+      "output": "results/3d_audit/six_clip_lifting/youtube_wipe_table/cotracker3_online",
+      "point_count": 2,
+      "frame_count": 393,
+      "depth_valid_postquery": 1.0,
+      "annotated_visible_count": 49,
+      "depth_valid_at_annotated_visible": 1.0,
+      "high_depth_span_at_annotated_visible": 0.0,
+      "roundtrip_max_px": 1.1615311237069311e-05,
+      "delta_avg_2d": 0.05714285714285714,
+      "average_jaccard_2d": 0.0136986301369863
+    },
+    {
+      "clip": "rigid_yellow_block",
+      "group": "rigid",
+      "method": "cotracker3_online",
+      "output": "results/3d_audit/six_clip_lifting/rigid_yellow_block/cotracker3_online",
+      "point_count": 4,
+      "frame_count": 100,
+      "depth_valid_postquery": 1.0,
+      "annotated_visible_count": 109,
+      "depth_valid_at_annotated_visible": 1.0,
+      "high_depth_span_at_annotated_visible": 0.10091743119266056,
+      "roundtrip_max_px": 8.989739742549219e-06,
+      "delta_avg_2d": 0.6256880733944954,
+      "average_jaccard_2d": 0.4252492715006636
+    },
+    {
+      "clip": "rigid_patterned_tray",
+      "group": "rigid",
+      "method": "cotracker3_online",
+      "output": "results/3d_audit/six_clip_lifting/rigid_patterned_tray/cotracker3_online",
+      "point_count": 4,
+      "frame_count": 132,
+      "depth_valid_postquery": 1.0,
+      "annotated_visible_count": 131,
+      "depth_valid_at_annotated_visible": 1.0,
+      "high_depth_span_at_annotated_visible": 0.13740458015267176,
+      "roundtrip_max_px": 1.4997637864578767e-05,
+      "delta_avg_2d": 0.47022900763358777,
+      "average_jaccard_2d": 0.26824419829733326
+    },
+    {
+      "clip": "rigid_rubiks_cube",
+      "group": "rigid",
+      "method": "cotracker3_online",
+      "output": "results/3d_audit/six_clip_lifting/rigid_rubiks_cube/cotracker3_online",
+      "point_count": 3,
+      "frame_count": 100,
+      "depth_valid_postquery": 1.0,
+      "annotated_visible_count": 91,
+      "depth_valid_at_annotated_visible": 1.0,
+      "high_depth_span_at_annotated_visible": 0.3076923076923077,
+      "roundtrip_max_px": 1.4166038855668215e-05,
+      "delta_avg_2d": 0.8373626373626373,
+      "average_jaccard_2d": 0.6984999263668575
+    },
+    {
+      "clip": "aloha_high_ep000_5to10",
+      "group": "deformable",
+      "method": "alltracker",
+      "output": "results/3d_audit/six_clip_lifting/aloha_high_ep000_5to10/alltracker",
+      "point_count": 4,
+      "frame_count": 250,
+      "depth_valid_postquery": 0.9307228915662651,
+      "annotated_visible_count": 79,
+      "depth_valid_at_annotated_visible": 1.0,
+      "high_depth_span_at_annotated_visible": 0.0379746835443038,
+      "roundtrip_max_px": 1.5109289261597758e-05,
+      "delta_avg_2d": 0.32151898734177214,
+      "average_jaccard_2d": 0.22680332466547562
+    },
+    {
+      "clip": "youtube_cloth",
+      "group": "deformable",
+      "method": "alltracker",
+      "output": "results/3d_audit/six_clip_lifting/youtube_cloth/alltracker",
+      "point_count": 6,
+      "frame_count": 761,
+      "depth_valid_postquery": 1.0,
+      "annotated_visible_count": 642,
+      "depth_valid_at_annotated_visible": 1.0,
+      "high_depth_span_at_annotated_visible": 0.0,
+      "roundtrip_max_px": 2.0688294260789583e-05,
+      "delta_avg_2d": 0.6102803738317757,
+      "average_jaccard_2d": 0.5702607506043504
+    },
+    {
+      "clip": "youtube_wipe_table",
+      "group": "deformable",
+      "method": "alltracker",
+      "output": "results/3d_audit/six_clip_lifting/youtube_wipe_table/alltracker",
+      "point_count": 2,
+      "frame_count": 393,
+      "depth_valid_postquery": 1.0,
+      "annotated_visible_count": 49,
+      "depth_valid_at_annotated_visible": 1.0,
+      "high_depth_span_at_annotated_visible": 0.0,
+      "roundtrip_max_px": 1.2499381528657617e-05,
+      "delta_avg_2d": 0.1346938775510204,
+      "average_jaccard_2d": 0.0196078431372549
+    },
+    {
+      "clip": "rigid_yellow_block",
+      "group": "rigid",
+      "method": "alltracker",
+      "output": "results/3d_audit/six_clip_lifting/rigid_yellow_block/alltracker",
+      "point_count": 4,
+      "frame_count": 100,
+      "depth_valid_postquery": 1.0,
+      "annotated_visible_count": 109,
+      "depth_valid_at_annotated_visible": 1.0,
+      "high_depth_span_at_annotated_visible": 0.08256880733944955,
+      "roundtrip_max_px": 8.928670763717012e-06,
+      "delta_avg_2d": 0.6165137614678899,
+      "average_jaccard_2d": 0.4240381884644771
+    },
+    {
+      "clip": "rigid_patterned_tray",
+      "group": "rigid",
+      "method": "alltracker",
+      "output": "results/3d_audit/six_clip_lifting/rigid_patterned_tray/alltracker",
+      "point_count": 4,
+      "frame_count": 132,
+      "depth_valid_postquery": 1.0,
+      "annotated_visible_count": 131,
+      "depth_valid_at_annotated_visible": 1.0,
+      "high_depth_span_at_annotated_visible": 0.16030534351145037,
+      "roundtrip_max_px": 1.4990734647221568e-05,
+      "delta_avg_2d": 0.47175572519083975,
+      "average_jaccard_2d": 0.33128706848239087
+    },
+    {
+      "clip": "rigid_rubiks_cube",
+      "group": "rigid",
+      "method": "alltracker",
+      "output": "results/3d_audit/six_clip_lifting/rigid_rubiks_cube/alltracker",
+      "point_count": 3,
+      "frame_count": 100,
+      "depth_valid_postquery": 1.0,
+      "annotated_visible_count": 91,
+      "depth_valid_at_annotated_visible": 1.0,
+      "high_depth_span_at_annotated_visible": 0.2967032967032967,
+      "roundtrip_max_px": 1.415758813442816e-05,
+      "delta_avg_2d": 0.7692307692307692,
+      "average_jaccard_2d": 0.621612382639827
+    }
+  ],
+  "provenance": [
+    {
+      "clip": "aloha_high_ep000_5to10",
+      "method": "cotracker3_online",
+      "prediction_sha256": "f7ea5bbd6af6251eed69e43fa1a488df63b5db5e2df5f3b1a81a15f13250a535",
+      "geometry_sha256": "9a2c022402c140dff00fbd62afac3afc96a2f5ce02e70847a53839d6aa27567d",
+      "query_sha256": "68348102fa3b956646c9e921b907f57265808263855930742b388af516206aee",
+      "reference_sha256": "55589ef5df79fd6e53b28edfd11c465b2fcfb7e58126a1870717cf49e3d84c36"
+    },
+    {
+      "clip": "youtube_cloth",
+      "method": "cotracker3_online",
+      "prediction_sha256": "c7584a31ebf9f06a3cf75573f8cabe33c548658f9ab35b273f2e94bf7123a200",
+      "geometry_sha256": "85722f24bad6412ca19804a97e9ab38cdec26e02aafb2fb2019882b5e5531243",
+      "query_sha256": "22d900a98fdc70e66926eb2720180f7287b2cb1981cedf69bf07bfc9bf8d9d33",
+      "reference_sha256": "24f8f831763dcfbbeb9f6bba7f0701abd41f666f6dd5983a6224f26b385aac58"
+    },
+    {
+      "clip": "youtube_wipe_table",
+      "method": "cotracker3_online",
+      "prediction_sha256": "a2a29999af3a6d093eb946da90800f4a8225187fff622fd563082d456b23380b",
+      "geometry_sha256": "69dbd2b58967ba3e707ccdbb58b90be47ef67a84a1e790bf98851568123b3d23",
+      "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+      "reference_sha256": "81f7b394d2c34b6b22c20b6a1cefd731bf936802efbfdb901c96458bbfd3da85"
+    },
+    {
+      "clip": "rigid_yellow_block",
+      "method": "cotracker3_online",
+      "prediction_sha256": "c5d986aa414fc2089149dc651dd69c9dec77ed121de5a0c4e8c13b8bb1b308b6",
+      "geometry_sha256": "8cea06b6dcfcb6326b5730d25ebbe12f95527fec0b630011abff3f19420864f9",
+      "query_sha256": "eda808df4fdf77035266a62adc8d9bce2f3f5b617e94d9be9937c068b0f37486",
+      "reference_sha256": "15e121d9838676e50cd8895182c53992186170a46e28842c5cac54263c1f48ed"
+    },
+    {
+      "clip": "rigid_patterned_tray",
+      "method": "cotracker3_online",
+      "prediction_sha256": "c3d3a7c87fb05ec74cd878c66f1e951613ba8f0ab89d48f3aff58c73bbb2c911",
+      "geometry_sha256": "2a5a1d5cc12877f819caec548b16ddae914b14e45b19e5f8647619f038e8476c",
+      "query_sha256": "4ea1ecebe41034de116e345075ffa490da1e62bff035d3fc26280f01b6c817ea",
+      "reference_sha256": "7060eb1a23dbb2870a3b8e50b2257acd36df9d2aae6ca4d2271754a3fdceab15"
+    },
+    {
+      "clip": "rigid_rubiks_cube",
+      "method": "cotracker3_online",
+      "prediction_sha256": "be87cb8f558d395d2a3cddad687c0905e000d03d2eac7457f3a0421e5ffb6274",
+      "geometry_sha256": "fa9708184edded112259b3973ee6e507ade2d67f2e30c1cbe763690870935131",
+      "query_sha256": "2f2369dbe03d29b8d8c4dd16a5269689d50e4311ea031e33ea591c633101dd3a",
+      "reference_sha256": "89046337b77a8f9baeda4550a91f8ed9afcb0949cabe2cb91576a5587e161834"
+    },
+    {
+      "clip": "aloha_high_ep000_5to10",
+      "method": "alltracker",
+      "prediction_sha256": "a17a2131b3f5e8ba6838a97a7511109082701f0f8da2142103032c8e403cbd4c",
+      "geometry_sha256": "9a2c022402c140dff00fbd62afac3afc96a2f5ce02e70847a53839d6aa27567d",
+      "query_sha256": "68348102fa3b956646c9e921b907f57265808263855930742b388af516206aee",
+      "reference_sha256": "55589ef5df79fd6e53b28edfd11c465b2fcfb7e58126a1870717cf49e3d84c36"
+    },
+    {
+      "clip": "youtube_cloth",
+      "method": "alltracker",
+      "prediction_sha256": "cd140a6b7d83ea5295dd956c458b0e12ee340135f3954a0435ceeb0cdb51555b",
+      "geometry_sha256": "85722f24bad6412ca19804a97e9ab38cdec26e02aafb2fb2019882b5e5531243",
+      "query_sha256": "22d900a98fdc70e66926eb2720180f7287b2cb1981cedf69bf07bfc9bf8d9d33",
+      "reference_sha256": "24f8f831763dcfbbeb9f6bba7f0701abd41f666f6dd5983a6224f26b385aac58"
+    },
+    {
+      "clip": "youtube_wipe_table",
+      "method": "alltracker",
+      "prediction_sha256": "408060d06c90af402999f80d30a4f753ea3fe933c5c4ea44ada64bf62101d3db",
+      "geometry_sha256": "69dbd2b58967ba3e707ccdbb58b90be47ef67a84a1e790bf98851568123b3d23",
+      "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+      "reference_sha256": "81f7b394d2c34b6b22c20b6a1cefd731bf936802efbfdb901c96458bbfd3da85"
+    },
+    {
+      "clip": "rigid_yellow_block",
+      "method": "alltracker",
+      "prediction_sha256": "6195bc4fbde4600efcd193fae3dd3fa9d8653715c2963be68462c87740d03c90",
+      "geometry_sha256": "8cea06b6dcfcb6326b5730d25ebbe12f95527fec0b630011abff3f19420864f9",
+      "query_sha256": "eda808df4fdf77035266a62adc8d9bce2f3f5b617e94d9be9937c068b0f37486",
+      "reference_sha256": "15e121d9838676e50cd8895182c53992186170a46e28842c5cac54263c1f48ed"
+    },
+    {
+      "clip": "rigid_patterned_tray",
+      "method": "alltracker",
+      "prediction_sha256": "303920e8c6a8cd40b9a6bc83db652fd3c187416c9e068faea00b91e5f5dd555c",
+      "geometry_sha256": "2a5a1d5cc12877f819caec548b16ddae914b14e45b19e5f8647619f038e8476c",
+      "query_sha256": "4ea1ecebe41034de116e345075ffa490da1e62bff035d3fc26280f01b6c817ea",
+      "reference_sha256": "7060eb1a23dbb2870a3b8e50b2257acd36df9d2aae6ca4d2271754a3fdceab15"
+    },
+    {
+      "clip": "rigid_rubiks_cube",
+      "method": "alltracker",
+      "prediction_sha256": "12dc284402efc32d74157500f1f9b3a5d604c694e41dd7db5b7ddd848c9ba2f7",
+      "geometry_sha256": "fa9708184edded112259b3973ee6e507ade2d67f2e30c1cbe763690870935131",
+      "query_sha256": "2f2369dbe03d29b8d8c4dd16a5269689d50e4311ea031e33ea591c633101dd3a",
+      "reference_sha256": "89046337b77a8f9baeda4550a91f8ed9afcb0949cabe2cb91576a5587e161834"
+    }
+  ],
+  "interpretation": "Lifting adds estimated 3D coordinates, not 3D ground truth. Round-trip is an implementation check, not accuracy."
+}
