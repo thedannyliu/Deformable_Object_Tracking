@@ -1,5 +1,9 @@
 # Experiment log
 
+## 2026-09-17 — Consolidated Traditional Chinese summary
+
+Added `Experiment_Summary_zh_TW.md` at the user's request and linked it from the README. The document follows the experimental progression from evaluator calibration and six-clip 2D comparisons through depth interventions and DOT material-point ablations. It preserves negative results, coverage and unit caveats, and distinguishes completed experiments from unexecuted training proposals. No new inference or training was performed for this documentation update. Measurements were checked against the existing first-batch and phase-two reports.
+
 ## 2026-09-16 — Authorized inference-only 3D audit
 
 The user approved execution, with Git and English documentation. No tracker or world-model training is authorized by this phase's protocol. The initial batch covers the existing six annotated clips, official TrackDeform3D samples, a 20-clip LSFOdyssey depth-control pilot, frame-rate sensitivity on fabric/T-shirt, and a minimal independent-reference availability check.
