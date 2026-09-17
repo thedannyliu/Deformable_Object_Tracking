@@ -2,6 +2,8 @@
 
 Status is based on completed artifacts, not submitted jobs. No tracker or world model was trained.
 
+The clearest current signals are: T-shirt shape consistency deteriorates at low input FPS; reference-depth resampling materially compromises the LSFOdyssey geometry intervention; and DOT corner material error appears at the first update. These support targeted geometry/identity diagnostics, not a claim that one method solves deformable tracking.
+
 ## Existing six clips
 
 Completed 12 frozen-track lifting runs (six clips × AllTracker/CoTracker3). All annotated visible positions have usable cached depth; maximum round-trip error is 0.0000208 source pixels. This validates conversion, not 3D accuracy. The original 2D scores are unchanged. Cached VGGT geometry has unverified metric scale.
@@ -10,7 +12,7 @@ See `six_clip_lifting.csv` and `six_clip_lifting.json` for per-clip results and 
 
 ## Official TrackDeform3D samples
 
-The first 300 source frames are used. Raw predictions are scored. Upstream videos show offline Gaussian-smoothed tracks. Supplied depth/masks and optional EE association are privileged relative to RGB-only input. Core timing excludes loading, mask production, rendering and evaluation.
+The first 300 source frames are used. Input FPS labels use the official driver's nominal 30 FPS and strides 1/2/3/6; the downloaded RGB-D arrays contain no capture timestamps. Raw predictions are scored. Upstream videos show offline Gaussian-smoothed tracks. Supplied depth/masks and optional EE association are privileged relative to RGB-only input. Core timing excludes loading, mask production, rendering and evaluation.
 
 | Object | Mode | Input FPS | Repeat | Core FPS | p95 update ms | Valid metric frames | Edge RMSE mm | Chamfer mm |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -53,16 +55,16 @@ Matched timestamps (49 post-initialization source frames per run):
 
 ## LSFOdyssey depth intervention
 
-Completed sequences: 16/20. All groups use reference cameras; estimated depth receives one first-frame-only reference scale. Scores are descriptive development-pilot results. 3D errors use dataset units.
+Completed sequences: 20/20. All groups use reference cameras; estimated depth receives one first-frame-only reference scale. Scores are descriptive development-pilot results. 3D errors use dataset units.
 
 | Method | Videos | 2D delta avg | Mean 3D EPE | Mean of per-video 3D medians | Finite 3D fraction |
 |---|---:|---:|---:|---:|---:|
-| tapip3d_estimated | 16 | 0.8796 | 4.50428 | 4.40897 | 1.0000 |
-| tapip3d_reference | 16 | 0.8192 | 5.37054 | 3.42254 | 1.0000 |
-| alltracker_estimated | 16 | 0.8956 | 4.52962 | 4.40732 | 0.9992 |
-| alltracker_reference | 16 | 0.8956 | 6.52199 | 3.88911 | 0.9992 |
-| gt2d_estimated | 16 | 1.0000 | 4.46590 | 4.37165 | 1.0000 |
-| gt2d_reference | 16 | 1.0000 | 5.44924 | 3.47108 | 1.0000 |
+| tapip3d_estimated | 20 | 0.8607 | 4.89392 | 4.73705 | 1.0000 |
+| tapip3d_reference | 20 | 0.7795 | 5.59150 | 3.28489 | 1.0000 |
+| alltracker_estimated | 20 | 0.8763 | 4.91887 | 4.71517 | 0.9992 |
+| alltracker_reference | 20 | 0.8763 | 7.41548 | 4.37554 | 0.9992 |
+| gt2d_estimated | 20 | 1.0000 | 4.88779 | 4.70788 | 1.0000 |
+| gt2d_reference | 20 | 1.0000 | 6.09037 | 3.68861 | 1.0000 |
 
 Reference-depth quality: supplied depth and trajectory depth disagree at some visible GT points. Bilinear resizing can mix foreground and distant background. Full results remain primary; per-sequence JSON also reports a 5% native-and-working depth consistency stratum. That stratum was introduced after inspecting the first pilot and is exploratory. It must not be presented as a pre-registered clean-test score.
 
@@ -79,12 +81,12 @@ Paired source-group diagnostics (left minus right; positive 2D delta is better):
 
 | Subset | Comparison | Source groups | 2D delta difference | Exploratory bootstrap 95% interval |
 |---|---|---:|---:|---|
-| results | tapip3d_reference − tapip3d_estimated | 8 | -0.0487 | [-0.0958, -0.0061] |
-| results | alltracker_reference − tapip3d_reference | 8 | 0.0707 | [0.0286, 0.1144] |
-| results | alltracker_estimated − tapip3d_estimated | 8 | 0.0221 | [0.0033, 0.0446] |
-| reference_consistent_results | tapip3d_reference − tapip3d_estimated | 8 | -0.0368 | [-0.0875, 0.0091] |
-| reference_consistent_results | alltracker_reference − tapip3d_reference | 8 | 0.0568 | [0.0202, 0.0966] |
-| reference_consistent_results | alltracker_estimated − tapip3d_estimated | 8 | 0.0201 | [0.0003, 0.0440] |
+| results | tapip3d_reference − tapip3d_estimated | 8 | -0.0458 | [-0.0983, -0.0012] |
+| results | alltracker_reference − tapip3d_reference | 8 | 0.0652 | [0.0238, 0.1141] |
+| results | alltracker_estimated − tapip3d_estimated | 8 | 0.0193 | [0.0053, 0.0350] |
+| reference_consistent_results | tapip3d_reference − tapip3d_estimated | 8 | -0.0335 | [-0.0865, 0.0134] |
+| reference_consistent_results | alltracker_reference − tapip3d_reference | 8 | 0.0533 | [0.0137, 0.1024] |
+| reference_consistent_results | alltracker_estimated − tapip3d_estimated | 8 | 0.0199 | [0.0052, 0.0370] |
 
 Adjacent clips and camera variants are grouped by source name before resampling. Few source groups, development-set selection and post hoc stratification limit inference; these intervals are not confirmatory significance tests. Raw paired 3D statistics are in `lsfodyssey_paired_diagnostics.json`.
 
@@ -115,7 +117,7 @@ Material errors by graph role (descriptive, same single sequence):
 | boundary_without_corners | 16 | 0.973 |
 | interior | 16 | 0.739 |
 
-Corner nodes have larger errors in this diagnostic. This motivates checking whether re-detected geometric corners preserve material identity; it is not yet evidence of a general failure mechanism.
+Corner nodes have larger errors starting at the first update in this diagnostic. This motivates checking an initialization-to-tracking definition mismatch and whether re-detected geometric corners preserve material identity; it is not yet evidence of a general long-horizon drift mechanism. See `results/3d_audit/dot/C01/material_error_roles.png`.
 
 ## Interpretation limits
 

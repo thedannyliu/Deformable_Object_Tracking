@@ -1,0 +1,33 @@
+{
+  "object": "fabric",
+  "input_fps": 15.0,
+  "metrics": {
+    "trackdeform_official": {
+      "finite_fraction": 1.0,
+      "edge_fraction": 1.0,
+      "edge_rmse_mm": 2.2482350312128383,
+      "point_to_surface_mm": 4.00148956163134
+    },
+    "alltracker_lifted": {
+      "finite_fraction": 0.9660700969425803,
+      "edge_fraction": 0.9536912751677852,
+      "edge_rmse_mm": 31.45361628106305,
+      "point_to_surface_mm": 8.533933033204296
+    },
+    "cotracker3_online_lifted": {
+      "finite_fraction": 0.9718493661446681,
+      "edge_fraction": 0.963758389261745,
+      "edge_rmse_mm": 24.032043128855793,
+      "point_to_surface_mm": 7.657054911527822
+    },
+    "tapip3d": {
+      "finite_fraction": 1.0,
+      "edge_fraction": 1.0,
+      "edge_rmse_mm": 3.1967605758901785,
+      "point_to_surface_mm": 5.788773202161735
+    }
+  },
+  "interpretation": "Common first-frame nodes and same sensor depth/camera; shape agreement only, not independent material-point accuracy. TrackDeform3D additionally uses masks, topology and EE association.",
+  "frames": 150,
+  "queries": 36
+}

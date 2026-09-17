@@ -32,7 +32,7 @@ def main():
     for path in (ROOT/'external').iterdir():
         if (path/'.git').exists():
             sources[path.name]=subprocess.check_output(['git','-C',str(path),'rev-parse','HEAD'],text=True).strip()
-    jobs='5836804,5836814,5836816,5836817,5836818,5836826,5836829,5836830,5836832,5836833,5836835,5836837,5836841,5836842,5836852,5836883,5836885,5836963,5836964,5836968,5836969,5836973,5836992'
+    jobs='5836804,5836814,5836816,5836817,5836818,5836826,5836829,5836830,5836832,5836833,5836835,5836837,5836841,5836842,5836852,5836883,5836885,5836963,5836964,5836968,5836969,5836973,5836992,5837358,5837417,5837436'
     scheduler=subprocess.check_output(['sacct','-j',jobs,'-X','--parsable2','--format=JobID,State,Elapsed,ExitCode,NodeList'],text=True)
     (DOC/'jobs.psv').write_text(scheduler)
     target.write_text(json.dumps(dict(recorded_utc=datetime.now(timezone.utc).isoformat(),

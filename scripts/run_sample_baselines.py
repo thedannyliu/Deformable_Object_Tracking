@@ -42,14 +42,19 @@ def prepare(kind,out,stride):
 
 def evaluate(kind,out,clip):
     geom=np.load(clip/'geometry.npz');graph=np.load(clip/'graph.npz');meta=json.loads((clip/'metadata.json').read_text())
+    depths=np.load(clip/'sensor_depth.npy',mmap_mode='r');masks=np.load(clip/'sensor_mask.npy',mmap_mode='r');k=geom['native_K']
     methods={'trackdeform_official':graph['official_mm']*.001}
     for model in ['alltracker','cotracker3_online']:
         pred=np.load(out/model/'predictions.npz');xyz,z,valid,span,_=lift_sequence(pred['tracks'],geom['depths'],geom['intrinsics'],geom['extrinsics'],meta['working_wh'])
         full=np.full_like(methods['trackdeform_official'],np.nan);full[:,graph['nodes']]=xyz
         methods[model+'_lifted']=full
         np.savez_compressed(out/f'{model}_lifted.npz',coords_world=xyz,depth_valid=valid,tracks=pred['tracks'])
+        native_k=np.repeat(k[None],len(depths),axis=0)
+        native_xyz,_,native_valid,_,_=lift_sequence(pred['tracks'],depths,native_k,geom['extrinsics'],meta['working_wh'])
+        native_full=np.full_like(full,np.nan);native_full[:,graph['nodes']]=native_xyz
+        methods[model+'_native_depth_lifted']=native_full
+        np.savez_compressed(out/f'{model}_native_depth_lifted.npz',coords_world=native_xyz,depth_valid=native_valid,tracks=pred['tracks'])
     pred=np.load(out/'tapip3d/predictions.npz');full=np.full_like(methods['trackdeform_official'],np.nan);full[:,graph['nodes']]=pred['coords_world'];methods['tapip3d']=full
-    depths=np.load(clip/'sensor_depth.npy',mmap_mode='r');masks=np.load(clip/'sensor_mask.npy',mmap_mode='r');k=geom['native_K']
     edges=graph['edges'];lengths=np.linalg.norm((graph['initial_mm'][edges[:,0]]-graph['initial_mm'][edges[:,1]])*.001,axis=-1)
     records={name:[] for name in methods};rng=np.random.default_rng(0)
     for t in range(1,len(depths)):
@@ -66,13 +71,13 @@ def evaluate(kind,out,clip):
               edge_fraction=float(edgegood.mean()),edge_rmse_mm=float(np.sqrt(np.mean(edgeerr[edgegood]**2))) if edgegood.any() else None,
               point_to_surface_mm=float(distance.mean()) if len(distance) else None))
     summary={name:{key:float(np.mean([r[key] for r in rows if r[key] is not None])) for key in ['finite_fraction','edge_fraction','edge_rmse_mm','point_to_surface_mm']} for name,rows in records.items()}
-    report=dict(object=kind,input_fps=meta['fps'],metrics=summary,interpretation='Common first-frame nodes and same sensor depth/camera; shape agreement only, not independent material-point accuracy. TrackDeform3D additionally uses masks, topology and EE association.',frames=meta['frames'],queries=len(graph['nodes']))
+    report=dict(object=kind,input_fps=meta['fps'],metrics=summary,interpretation='Common first-frame nodes and same sensor depth source/camera; shape agreement only, not independent material-point accuracy. TrackDeform3D uses native depth, masks/topology and optional EE association. Plain lifted baselines use 512x288 working depth; native_depth_lifted is an added post hoc resampling diagnostic. TAPIP3D uses 512x288 input.',frames=meta['frames'],queries=len(graph['nodes']))
     (out/'shape_comparison.json').write_text(json.dumps(report,indent=2));(out/'shape_per_frame.json').write_text(json.dumps(records,indent=2))
     (ROOT/f'docs/experiments/2026-09-16/{kind}_{meta["fps"]:g}fps_sample_baselines.json').write_text(json.dumps(report,indent=2));print(json.dumps(report),flush=True)
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--object',choices=['fabric','cloth'],required=True);p.add_argument('--strides',default='1,2,3,6');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--object',choices=['fabric','cloth'],required=True);p.add_argument('--strides',default='1,2,3,6');p.add_argument('--prepare-only',action='store_true');p.add_argument('--rescore-only',action='store_true');a=p.parse_args()
     for stride in map(int,a.strides.split(',')):
         out=ROOT/'results/3d_audit/sample_baselines'/a.object/f'{30/stride:g}fps';out.mkdir(parents=True,exist_ok=True);clip=prepare(a.object,out,stride)
         geom=np.load(clip/'geometry.npz');q=json.loads((clip/'queries.json').read_text());meta=json.loads((clip/'metadata.json').read_text())
@@ -82,6 +87,9 @@ def main():
         (clip/'initialization_audit.json').write_text(json.dumps(dict(queries=len(q),sampleable_resized_depth=int(valid.sum()),
             policy='Keep all finite official graph nodes; TAPIP3D receives that shared first-frame 3D graph directly. RGB baselines receive its projection. No future material-point GT is used. Depth holes are retained and reported.'),indent=2))
         if a.prepare_only:continue
+        if a.rescore_only:
+            evaluate(a.object,out,clip)
+            continue
         for model in ['alltracker','cotracker3_online']:
             if not (out/model/'predictions.npz').exists():run('run_rgb_tracker.py','--model',model,'--clip',clip,'--queries',clip/'queries.json','--output',out/model)
         if not (out/'tapip3d/predictions.npz').exists():run('run_controlled_tapip3d.py','--clip',clip,'--geometry',clip/'geometry.npz','--query-xyz',clip/'initial_queries_world.npy','--output',out/'tapip3d')

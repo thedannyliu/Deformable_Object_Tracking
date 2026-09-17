@@ -8,6 +8,9 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def main():
+    for kind in ['fabric','cloth']:
+        if len(list((ROOT/'results/3d_audit/sample_baselines'/kind).glob('*/shape_comparison.json')))==4:
+            subprocess.run([sys.executable,str(ROOT/'scripts/run_sample_baselines.py'),'--object',kind,'--rescore-only'],cwd=ROOT,check=True)
     for script in ['render_3d_audit_overlays.py','render_sample_comparisons.py','plot_dot_material_errors.py',
                    'summarize_3d_diagnostics.py','record_3d_provenance.py','build_3d_audit_report.py']:
         subprocess.run([sys.executable,str(ROOT/'scripts'/script)],cwd=ROOT,check=True)

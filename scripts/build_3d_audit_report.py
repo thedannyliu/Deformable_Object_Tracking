@@ -62,7 +62,7 @@ def main():
       'Completed 12 frozen-track lifting runs (six clips × AllTracker/CoTracker3). All annotated visible positions have usable cached depth; maximum round-trip error is 0.0000208 source pixels. This validates conversion, not 3D accuracy. The original 2D scores are unchanged. Cached VGGT geometry has unverified metric scale.','',
       'See `six_clip_lifting.csv` and `six_clip_lifting.json` for per-clip results and input hashes.','',
       '## Official TrackDeform3D samples','',
-      'The first 300 source frames are used. Raw predictions are scored. Upstream videos show offline Gaussian-smoothed tracks. Supplied depth/masks and optional EE association are privileged relative to RGB-only input. Core timing excludes loading, mask production, rendering and evaluation.','',
+      'The first 300 source frames are used. Input FPS labels use the official driver\'s nominal 30 FPS and strides 1/2/3/6; the downloaded RGB-D arrays contain no capture timestamps. Raw predictions are scored. Upstream videos show offline Gaussian-smoothed tracks. Supplied depth/masks and optional EE association are privileged relative to RGB-only input. Core timing excludes loading, mask production, rendering and evaluation.','',
       '| Object | Mode | Input FPS | Repeat | Core FPS | p95 update ms | Valid metric frames | Edge RMSE mm | Chamfer mm |',
       '|---|---|---:|---:|---:|---:|---:|---:|---:|']
     for d in compact:
@@ -105,7 +105,7 @@ def main():
     for d in sample_results:
         for method,m in d['metrics'].items():
             lines.append(f"| {d['object']} | {d['input_fps']:g} | {method} | {m['finite_fraction']:.1%} | {m['edge_rmse_mm']:.3f} | {m['point_to_surface_mm']:.3f} |")
-    lines += ['', 'Point-to-input-cloud distance is not symmetric Chamfer and is not independent material accuracy. GPU timings are single inference calls including their first update, not repeated warmed measurements; model loading and rendering are excluded from recorded core forward time. Hardware differs from CPU graph tracking.']
+    lines += ['', 'Point-to-input-cloud distance is not symmetric Chamfer and is not independent material accuracy. TrackDeform3D explicitly optimizes graph length and surface agreement, so these metrics favor its design. It uses native depth; TAPIP3D and plain lifting use 512×288 depth. Additional native-depth lifting retains the same 2D predictions and diagnoses resampling without model inference. This extra diagnostic was added after the first fabric result. GPU timings are single inference calls including their first update, not repeated warmed measurements; model loading, depth lifting and rendering are excluded from recorded core forward time. Hardware differs from CPU graph tracking.']
     matched_file=DOC/'sample_baseline_common_frames.json'
     if matched_file.exists():
         matched=json.loads(matched_file.read_text())
@@ -163,6 +163,7 @@ def main():
         body.append(f'<li><a href="{p.relative_to(OUT)}">{p.parent.parent.name}, {p.parent.name}</a></li>')
     body.append('</ul>')
     if common_rows:body.append('<img width="100%" src="frequency_shape.png" alt="Shape agreement versus input FPS">')
+    if (OUT/'sample_baselines/frequency_shape_comparison.png').exists():body.append('<img width="100%" src="sample_baselines/frequency_shape_comparison.png" alt="Common-timestamp sensor shape comparison versus input FPS">')
     for kind in ['fabric','cloth','dlo']:
         clips=list((OUT/'trackdeform'/kind/'official_30fps_rep0').glob('clip_*/tracking_*.mp4'))
         if clips:body.append(f'<p>{kind}: official sample (smoothed visualization; not GT overlay)</p><video controls preload="metadata" src="{html.escape(str(clips[0].relative_to(OUT)))}"></video>')
