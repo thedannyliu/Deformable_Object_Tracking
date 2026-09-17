@@ -8,20 +8,24 @@ Bilinear / nearest / boundary-aware / estimated use identical first-frame GT 3D 
 
 | Condition | Clips | 2D delta avg | Mean 3D EPE | Mean per-clip 3D median | Finite |
 |---|---:|---:|---:|---:|---:|
-| bilinear | 15 | 0.8851 | 0.0459 | 0.0161 | 100.0% |
-| boundary_aware | 15 | 0.9044 | 0.0410 | 0.0134 | 100.0% |
-| estimated | 15 | 0.7045 | 0.2272 | 0.1408 | 100.0% |
-| nearest | 15 | 0.9040 | 0.0415 | 0.0134 | 100.0% |
-| original_bilinear_self_init | 15 | 0.8184 | 4.7159 | 2.8799 | 100.0% |
+| bilinear | 20 | 0.8588 | 0.0459 | 0.0193 | 100.0% |
+| boundary_aware | 20 | 0.8834 | 0.0400 | 0.0159 | 100.0% |
+| boundary_aware_native_init | 4 | 0.8517 | 2.3495 | 0.0479 | 100.0% |
+| estimated | 20 | 0.6639 | 0.2975 | 0.2207 | 100.0% |
+| nearest | 20 | 0.8826 | 0.0404 | 0.0160 | 100.0% |
+| nearest_native_init | 4 | 0.8524 | 2.3496 | 0.0482 | 100.0% |
+| original_bilinear_self_init | 20 | 0.7795 | 5.5915 | 3.2849 | 100.0% |
 
 3D values use dataset units. Depth treatment also changes the existing automatic depth ROI, recorded in each run. The GT initialization conditions diagnose geometry sensitivity; they are not deployable initialization. The native-input conditions are practical within a supplied-depth benchmark, not proof of a deployable monocular system.
 
 | Paired comparison (left minus right) | Source groups | 2D delta difference | Descriptive 95% interval |
 |---|---:|---:|---|
-| bilinear − original_bilinear_self_init | 8 | 0.0705 | [0.0323, 0.1114] |
-| nearest − bilinear | 8 | 0.0136 | [0.0021, 0.0279] |
-| boundary_aware − bilinear | 8 | 0.0141 | [0.0026, 0.0281] |
-| nearest − estimated | 8 | 0.1438 | [0.0402, 0.2785] |
+| bilinear − original_bilinear_self_init | 8 | 0.0609 | [0.0297, 0.0948] |
+| nearest − bilinear | 8 | 0.0148 | [0.0036, 0.0281] |
+| boundary_aware − bilinear | 8 | 0.0156 | [0.0042, 0.0289] |
+| nearest_native_init − original_bilinear_self_init | 4 | 0.0432 | [0.0304, 0.0524] |
+| boundary_aware_native_init − original_bilinear_self_init | 4 | 0.0425 | [0.0291, 0.0523] |
+| nearest − estimated | 8 | 0.1348 | [0.0398, 0.2546] |
 
 Groups merge related camera suffixes and adjacent clips. Intervals are exploratory, not multiplicity-corrected confirmatory tests. Boundary-stratified raw metrics are in `depth_results.json`.
 
@@ -35,10 +39,13 @@ Only C01 and C05 passed the strict release-coordinate gate. Depth/masks are deri
 | C01 | official | 1.6095 | 0.0082 | 100.0% | 7.6510 | 1.7836 |
 | C01 | no_corner_replacement | 1.6267 | 0.0083 | 100.0% | 7.6560 | 1.7788 |
 | C01 | no_contour_erosion | 2.4116 | 0.0123 | 100.0% | 2.2514 | 1.4899 |
+| C01 | no_contour_erosion_no_corner_replacement | 2.4755 | 0.0126 | 100.0% | 2.5131 | 1.4849 |
 | C01 | gt2d_lifted | 0.0016 | 0.0000 | 91.1% | 0.0153 | 0.0024 |
 | C05 | static | 19.1101 | 0.0959 | 100.0% | 23.9130 | 0.2831 |
 | C05 | official | 1.7378 | 0.0087 | 100.0% | 7.7372 | 1.8113 |
 | C05 | no_corner_replacement | 1.7836 | 0.0089 | 100.0% | 7.7518 | 1.8143 |
+| C05 | no_contour_erosion | 2.4589 | 0.0123 | 100.0% | 2.3267 | 1.4547 |
+| C05 | no_contour_erosion_no_corner_replacement | 2.5381 | 0.0127 | 100.0% | 2.6171 | 1.4622 |
 | C05 | gt2d_lifted | 0.0019 | 0.0000 | 91.5% | 0.0134 | 0.0010 |
 
 GT-2D lifting is evaluator-only. Missing predictions remain failures in relative PCK and are accompanied by coverage; EPE is conditional on finite outputs. Graph methods additionally use masks/topology. TAPIP3D depth is normalized by the first-frame median, then predictions are converted back for scoring.

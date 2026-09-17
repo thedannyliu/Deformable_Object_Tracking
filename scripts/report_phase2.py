@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1];DOC=ROOT/'docs/experiments/2026-09-16-p
 def write_csv(path,rows):
     if not rows:return
     with path.open('w') as f:
-        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+        w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
 
 
 def main():

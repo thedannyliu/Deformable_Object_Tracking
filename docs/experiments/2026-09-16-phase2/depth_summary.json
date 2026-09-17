@@ -1,42 +1,58 @@
 [
   {
     "method": "bilinear",
-    "clips": 15,
-    "delta_avg": 0.8851238539394023,
-    "epe_mean": 0.045889318672319254,
-    "epe_median": 0.016096328167865673,
+    "clips": 20,
+    "delta_avg": 0.8587591273810551,
+    "epe_mean": 0.0458607520442456,
+    "epe_median": 0.01926953790243715,
     "finite_fraction": 1.0
   },
   {
     "method": "boundary_aware",
-    "clips": 15,
-    "delta_avg": 0.9043562823558624,
-    "epe_mean": 0.04103235319877664,
-    "epe_median": 0.013377289784451326,
+    "clips": 20,
+    "delta_avg": 0.8833965170721296,
+    "epe_mean": 0.039973751571960744,
+    "epe_median": 0.015946214646101,
+    "finite_fraction": 1.0
+  },
+  {
+    "method": "boundary_aware_native_init",
+    "clips": 4,
+    "delta_avg": 0.851672537117944,
+    "epe_mean": 2.349546566605568,
+    "epe_median": 0.047944337129592896,
     "finite_fraction": 1.0
   },
   {
     "method": "estimated",
-    "clips": 15,
-    "delta_avg": 0.7044667676252844,
-    "epe_mean": 0.22722836484511694,
-    "epe_median": 0.14079182346661887,
+    "clips": 20,
+    "delta_avg": 0.6638631584908665,
+    "epe_mean": 0.2975156236439943,
+    "epe_median": 0.220743827521801,
     "finite_fraction": 1.0
   },
   {
     "method": "nearest",
-    "clips": 15,
-    "delta_avg": 0.9040282015216321,
-    "epe_mean": 0.041512304451316595,
-    "epe_median": 0.013416429857412975,
+    "clips": 20,
+    "delta_avg": 0.8826297543677152,
+    "epe_mean": 0.0404218822484836,
+    "epe_median": 0.01600469960831106,
+    "finite_fraction": 1.0
+  },
+  {
+    "method": "nearest_native_init",
+    "clips": 4,
+    "delta_avg": 0.8524471740816062,
+    "epe_mean": 2.349621072411537,
+    "epe_median": 0.048227802850306034,
     "finite_fraction": 1.0
   },
   {
     "method": "original_bilinear_self_init",
-    "clips": 15,
-    "delta_avg": 0.8184166827495916,
-    "epe_mean": 4.715877296154698,
-    "epe_median": 2.87988368794322,
+    "clips": 20,
+    "delta_avg": 0.7795370489100365,
+    "epe_mean": 5.591499270219356,
+    "epe_median": 3.2848856398835777,
     "finite_fraction": 1.0
   }
 ]

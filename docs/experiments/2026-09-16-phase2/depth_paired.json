@@ -3,44 +3,66 @@
     "left": "bilinear",
     "right": "original_bilinear_self_init",
     "source_groups": 8,
-    "clips": 15,
-    "delta_difference": 0.07045498286807024,
+    "clips": 20,
+    "delta_difference": 0.0609215577132962,
     "descriptive_bootstrap95": [
-      0.03229515731507901,
-      0.11136166780589822
+      0.029744084358223326,
+      0.09483346193910343
     ]
   },
   {
     "left": "nearest",
     "right": "bilinear",
     "source_groups": 8,
-    "clips": 15,
-    "delta_difference": 0.013629460361264776,
+    "clips": 20,
+    "delta_difference": 0.014805592289219965,
     "descriptive_bootstrap95": [
-      0.0021083577383580465,
-      0.027893052635953413
+      0.0036256095586215216,
+      0.028118715823010274
     ]
   },
   {
     "left": "boundary_aware",
     "right": "bilinear",
     "source_groups": 8,
-    "clips": 15,
-    "delta_difference": 0.014147049614997742,
+    "clips": 20,
+    "delta_difference": 0.015630682589687035,
     "descriptive_bootstrap95": [
-      0.002592559952050391,
-      0.028139939503287498
+      0.0042203064973184495,
+      0.02894521046400969
+    ]
+  },
+  {
+    "left": "nearest_native_init",
+    "right": "original_bilinear_self_init",
+    "source_groups": 4,
+    "clips": 4,
+    "delta_difference": 0.0432450219182858,
+    "descriptive_bootstrap95": [
+      0.030380533450835245,
+      0.05239543962441026
+    ]
+  },
+  {
+    "left": "boundary_aware_native_init",
+    "right": "original_bilinear_self_init",
+    "source_groups": 4,
+    "clips": 4,
+    "delta_difference": 0.04247038495462352,
+    "descriptive_bootstrap95": [
+      0.02913067839370348,
+      0.05226958249272573
     ]
   },
   {
     "left": "nearest",
     "right": "estimated",
     "source_groups": 8,
-    "clips": 15,
-    "delta_difference": 0.1438090636963999,
+    "clips": 20,
+    "delta_difference": 0.1347960553565824,
     "descriptive_bootstrap95": [
-      0.04017898275650435,
-      0.27851377390297927
+      0.0398354993793847,
+      0.2545582930485871
     ]
   }
 ]

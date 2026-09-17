@@ -1,0 +1,12 @@
+[
+  {
+    "condition": "bilinear",
+    "max_world_difference": 0.0,
+    "max_pixel_difference": 0.0
+  },
+  {
+    "condition": "nearest",
+    "max_world_difference": 0.0,
+    "max_pixel_difference": 0.0
+  }
+]
