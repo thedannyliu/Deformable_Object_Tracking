@@ -1,5 +1,7 @@
 # Method comparison: mechanisms, evidence, and unresolved questions
 
+**Correction:** the original SpatialTrackerV2 inference silently skipped unsupported FP32 attention. Its local scores and branch-level interpretation are invalid; see [the correction](../2026-09-17-l40s/SPATIAL_CORRECTION.md) and updated English deck.
+
 The table separates design facts from empirical claims. "Has 3D geometry" is not a measured strength; "predicts visibility" is not proof of material re-identification after self-occlusion. None of these six designs guarantees cloth material identity under arbitrary folding and occlusion. Training descriptions distinguish task-specific training from inherited backbone pretraining.
 
 | Method | Correspondence | 3D geometry | Topology prior | Occlusion | Deformable evidence and our test | Training data |

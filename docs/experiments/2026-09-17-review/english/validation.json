@@ -1,0 +1,30 @@
+{
+  "slides": 36,
+  "core": 28,
+  "backup": 8,
+  "executive_summary_first": true,
+  "english_text_and_notes": true,
+  "missing_font_glyphs": [],
+  "page_numbers_valid": true,
+  "original_accuracy_sources_preserved": true,
+  "corrected_dot_comparison": true,
+  "new_same_host_l40s_runs": 72,
+  "invalid_spatial_attempts_excluded": 12,
+  "preliminary_rng_correction_runs_excluded": 12,
+  "spatial_attention_corrected": true,
+  "embedded_videos": 2,
+  "native_office_render": false,
+  "min_font_pt": 9.19,
+  "artifacts": {
+    "Deformable_Tracking_PhD_Progress_EN.pptx": {
+      "bytes": 5681325,
+      "sha256": "c54af03e0bcb58bace5cc71e1a5d32b0b0f9eb1683f6a4f5e8a5bed7c332b0e2"
+    },
+    "Deformable_Tracking_PhD_Progress_EN_Preview.pdf": {
+      "bytes": 6102953,
+      "sha256": "e4a7c70b286740a406e6dc86e6f716f7978500194e1431f39ddcad4322a353db"
+    }
+  },
+  "source_pptx_sha256": "c658f530fb4e863c698835ac75209a96c3013eb04a49982ef08913e6cc15b5eb",
+  "benchmark_sha256": "624b06a2a7fc16b63ce8271123250246dfae59da9a1ca4ac3a109a2f27a279f4"
+}

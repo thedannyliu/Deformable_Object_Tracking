@@ -1,5 +1,9 @@
 # μ₀ cloth tracking audit
 
+**English PhD progress deck — updated L40S evidence:** [PowerPoint](results/phd_progress_20260917_english/Deformable_Tracking_PhD_Progress_EN.pptx) · [PDF layout preview](results/phd_progress_20260917_english/Deformable_Tracking_PhD_Progress_EN_Preview.pdf) · [Six-tracker table](results/phd_progress_20260917_english/Six_Tracker_Evidence_Table_EN.pdf) · [Browser preview](results/phd_progress_20260917_english/index.html) · [L40S results](docs/experiments/2026-09-17-l40s/RESULTS.md). Executive summary first; explicit 2D/3D tracker labels; 72 valid same-device runs, including corrected SpatialTracker inference. No training.
+
+**SpatialTrackerV2 validity correction:** the original FP32 path silently skipped attention. Its prior local scores are invalid; [correction and replay record](docs/experiments/2026-09-17-l40s/SPATIAL_CORRECTION.md). Other methods are unaffected.
+
 **PhD progress review — 2026-09-17:** [Traditional Chinese slides (28 core + 8 backup)](results/phd_progress_20260917/Deformable_Tracking_PhD_Progress_zh_TW.pptx) · [PDF layout preview](results/phd_progress_20260917/Deformable_Tracking_PhD_Progress_zh_TW_Preview.pdf) · [Browser preview](results/phd_progress_20260917/index.html) · [English results](docs/experiments/2026-09-17-review/RESULTS.md) · [Reproduction](docs/experiments/2026-09-17-review/RUNBOOK.md). Adds 32 inference runs, a six-method evidence table, depth-lifting and structural-prior interventions, material-identity diagnostics, and explicit limits on world-model claims. No training.
 
 **前兩輪實驗的繁體中文總結：**[依前後實驗接續說明目的、結果與結論](docs/Experiment_Summary_zh_TW.md)（2026-09-17）。

@@ -89,6 +89,61 @@ if BENCH.exists():
  bench=json.load(open(BENCH));assert bench['complete'] and len(bench['runs'])==72
  labels={'official':'TrackDeform3D','tapip3d':'TAPIP3D','alltracker':'AllTracker','cotracker3_online':'CoTracker3','cowtracker':'CoWTracker','spatracker_v2':'SpatialTrackerV2'}
  colors=['#AF771C','#087F83','#3E6DA6','#9570A7','#C65348','#667A37']
+ # Replace the now-invalid SpatialTracker interpretation and update the common 3D chart.
+ def replace_at(sl,y,value,size=None):
+  for sh in sl.shapes:
+   if sh.has_text_frame and abs(sh.top/Inches(1)-y)<.02:settext(sh,value,size,slide_num=list(prs.slides).index(sl)+1)
+ def rebuild_table(sl,headers,rows,widths,y0=2.22,rh=.62,fs=14):
+  num=list(prs.slides).index(sl)+1
+  for sh in list(sl.shapes):
+   if 2.1<=sh.top/Inches(1)<6.2:sl.shapes._spTree.remove(sh._element)
+  x0=.58;hh=.55
+  for ri,row in enumerate([headers]+rows):
+   xx=x0;yy=y0 if ri==0 else y0+hh+(ri-1)*rh;hh2=hh if ri==0 else rh
+   for col,(val,ww) in enumerate(zip(row,widths)):
+    rect(sl,xx,yy,ww,hh2,INK if ri==0 else WHITE if ri%2 else 'EDF2F5');txt(sl,val,xx+.1,yy+.12,ww-.2,hh2-.15,fs,ri==0 or col==0,WHITE if ri==0 else INK,num);xx+=ww
+ sl=prs.slides[15];replace_at(sl,.28,'PHD PROGRESS / IMPLEMENTATION VALIDITY',11)
+ replace_at(sl,.83,'SpatialTrackerV2: validate execution before judging the model',26)
+ replace_at(sl,1.65,'FP32 Flash attention errors were swallowed. Rerun with equivalent, validated FP32-compatible attention.',15)
+ invalid=json.load(open(ROOT/'docs/experiments/2026-09-17-review/extended_dot_results.json'));rows=[]
+ for sc in ['C01','C05']:
+  bad=next(r for r in invalid if r['scene']==sc and r['stride']==1 and r['method']=='spatracker_v2')['results']['visible']
+  good=next(r for r in bench['runs'] if r['scene']==sc and r['method']=='spatracker_v2' and r['stride']==1 and r['repeat']==0)['visible']
+  for tag,r in [('Original: INVALID',bad),('Corrected attention',good)]:rows.append([sc,tag,f"{r['epe_mean']:.2f}",f"{100*r['relative_pck']['0.02']:.2f}%",f"{100*r['finite_fraction']:.1f}%"])
+ rebuild_table(sl,['Scene','Execution path','Material EPE','PCK@2%','Coverage'],rows,[.8,4.0,2.55,2.35,2.45])
+ txt(sl,'Same weights, FP32, geometry and queries. The failed path skipped attention; finite outputs did not validate it.',.74,5.77,11.9,.34,12.5,False,MUTED,16)
+ replace_at(sl,6.38,'Withdraw the original model-level conclusion. Corrected execution is required before comparing capabilities.',15)
+ replace_at(sl,7.03,'SPATIAL_CORRECTION.md + same-host L40S replay | Explicit-attention numerical parity checked',9.2)
+ sl.notes_slide.notes_text_frame.text=notes['16']+'\n\nSources: docs/experiments/2026-09-17-l40s/SPATIAL_CORRECTION.md; results.json; scripts/review_spatial_attention.py'
+ fig0,axes0=plt.subplots(1,2,figsize=(11.6,3.3),sharey=True)
+ for ax,sc in zip(axes0,['C01','C05']):
+  for j,((method,label),co) in enumerate(zip(labels.items(),colors)):
+   r=next(r for r in bench['runs'] if r['scene']==sc and r['method']==method and r['stride']==1 and r['repeat']==0)['visible'];v=100*r['relative_pck']['0.02'];cov=100*r['finite_fraction'];ax.bar(j,v,color=co,width=.6);ax.plot(j,cov,'k_',markersize=20);ax.text(j,v-7 if v>10 else v+2,f'{v:.1f}',ha='center',color='white' if v>10 else '#162D3B',weight='bold');ax.text(j,104,f'{cov:.1f}%',ha='center',fontsize=9)
+  ax.set(title=sc,xticks=range(6),xticklabels=['TD3D','TAPIP','All','Co3','CoW','SpatialV2'],ylim=(0,115));ax.tick_params(axis='x',labelsize=9);ax.grid(axis='y',alpha=.15)
+ axes0[0].set_ylabel('Material PCK @ 2% (%)');fig0.tight_layout();p0=DEST/'assets/l40s_3d_comparison.png';fig0.savefig(p0,dpi=190);plt.close(fig0)
+ sl=prs.slides[13]
+ for sh in list(sl.shapes):
+  if sh.shape_type==MSO_SHAPE_TYPE.PICTURE:
+   x,y,w,h=sh.left,sh.top,sh.width,sh.height;sl.shapes._spTree.remove(sh._element);sl.shapes.add_picture(str(p0),x,y,w,h)
+ replace_at(sl,.83,'DOT: compare material accuracy with validated execution',26)
+ replace_at(sl,1.65,'Same-host replay, stride 1. Bars: PCK@2%; black marks: coverage. SpatialTracker uses corrected attention.',15)
+ replace_at(sl,7.03,'Same-host L40S replay: results.json | Shared material GT; strict depth lifting for 2D trackers',9.2)
+ sl.notes_slide.notes_text_frame.text=notes['14']+'\n\nSources: docs/experiments/2026-09-17-l40s/results.json; SPATIAL_CORRECTION.md'
+ # Label tracker dimensionality directly in the requested one-page table.
+ sl=prs.slides[21]
+ names=['TrackDeform3D\n3D tracker','TAPIP3D\n3D tracker','SpatialV2\n3D tracker','CoTracker3\n2D tracker','AllTracker\n2D tracker','CoWTracker\n2D tracker']
+ for j,name in enumerate(names):
+  for sh in sl.shapes:
+   if sh.has_text_frame and abs(sh.left/Inches(1)-.70)<.02 and abs(sh.top/Inches(1)-(2.72+.56*j))<.02:settext(sh,name,11,slide_num=22)
+ for sh in sl.shapes:
+  if sh.has_text_frame and sh.text.startswith('Local: 4/3'):
+   vals=[next(r for r in bench['runs'] if r['scene']==sc and r['method']=='spatracker_v2' and r['stride']==1 and r['repeat']==0)['visible']['relative_pck']['0.02'] for sc in ['C01','C05']]
+   settext(sh,'Local: '+'/'.join(f'{100*v:.0f}' for v in vals)+'\nCorrected execution*',11.8,slide_num=22)
+ replace_at(sl,6.01,'* SpatialV2: corrected FP32 attention, supplied geometry. 2D tracker 3D scores use external depth lifting.',10.6)
+ # Other matrix rows retain the original valid study, explicitly distinguished from this correction.
+ replace_at(sl,1.65,'Local: original DOT PCK@2% (C01/C05), rounded; SpatialV2 corrected. Arrows: strict→bounded lifting.',14.4)
+ sl.notes_slide.notes_text_frame.text=notes['22']+'\n\nSources: METHOD_COMPARISON.md; SPATIAL_CORRECTION.md; same-host results.json'
+
  fig,axes=plt.subplots(1,2,figsize=(11.8,3.35),sharey=True)
  for ax,scene in zip(axes,['C01','C05']):
   for (method,label),co in zip(labels.items(),colors):
@@ -97,6 +152,8 @@ if BENCH.exists():
   ax.set(title=scene,xlabel='Input frame stride',xticks=[1,2,3,6],ylim=(0,105));ax.grid(alpha=.2)
  axes[0].set_ylabel('Material PCK @ 2% (%)');axes[1].legend(fontsize=7,loc='lower left');fig.tight_layout();fp=DEST/'assets/l40s_frequency.png';fig.savefig(fp,dpi=190);plt.close(fig)
  sl=prs.slides[19]
+ replace_at(sl,1.65,'Same physical L40S; same 19 DOT source timestamps. Input stride is distinct from processing FPS.',16)
+ replace_at(sl,6.38,'Most methods change little here; SpatialV2 loses accuracy at larger strides. Temporal sampling affects methods differently.',15)
  for sh in sl.shapes:
   if sh.has_text_frame and abs(sh.top/Inches(1)-7.03)<.01:settext(sh,'Same-host L40S replay: l40s_comparison_20260917 | Matched source timestamps; strict lifting',9.2,MUTED,False,20)
  sl.notes_slide.notes_text_frame.text += '\nSame-host replay source: docs/experiments/2026-09-17-l40s/results.json'
@@ -123,9 +180,25 @@ if BENCH.exists():
  for sh in sl.shapes:
   if sh.has_text_frame and abs(sh.top/Inches(1)-1.65)<.01:settext(sh,'Same L40S host, fixed native configurations. Median and range at stride 1; TrackDeform3D remains CPU.',16,MUTED,False,21)
   if sh.has_text_frame and abs(sh.top/Inches(1)-7.03)<.01:settext(sh,'Same-host replay: docs/experiments/2026-09-17-l40s/results.json | Not warmed latency',9.2,MUTED,False,21)
+ # Replace historical media with the corrected same-host six-method overlays.
+ sl=prs.slides[35];positions=[(sh.left,sh.top,sh.width,sh.height) for sh in sl.shapes if sh.shape_type==MSO_SHAPE_TYPE.PICTURE]
+ assert len(positions)==2
+ for sh in list(sl.shapes):
+  if sh.shape_type in [MSO_SHAPE_TYPE.PICTURE,MSO_SHAPE_TYPE.MEDIA]:sl.shapes._spTree.remove(sh._element)
+ for sc,(x,y,w,h) in zip(['C01','C05'],positions):
+  video=DEST/f'assets/{sc}_comparison_h264.mp4';poster=DEST/f'assets/{sc}_comparison_last.jpg';assert video.exists() and poster.exists(), 'Run prepare_l40s_media.py first'
+  sl.shapes.add_movie(str(video),x,y,w,h,poster_frame_image=str(poster),mime_type='video/mp4')
+ replace_at(sl,7.03,'Same-host L40S replay overlays; corrected SpatialTracker attention; shared material reference',9.2)
+ sl.notes_slide.notes_text_frame.text=notes['36']+'\n\nSources: results/l40s_comparison_20260917; results/l40s_spatial_corrected_20260917'
 else:
  raise RuntimeError('Complete the same-host L40S benchmark before exporting the English deck')
 
+# Rebuild the layout manifest from final shapes, excluding superseded text boxes.
+fitted=[]
+for i,sl in enumerate(prs.slides,1):
+ for sh in sl.shapes:
+  if sh.has_text_frame and sh.text.strip():
+   fitted.append(dict(slide=i,text=sh.text,font_pt=sh.text_frame.paragraphs[0].font.size.pt,lines=len(sh.text_frame.paragraphs),box=[v/Inches(1) for v in [sh.left,sh.top,sh.width,sh.height]]))
 prs.core_properties.title='Deformable Tracking: Executive Summary, Evidence and Next Steps';prs.core_properties.subject='English PhD progress review; same-host L40S frequency and throughput';out=DEST/'Deformable_Tracking_PhD_Progress_EN.pptx';prs.save(out)
 # Shared-layout rendering from the actual translated shapes.
 images=[]
@@ -153,6 +226,7 @@ for i,sl in enumerate(prs.slides,1):
  title=next(sh.text.replace('\n',' ') for sh in sl.shapes if sh.has_text_frame and abs(sh.top/Inches(1)-.83)<.04) if i!=1 else 'Executive Summary'
  import html
  note=sl.notes_slide.notes_text_frame.text;md.extend([f'## {i:02d}. {title}','',note,'']);page.append(f'<section><h2>{i:02d}. {html.escape(title)}</h2><img src="previews/slide_{i:02d}.png"><details><summary>Speaker notes and sources</summary><p>{html.escape(note)}</p></details></section>')
+page += ['<video controls style="width:48%" src="assets/'+sc+'_comparison_h264.mp4"></video>' for sc in ['C01','C05']]
 (DEST/'index.html').write_text('\n'.join(page));(DOC/'SLIDE_NOTES_EN.md').write_text('\n'.join(md).rstrip()+'\n');(DEST/'SLIDE_NOTES_EN.md').write_text('\n'.join(md).rstrip()+'\n')
 assert len(prs.slides)==36
 from fontTools.ttLib import TTFont
@@ -164,5 +238,5 @@ with zipfile.ZipFile(out) as z:
  assert z.testzip() is None
  assert sum(sh.shape_type==MSO_SHAPE_TYPE.MEDIA for sl in prs.slides for sh in sl.shapes)==2
  assert not any(hascjk(z.read(n).decode()) for n in z.namelist() if re.fullmatch(r'ppt/(?:slides/slide|notesSlides/notesSlide)\d+.xml',n))
-validation=dict(slides=36,core=28,backup=8,executive_summary_first=True,english_text_and_notes=True,missing_font_glyphs=[],page_numbers_valid=True,source_accuracy_unchanged=True,new_same_host_l40s_runs=72,embedded_videos=2,native_office_render=False,min_font_pt=min(r['font_pt'] for r in fitted),artifacts={p.name:dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in [out,DEST/'Deformable_Tracking_PhD_Progress_EN_Preview.pdf']},source_pptx_sha256=hashlib.sha256((SRC/'Deformable_Tracking_PhD_Progress_zh_TW.pptx').read_bytes()).hexdigest(),benchmark_sha256=hashlib.sha256(BENCH.read_bytes()).hexdigest())
+validation=dict(slides=36,core=28,backup=8,executive_summary_first=True,english_text_and_notes=True,missing_font_glyphs=[],page_numbers_valid=True,original_accuracy_sources_preserved=True,corrected_dot_comparison=True,new_same_host_l40s_runs=72,invalid_spatial_attempts_excluded=12,preliminary_rng_correction_runs_excluded=12,spatial_attention_corrected=True,embedded_videos=2,native_office_render=False,min_font_pt=min(r['font_pt'] for r in fitted),artifacts={p.name:dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in [out,DEST/'Deformable_Tracking_PhD_Progress_EN_Preview.pdf']},source_pptx_sha256=hashlib.sha256((SRC/'Deformable_Tracking_PhD_Progress_zh_TW.pptx').read_bytes()).hexdigest(),benchmark_sha256=hashlib.sha256(BENCH.read_bytes()).hexdigest())
 (DOC/'validation.json').write_text(json.dumps(validation,indent=2)+'\n');(DEST/'layout.json').write_text(json.dumps(fitted,indent=2)+'\n');print(json.dumps(validation,indent=2))

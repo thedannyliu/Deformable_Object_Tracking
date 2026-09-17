@@ -34,9 +34,17 @@ def cow(rgb,q,precision=None):
     with torch.inference_mode(),torch.autocast('cuda',dtype=dtype):tr,score,times,parity=stream(model,video,uv,dtype)
     return dict(tracks=transform_uv(tr,np.linalg.inv(a)),visible=score>.1,visibility_score=score),dict(core_forward_seconds=sum(times),core_update_seconds=times,internal_wh=[w,h],precision=str(dtype),attention_backend=attention_backend,window_len=16,window_stride=16,memory_frames=10,stream_parity=parity,visibility_rule='release demo vis * conf > 0.1; no calibration',query_sampling='bilinear exact subpixel; absolute dense tracks, not flow',temporal_access='official window schedule and all tokens; CPU output storage and early token release',core_timing_scope='synchronized windows including transfer, preparation and sparse extraction; excludes checkpoint load and 4-frame parity validation')
 
-def spa(rgb,q,clip,valid_depth_support=False):
+def spa(rgb,q,clip,valid_depth_support=False,safe_attention=True):
     sys.path.insert(0,str(ROOT/'external/SpaTrackerV2'))
     from models.SpaTrackV2.models.predictor import Predictor
+    attention_audit=None
+    if safe_attention:
+        from review_spatial_attention import install
+        rng_cpu=torch.random.get_rng_state();rng_cuda=torch.cuda.get_rng_state()
+        with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
+            attention_audit=install()
+        assert torch.equal(rng_cpu,torch.random.get_rng_state()) and torch.equal(rng_cuda,torch.cuda.get_rng_state())
+        attention_audit['rng_preserved']=True
     from safetensors.torch import load_file
     config=json.loads((ROOT/'checkpoints/spatracker_v2/config.json').read_text())['args'];config['Track_cfg']['base_ckpt']='/nonexistent/skip_redundant_base_checkpoint.pth'
     config['Track_cfg']['s_wind']=60
@@ -56,7 +64,7 @@ def spa(rgb,q,clip,valid_depth_support=False):
     print('OUTPUT SHAPES',[getattr(v,'shape',None) for v in vals],flush=True)
     xyz=tr3[...,:3];world=np.einsum('tij,tnj->tni',cam[:,:3,:3],xyz)+cam[:,:3,3][:,None]
     uv,_=project(world,geo['intrinsics'],geo['extrinsics']);uv=transform_uv(uv,np.linalg.inv(a));native=transform_uv(tr2[...,:2],np.linalg.inv(a))
-    return dict(coords_world=world,tracks=uv,native_tracks=native,visible=np.squeeze(vis)>.5,visibility_score=np.squeeze(vis),confidence=np.squeeze(conf),pred_camera=cam,pred_intrinsics=ks),dict(core_forward_seconds=secs,internal_input_wh=[w,h],config=config,checkpoint_unused_keys=ignored,checkpoint_load='all active parameters strict; inactive release dense upsampling keys explicitly audited and excluded',geometry='same reference depth and camera as TAPIP3D, normalized by first positive-depth median',queries_3d='official API t,u,v,z from initial graph; internal median rescale retained',fixed_cam=True,query_no_BA=True,stage=1,full_point=True,valid_depth_support=valid_depth_support,temporal_access='offline windows of 60, support_frame=min(T,60)-1; no future reference trajectories',xyz_convention='camera-frame native track transformed by predicted c2w; units restored by evaluator')
+    return dict(coords_world=world,tracks=uv,native_tracks=native,visible=np.squeeze(vis)>.5,visibility_score=np.squeeze(vis),confidence=np.squeeze(conf),pred_camera=cam,pred_intrinsics=ks),dict(core_forward_seconds=secs,attention_audit=attention_audit,internal_input_wh=[w,h],config=config,checkpoint_unused_keys=ignored,checkpoint_load='all active parameters strict; inactive release dense upsampling keys explicitly audited and excluded',geometry='same reference depth and camera as TAPIP3D, normalized by first positive-depth median',queries_3d='official API t,u,v,z from initial graph; internal median rescale retained',fixed_cam=True,query_no_BA=True,stage=1,full_point=True,valid_depth_support=valid_depth_support,temporal_access='offline windows of 60, support_frame=min(T,60)-1; no future reference trajectories',xyz_convention='camera-frame native track transformed by predicted c2w; units restored by evaluator')
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--model',choices=['cowtracker','spatracker_v2','spatracker_v2_validdepth'],required=True);p.add_argument('--clip',type=Path,required=True);p.add_argument('--queries',type=Path,required=True);p.add_argument('--output',type=Path,required=True);args=p.parse_args();args.output.mkdir(parents=True,exist_ok=True)

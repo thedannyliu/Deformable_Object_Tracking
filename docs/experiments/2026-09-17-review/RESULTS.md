@@ -1,5 +1,7 @@
 # Results — PhD progress-review extension
 
+**Correction:** SpatialTrackerV2 results below describe an invalid FP32 attention execution path and must not be interpreted as model performance. See [execution correction and rerun](../2026-09-17-l40s/SPATIAL_CORRECTION.md). Other methods are unaffected. Historical values are retained for audit.
+
 No tracker or world-model training. 32 additional completed inference runs: CoWTracker 14, SpatialTrackerV2 8 plus 8 identical mask controls, and 2 TrackDeform3D edge-force ablations. Setup failures and resource-driven configurations are preserved in EXECUTION_LOG.md. These are development-scene diagnostics, not a new held-out benchmark.
 
 ## Six-clip 2D comparison
