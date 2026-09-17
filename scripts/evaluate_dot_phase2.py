@@ -34,7 +34,7 @@ def main():
             if not out.exists():continue
             k=np.repeat(ref['intrinsics'][None],len(ids),0);e=np.repeat(np.eye(4)[None],len(ids),0)
             methods={'static':np.repeat(ref['initial'][None],len(ids),0)};uvs={}
-            for method in ['official','no_corner_replacement','tapip3d','alltracker','cotracker3_online']:
+            for method in ['official','no_corner_replacement','no_contour_erosion','no_contour_erosion_no_corner_replacement','tapip3d','alltracker','cotracker3_online']:
                 path=out/method/'predictions.npz'
                 if not path.exists():continue
                 data=np.load(path)

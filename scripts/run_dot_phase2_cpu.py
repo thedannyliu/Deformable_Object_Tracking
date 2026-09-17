@@ -34,8 +34,34 @@ class NoCornerReplacement(FabricTrackerFull):
         finally:self._suppress_corner_detection=False
 
 
-def make_tracker(k,ablation=False):
-    cls=NoCornerReplacement if ablation else FabricTrackerFull
+class NoTrackingContourErosion:
+    """Keep official initialization; replace the contour's 9x9 erosion by identity only in tracking."""
+    _inside_tracking=False
+
+    def track(self,*args,**kwargs):
+        self._inside_tracking=True
+        try:return super().track(*args,**kwargs)
+        finally:self._inside_tracking=False
+
+    def _extract_contour_3d(self,*args,**kwargs):
+        if not self._inside_tracking:return super()._extract_contour_3d(*args,**kwargs)
+        # The official contour extractor has one erosion call. Scoped override preserves
+        # every other operation; runs are single-threaded at the Python tracker level.
+        original=cv2.erode
+        def identity_kernel(src,kernel,*a,**kw):
+            assert kernel.shape==(9,9),'Upstream contour erosion changed; re-audit the ablation'
+            return original(src,np.ones((1,1),np.uint8),*a,**kw)
+        cv2.erode=identity_kernel
+        try:return super()._extract_contour_3d(*args,**kwargs)
+        finally:cv2.erode=original
+
+
+class NoErosionTracker(NoTrackingContourErosion,FabricTrackerFull):pass
+class NoErosionNoReplacementTracker(NoTrackingContourErosion,NoCornerReplacement):pass
+
+
+def make_tracker(k,ablation=False,no_erosion=False):
+    cls=(NoErosionNoReplacementTracker if ablation else NoErosionTracker) if no_erosion else (NoCornerReplacement if ablation else FabricTrackerFull)
     return cls(intrinsics=k,max_depth=2000.,n_outer_iterations=20,n_edge_iterations=15,edge_weight=.5,edge_tolerance=.02,repulsion_iterations=500,repulsion_lr=5.,ee_poses_3d=None)
 
 
@@ -86,17 +112,17 @@ def prepare(scene,scale_txt):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--scene');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--scene');p.add_argument('--extra-contour',action='store_true');a=p.parse_args()
     gate=json.loads((DOC/'dot_gate.json').read_text())
     for row in gate['scenes']:
         if not row['accepted'] or (a.scene and row['scene']!=a.scene):continue
         out=prepare(row['scene'],row['txt_to_ply_scale']);ref=np.load(out/'reference.npz');depths=np.load(out/'depths.npy',mmap_mode='r')
-        for stride in [1,2,3,6]:
+        for stride in ([1] if a.extra_contour else [1,2,3,6]):
             ids=np.arange(0,120,stride)
-            for mode in ['official','no_corner_replacement']:
+            for mode in (['no_contour_erosion','no_contour_erosion_no_corner_replacement'] if a.extra_contour else ['official','no_corner_replacement']):
                 dest=out/f'stride{stride}'/mode;dest.mkdir(parents=True,exist_ok=True)
                 if (dest/'run.json').exists():continue
-                np.random.seed(0);tracker=make_tracker(ref['intrinsics'],mode!='official');history=[];timings=[];modes=[]
+                np.random.seed(0);tracker=make_tracker(ref['intrinsics'],'no_corner_replacement' in mode,'no_contour_erosion' in mode);history=[];timings=[];modes=[]
                 for t,source_id in enumerate(ids):
                     d=depths[source_id];start=time.perf_counter();result=tracker.process_frame(d,d>0,t);timings.append(time.perf_counter()-start)
                     kp=result.get('keypoints');history.append(kp if kp is not None else np.full((36,3),np.nan));modes.append(result.get('mode'))

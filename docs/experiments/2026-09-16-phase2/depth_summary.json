@@ -1,0 +1,42 @@
+[
+  {
+    "method": "bilinear",
+    "clips": 15,
+    "delta_avg": 0.8851238539394023,
+    "epe_mean": 0.045889318672319254,
+    "epe_median": 0.016096328167865673,
+    "finite_fraction": 1.0
+  },
+  {
+    "method": "boundary_aware",
+    "clips": 15,
+    "delta_avg": 0.9043562823558624,
+    "epe_mean": 0.04103235319877664,
+    "epe_median": 0.013377289784451326,
+    "finite_fraction": 1.0
+  },
+  {
+    "method": "estimated",
+    "clips": 15,
+    "delta_avg": 0.7044667676252844,
+    "epe_mean": 0.22722836484511694,
+    "epe_median": 0.14079182346661887,
+    "finite_fraction": 1.0
+  },
+  {
+    "method": "nearest",
+    "clips": 15,
+    "delta_avg": 0.9040282015216321,
+    "epe_mean": 0.041512304451316595,
+    "epe_median": 0.013416429857412975,
+    "finite_fraction": 1.0
+  },
+  {
+    "method": "original_bilinear_self_init",
+    "clips": 15,
+    "delta_avg": 0.8184166827495916,
+    "epe_mean": 4.715877296154698,
+    "epe_median": 2.87988368794322,
+    "finite_fraction": 1.0
+  }
+]

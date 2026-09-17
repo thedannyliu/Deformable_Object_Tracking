@@ -1,0 +1,46 @@
+[
+  {
+    "left": "bilinear",
+    "right": "original_bilinear_self_init",
+    "source_groups": 8,
+    "clips": 15,
+    "delta_difference": 0.07045498286807024,
+    "descriptive_bootstrap95": [
+      0.03229515731507901,
+      0.11136166780589822
+    ]
+  },
+  {
+    "left": "nearest",
+    "right": "bilinear",
+    "source_groups": 8,
+    "clips": 15,
+    "delta_difference": 0.013629460361264776,
+    "descriptive_bootstrap95": [
+      0.0021083577383580465,
+      0.027893052635953413
+    ]
+  },
+  {
+    "left": "boundary_aware",
+    "right": "bilinear",
+    "source_groups": 8,
+    "clips": 15,
+    "delta_difference": 0.014147049614997742,
+    "descriptive_bootstrap95": [
+      0.002592559952050391,
+      0.028139939503287498
+    ]
+  },
+  {
+    "left": "nearest",
+    "right": "estimated",
+    "source_groups": 8,
+    "clips": 15,
+    "delta_difference": 0.1438090636963999,
+    "descriptive_bootstrap95": [
+      0.04017898275650435,
+      0.27851377390297927
+    ]
+  }
+]
