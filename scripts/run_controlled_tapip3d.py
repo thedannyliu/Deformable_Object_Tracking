@@ -19,7 +19,7 @@ from lift_cached_tracks import lift_sequence, sha
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument('--clip', required=True); p.add_argument('--geometry', required=True); p.add_argument('--output', required=True); p.add_argument('--query-xyz', help='Explicit common first-frame initialization, only for official sensor-sample graph comparison')
+    p = argparse.ArgumentParser(); p.add_argument('--clip', required=True); p.add_argument('--geometry', required=True); p.add_argument('--output', required=True); p.add_argument('--query-xyz', help='Explicit common first-frame initialization with provenance in input metadata; never future reference')
     a = p.parse_args(); clip = Path(a.clip); out = Path(a.output); out.mkdir(parents=True, exist_ok=True)
     assert not (out/'predictions.npz').exists()
     rgb = np.load(clip/'rgb.npy'); meta = json.loads((clip/'metadata.json').read_text())
@@ -35,7 +35,7 @@ def main():
         initial_uv,_=project(xyz0,k[:1],e[:1])
         initial_uv=transform_uv(initial_uv,np.linalg.inv(resize_matrix(meta['working_wh'],[W,H])))
         np.testing.assert_allclose(initial_uv[0],query[:,1:],atol=1e-3,rtol=0)
-        query_policy='explicit common first-frame official graph nodes; no future material reference; source '+a.query_xyz
+        query_policy='explicit common first-frame 3D initialization; provenance in input_metadata; no future material reference; source '+a.query_xyz
     else:
         assert valid.all(), 'Invalid initial depth: use the shared, predeclared query subset'
     torch.manual_seed(0); torch.set_num_threads(int(os.environ.get('SLURM_CPUS_PER_TASK',8)))
