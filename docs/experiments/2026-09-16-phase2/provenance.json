@@ -1,6 +1,6 @@
 {
-  "recorded_utc": "2026-09-17T02:09:43.863758+00:00",
-  "repository_commit": "b97d29b4ee0ffc69977a73d5fc4db2e38b858a58",
+  "recorded_utc": "2026-09-17T02:13:02.296022+00:00",
+  "repository_commit": "c51a3dc30d2e4cb2587755d596eb7afe061bd068",
   "scripts": {
     "depth_interventions.py": "d23b4832fb034e84e67dcef667ef087e5e0047b0af0c2feecdcff37f0140f4e1",
     "run_controlled_tapip3d.py": "cf45c3810c51e69f456193f3b4fcc3946c70661b0f06a0e06923a933c5e94a79",
@@ -9,9 +9,9 @@
     "audit_dot_phase2.py": "af97da35e0c7434ddd88f6fd71864633a0025db61ee9579c070ab7231151526c",
     "run_dot_phase2_cpu.py": "4b2088200783c49d6d2dae8de89962553d2e1e2d263bc6d925c0dd67b11d14c3",
     "run_dot_phase2_gpu.py": "5b05f3ae177aa024b840d3df0d7f430ce14cc27e3f98827ec90e47473e985e88",
-    "evaluate_dot_phase2.py": "d6b724499eeb70f9542f31d176ac24a3b90bb036a5130b90d66d2c07dfc42d72",
+    "evaluate_dot_phase2.py": "43bcb44507e33659e75977c7c46b859041e69f54580abfa2264d1589935b4eb7",
     "evaluate_native_depth_baselines.py": "3b6adfa3c2f214642f8fd95e13e85a24e28f5b7a0da0e751a94f7c87c60f67ca",
-    "report_phase2.py": "37d176631409c941a155ae58664dc74457c8d24a1a780ce7454c1d761cf83c44",
+    "report_phase2.py": "0ea50c8d0be0ccb116a946de8fa89baaa79bfc5e036d96397e7f95d1da6aea81",
     "render_phase2.py": "99c3c8986763a21e188cafbf0d87523293774e44f04f15adb62468c79ecd7ae5",
     "finalize_phase2.py": "eeea461d096bfe1dbe37d259cef5c0ecd90061edd5eead72bd0fbd6bc28b69e9",
     "resume_depth_phase2.py": "43adf9b1d88484e1bde0211e8c63761d7ccef17aeec8a7a963d6960e434cfa9f"

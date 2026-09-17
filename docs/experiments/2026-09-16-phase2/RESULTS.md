@@ -38,28 +38,28 @@ Groups merge related camera suffixes and adjacent clips. Intervals are explorato
 
 Only C01 and C05 passed the strict release-coordinate gate. Depth/masks are derived from reference meshes. GT material binding is fixed at initialization, never rematched later. Raw EPE is in unverified PLY units; normalized EPE divides by the initial graph bounding-box diagonal. Cross-scene raw values are not pooled.
 
-| Scene | Method | Visible material EPE | Normalized EPE | Finite visible | Corner EPE (all) | Reference edge RMSE |
-|---|---|---:|---:|---:|---:|---:|
-| C01 | static | 29.1668 | 0.1483 | 100.0% | 26.6756 | 0.2636 |
-| C01 | official | 1.6095 | 0.0082 | 100.0% | 7.6510 | 1.7836 |
-| C01 | no_corner_replacement | 1.6267 | 0.0083 | 100.0% | 7.6560 | 1.7788 |
-| C01 | no_contour_erosion | 2.4116 | 0.0123 | 100.0% | 2.2514 | 1.4899 |
-| C01 | no_contour_erosion_no_corner_replacement | 2.4755 | 0.0126 | 100.0% | 2.5131 | 1.4849 |
-| C01 | tapip3d | 1.5049 | 0.0077 | 100.0% | 1.5290 | 1.2481 |
-| C01 | alltracker | 1.7658 | 0.0090 | 91.3% | 0.4378 | 1.6087 |
-| C01 | cotracker3_online | 1.5233 | 0.0077 | 92.7% | 0.6831 | 1.4890 |
-| C01 | gt2d_lifted | 0.0016 | 0.0000 | 91.1% | 0.0153 | 0.0024 |
-| C05 | static | 19.1101 | 0.0959 | 100.0% | 23.9130 | 0.2831 |
-| C05 | official | 1.7378 | 0.0087 | 100.0% | 7.7372 | 1.8113 |
-| C05 | no_corner_replacement | 1.7836 | 0.0089 | 100.0% | 7.7518 | 1.8143 |
-| C05 | no_contour_erosion | 2.4589 | 0.0123 | 100.0% | 2.3267 | 1.4547 |
-| C05 | no_contour_erosion_no_corner_replacement | 2.5381 | 0.0127 | 100.0% | 2.6171 | 1.4622 |
-| C05 | tapip3d | 1.0021 | 0.0050 | 100.0% | 1.2674 | 0.7505 |
-| C05 | alltracker | 0.6818 | 0.0034 | 92.9% | 1.0937 | 0.4281 |
-| C05 | cotracker3_online | 0.9258 | 0.0046 | 94.0% | 1.8379 | 0.7724 |
-| C05 | gt2d_lifted | 0.0019 | 0.0000 | 91.5% | 0.0134 | 0.0010 |
+| Scene | Method | Visible material EPE | Finite visible | Relative PCK 2% | Shared-finite EPE | Corner EPE (all) | Reference edge RMSE |
+|---|---|---:|---:|---:|---:|---:|---:|
+| C01 | static | 29.1668 | 100.0% | 0.436 | 28.6471 | 26.6756 | 0.2636 |
+| C01 | official | 1.6095 | 100.0% | 0.883 | 0.9905 | 7.6510 | 1.7836 |
+| C01 | no_corner_replacement | 1.6267 | 100.0% | 0.881 | 1.0089 | 7.6560 | 1.7788 |
+| C01 | no_contour_erosion | 2.4116 | 100.0% | 0.889 | 2.4124 | 2.2514 | 1.4899 |
+| C01 | no_contour_erosion_no_corner_replacement | 2.4755 | 100.0% | 0.850 | 2.4591 | 2.5131 | 1.4849 |
+| C01 | tapip3d | 1.5049 | 100.0% | 0.932 | 1.4828 | 1.5290 | 1.2481 |
+| C01 | alltracker | 1.7658 | 91.3% | 0.778 | 1.7704 | 0.4378 | 1.6087 |
+| C01 | cotracker3_online | 1.5233 | 92.7% | 0.831 | 1.5361 | 0.6831 | 1.4890 |
+| C01 | gt2d_lifted | 0.0016 | 91.1% | 0.911 | 0.0014 | 0.0153 | 0.0024 |
+| C05 | static | 19.1101 | 100.0% | 0.140 | 18.7680 | 23.9130 | 0.2831 |
+| C05 | official | 1.7378 | 100.0% | 0.889 | 1.1956 | 7.7372 | 1.8113 |
+| C05 | no_corner_replacement | 1.7836 | 100.0% | 0.889 | 1.2443 | 7.7518 | 1.8143 |
+| C05 | no_contour_erosion | 2.4589 | 100.0% | 0.923 | 2.4712 | 2.3267 | 1.4547 |
+| C05 | no_contour_erosion_no_corner_replacement | 2.5381 | 100.0% | 0.879 | 2.5318 | 2.6171 | 1.4622 |
+| C05 | tapip3d | 1.0021 | 100.0% | 0.994 | 0.9866 | 1.2674 | 0.7505 |
+| C05 | alltracker | 0.6818 | 92.9% | 0.929 | 0.6838 | 1.0937 | 0.4281 |
+| C05 | cotracker3_online | 0.9258 | 94.0% | 0.940 | 0.8992 | 1.8379 | 0.7724 |
+| C05 | gt2d_lifted | 0.0019 | 91.5% | 0.915 | 0.0017 | 0.0134 | 0.0010 |
 
-GT-2D lifting is evaluator-only. Missing predictions remain failures in relative PCK and are accompanied by coverage; EPE is conditional on finite outputs. Graph methods additionally use masks/topology. TAPIP3D depth is normalized by the first-frame median, then predictions are converted back for scoring.
+GT-2D lifting is evaluator-only. Missing predictions remain failures in relative PCK and are accompanied by coverage; EPE is conditional on finite outputs. Even GT-2D lifting loses depth at rasterized mask boundaries under strict bilinear sampling, so coverage loss is not purely RGB-tracker failure. Shared-finite EPE is an added diagnostic restricted to points where all four primary methods produce finite 3D positions; it must not replace the full-set PCK/coverage results. Graph methods additionally use masks/topology. TAPIP3D depth is normalized by the first-frame median, then predictions are converted back for scoring.
 
 The predeclared P2 intervention removes corner replacement only. P2b additionally disables tracking contour erosion in a 2×2 control; all variants preserve the exact official initialization. P2b is post hoc after a negative C01 P2 result. Reference edge RMSE compares predicted edge lengths to actual material-reference edge lengths at each frame, not to an assumed rigid initial graph.
 
