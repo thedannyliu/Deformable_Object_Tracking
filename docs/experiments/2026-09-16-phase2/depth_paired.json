@@ -35,23 +35,23 @@
   {
     "left": "nearest_native_init",
     "right": "original_bilinear_self_init",
-    "source_groups": 4,
-    "clips": 4,
-    "delta_difference": 0.0432450219182858,
+    "source_groups": 8,
+    "clips": 20,
+    "delta_difference": 0.07223433676734584,
     "descriptive_bootstrap95": [
-      0.030380533450835245,
-      0.05239543962441026
+      0.03836128867835014,
+      0.10966050966005739
     ]
   },
   {
     "left": "boundary_aware_native_init",
     "right": "original_bilinear_self_init",
-    "source_groups": 4,
-    "clips": 4,
-    "delta_difference": 0.04247038495462352,
+    "source_groups": 8,
+    "clips": 20,
+    "delta_difference": 0.07220948732228961,
     "descriptive_bootstrap95": [
-      0.02913067839370348,
-      0.05226958249272573
+      0.038129334447019894,
+      0.1099135736706489
     ]
   },
   {
@@ -63,6 +63,17 @@
     "descriptive_bootstrap95": [
       0.0398354993793847,
       0.2545582930485871
+    ]
+  },
+  {
+    "left": "boundary_aware_native_init",
+    "right": "alltracker_native_nearest_lift",
+    "source_groups": 8,
+    "clips": 20,
+    "delta_difference": 0.007058379790196575,
+    "descriptive_bootstrap95": [
+      -0.009633674780985743,
+      0.021741853672596907
     ]
   }
 ]

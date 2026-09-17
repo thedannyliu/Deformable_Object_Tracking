@@ -17,7 +17,7 @@ def sha(path):
 
 
 def main():
-    for script in ['evaluate_dot_phase2.py','report_phase2.py','render_phase2.py']:
+    for script in ['evaluate_dot_phase2.py','evaluate_native_depth_baselines.py','report_phase2.py','render_phase2.py']:
         subprocess.run([sys.executable,str(ROOT/'scripts'/script)],cwd=ROOT,check=True)
     scenes=json.loads((DOC/'dot_gate.json').read_text())['accepted']
     regular=['bilinear','nearest','boundary_aware','estimated'];native=['nearest_native_init','boundary_aware_native_init']
@@ -38,11 +38,12 @@ def main():
     record=dict(expected=expected,completed=actual,complete=actual==expected and len(media)==expected_media,verified_videos=len(media),expected_videos=expected_media,accepted_scenes=scenes,
         limitations='Reference-derived DOT geometry; two scene gate; development clips; adaptive P0b/P2b; no training or forecasting claims.')
     (DOC/'completion.json').write_text(json.dumps(record,indent=2))
-    jobs='5837771,5837772,5837787,5837797,5837803,5837813,5837894,5837985,5837986,5838176,5838184'
+    jobs='5837771,5837772,5837787,5837797,5837803,5837813,5837894,5837985,5837986,5838176,5838184,5838287,5838300'
     (DOC/'jobs.psv').write_text(subprocess.check_output(['sacct','-j',jobs,'-X','--parsable2','--format=JobID,State,Elapsed,ExitCode,NodeList'],text=True))
-    scripts=['depth_interventions.py','run_controlled_tapip3d.py','run_depth_phase2.py','run_depth_native_init.py','audit_dot_phase2.py','run_dot_phase2_cpu.py','run_dot_phase2_gpu.py','evaluate_dot_phase2.py','report_phase2.py','render_phase2.py','finalize_phase2.py','resume_depth_phase2.py']
+    scripts=['depth_interventions.py','run_controlled_tapip3d.py','run_depth_phase2.py','run_depth_native_init.py','audit_dot_phase2.py','run_dot_phase2_cpu.py','run_dot_phase2_gpu.py','evaluate_dot_phase2.py','evaluate_native_depth_baselines.py','report_phase2.py','render_phase2.py','finalize_phase2.py','resume_depth_phase2.py']
     provenance=dict(recorded_utc=datetime.now(timezone.utc).isoformat(),repository_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         scripts={name:sha(ROOT/'scripts'/name) for name in scripts},prior_input_provenance_sha256=sha(ROOT/'docs/experiments/2026-09-16/provenance.json'),
+        dot_reference_sha256={str(p.relative_to(ROOT)):sha(p) for p in (BASE/'dot').glob('*/reference.npz')},
         protocol_sha256=sha(DOC/'PROTOCOL.md'),
         source_context='Snapshot at final evaluation. See Git history and execution log for code additions during the batch; this snapshot is not claimed as every historical job version.',
         run_metadata={str(p.relative_to(ROOT)):json.loads(p.read_text()) for p in sorted(BASE.rglob('run.json'))})

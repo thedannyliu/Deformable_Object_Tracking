@@ -1,0 +1,26 @@
+{
+  "expected": {
+    "depth_clips": 20,
+    "practical_depth_clips": 20,
+    "controlled_depth_predictions": 80,
+    "practical_depth_predictions": 40,
+    "dot_graph_predictions": 20,
+    "dot_neural_predictions": 24
+  },
+  "completed": {
+    "depth_clips": 20,
+    "practical_depth_clips": 20,
+    "controlled_depth_predictions": 80,
+    "practical_depth_predictions": 40,
+    "dot_graph_predictions": 20,
+    "dot_neural_predictions": 24
+  },
+  "complete": true,
+  "verified_videos": 30,
+  "expected_videos": 30,
+  "accepted_scenes": [
+    "C01",
+    "C05"
+  ],
+  "limitations": "Reference-derived DOT geometry; two scene gate; development clips; adaptive P0b/P2b; no training or forecasting claims."
+}

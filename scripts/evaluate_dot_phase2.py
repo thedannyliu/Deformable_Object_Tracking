@@ -36,7 +36,7 @@ def main():
             methods={'static':np.repeat(ref['initial'][None],len(ids),0)};uvs={}
             for method in ['official','no_corner_replacement','no_contour_erosion','no_contour_erosion_no_corner_replacement','tapip3d','alltracker','cotracker3_online']:
                 path=out/method/'predictions.npz'
-                if not path.exists():continue
+                if not path.exists() or not (path.parent/'run.json').exists():continue
                 data=np.load(path)
                 if method in ['alltracker','cotracker3_online']:
                     xyz,*_=lift_sequence(data['tracks'],depths[ids],k,e,meta['working_wh']);methods[method]=xyz;uvs[method]=data['tracks']
@@ -44,13 +44,16 @@ def main():
                     methods[method]=data['coords_world']*(meta['neural_depth_scale'] if method=='tapip3d' else 1.)
                     uvs[method]=data['tracks']
             methods['gt2d_lifted'],*_=lift_sequence(gtuv,depths[ids],k,e,meta['working_wh']);uvs['gt2d_lifted']=gtuv
+            primary=['official','tapip3d','alltracker','cotracker3_online']
+            shared=np.logical_and.reduce([np.isfinite(methods[m]).all(-1) for m in primary]) if all(m in methods for m in primary) else np.zeros_like(visible)
             for method,xyz in methods.items():
                 uv=uvs.get(method)
                 if uv is None:uv,_=project(xyz,k,e)
                 post=np.ones(visible.shape,bool);post[0]=False
                 common=post&((ids%6)==0)[:,None]
                 masks={'all_nodes':post,'visible':post&visible,'hidden':post&~visible,'common_visible':common&visible,'common_all_nodes':common,
-                    'first_update':post&(np.arange(len(ids))==1)[:,None], 'later_visible':post&visible&(ids>=10)[:,None]}
+                    'first_update':post&(np.arange(len(ids))==1)[:,None], 'later_visible':post&visible&(ids>=10)[:,None],
+                    'shared_finite_visible':post&visible&shared}
                 for name,node_ids in roles.items():
                     nodes=np.zeros(36,bool);nodes[node_ids]=True;masks[name]=post&nodes[None];masks[name+'_visible']=post&visible&nodes[None]
                 results={name:score(xyz,uv,gt,gtuv,m,diag,meta['working_wh']) for name,m in masks.items()}
@@ -58,6 +61,7 @@ def main():
                 edge_mask=visible[:,edges[:,0]]&visible[:,edges[:,1]];edge_mask[0]=False
                 edge_err=(predlength-gtlength)[edge_mask];good=np.isfinite(edge_err)
                 row=dict(scene=scene,stride=stride,method=method,source_indices=ids.tolist(),initial_graph_diagonal=diag,results=results,
+                    shared_finite_visible_fraction=float((post&visible&shared).sum()/(post&visible).sum()),
                     edge_error_to_material_reference_rmse=float(np.sqrt(np.mean(edge_err[good]**2))) if good.any() else None,
                     finite_visible_edge_fraction=float(good.mean()) if len(good) else None,
                     per_frame_material_epe=[float(np.mean(v[np.isfinite(v)])) if np.isfinite(v).any() else None for v in np.linalg.norm(xyz-gt,axis=-1)])

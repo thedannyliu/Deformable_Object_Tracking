@@ -54,6 +54,60 @@
     }
   },
   {
+    "sequence": "data/LSFOdyssey/test/animal4_s/000001",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 1.5877664145511146,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 7668,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 7.094667570561252,
+          "median": 0.9945911103009912,
+          "p90": 11.73870948687782
+        },
+        "epe3d_dataset_units": {
+          "mean": 1.7514983415603638,
+          "median": 0.03826501965522766,
+          "p90": 0.262885183095932
+        },
+        "delta_avg": 0.7484089723526344,
+        "pck3d": {
+          "0.01": 0.1310641627543036,
+          "0.02": 0.32472613458528954,
+          "0.05": 0.5599895670318206,
+          "0.1": 0.7166145018257695,
+          "0.2": 0.8753260302556077
+        }
+      },
+      "boundary_aware": {
+        "count": 7668,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 6.6570210285695035,
+          "median": 0.9753382501938372,
+          "p90": 12.284131639483483
+        },
+        "epe3d_dataset_units": {
+          "mean": 1.7424049377441406,
+          "median": 0.038014184683561325,
+          "p90": 0.29217755794525146
+        },
+        "delta_avg": 0.7494783515910276,
+        "pck3d": {
+          "0.01": 0.1365414710485133,
+          "0.02": 0.33163797600417316,
+          "0.05": 0.5594679186228482,
+          "0.1": 0.7140062597809077,
+          "0.2": 0.8658059467918623
+        }
+      }
+    }
+  },
+  {
     "sequence": "data/LSFOdyssey/test/animal_rabbit/000000",
     "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
     "initial_epe_mean": 0.024163566200685705,
@@ -103,6 +157,60 @@
           "0.05": 0.6230803974706414,
           "0.1": 0.9193766937669376,
           "0.2": 0.9856594399277326
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/animal_rabbit/000001",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 0.024374073817065307,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 8473,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 0.9971549183017201,
+          "median": 0.40961713678183065,
+          "p90": 1.8256422994409185
+        },
+        "epe3d_dataset_units": {
+          "mean": 0.030313603579998016,
+          "median": 0.01462420541793108,
+          "p90": 0.08081644773483276
+        },
+        "delta_avg": 0.9286911365513986,
+        "pck3d": {
+          "0.01": 0.3230260828514104,
+          "0.02": 0.6191431606278768,
+          "0.05": 0.8267437743420276,
+          "0.1": 0.9398088044376254,
+          "0.2": 0.9939808804437625
+        }
+      },
+      "boundary_aware": {
+        "count": 8473,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 0.9906998278098911,
+          "median": 0.402839361984331,
+          "p90": 1.8224442571343609
+        },
+        "epe3d_dataset_units": {
+          "mean": 0.030452566221356392,
+          "median": 0.015033004805445671,
+          "p90": 0.08050765842199326
+        },
+        "delta_avg": 0.929776938510563,
+        "pck3d": {
+          "0.01": 0.3199575120972501,
+          "0.02": 0.6135961288799717,
+          "0.05": 0.8252094889649475,
+          "0.1": 0.9415791337188717,
+          "0.2": 0.9938628584916794
         }
       }
     }
@@ -162,6 +270,60 @@
     }
   },
   {
+    "sequence": "data/LSFOdyssey/test/cab_e_3rd/000001",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 0.0634691869562967,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 9721,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 0.6644546222789189,
+          "median": 0.4806215545239968,
+          "p90": 1.3157327784384847
+        },
+        "epe3d_dataset_units": {
+          "mean": 0.0628388524055481,
+          "median": 0.04009506106376648,
+          "p90": 0.1280761957168579
+        },
+        "delta_avg": 0.9535850221170662,
+        "pck3d": {
+          "0.01": 0.11932928711037959,
+          "0.02": 0.29317971402119125,
+          "0.05": 0.569488735726777,
+          "0.1": 0.8058841682954428,
+          "0.2": 0.9822034770085382
+        }
+      },
+      "boundary_aware": {
+        "count": 9721,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 0.6629827184533982,
+          "median": 0.47657995120761215,
+          "p90": 1.3232256460707366
+        },
+        "epe3d_dataset_units": {
+          "mean": 0.06272771954536438,
+          "median": 0.04018140584230423,
+          "p90": 0.12772537767887115
+        },
+        "delta_avg": 0.9536878921921612,
+        "pck3d": {
+          "0.01": 0.11696327538319103,
+          "0.02": 0.2921510132702397,
+          "0.05": 0.5728834482049172,
+          "0.1": 0.8074272194218701,
+          "0.2": 0.9822034770085382
+        }
+      }
+    }
+  },
+  {
     "sequence": "data/LSFOdyssey/test/dancingroom1_3rd/000000",
     "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
     "initial_epe_mean": 8.910330172185082,
@@ -211,6 +373,708 @@
           "0.05": 0.4820038361728534,
           "0.1": 0.6936703147918312,
           "0.2": 0.8626875775696716
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/dancingroom1_3rd/000001",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 9.584804269406046,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 8146,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.0382634882074921,
+          "median": 0.45287289029286326,
+          "p90": 3.019674905382538
+        },
+        "epe3d_dataset_units": {
+          "mean": 9.958313941955566,
+          "median": 0.0610155314207077,
+          "p90": 77.06953430175781
+        },
+        "delta_avg": 0.8978394303952861,
+        "pck3d": {
+          "0.01": 0.0422293150012276,
+          "0.02": 0.14608396759145592,
+          "0.05": 0.4081757917996563,
+          "0.1": 0.6878222440461577,
+          "0.2": 0.8483918487601276
+        }
+      },
+      "boundary_aware": {
+        "count": 8146,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.0355550156698363,
+          "median": 0.4558956361490973,
+          "p90": 3.0071557600495886
+        },
+        "epe3d_dataset_units": {
+          "mean": 9.958269119262695,
+          "median": 0.060960713773965836,
+          "p90": 77.06735229492188
+        },
+        "delta_avg": 0.8977166707586545,
+        "pck3d": {
+          "0.01": 0.04443898846059416,
+          "0.02": 0.14645224650135036,
+          "0.05": 0.4095261478026025,
+          "0.1": 0.6899091578688927,
+          "0.2": 0.8474097716670759
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/dancingroom1_3rd1/000000",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 14.231588256996798,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 5920,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 0.795949139151648,
+          "median": 0.5492673138963886,
+          "p90": 1.6603593428783776
+        },
+        "epe3d_dataset_units": {
+          "mean": 13.77059268951416,
+          "median": 0.07115207612514496,
+          "p90": 83.09054565429688
+        },
+        "delta_avg": 0.932972972972973,
+        "pck3d": {
+          "0.01": 0.05118243243243243,
+          "0.02": 0.1660472972972973,
+          "0.05": 0.37956081081081083,
+          "0.1": 0.6538851351351351,
+          "0.2": 0.8224662162162162
+        }
+      },
+      "boundary_aware": {
+        "count": 5920,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 0.7905516381826626,
+          "median": 0.5389896386386432,
+          "p90": 1.6387916691986772
+        },
+        "epe3d_dataset_units": {
+          "mean": 13.770545959472656,
+          "median": 0.07085740566253662,
+          "p90": 83.09432220458984
+        },
+        "delta_avg": 0.9328040540540542,
+        "pck3d": {
+          "0.01": 0.05675675675675676,
+          "0.02": 0.16976351351351351,
+          "0.05": 0.38091216216216217,
+          "0.1": 0.6555743243243243,
+          "0.2": 0.822972972972973
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/dancingroom1_3rd1/000002",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 10.649988085717693,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 5576,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 5.872100952398842,
+          "median": 3.4388117906456035,
+          "p90": 12.715844990409602
+        },
+        "epe3d_dataset_units": {
+          "mean": 10.365803718566895,
+          "median": 0.08384985476732254,
+          "p90": 83.40231323242188
+        },
+        "delta_avg": 0.5593974175035868,
+        "pck3d": {
+          "0.01": 0.023672883787661407,
+          "0.02": 0.08662123385939742,
+          "0.05": 0.29931850789096126,
+          "0.1": 0.6007890961262554,
+          "0.2": 0.8359038737446198
+        }
+      },
+      "boundary_aware": {
+        "count": 5576,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 5.882521326323783,
+          "median": 3.432752599879422,
+          "p90": 12.751120786920623
+        },
+        "epe3d_dataset_units": {
+          "mean": 10.365927696228027,
+          "median": 0.08395121991634369,
+          "p90": 83.40495300292969
+        },
+        "delta_avg": 0.5588593974175036,
+        "pck3d": {
+          "0.01": 0.02259684361549498,
+          "0.02": 0.08464849354375897,
+          "0.05": 0.29483500717360117,
+          "0.1": 0.5979196556671449,
+          "0.2": 0.8362625538020086
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/dancingroom1_3rd2/000000",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 10.578470038910849,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 7767,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.249793331313532,
+          "median": 0.31511509482736805,
+          "p90": 1.1473361784735596
+        },
+        "epe3d_dataset_units": {
+          "mean": 10.363296508789062,
+          "median": 0.054479606449604034,
+          "p90": 79.62065887451172
+        },
+        "delta_avg": 0.9394875756405305,
+        "pck3d": {
+          "0.01": 0.10518861851422685,
+          "0.02": 0.23638470451911936,
+          "0.05": 0.4633706707866615,
+          "0.1": 0.7096691129136089,
+          "0.2": 0.8574739281575898
+        }
+      },
+      "boundary_aware": {
+        "count": 7767,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.2478164776912661,
+          "median": 0.306998969821046,
+          "p90": 1.1275245949681088
+        },
+        "epe3d_dataset_units": {
+          "mean": 10.3628568649292,
+          "median": 0.05429871752858162,
+          "p90": 79.61988067626953
+        },
+        "delta_avg": 0.9394103257370927,
+        "pck3d": {
+          "0.01": 0.10274237157203553,
+          "0.02": 0.23818720226599716,
+          "0.05": 0.46671816660229176,
+          "0.1": 0.7118578601776748,
+          "0.2": 0.8574739281575898
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/dancingroom1_3rd2/000002",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 5.796379995618857,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 8305,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 3.6994467897752292,
+          "median": 0.6276722560800579,
+          "p90": 5.696969186542018
+        },
+        "epe3d_dataset_units": {
+          "mean": 5.676555156707764,
+          "median": 0.041914310306310654,
+          "p90": 0.26104870438575745
+        },
+        "delta_avg": 0.8302468392534618,
+        "pck3d": {
+          "0.01": 0.07850692354003612,
+          "0.02": 0.25117399157134257,
+          "0.05": 0.5358217940999398,
+          "0.1": 0.6856110776640578,
+          "0.2": 0.8763395544852498
+        }
+      },
+      "boundary_aware": {
+        "count": 8305,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 3.699980128435967,
+          "median": 0.6172808038383275,
+          "p90": 5.904191657551173
+        },
+        "epe3d_dataset_units": {
+          "mean": 5.676138401031494,
+          "median": 0.0419224351644516,
+          "p90": 0.2606402635574341
+        },
+        "delta_avg": 0.830872968091511,
+        "pck3d": {
+          "0.01": 0.07934978928356412,
+          "0.02": 0.254425045153522,
+          "0.05": 0.5349789283564118,
+          "0.1": 0.6865743527995184,
+          "0.2": 0.8764599638771824
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/dancingroom3_3rd/000000",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 4.632351785034288,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 9240,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.1303447484755351,
+          "median": 0.34264946661757023,
+          "p90": 2.5696591759551928
+        },
+        "epe3d_dataset_units": {
+          "mean": 4.576000213623047,
+          "median": 0.05324658751487732,
+          "p90": 0.17063897848129272
+        },
+        "delta_avg": 0.9097619047619047,
+        "pck3d": {
+          "0.01": 0.08452380952380953,
+          "0.02": 0.19307359307359306,
+          "0.05": 0.4614718614718615,
+          "0.1": 0.7836580086580086,
+          "0.2": 0.9248917748917749
+        }
+      },
+      "boundary_aware": {
+        "count": 9240,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.154103860716093,
+          "median": 0.3524565232237118,
+          "p90": 2.593630979643463
+        },
+        "epe3d_dataset_units": {
+          "mean": 4.579007625579834,
+          "median": 0.054048776626586914,
+          "p90": 0.17319034039974213
+        },
+        "delta_avg": 0.908030303030303,
+        "pck3d": {
+          "0.01": 0.08203463203463203,
+          "0.02": 0.19350649350649352,
+          "0.05": 0.4566017316017316,
+          "0.1": 0.7683982683982684,
+          "0.2": 0.9206709956709956
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/dancingroom3_3rd/000001",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 2.950928477204662,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 9016,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.4237881184077976,
+          "median": 0.6878084562755484,
+          "p90": 3.1325234889872506
+        },
+        "epe3d_dataset_units": {
+          "mean": 3.107085943222046,
+          "median": 0.0552445724606514,
+          "p90": 0.17113548517227173
+        },
+        "delta_avg": 0.8620230700976043,
+        "pck3d": {
+          "0.01": 0.04480922803904171,
+          "0.02": 0.17069653948535937,
+          "0.05": 0.45153061224489793,
+          "0.1": 0.7244897959183674,
+          "0.2": 0.9221384205856256
+        }
+      },
+      "boundary_aware": {
+        "count": 9016,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.4335439565349157,
+          "median": 0.6958244790423946,
+          "p90": 3.149971134223911
+        },
+        "epe3d_dataset_units": {
+          "mean": 3.1082115173339844,
+          "median": 0.055479180067777634,
+          "p90": 0.17000123858451843
+        },
+        "delta_avg": 0.8599600709849158,
+        "pck3d": {
+          "0.01": 0.04525288376220053,
+          "0.02": 0.1711401952085182,
+          "0.05": 0.45108695652173914,
+          "0.1": 0.7239352262644189,
+          "0.2": 0.922360248447205
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/egobody_egocentric/000000",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 2.0339729198963625,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 9106,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.0544734411357448,
+          "median": 0.6189941725562995,
+          "p90": 2.4590440640152567
+        },
+        "epe3d_dataset_units": {
+          "mean": 1.6868841648101807,
+          "median": 0.02525079995393753,
+          "p90": 0.06680653989315033
+        },
+        "delta_avg": 0.8983966615418405,
+        "pck3d": {
+          "0.01": 0.18240720404129146,
+          "0.02": 0.3997364375137272,
+          "0.05": 0.8292334724357566,
+          "0.1": 0.9338897430265759,
+          "0.2": 0.9806720843399956
+        }
+      },
+      "boundary_aware": {
+        "count": 9106,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.0603781271218171,
+          "median": 0.6035412309433896,
+          "p90": 2.5041850409314286
+        },
+        "epe3d_dataset_units": {
+          "mean": 1.686693549156189,
+          "median": 0.024861177429556847,
+          "p90": 0.0666460394859314
+        },
+        "delta_avg": 0.8977377553261586,
+        "pck3d": {
+          "0.01": 0.18811772457720186,
+          "0.02": 0.4088513068306611,
+          "0.05": 0.8312101910828026,
+          "0.1": 0.9356468262683945,
+          "0.2": 0.9806720843399956
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/egobody_egocentric/000001",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 1.488649325528475,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 9145,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.4059396853053365,
+          "median": 0.7333940669024183,
+          "p90": 3.2309774165270806
+        },
+        "epe3d_dataset_units": {
+          "mean": 1.3910292387008667,
+          "median": 0.025420626625418663,
+          "p90": 0.08684126287698746
+        },
+        "delta_avg": 0.8529907053034445,
+        "pck3d": {
+          "0.01": 0.17353745215965008,
+          "0.02": 0.39322033898305087,
+          "0.05": 0.7998906506287589,
+          "0.1": 0.9396391470749044,
+          "0.2": 0.9854565336249317
+        }
+      },
+      "boundary_aware": {
+        "count": 9145,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.315787379398154,
+          "median": 0.7064862154685924,
+          "p90": 3.085390805918906
+        },
+        "epe3d_dataset_units": {
+          "mean": 1.3904271125793457,
+          "median": 0.025325719267129898,
+          "p90": 0.08606677502393723
+        },
+        "delta_avg": 0.8616293056314926,
+        "pck3d": {
+          "0.01": 0.18064516129032257,
+          "0.02": 0.4007654455986878,
+          "0.05": 0.8147621651175506,
+          "0.1": 0.9381082558775287,
+          "0.2": 0.9854565336249317
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/scene_d78_3rd/000000",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 0.05094577214809115,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 9431,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.077143851850263,
+          "median": 0.7258956333869196,
+          "p90": 2.032478673518859
+        },
+        "epe3d_dataset_units": {
+          "mean": 0.056170754134655,
+          "median": 0.034730810672044754,
+          "p90": 0.08493800461292267
+        },
+        "delta_avg": 0.897932350758138,
+        "pck3d": {
+          "0.01": 0.09945923019828226,
+          "0.02": 0.25554023963524547,
+          "0.05": 0.6688580214187255,
+          "0.1": 0.9449687201781359,
+          "0.2": 0.9958647015162762
+        }
+      },
+      "boundary_aware": {
+        "count": 9431,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.08935066162237,
+          "median": 0.7428639587271983,
+          "p90": 2.0451125242806834
+        },
+        "epe3d_dataset_units": {
+          "mean": 0.055958159267902374,
+          "median": 0.03443636745214462,
+          "p90": 0.08414614200592041
+        },
+        "delta_avg": 0.8961721980701942,
+        "pck3d": {
+          "0.01": 0.10020146325946347,
+          "0.02": 0.2564945392853356,
+          "0.05": 0.6711907538967236,
+          "0.1": 0.9427420209945923,
+          "0.2": 0.9958647015162762
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/seminar_g110_0315_3rd/000000",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 0.04460001520655042,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 9797,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 0.3707747352959293,
+          "median": 0.2363688550813481,
+          "p90": 0.7115909066925534
+        },
+        "epe3d_dataset_units": {
+          "mean": 0.04969898983836174,
+          "median": 0.030837830156087875,
+          "p90": 0.07829093933105469
+        },
+        "delta_avg": 0.9902623252015923,
+        "pck3d": {
+          "0.01": 0.15004593242829437,
+          "0.02": 0.3485760947228744,
+          "0.05": 0.7268551597427784,
+          "0.1": 0.918240277636011,
+          "0.2": 0.9664182913136674
+        }
+      },
+      "boundary_aware": {
+        "count": 9797,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 0.3752354604078305,
+          "median": 0.24517909251072473,
+          "p90": 0.737147472359815
+        },
+        "epe3d_dataset_units": {
+          "mean": 0.05009670555591583,
+          "median": 0.03145985305309296,
+          "p90": 0.07944308966398239
+        },
+        "delta_avg": 0.9903643972644687,
+        "pck3d": {
+          "0.01": 0.1389200775747678,
+          "0.02": 0.33540879861181994,
+          "0.05": 0.723895069919363,
+          "0.1": 0.9181382055731346,
+          "0.2": 0.9656017148106564
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/seminar_g110_0315_ego1/000000",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 0.03228689607615731,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 8288,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 0.31893544713016164,
+          "median": 0.23658961885820082,
+          "p90": 0.6412163322658562
+        },
+        "epe3d_dataset_units": {
+          "mean": 0.03382641822099686,
+          "median": 0.018823295831680298,
+          "p90": 0.08592592924833298
+        },
+        "delta_avg": 0.9908301158301158,
+        "pck3d": {
+          "0.01": 0.30200289575289574,
+          "0.02": 0.518581081081081,
+          "0.05": 0.7253861003861004,
+          "0.1": 0.9477557915057915,
+          "0.2": 1.0
+        }
+      },
+      "boundary_aware": {
+        "count": 8288,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 0.31357237904950713,
+          "median": 0.22597661675431033,
+          "p90": 0.6491385500880316
+        },
+        "epe3d_dataset_units": {
+          "mean": 0.03381015360355377,
+          "median": 0.018695270642638206,
+          "p90": 0.08604453504085541
+        },
+        "delta_avg": 0.9904440154440154,
+        "pck3d": {
+          "0.01": 0.3005550193050193,
+          "0.02": 0.5211148648648649,
+          "0.05": 0.724300193050193,
+          "0.1": 0.9467905405405406,
+          "0.2": 1.0
+        }
+      }
+    }
+  },
+  {
+    "sequence": "data/LSFOdyssey/test/seminar_g110_0315_ego2/000000",
+    "initialization": "Backproject given subpixel query with nearest native first-frame INPUT depth; no GT trajectory depth used by inference",
+    "initial_epe_mean": 8.827245535182769,
+    "job_id": "5838176",
+    "results": {
+      "nearest": {
+        "count": 8815,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.2629881194074737,
+          "median": 0.4554295191507035,
+          "p90": 2.3859660341788813
+        },
+        "epe3d_dataset_units": {
+          "mean": 8.724954605102539,
+          "median": 0.024131877347826958,
+          "p90": 82.93927764892578
+        },
+        "delta_avg": 0.9032104367555304,
+        "pck3d": {
+          "0.01": 0.2019285309132161,
+          "0.02": 0.43834373227453205,
+          "0.05": 0.7458876914350538,
+          "0.1": 0.8846284741917186,
+          "0.2": 0.8998298355076574
+        }
+      },
+      "boundary_aware": {
+        "count": 8815,
+        "finite_2d": 1.0,
+        "finite_3d": 1.0,
+        "epe2d_256": {
+          "mean": 1.2646412868823644,
+          "median": 0.4589002081950524,
+          "p90": 2.371526255230776
+        },
+        "epe3d_dataset_units": {
+          "mean": 8.725563049316406,
+          "median": 0.024077031761407852,
+          "p90": 82.94581604003906
+        },
+        "delta_avg": 0.9034600113442994,
+        "pck3d": {
+          "0.01": 0.19852524106636416,
+          "0.02": 0.4394781622234827,
+          "0.05": 0.7455473624503687,
+          "0.1": 0.8845150311968236,
+          "0.2": 0.8998298355076574
         }
       }
     }
