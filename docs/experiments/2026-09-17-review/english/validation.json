@@ -17,14 +17,16 @@
   "min_font_pt": 9.19,
   "artifacts": {
     "Deformable_Tracking_PhD_Progress_EN.pptx": {
-      "bytes": 5681325,
-      "sha256": "c54af03e0bcb58bace5cc71e1a5d32b0b0f9eb1683f6a4f5e8a5bed7c332b0e2"
+      "bytes": 5678621,
+      "sha256": "acad24c3ebec39f255e1cc918ee398f5a1aab02b6f2226920e89d8003f3f3aac"
     },
     "Deformable_Tracking_PhD_Progress_EN_Preview.pdf": {
-      "bytes": 6102953,
-      "sha256": "e4a7c70b286740a406e6dc86e6f716f7978500194e1431f39ddcad4322a353db"
+      "bytes": 5954061,
+      "sha256": "07751eb0fb8fa33d2f2a8b88a399d9020bd7a7d04f6d49299d7694a79aede509"
     }
   },
   "source_pptx_sha256": "c658f530fb4e863c698835ac75209a96c3013eb04a49982ef08913e6cc15b5eb",
-  "benchmark_sha256": "624b06a2a7fc16b63ce8271123250246dfae59da9a1ca4ac3a109a2f27a279f4"
+  "benchmark_sha256": "624b06a2a7fc16b63ce8271123250246dfae59da9a1ca4ac3a109a2f27a279f4",
+  "all_slide_backgrounds_white": true,
+  "corner_label_boxes_removed": true
 }

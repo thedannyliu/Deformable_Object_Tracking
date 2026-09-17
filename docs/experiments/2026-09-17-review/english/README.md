@@ -16,3 +16,7 @@ Outputs: `results/phd_progress_20260917_english/`, including editable PPTX, PDF 
 ## Delivery validation
 
 Completed 36 slides (28 core + 8 backup), with two embedded H.264 videos. Slide 1 is the executive summary; slide 22 labels all six methods as 2D or 3D trackers and states that 2D-to-3D evaluation uses external depth. The frequency and timing pages use 72 valid runs on the same physical L40S. SpatialTracker scores use RNG-preserved corrected attention. Automated validation checks English text/notes, font glyphs, slide numbering, ZIP integrity, embedded-video count and artifact hashes; updated pages were visually inspected. See `validation.json` and `SLIDE_NOTES_EN.md`. Generated binary artifacts remain under the repository-ignored `results/` directory; build code, benchmark scores, provenance and artifact hashes are tracked in Git.
+
+## Presentation style revision
+
+Removed the complete upper-left “PHD PROGRESS / …” text box from every slide and set all 36 slide backgrounds to pure white. Recolored the executive summary text and cards for contrast on white. Regenerated the PPTX, PDF preview, one-page tracker table, HTML previews and artifact hashes. Validation checks white backgrounds and absence of the corner labels on every slide.

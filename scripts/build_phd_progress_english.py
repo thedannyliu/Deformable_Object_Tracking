@@ -73,16 +73,15 @@ for i,sl in enumerate(prs.slides,1):
 sl=prs.slides[0]
 for sh in list(sl.shapes):sl.shapes._spTree.remove(sh._element)
 fitted=[r for r in fitted if r['slide']!=1]
-sl.background.fill.solid();sl.background.fill.fore_color.rgb=RGBColor.from_string(INK)
-txt(sl,'PHD PROGRESS / EXECUTIVE SUMMARY',.55,.28,12,.32,11,True,'69D1C8',1)
-txt(sl,'Deformable tracking: what we know',.55,.86,12.2,.60,28,True,WHITE,1)
-txt(sl,'Evidence, mechanisms and the next world-model test',.58,1.48,12,.42,17,False,'C2D5DF',1)
+sl.background.fill.solid();sl.background.fill.fore_color.rgb=RGBColor.from_string(WHITE)
+txt(sl,'Deformable tracking: what we know',.55,.86,12.2,.60,28,True,INK,1)
+txt(sl,'Evidence, mechanisms and the next world-model test',.58,1.48,12,.42,17,False,MUTED,1)
 cards=[('1. The gap persists','TAPIP3D cont.: δ 21.70% deformable vs 59.08% rigid.\nCoWTracker improves positions, yet retains a 33.03 pp gap.'),('2. Geometry changes the conclusion','LSFO depth-pipeline correction: δ 77.95% → 87.54%.\nFrozen CoW 2D + better lifting: C01 PCK 90.45% → 97.52%.'),('3. Shape is not material identity','Edge constraints improve independent material EPE.\nLow surface error still permits tangential material-point bias.'),('4. World-model impact is unproven','No training intervention yet; deformation is not isolated.\nNext: reliable geometry + persistent identity, then label replacement.')]
 for j,(title,body) in enumerate(cards):
  x=.58+(j%2)*6.22;y=2.16+(j//2)*1.82
- rect(sl,x,y,5.94,1.62,'223E4D');txt(sl,title,x+.17,y+.15,5.6,.38,19,True,'69D1C8',1);txt(sl,body,x+.17,y+.70,5.6,.76,16,False,WHITE,1)
-txt(sl,'Decision: which trace bias is worth fixing, and what would establish a forecasting benefit?',.62,6.23,12.1,.55,19,True,'69D1C8',1)
-txt(sl,'Six real clips + LSFO controls + two DOT scenes. No training. Same-host L40S replay reported separately.',.6,7.03,11.8,.28,9.2,False,'C2D5DF',1);txt(sl,'01',12.3,7,.5,.32,12,True,'69D1C8',1)
+ rect(sl,x,y,5.94,1.62,'EDF2F5');txt(sl,title,x+.17,y+.15,5.6,.38,19,True,TEAL,1);txt(sl,body,x+.17,y+.70,5.6,.76,16,False,INK,1)
+txt(sl,'Decision: which trace bias is worth fixing, and what would establish a forecasting benefit?',.62,6.23,12.1,.55,19,True,TEAL,1)
+txt(sl,'Six real clips + LSFO controls + two DOT scenes. No training. Same-host L40S replay reported separately.',.6,7.03,11.8,.28,9.2,False,MUTED,1);txt(sl,'01',12.3,7,.5,.32,12,True,TEAL,1)
 
 # Replace hardware-sensitive pages using the new replay; require complete data at final build.
 if BENCH.exists():
@@ -193,6 +192,13 @@ if BENCH.exists():
 else:
  raise RuntimeError('Complete the same-host L40S benchmark before exporting the English deck')
 
+# Apply the requested white slide background and remove the entire corner label box.
+for sl in prs.slides:
+ sl.background.fill.solid();sl.background.fill.fore_color.rgb=RGBColor.from_string(WHITE)
+ for sh in list(sl.shapes):
+  if sh.has_text_frame and sh.text.strip().upper().startswith('PHD PROGRESS /'):
+   sl.shapes._spTree.remove(sh._element)
+
 # Rebuild the layout manifest from final shapes, excluding superseded text boxes.
 fitted=[]
 for i,sl in enumerate(prs.slides,1):
@@ -233,10 +239,13 @@ from fontTools.ttLib import TTFont
 cmap=TTFont(FONT).getBestCmap()
 missing={c for r in fitted for c in r['text'] if not c.isspace() and ord(c) not in cmap};assert not missing,missing
 for i,sl in enumerate(prs.slides,1):
+ assert str(sl.background.fill.fore_color.rgb)==WHITE
+ assert not any(sh.has_text_frame and 'PHD PROGRESS' in sh.text.upper() for sh in sl.shapes)
  assert [sh.text for sh in sl.shapes if sh.has_text_frame and abs(sh.left/Inches(1)-12.3)<.01 and abs(sh.top/Inches(1)-7)<.01]==[f'{i:02d}']
 with zipfile.ZipFile(out) as z:
  assert z.testzip() is None
  assert sum(sh.shape_type==MSO_SHAPE_TYPE.MEDIA for sl in prs.slides for sh in sl.shapes)==2
  assert not any(hascjk(z.read(n).decode()) for n in z.namelist() if re.fullmatch(r'ppt/(?:slides/slide|notesSlides/notesSlide)\d+.xml',n))
 validation=dict(slides=36,core=28,backup=8,executive_summary_first=True,english_text_and_notes=True,missing_font_glyphs=[],page_numbers_valid=True,original_accuracy_sources_preserved=True,corrected_dot_comparison=True,new_same_host_l40s_runs=72,invalid_spatial_attempts_excluded=12,preliminary_rng_correction_runs_excluded=12,spatial_attention_corrected=True,embedded_videos=2,native_office_render=False,min_font_pt=min(r['font_pt'] for r in fitted),artifacts={p.name:dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in [out,DEST/'Deformable_Tracking_PhD_Progress_EN_Preview.pdf']},source_pptx_sha256=hashlib.sha256((SRC/'Deformable_Tracking_PhD_Progress_zh_TW.pptx').read_bytes()).hexdigest(),benchmark_sha256=hashlib.sha256(BENCH.read_bytes()).hexdigest())
+validation.update(all_slide_backgrounds_white=True,corner_label_boxes_removed=True)
 (DOC/'validation.json').write_text(json.dumps(validation,indent=2)+'\n');(DEST/'layout.json').write_text(json.dumps(fitted,indent=2)+'\n');print(json.dumps(validation,indent=2))
