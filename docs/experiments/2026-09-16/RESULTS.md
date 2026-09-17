@@ -36,6 +36,8 @@ Frequency comparisons must use the common-timestamp table; full-run means above 
 
 Upstream Chamfer evaluation samples clouds/surfaces; different frame strides can change random samples. Small Chamfer differences should not be interpreted as deterministic accuracy gains.
 
+EE audit: T-shirt official and no-EE raw trajectories are exactly identical in this sample. The released `ClothTrackerFull._track` fixes four re-detected geometric corners directly rather than consulting the initialized EE mapping. Consequently, this is not evidence that an active EE constraint has no benefit. Fabric trajectories do change when EE input is removed.
+
 Matched timestamps (49 post-initialization source frames per run):
 
 | Object | Input FPS | Edge RMSE mm | Chamfer mm |
@@ -51,16 +53,16 @@ Matched timestamps (49 post-initialization source frames per run):
 
 ## LSFOdyssey depth intervention
 
-Completed sequences: 12/20. All groups use reference cameras; estimated depth receives one first-frame-only reference scale. Scores are descriptive development-pilot results. 3D errors use dataset units.
+Completed sequences: 16/20. All groups use reference cameras; estimated depth receives one first-frame-only reference scale. Scores are descriptive development-pilot results. 3D errors use dataset units.
 
 | Method | Videos | 2D delta avg | Mean 3D EPE | Mean of per-video 3D medians | Finite 3D fraction |
 |---|---:|---:|---:|---:|---:|
-| tapip3d_estimated | 12 | 0.8877 | 4.70187 | 4.68927 | 1.0000 |
-| tapip3d_reference | 12 | 0.8070 | 5.72549 | 3.59088 | 1.0000 |
-| alltracker_estimated | 12 | 0.9021 | 4.70017 | 4.61939 | 0.9995 |
-| alltracker_reference | 12 | 0.9021 | 6.77252 | 3.83045 | 0.9995 |
-| gt2d_estimated | 12 | 1.0000 | 4.66504 | 4.65052 | 1.0000 |
-| gt2d_reference | 12 | 1.0000 | 5.61799 | 3.46773 | 1.0000 |
+| tapip3d_estimated | 16 | 0.8796 | 4.50428 | 4.40897 | 1.0000 |
+| tapip3d_reference | 16 | 0.8192 | 5.37054 | 3.42254 | 1.0000 |
+| alltracker_estimated | 16 | 0.8956 | 4.52962 | 4.40732 | 0.9992 |
+| alltracker_reference | 16 | 0.8956 | 6.52199 | 3.88911 | 0.9992 |
+| gt2d_estimated | 16 | 1.0000 | 4.46590 | 4.37165 | 1.0000 |
+| gt2d_reference | 16 | 1.0000 | 5.44924 | 3.47108 | 1.0000 |
 
 Reference-depth quality: supplied depth and trajectory depth disagree at some visible GT points. Bilinear resizing can mix foreground and distant background. Full results remain primary; per-sequence JSON also reports a 5% native-and-working depth consistency stratum. That stratum was introduced after inspecting the first pilot and is exploratory. It must not be presented as a pre-registered clean-test score.
 
@@ -77,12 +79,12 @@ Paired source-group diagnostics (left minus right; positive 2D delta is better):
 
 | Subset | Comparison | Source groups | 2D delta difference | Exploratory bootstrap 95% interval |
 |---|---|---:|---:|---|
-| results | tapip3d_reference − tapip3d_estimated | 8 | -0.0600 | [-0.1066, -0.0166] |
-| results | alltracker_reference − tapip3d_reference | 8 | 0.0824 | [0.0393, 0.1258] |
-| results | alltracker_estimated − tapip3d_estimated | 8 | 0.0223 | [0.0019, 0.0459] |
-| reference_consistent_results | tapip3d_reference − tapip3d_estimated | 8 | -0.0441 | [-0.0956, 0.0029] |
-| reference_consistent_results | alltracker_reference − tapip3d_reference | 8 | 0.0642 | [0.0275, 0.1038] |
-| reference_consistent_results | alltracker_estimated − tapip3d_estimated | 8 | 0.0202 | [-0.0023, 0.0468] |
+| results | tapip3d_reference − tapip3d_estimated | 8 | -0.0487 | [-0.0958, -0.0061] |
+| results | alltracker_reference − tapip3d_reference | 8 | 0.0707 | [0.0286, 0.1144] |
+| results | alltracker_estimated − tapip3d_estimated | 8 | 0.0221 | [0.0033, 0.0446] |
+| reference_consistent_results | tapip3d_reference − tapip3d_estimated | 8 | -0.0368 | [-0.0875, 0.0091] |
+| reference_consistent_results | alltracker_reference − tapip3d_reference | 8 | 0.0568 | [0.0202, 0.0966] |
+| reference_consistent_results | alltracker_estimated − tapip3d_estimated | 8 | 0.0201 | [0.0003, 0.0440] |
 
 Adjacent clips and camera variants are grouped by source name before resampling. Few source groups, development-set selection and post hoc stratification limit inference; these intervals are not confirmatory significance tests. Raw paired 3D statistics are in `lsfodyssey_paired_diagnostics.json`.
 

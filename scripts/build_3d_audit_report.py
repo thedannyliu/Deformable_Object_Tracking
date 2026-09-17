@@ -57,6 +57,7 @@ def main():
     (DOC/'lsfodyssey_summary.json').write_text(json.dumps(summary,indent=2))
     lines=['# Inference-only 3D tracking audit','',
       'Status is based on completed artifacts, not submitted jobs. No tracker or world model was trained.','',
+      'The clearest current signals are: T-shirt shape consistency deteriorates at low input FPS; reference-depth resampling materially compromises the LSFOdyssey geometry intervention; and DOT corner material error appears at the first update. These support targeted geometry/identity diagnostics, not a claim that one method solves deformable tracking.','',
       '## Existing six clips','',
       'Completed 12 frozen-track lifting runs (six clips × AllTracker/CoTracker3). All annotated visible positions have usable cached depth; maximum round-trip error is 0.0000208 source pixels. This validates conversion, not 3D accuracy. The original 2D scores are unchanged. Cached VGGT geometry has unverified metric scale.','',
       'See `six_clip_lifting.csv` and `six_clip_lifting.json` for per-clip results and input hashes.','',
@@ -141,7 +142,7 @@ def main():
             lines += ['Material errors by graph role (descriptive, same single sequence):','',
               '| Role | Nodes | Mean EPE (PLY units) |','|---|---:|---:|']
             for name,value in role_metrics.items():lines.append(f"| {name} | {len(value['nodes'])} | {value['mean']:.3f} |")
-            lines += ['', 'Corner nodes have larger errors in this diagnostic. This motivates checking whether re-detected geometric corners preserve material identity; it is not yet evidence of a general failure mechanism.','']
+            lines += ['', 'Corner nodes have larger errors starting at the first update in this diagnostic. This motivates checking an initialization-to-tracking definition mismatch and whether re-detected geometric corners preserve material identity; it is not yet evidence of a general long-horizon drift mechanism. See `results/3d_audit/dot/C01/material_error_roles.png`.','']
     else:lines.append('Not yet completed.')
     lines += ['## Interpretation limits','',
       '- The original six scenes are development evidence, not a matched material-effect experiment.','- Sample shape agreement cannot prove material identity.','- LSFOdyssey tests geometry sensitivity outside a dedicated cloth setting.','- No forecasting improvement or training-supervision causal claim is supported by this inference-only batch.','',
@@ -150,6 +151,7 @@ def main():
     (DOC/'RESULTS.md').write_text('\n'.join(lines))
     body=['<!doctype html><meta charset="utf-8"><title>3D tracking audit</title><style>body{font:16px system-ui;max-width:1100px;margin:30px auto;line-height:1.5}pre{white-space:pre-wrap}a{color:#16698c}video{max-width:600px}</style><h1>3D tracking audit</h1>']
     body += ['<p><a href="dot/C01/material_3d_viewer.html">Interactive DOT C01 material reference</a> | <a href="dot/C01/material_reference_overlay.mp4">DOT GT/prediction overlay</a></p>']
+    body += ['<img width="100%" src="dot/C01/material_error_roles.png" alt="DOT material error by graph role and frame">']
     body += ['<h2>Existing six clips: estimated 3D comparison</h2><p>Uncalibrated VGGT units; no 3D ground truth.</p><ul>']
     for p in sorted((OUT/'six_clip_lifting').glob('*/comparison_3d.html')):body.append(f'<li><a href="{p.relative_to(OUT)}">{html.escape(p.parent.name)}</a></li>')
     body.append('</ul><h2>LSFOdyssey independent reference overlays</h2><ul>')
