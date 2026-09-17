@@ -7,7 +7,7 @@ from geometry_bridge import resize_matrix,transform_uv,project
 from query_timeline import common_query_start,restore_timeline
 ROOT=Path(__file__).resolve().parents[1]
 
-def cow(rgb,q):
+def cow(rgb,q,precision=None):
     sys.path.insert(0,str(ROOT/'external/cowtracker'))
     from review_attention import install
     attention_backend=install()
@@ -26,7 +26,7 @@ def cow(rgb,q):
     if any(k.startswith(('tracking_head.feature_extractor.','tracking_head.aggregator.','tracking_head.fnet.')) for k in state):state=CoWTracker._remap_legacy_state_dict(state)
     if not any(k.startswith('model.') for k in state):state={'model.'+k:v for k,v in state.items()}
     model.load_state_dict(state,strict=True);del ck,state
-    dtype=torch.bfloat16 if torch.cuda.get_device_capability()[0]>=8 else torch.float16
+    dtype=(torch.bfloat16 if torch.cuda.get_device_capability()[0]>=8 else torch.float16) if precision is None else {'float16':torch.float16,'bfloat16':torch.bfloat16}[precision]
     model=model.cuda().to(dtype).eval();T,H,W,_=rgb.shape;w=560;h=max(112,round(H*w/W/112)*112)
     a=resize_matrix([W,H],[w,h]);uv=transform_uv(q[:,1:],a).astype(np.float32)
     video=np.stack([cv2.resize(f,(w,h)) for f in rgb])

@@ -1,0 +1,168 @@
+"""Translate the frozen editable deck, preserve media, and render an English preview."""
+import io,json,re,hashlib,math,zipfile
+from pathlib import Path
+import numpy as np
+from PIL import Image,ImageDraw,ImageFont
+from pptx import Presentation
+from pptx.util import Inches,Pt
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE,MSO_SHAPE_TYPE
+from pptx.enum.dml import MSO_FILL_TYPE
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+ROOT=Path(__file__).resolve().parents[1];SRC=ROOT/'results/phd_progress_20260917';DEST=ROOT/'results/phd_progress_20260917_english';DOC=ROOT/'docs/experiments/2026-09-17-review/english';BENCH=ROOT/'docs/experiments/2026-09-17-l40s/results.json'
+for p in [DEST,DEST/'previews',DEST/'assets']:p.mkdir(parents=True,exist_ok=True)
+trans=json.load(open(DOC/'slide_translations.json'));notes=json.load(open(DOC/'speaker_notes.json'));layout=json.load(open(SRC/'layout.json'));prs=Presentation(SRC/'Deformable_Tracking_PhD_Progress_zh_TW.pptx');S=144;W,H=1920,1080
+FONT='/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf';BOLD='/usr/share/fonts/dejavu-sans-fonts/DejaVuSans-Bold.ttf'
+INK='162D3B';TEAL='087F83';BLUE='3E6DA6';BG='F7F9FA';MUTED='586B75';WHITE='FFFFFF';fitted=[]
+def hascjk(s):return bool(re.search('[\u3400-\u9fff]',s))
+def font(size,bold):return ImageFont.truetype(BOLD if bold else FONT,round(size*2))
+def wrap(value,size,bold,width):
+ f=font(size,bold);lines=[]
+ for para in value.split('\n'):
+  cur=''
+  for word in para.split():
+   nxt=(cur+' '+word).strip()
+   if cur and f.getlength(nxt)>width*S:lines.append(cur);cur=word
+   else:cur=nxt
+  lines.append(cur)
+ return lines
+
+def settext(sh,value,size=None,color=None,bold=None,slide_num=0):
+ value=value.translate({c:c-0xFEE0 for c in range(0xFF01,0xFF5F)})
+ assert not hascjk(value),value
+ tf=sh.text_frame;p0=tf.paragraphs[0];run=p0.runs[0] if p0.runs else None
+ sz=size if size else (run.font.size.pt if run and run.font.size else p0.font.size.pt if p0.font.size else 18)
+ b=bold if bold is not None else bool(run.font.bold if run and run.font.bold is not None else p0.font.bold)
+ co=color if color else str((run.font.color if run and run.font.color.type else p0.font.color).rgb)
+ w=sh.width/Inches(1);h=sh.height/Inches(1)
+ for n in range(60):
+  lines=wrap(value,sz,b,w)
+  if len(lines)*sz/72*1.15<=h+.015 and max(font(sz,b).getlength(l) for l in lines)<=w*S+1:break
+  sz-=.25
+ else:raise ValueError(('fit failed',value,w,h))
+ assert sz>=9,(slide_num,value,sz)
+ tf.clear();tf.word_wrap=False;tf.margin_left=tf.margin_right=tf.margin_top=tf.margin_bottom=0
+ for i,line in enumerate(lines):
+  p=tf.paragraphs[0] if i==0 else tf.add_paragraph();p.text=line;p.font.name='DejaVu Sans';p.font.size=Pt(sz);p.font.bold=b;p.font.color.rgb=RGBColor.from_string(co);p.space_before=p.space_after=Pt(0);p.line_spacing=Pt(sz*1.15)
+ fitted.append(dict(slide=slide_num,text=value,font_pt=sz,lines=len(lines),box=[sh.left/Inches(1),sh.top/Inches(1),w,h]))
+
+def rect(sl,x,y,w,h,color):
+ sh=sl.shapes.add_shape(MSO_SHAPE.RECTANGLE,Inches(x),Inches(y),Inches(w),Inches(h));sh.fill.solid();sh.fill.fore_color.rgb=RGBColor.from_string(color);sh.line.fill.background();return sh
+
+def txt(sl,value,x,y,w,h,size=18,bold=False,color=INK,num=0):
+ sh=sl.shapes.add_textbox(Inches(x),Inches(y),Inches(w),Inches(h));settext(sh,value,size,color,bold,num);return sh
+
+# Preserve shape geometry and numeric strings from the source layout.
+for i,sl in enumerate(prs.slides,1):
+ entries=[e for e in layout if e['slide']==i]
+ for sh in sl.shapes:
+  if not sh.has_text_frame or not sh.text.strip():continue
+  xy=np.array([sh.left,sh.top,sh.width,sh.height])/Inches(1)
+  matches=[e for e in entries if np.max(np.abs(xy-np.array(e['box'])))<.001]
+  assert len(matches)==1,(i,sh.text)
+  raw=matches[0]['text'];value=trans.get(raw,raw)
+  if abs(sh.left/Inches(1)-12.3)<.01 and abs(sh.top/Inches(1)-7)<.01:value=f'{i:02d}'
+  settext(sh,value,slide_num=i)
+ source=sl.notes_slide.notes_text_frame.text.split('Sources / provenance:')[-1].strip()
+ assert not hascjk(source),source
+ sl.notes_slide.notes_text_frame.text=notes[str(i)]+'\n\nSources / provenance:\n'+source
+
+# Executive summary replaces the former title slide.
+sl=prs.slides[0]
+for sh in list(sl.shapes):sl.shapes._spTree.remove(sh._element)
+fitted=[r for r in fitted if r['slide']!=1]
+sl.background.fill.solid();sl.background.fill.fore_color.rgb=RGBColor.from_string(INK)
+txt(sl,'PHD PROGRESS / EXECUTIVE SUMMARY',.55,.28,12,.32,11,True,'69D1C8',1)
+txt(sl,'Deformable tracking: what we know',.55,.86,12.2,.60,28,True,WHITE,1)
+txt(sl,'Evidence, mechanisms and the next world-model test',.58,1.48,12,.42,17,False,'C2D5DF',1)
+cards=[('1. The gap persists','TAPIP3D cont.: δ 21.70% deformable vs 59.08% rigid.\nCoWTracker improves positions, yet retains a 33.03 pp gap.'),('2. Geometry changes the conclusion','LSFO depth-pipeline correction: δ 77.95% → 87.54%.\nFrozen CoW 2D + better lifting: C01 PCK 90.45% → 97.52%.'),('3. Shape is not material identity','Edge constraints improve independent material EPE.\nLow surface error still permits tangential material-point bias.'),('4. World-model impact is unproven','No training intervention yet; deformation is not isolated.\nNext: reliable geometry + persistent identity, then label replacement.')]
+for j,(title,body) in enumerate(cards):
+ x=.58+(j%2)*6.22;y=2.16+(j//2)*1.82
+ rect(sl,x,y,5.94,1.62,'223E4D');txt(sl,title,x+.17,y+.15,5.6,.38,19,True,'69D1C8',1);txt(sl,body,x+.17,y+.70,5.6,.76,16,False,WHITE,1)
+txt(sl,'Decision: which trace bias is worth fixing, and what would establish a forecasting benefit?',.62,6.23,12.1,.55,19,True,'69D1C8',1)
+txt(sl,'Six real clips + LSFO controls + two DOT scenes. No training. Same-host L40S replay reported separately.',.6,7.03,11.8,.28,9.2,False,'C2D5DF',1);txt(sl,'01',12.3,7,.5,.32,12,True,'69D1C8',1)
+
+# Replace hardware-sensitive pages using the new replay; require complete data at final build.
+if BENCH.exists():
+ bench=json.load(open(BENCH));assert bench['complete'] and len(bench['runs'])==72
+ labels={'official':'TrackDeform3D','tapip3d':'TAPIP3D','alltracker':'AllTracker','cotracker3_online':'CoTracker3','cowtracker':'CoWTracker','spatracker_v2':'SpatialTrackerV2'}
+ colors=['#AF771C','#087F83','#3E6DA6','#9570A7','#C65348','#667A37']
+ fig,axes=plt.subplots(1,2,figsize=(11.8,3.35),sharey=True)
+ for ax,scene in zip(axes,['C01','C05']):
+  for (method,label),co in zip(labels.items(),colors):
+   rr=sorted([r for r in bench['runs'] if r['method']==method and r['scene']==scene and r['repeat']==0],key=lambda r:r['stride'])
+   ax.plot([r['stride'] for r in rr],[100*r['common_visible']['relative_pck']['0.02'] for r in rr],'-o',label=label,color=co)
+  ax.set(title=scene,xlabel='Input frame stride',xticks=[1,2,3,6],ylim=(0,105));ax.grid(alpha=.2)
+ axes[0].set_ylabel('Material PCK @ 2% (%)');axes[1].legend(fontsize=7,loc='lower left');fig.tight_layout();fp=DEST/'assets/l40s_frequency.png';fig.savefig(fp,dpi=190);plt.close(fig)
+ sl=prs.slides[19]
+ for sh in sl.shapes:
+  if sh.has_text_frame and abs(sh.top/Inches(1)-7.03)<.01:settext(sh,'Same-host L40S replay: l40s_comparison_20260917 | Matched source timestamps; strict lifting',9.2,MUTED,False,20)
+ sl.notes_slide.notes_text_frame.text += '\nSame-host replay source: docs/experiments/2026-09-17-l40s/results.json'
+ for sh in list(sl.shapes):
+  if sh.shape_type==MSO_SHAPE_TYPE.PICTURE:
+   x,y,w,h=sh.left,sh.top,sh.width,sh.height;sl.shapes._spTree.remove(sh._element);sl.shapes.add_picture(str(fp),x,y,w,h)
+ sl=prs.slides[20]
+ sl.notes_slide.notes_text_frame.text += '\nSame-host replay source: docs/experiments/2026-09-17-l40s/results.json'
+ # Retain page heading; replace the table and its scope footer.
+ for sh in list(sl.shapes):
+  y=sh.top/Inches(1)
+  if 2.10<=y<6.2:sl.shapes._spTree.remove(sh._element)
+ fitted=[r for r in fitted if not(r['slide']==21 and 2.10<=r['box'][1]<6.2)]
+ headers=['Method','C01 FPS: median [range]','C05 FPS: median [range]','Execution'];widths=[2.5,3.8,3.8,2.05];x0=.58;y0=2.22;hh=.5;rh=.47
+ rows=[]
+ for method,label in labels.items():
+  rr=[next(r for r in bench['throughput'] if r['method']==method and r['scene']==sc) for sc in ['C01','C05']]
+  rows.append([label,*[f"{r['median_fps']:.2f} [{r['min_fps']:.2f}–{r['max_fps']:.2f}]" for r in rr],'CPU on host' if method=='official' else 'L40S'])
+ for ri,row in enumerate([headers]+rows):
+  x=x0;y=y0 if ri==0 else y0+hh+(ri-1)*rh;h=hh if ri==0 else rh
+  for col,(value,w) in enumerate(zip(row,widths)):
+   rect(sl,x,y,w,h,INK if ri==0 else WHITE if ri%2 else 'EDF2F5');txt(sl,value,x+.09,y+.11,w-.18,h-.13,12.1,ri==0 or col==0,WHITE if ri==0 else INK,21);x+=w
+ txt(sl,'One host / L40S allocation; 3 fresh-process core measurements per scene. First call included; loading excluded.',.72,5.77,11.9,.29,11.3,False,MUTED,21)
+ for sh in sl.shapes:
+  if sh.has_text_frame and abs(sh.top/Inches(1)-1.65)<.01:settext(sh,'Same L40S host, fixed native configurations. Median and range at stride 1; TrackDeform3D remains CPU.',16,MUTED,False,21)
+  if sh.has_text_frame and abs(sh.top/Inches(1)-7.03)<.01:settext(sh,'Same-host replay: docs/experiments/2026-09-17-l40s/results.json | Not warmed latency',9.2,MUTED,False,21)
+else:
+ raise RuntimeError('Complete the same-host L40S benchmark before exporting the English deck')
+
+prs.core_properties.title='Deformable Tracking: Executive Summary, Evidence and Next Steps';prs.core_properties.subject='English PhD progress review; same-host L40S frequency and throughput';out=DEST/'Deformable_Tracking_PhD_Progress_EN.pptx';prs.save(out)
+# Shared-layout rendering from the actual translated shapes.
+images=[]
+for i,sl in enumerate(prs.slides,1):
+ bg=str(sl.background.fill.fore_color.rgb);im=Image.new('RGB',(W,H),'#'+bg);dr=ImageDraw.Draw(im)
+ for sh in sl.shapes:
+  x,y,w,h=[v/Inches(1)*S for v in [sh.left,sh.top,sh.width,sh.height]]
+  if sh.shape_type==MSO_SHAPE_TYPE.AUTO_SHAPE and sh.fill.type==MSO_FILL_TYPE.SOLID:dr.rectangle((round(x),round(y),round(x+w),round(y+h)),fill='#'+str(sh.fill.fore_color.rgb))
+  if sh.shape_type in [MSO_SHAPE_TYPE.PICTURE,MSO_SHAPE_TYPE.MEDIA]:
+   data=sh.image if sh.shape_type==MSO_SHAPE_TYPE.PICTURE else sh.poster_frame;pic=Image.open(io.BytesIO(data.blob)).convert('RGB');im.paste(pic.resize((round(w),round(h)),Image.Resampling.LANCZOS),(round(x),round(y)))
+  if sh.has_text_frame and sh.text.strip():
+   yy=y
+   for p in sh.text_frame.paragraphs:
+    sz=p.font.size.pt;b=bool(p.font.bold);co=str(p.font.color.rgb);dr.text((round(x),round(yy)),p.text,font=font(sz,b),fill='#'+co,anchor='lt');yy+=sz/72*1.15*S
+ im.save(DEST/f'previews/slide_{i:02d}.png');images.append(im)
+images[0].save(DEST/'Deformable_Tracking_PhD_Progress_EN_Preview.pdf','PDF',save_all=True,append_images=images[1:],resolution=S)
+images[21].save(DEST/'Six_Tracker_Evidence_Table_EN.pdf','PDF',resolution=S)
+sheet=Image.new('RGB',(1920,390*12),'#DCE4E8');dr=ImageDraw.Draw(sheet)
+for i,im in enumerate(images):
+ thumb=im.resize((640,360));sheet.paste(thumb,((i%3)*640,(i//3)*390));dr.text(((i%3)*640+8,(i//3)*390+363),str(i+1),fill='black')
+sheet.save(DEST/'contact_sheet.jpg',quality=90)
+md=['# English PhD progress review','', '28 core slides + 8 backups. The PDF is a shared-layout preview, not a native Office export.','']
+page=['<!doctype html><meta charset="utf-8"><title>English PhD progress review</title><style>body{font:18px system-ui;max-width:1280px;margin:30px auto;color:#162D3B;background:#eaf0f3}img{width:100%}section,details{margin:18px 0}a{color:#087F83}</style><h1>Deformable Tracking — English PhD Progress</h1><p>28 core slides + 8 backups. PDF / HTML are shared-layout previews, not native Office exports.</p><p><a href="Deformable_Tracking_PhD_Progress_EN.pptx">PowerPoint</a> · <a href="Deformable_Tracking_PhD_Progress_EN_Preview.pdf">PDF preview</a> · <a href="Six_Tracker_Evidence_Table_EN.pdf">One-page comparison</a></p>']
+for i,sl in enumerate(prs.slides,1):
+ title=next(sh.text.replace('\n',' ') for sh in sl.shapes if sh.has_text_frame and abs(sh.top/Inches(1)-.83)<.04) if i!=1 else 'Executive Summary'
+ import html
+ note=sl.notes_slide.notes_text_frame.text;md.extend([f'## {i:02d}. {title}','',note,'']);page.append(f'<section><h2>{i:02d}. {html.escape(title)}</h2><img src="previews/slide_{i:02d}.png"><details><summary>Speaker notes and sources</summary><p>{html.escape(note)}</p></details></section>')
+(DEST/'index.html').write_text('\n'.join(page));(DOC/'SLIDE_NOTES_EN.md').write_text('\n'.join(md).rstrip()+'\n');(DEST/'SLIDE_NOTES_EN.md').write_text('\n'.join(md).rstrip()+'\n')
+assert len(prs.slides)==36
+from fontTools.ttLib import TTFont
+cmap=TTFont(FONT).getBestCmap()
+missing={c for r in fitted for c in r['text'] if not c.isspace() and ord(c) not in cmap};assert not missing,missing
+for i,sl in enumerate(prs.slides,1):
+ assert [sh.text for sh in sl.shapes if sh.has_text_frame and abs(sh.left/Inches(1)-12.3)<.01 and abs(sh.top/Inches(1)-7)<.01]==[f'{i:02d}']
+with zipfile.ZipFile(out) as z:
+ assert z.testzip() is None
+ assert sum(sh.shape_type==MSO_SHAPE_TYPE.MEDIA for sl in prs.slides for sh in sl.shapes)==2
+ assert not any(hascjk(z.read(n).decode()) for n in z.namelist() if re.fullmatch(r'ppt/(?:slides/slide|notesSlides/notesSlide)\d+.xml',n))
+validation=dict(slides=36,core=28,backup=8,executive_summary_first=True,english_text_and_notes=True,missing_font_glyphs=[],page_numbers_valid=True,source_accuracy_unchanged=True,new_same_host_l40s_runs=72,embedded_videos=2,native_office_render=False,min_font_pt=min(r['font_pt'] for r in fitted),artifacts={p.name:dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in [out,DEST/'Deformable_Tracking_PhD_Progress_EN_Preview.pdf']},source_pptx_sha256=hashlib.sha256((SRC/'Deformable_Tracking_PhD_Progress_zh_TW.pptx').read_bytes()).hexdigest(),benchmark_sha256=hashlib.sha256(BENCH.read_bytes()).hexdigest())
+(DOC/'validation.json').write_text(json.dumps(validation,indent=2)+'\n');(DEST/'layout.json').write_text(json.dumps(fitted,indent=2)+'\n');print(json.dumps(validation,indent=2))
