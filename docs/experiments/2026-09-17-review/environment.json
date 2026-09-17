@@ -1,0 +1,28 @@
+{
+  "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "xformers": "0.0.29.post3",
+    "timm": "1.0.29",
+    "numpy": "2.2.6",
+    "pycolmap": "3.11.1",
+    "pyceres": "2.4",
+    "utils3d": "0.0.2",
+    "decord": "0.6.0",
+    "einx": "0.4.3",
+    "jaxtyping": "0.3.7",
+    "moviepy": "1.0.3",
+    "python-pptx": "1.0.2",
+    "Pillow": "12.3.0"
+  },
+  "repos": {
+    "cowtracker": "1454f20045d3b514e5b8417907152677f3dba621",
+    "SpaTrackerV2": "7e12274c52077860cebfe007a6290777db43b63c",
+    "trackDeform3D": "9920060a76f7d750f98e429bd1e0f172150c9ffa",
+    "TAPIP3D": "4cb7e69a1687f67d56ec3e506768f51f2c581b46",
+    "co-tracker": "82e02e8029753ad4ef13cf06be7f4fc5facdda4d",
+    "alltracker": "e7553135e7b361590dbccd10e2b274b024f41cd6",
+    "mu0": "68dd89de03c1b2afca8ce998c7510231d2412bd8"
+  }
+}

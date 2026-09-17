@@ -1,0 +1,200 @@
+{
+  "decomposition": [
+    {
+      "scene": "C01",
+      "method": "official",
+      "count": 4282,
+      "coverage": 1.0,
+      "material_epe": 1.6095129625027398,
+      "normal_rms": 0.09871981999652236,
+      "tangent_rms": 2.7970190943906226,
+      "tangent_squared_energy_fraction": 0.9987558372977022,
+      "nearest_mesh_distance_mean": 0.04176856458308225
+    },
+    {
+      "scene": "C01",
+      "method": "tapip3d",
+      "count": 4282,
+      "coverage": 1.0,
+      "material_epe": 1.5048662561054915,
+      "normal_rms": 0.3289121704010609,
+      "tangent_rms": 2.023044839329694,
+      "tangent_squared_energy_fraction": 0.9742475708346668,
+      "nearest_mesh_distance_mean": 0.21643832353140385
+    },
+    {
+      "scene": "C01",
+      "method": "alltracker",
+      "count": 3908,
+      "coverage": 0.9126576366184026,
+      "material_epe": 1.7658089741805199,
+      "normal_rms": 0.10382907315901328,
+      "tangent_rms": 2.9544427941350917,
+      "tangent_squared_energy_fraction": 0.9987664671014493,
+      "nearest_mesh_distance_mean": 0.0013038294692815301
+    },
+    {
+      "scene": "C01",
+      "method": "cotracker3_online",
+      "count": 3971,
+      "coverage": 0.9273703876693135,
+      "material_epe": 1.523337068643925,
+      "normal_rms": 0.13866133579746903,
+      "tangent_rms": 2.2658359989717503,
+      "tangent_squared_energy_fraction": 0.9962689556445731,
+      "nearest_mesh_distance_mean": 0.0014853662643068474
+    },
+    {
+      "scene": "C01",
+      "method": "cowtracker",
+      "count": 3968,
+      "coverage": 0.9266697804764129,
+      "material_epe": 1.060845719914713,
+      "normal_rms": 0.058863129712433286,
+      "tangent_rms": 1.5555928137150463,
+      "tangent_squared_energy_fraction": 0.9985702060775599,
+      "nearest_mesh_distance_mean": 0.0010301467507686588
+    },
+    {
+      "scene": "C01",
+      "method": "spatracker_v2",
+      "count": 4282,
+      "coverage": 1.0,
+      "material_epe": 44.90929608887208,
+      "normal_rms": 34.65989928968123,
+      "tangent_rms": 36.0412630917826,
+      "tangent_squared_energy_fraction": 0.5195306079931071,
+      "nearest_mesh_distance_mean": 29.297814716853747
+    },
+    {
+      "scene": "C01",
+      "method": "spatracker_v2_validdepth",
+      "count": 4282,
+      "coverage": 1.0,
+      "material_epe": 44.90929608887208,
+      "normal_rms": 34.65989928968123,
+      "tangent_rms": 36.0412630917826,
+      "tangent_squared_energy_fraction": 0.5195306079931071,
+      "nearest_mesh_distance_mean": 29.297814716853747
+    },
+    {
+      "scene": "C01",
+      "method": "no_edge_force",
+      "count": 4282,
+      "coverage": 1.0,
+      "material_epe": 6.373623238618505,
+      "normal_rms": 1.0677724986785324,
+      "tangent_rms": 9.84444040769864,
+      "tangent_squared_energy_fraction": 0.9883722433547978,
+      "nearest_mesh_distance_mean": 0.03007804206382232
+    },
+    {
+      "scene": "C05",
+      "method": "official",
+      "count": 4284,
+      "coverage": 1.0,
+      "material_epe": 1.7377827883375287,
+      "normal_rms": 0.08527981536100772,
+      "tangent_rms": 2.7781128535361734,
+      "tangent_squared_energy_fraction": 0.9990585794183008,
+      "nearest_mesh_distance_mean": 0.03606279441232976
+    },
+    {
+      "scene": "C05",
+      "method": "tapip3d",
+      "count": 4284,
+      "coverage": 1.0,
+      "material_epe": 1.0020966168314833,
+      "normal_rms": 0.2839302208507923,
+      "tangent_rms": 1.13812457702785,
+      "tangent_squared_energy_fraction": 0.9414101338316279,
+      "nearest_mesh_distance_mean": 0.2209618753974097
+    },
+    {
+      "scene": "C05",
+      "method": "alltracker",
+      "count": 3980,
+      "coverage": 0.9290382819794585,
+      "material_epe": 0.6817607294741174,
+      "normal_rms": 0.007801172563534957,
+      "tangent_rms": 0.82538950061791,
+      "tangent_squared_energy_fraction": 0.9999106770423521,
+      "nearest_mesh_distance_mean": 0.0011462739203989775
+    },
+    {
+      "scene": "C05",
+      "method": "cotracker3_online",
+      "count": 4028,
+      "coverage": 0.9402427637721755,
+      "material_epe": 0.9257735741988293,
+      "normal_rms": 0.01837902626947017,
+      "tangent_rms": 1.1286280458943614,
+      "tangent_squared_energy_fraction": 0.9997348887427961,
+      "nearest_mesh_distance_mean": 0.0012632524288749376
+    },
+    {
+      "scene": "C05",
+      "method": "cowtracker",
+      "count": 3885,
+      "coverage": 0.9068627450980392,
+      "material_epe": 0.38484733338933397,
+      "normal_rms": 0.00541346507366966,
+      "tangent_rms": 0.4415417681814227,
+      "tangent_squared_energy_fraction": 0.9998497059399711,
+      "nearest_mesh_distance_mean": 0.0011998246659611013
+    },
+    {
+      "scene": "C05",
+      "method": "spatracker_v2",
+      "count": 4284,
+      "coverage": 1.0,
+      "material_epe": 39.85277754031243,
+      "normal_rms": 16.69132689594902,
+      "tangent_rms": 38.59497288554024,
+      "tangent_squared_energy_fraction": 0.8424359495302198,
+      "nearest_mesh_distance_mean": 14.226446121155782
+    },
+    {
+      "scene": "C05",
+      "method": "spatracker_v2_validdepth",
+      "count": 4284,
+      "coverage": 1.0,
+      "material_epe": 39.85277754031243,
+      "normal_rms": 16.69132689594902,
+      "tangent_rms": 38.59497288554024,
+      "tangent_squared_energy_fraction": 0.8424359495302198,
+      "nearest_mesh_distance_mean": 14.226446121155782
+    },
+    {
+      "scene": "C05",
+      "method": "no_edge_force",
+      "count": 4284,
+      "coverage": 1.0,
+      "material_epe": 14.327821224532242,
+      "normal_rms": 1.6576009228799355,
+      "tangent_rms": 17.79122508252708,
+      "tangent_squared_energy_fraction": 0.9913941336682024,
+      "nearest_mesh_distance_mean": 0.028412256216137372
+    }
+  ],
+  "identity_control": [
+    {
+      "scene": "C01",
+      "permutation": "reverse 36 material IDs after frame zero",
+      "unchanged_point_set": true,
+      "point_set_chamfer_to_gt": 0.0,
+      "material_epe": 120.15569599966946,
+      "relative_pck_2pct": 0.0,
+      "scope": "evaluator metric control, not inference"
+    },
+    {
+      "scene": "C05",
+      "permutation": "reverse 36 material IDs after frame zero",
+      "unchanged_point_set": true,
+      "point_set_chamfer_to_gt": 0.0,
+      "material_epe": 120.56288378150441,
+      "relative_pck_2pct": 0.0,
+      "scope": "evaluator metric control, not inference"
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 # μ₀ cloth tracking audit
 
-**全部實驗的繁體中文總結：**[依前後實驗接續說明目的、結果與結論](docs/Experiment_Summary_zh_TW.md)（2026-09-17）。
+**PhD progress review — 2026-09-17:** [Traditional Chinese slides (28 core + 8 backup)](results/phd_progress_20260917/Deformable_Tracking_PhD_Progress_zh_TW.pptx) · [PDF layout preview](results/phd_progress_20260917/Deformable_Tracking_PhD_Progress_zh_TW_Preview.pdf) · [Browser preview](results/phd_progress_20260917/index.html) · [English results](docs/experiments/2026-09-17-review/RESULTS.md) · [Reproduction](docs/experiments/2026-09-17-review/RUNBOOK.md). Adds 32 inference runs, a six-method evidence table, depth-lifting and structural-prior interventions, material-identity diagnostics, and explicit limits on world-model claims. No training.
+
+**前兩輪實驗的繁體中文總結：**[依前後實驗接續說明目的、結果與結論](docs/Experiment_Summary_zh_TW.md)（2026-09-17）。
 
 **Phase 2 complete — P0–P3, no training:** [Findings](docs/experiments/2026-09-16-phase2/FINDINGS.md) · [Full results](docs/experiments/2026-09-16-phase2/RESULTS.md) · [English execution log](docs/experiments/2026-09-16-phase2/EXECUTION_LOG.md) · [Reproduction](docs/experiments/2026-09-16-phase2/RUNBOOK.md) · [30 comparison videos and 3D viewers](results/3d_audit_phase2/index.html). Covers depth/query initialization, common material-point comparisons, corner/contour ablations, and frame strides. Includes negative results and explicit coverage controls.
 

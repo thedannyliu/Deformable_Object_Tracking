@@ -1,0 +1,70 @@
+{
+  "definition": "GT-visible native-depth 2x2 relative span >5%; original fixed per-point-time masks from phase2; source-macro over clips with that stratum; GT initial query fixed",
+  "scope": "post hoc summary of pre-existing strata; boundary and non-boundary differ in difficulty, not randomized strata",
+  "rows": [
+    {
+      "subset": "depth_boundary",
+      "method": "bilinear",
+      "clips": 20,
+      "samples": 34916,
+      "delta_avg": 0.8364821873609483,
+      "mean_epe3d": 0.05953154601156711
+    },
+    {
+      "subset": "depth_boundary",
+      "method": "nearest",
+      "clips": 20,
+      "samples": 34916,
+      "delta_avg": 0.8686525586818133,
+      "mean_epe3d": 0.051274606678634885
+    },
+    {
+      "subset": "depth_boundary",
+      "method": "boundary_aware",
+      "clips": 20,
+      "samples": 34916,
+      "delta_avg": 0.8692842221275828,
+      "mean_epe3d": 0.04929273258894682
+    },
+    {
+      "subset": "depth_boundary",
+      "method": "estimated",
+      "clips": 20,
+      "samples": 34916,
+      "delta_avg": 0.629494071075394,
+      "mean_epe3d": 0.3278411550447345
+    },
+    {
+      "subset": "non_boundary",
+      "method": "bilinear",
+      "clips": 20,
+      "samples": 134476,
+      "delta_avg": 0.8624629497438494,
+      "mean_epe3d": 0.04406253732740879
+    },
+    {
+      "subset": "non_boundary",
+      "method": "nearest",
+      "clips": 20,
+      "samples": 134476,
+      "delta_avg": 0.8844519522931223,
+      "mean_epe3d": 0.039131819689646366
+    },
+    {
+      "subset": "non_boundary",
+      "method": "boundary_aware",
+      "clips": 20,
+      "samples": 134476,
+      "delta_avg": 0.8850546528558182,
+      "mean_epe3d": 0.03884100031573325
+    },
+    {
+      "subset": "non_boundary",
+      "method": "estimated",
+      "clips": 20,
+      "samples": 134476,
+      "delta_avg": 0.6640026574601815,
+      "mean_epe3d": 0.29213778879493474
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "scene": "C01",
+    "stride": 1,
+    "all_prediction_arrays_identical": true
+  },
+  {
+    "scene": "C01",
+    "stride": 2,
+    "all_prediction_arrays_identical": true
+  },
+  {
+    "scene": "C01",
+    "stride": 3,
+    "all_prediction_arrays_identical": true
+  },
+  {
+    "scene": "C01",
+    "stride": 6,
+    "all_prediction_arrays_identical": true
+  },
+  {
+    "scene": "C05",
+    "stride": 1,
+    "all_prediction_arrays_identical": true
+  },
+  {
+    "scene": "C05",
+    "stride": 2,
+    "all_prediction_arrays_identical": true
+  },
+  {
+    "scene": "C05",
+    "stride": 3,
+    "all_prediction_arrays_identical": true
+  },
+  {
+    "scene": "C05",
+    "stride": 6,
+    "all_prediction_arrays_identical": true
+  }
+]

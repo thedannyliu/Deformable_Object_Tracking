@@ -1,0 +1,13 @@
+{
+  "results/common_metrics.json": "c349f9c81bf105f5b1b4e5cb9f97276810d8eef93bcffe04b65e2d0a39cff608",
+  "docs/experiments/2026-09-16-phase2/depth_summary.json": "1ae7b7cae8592c17b25e83abaaa4f828fad399cc846af164eed2f43e212e543d",
+  "docs/experiments/2026-09-16-phase2/dot_results.json": "4731a8981d5081ed8ec54e40936ce9058608d7c9fbe785cde0a20849d7aabca5",
+  "docs/experiments/2026-09-17-review/six_clip_sensitivity.json": "967afbf72999a6a316ef884e06b385bc5955dda418e5de387e4f714c85057c97",
+  "docs/experiments/2026-09-17-review/spline_diagnostic.json": "3720b8f69030592b73ac3475c548a62e1ad4e2fb253fa4708afe2996a1194b45",
+  "docs/experiments/2026-09-17-review/extended_dot_results.json": "f177be2ee3a9784af8f5c09ad7c1db655c459ccfcb29269ff60723b1e0f5567e",
+  "docs/experiments/2026-09-17-review/surface_identity_diagnostic.json": "c8a5adc5b19e418c303f57c41aeb1cec269d01f31bf5dc04687ff7b8064b22fa",
+  "docs/experiments/2026-09-17-review/cowtracker_six_clip.json": "b714a7723a5b5eb043037fda47555d9f575124d8917a1af857827324681de259",
+  "docs/experiments/2026-09-17-review/annotation_events.json": "3f079d0cee5101659253135b6e6e1d7637e879dc737b5c38e80ca694d8cf46bd",
+  "docs/experiments/2026-09-17-review/depth_strata.json": "343945bd36ffb3f932e0e64cb202af13756a74dfbabad6590d3aeca67cdd13b7",
+  "docs/experiments/2026-09-17-review/lifting_coverage.json": "eb3ae1cfd02d2592cb888a949b45356ffd5b7ffa6b63cb6ee456d3901c4bee8f"
+}
