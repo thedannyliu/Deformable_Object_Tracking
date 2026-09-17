@@ -1,0 +1,269 @@
+{
+  "protocol": "120 frames; no tracker outcomes used; strict source-coordinate gate",
+  "scenes": [
+    {
+      "scene": "C01",
+      "frames": 120,
+      "accepted": true,
+      "txt_to_ply_scale": 2.0,
+      "scale_max_residual": 0.0,
+      "source_wh": [
+        1224,
+        1024
+      ],
+      "reprojection_p50_p99": [
+        0.1570143809131781,
+        1.3378000193540132
+      ],
+      "diagnostic_2d_scale_candidates": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "diagnostic_2d_scale_median_errors": [
+        437.53451669844765,
+        0.17788057248536898,
+        874.8618691317558
+      ],
+      "reason": "Passed unmodified-coordinate gate"
+    },
+    {
+      "scene": "C02",
+      "frames": 120,
+      "accepted": false,
+      "txt_to_ply_scale": 1.0,
+      "scale_max_residual": 0.0,
+      "source_wh": [
+        640,
+        512
+      ],
+      "reprojection_p50_p99": [
+        412.35716279657004,
+        528.945448946153
+      ],
+      "diagnostic_2d_scale_candidates": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "diagnostic_2d_scale_median_errors": [
+        0.483732132551106,
+        412.29928554347293,
+        1237.053190936157
+      ],
+      "reason": "Reprojection P99 >=2 source pixels; no inferred 2D scaling applied"
+    },
+    {
+      "scene": "C03",
+      "frames": 120,
+      "accepted": false,
+      "txt_to_ply_scale": 1.0,
+      "scale_max_residual": 0.0,
+      "source_wh": [
+        1224,
+        1024
+      ],
+      "reprojection_p50_p99": [
+        804.1068075379501,
+        1017.7878411416541
+      ],
+      "diagnostic_2d_scale_candidates": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "diagnostic_2d_scale_median_errors": [
+        0.5640315564372576,
+        811.6824970516452,
+        2435.2399244702237
+      ],
+      "reason": "Reprojection P99 >=2 source pixels; no inferred 2D scaling applied"
+    },
+    {
+      "scene": "C04",
+      "frames": 120,
+      "accepted": false,
+      "txt_to_ply_scale": 1.0,
+      "scale_max_residual": 0.0,
+      "source_wh": [
+        1224,
+        1024
+      ],
+      "reprojection_p50_p99": [
+        840.9527811932765,
+        1059.6310852685074
+      ],
+      "diagnostic_2d_scale_candidates": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "diagnostic_2d_scale_median_errors": [
+        0.2705388897018033,
+        843.6061122151013,
+        2530.7240361675294
+      ],
+      "reason": "Reprojection P99 >=2 source pixels; no inferred 2D scaling applied"
+    },
+    {
+      "scene": "C05",
+      "frames": 120,
+      "accepted": true,
+      "txt_to_ply_scale": 2.0,
+      "scale_max_residual": 0.0,
+      "source_wh": [
+        1224,
+        1024
+      ],
+      "reprojection_p50_p99": [
+        0.27031008333644946,
+        0.7438579090508696
+      ],
+      "diagnostic_2d_scale_candidates": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "diagnostic_2d_scale_median_errors": [
+        395.61270241337996,
+        0.26760617468984904,
+        791.396299515237
+      ],
+      "reason": "Passed unmodified-coordinate gate"
+    },
+    {
+      "scene": "C06",
+      "frames": 120,
+      "accepted": false,
+      "txt_to_ply_scale": 1.0,
+      "scale_max_residual": 0.0,
+      "source_wh": [
+        1224,
+        1024
+      ],
+      "reprojection_p50_p99": [
+        829.6480746588793,
+        1037.3107777862597
+      ],
+      "diagnostic_2d_scale_candidates": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "diagnostic_2d_scale_median_errors": [
+        0.22796802276697606,
+        831.3772877877856,
+        2494.0081956306044
+      ],
+      "reason": "Reprojection P99 >=2 source pixels; no inferred 2D scaling applied"
+    },
+    {
+      "scene": "C07",
+      "frames": 120,
+      "accepted": false,
+      "txt_to_ply_scale": 1.0,
+      "scale_max_residual": 0.0,
+      "source_wh": [
+        640,
+        512
+      ],
+      "reprojection_p50_p99": [
+        412.31738092144474,
+        528.1814817048333
+      ],
+      "diagnostic_2d_scale_candidates": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "diagnostic_2d_scale_median_errors": [
+        0.4847606172867076,
+        411.988117415078,
+        1236.3501224884262
+      ],
+      "reason": "Reprojection P99 >=2 source pixels; no inferred 2D scaling applied"
+    },
+    {
+      "scene": "C08",
+      "frames": 120,
+      "accepted": false,
+      "txt_to_ply_scale": 1.0,
+      "scale_max_residual": 0.0,
+      "source_wh": [
+        640,
+        512
+      ],
+      "reprojection_p50_p99": [
+        411.3136558240045,
+        527.304992070946
+      ],
+      "diagnostic_2d_scale_candidates": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "diagnostic_2d_scale_median_errors": [
+        0.4741818569024917,
+        411.2697703016626,
+        1234.2470588102742
+      ],
+      "reason": "Reprojection P99 >=2 source pixels; no inferred 2D scaling applied"
+    },
+    {
+      "scene": "C09",
+      "frames": 120,
+      "accepted": false,
+      "txt_to_ply_scale": 1.0,
+      "scale_max_residual": 0.0,
+      "source_wh": [
+        640,
+        512
+      ],
+      "reprojection_p50_p99": [
+        412.1271316837158,
+        529.7152422815415
+      ],
+      "diagnostic_2d_scale_candidates": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "diagnostic_2d_scale_median_errors": [
+        0.4828167091780849,
+        412.0076265404541,
+        1236.2382847967992
+      ],
+      "reason": "Reprojection P99 >=2 source pixels; no inferred 2D scaling applied"
+    },
+    {
+      "scene": "C10",
+      "frames": 120,
+      "accepted": false,
+      "txt_to_ply_scale": 1.0,
+      "scale_max_residual": 0.0,
+      "source_wh": [
+        1224,
+        1024
+      ],
+      "reprojection_p50_p99": [
+        876.7757350577047,
+        1073.87440065201
+      ],
+      "diagnostic_2d_scale_candidates": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "diagnostic_2d_scale_median_errors": [
+        0.118400690124086,
+        877.5102527115944,
+        2632.7080630122773
+      ],
+      "reason": "Reprojection P99 >=2 source pixels; no inferred 2D scaling applied"
+    }
+  ],
+  "accepted": [
+    "C01",
+    "C05"
+  ]
+}

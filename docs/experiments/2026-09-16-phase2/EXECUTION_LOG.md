@@ -1,0 +1,9 @@
+# Phase-two execution log
+
+All work below is inference/evaluation only. User authorized P0–P3 and Git/English documentation. Prior results are retained. Protocol committed as `ba8238f` before new inference.
+
+- DOT geometry gate CPU job `5837771` completed all ten scenes, frames 1–120. C01 and C05 passed the strict unmodified-coordinate gate. The other eight fail reprojection; simple coordinate scale candidates were inspected only as diagnostics, not applied as corrections. No scenes were selected using tracker performance.
+- P0 GPU smoke job `5837772` completed the first two frozen LSFOdyssey clips. Every condition receives identical first-frame GT 3D initialization, marked as privileged. Four depth conditions per clip: bilinear, nearest-exact, fixed-threshold boundary-aware, and previously scaled estimated depth. No future trajectories enter inference.
+- Remaining P0 GPU job `5837797` covers frozen indices 2–19, after the smoke job. No new clips were selected. TAPIP3D's original automatic depth ROI remains depth-conditioned and is recorded; the intervention is on the input-depth pipeline, not only one isolated internal operation.
+- DOT CPU job `5837787` prepares both accepted scenes, fixes a common initial material binding, and runs official/corner-suppression conditions at strides 1/2/3/6. The ablation overrides corner detection only while `track()` executes; initialization and restart code remain intact. Original upstream source is not modified. Every run checks its initialization against the shared graph.
+- Six focused tests passed: prior geometry/missing-point scoring tests plus two boundary-aware resampling tests. The latter verify that depth layers are not blended into invented intermediate surfaces and that smooth-depth interpolation/missing values behave as intended.
