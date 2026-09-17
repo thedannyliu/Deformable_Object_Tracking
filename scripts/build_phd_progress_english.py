@@ -192,6 +192,37 @@ if BENCH.exists():
 else:
  raise RuntimeError('Complete the same-host L40S benchmark before exporting the English deck')
 
+# Introduce the methods before datasets, metrics and results; keep the later evidence matrix.
+overview=prs.slides.add_slide(prs.slide_layouts[6])
+for sh in list(overview.shapes):overview.shapes._spTree.remove(sh._element)
+txt(overview,'Six trackers: different signals, different dependencies',.55,.83,12.2,.76,27,True,INK)
+txt(overview,'A design guide before the results: tracking pixels, tracking in 3D, or fitting an object graph.',.58,1.65,12.1,.55,16,False,MUTED)
+headers=['Method / output','Required input','Main tracking signal','Deformable interpretation']
+rows=[
+ ['TrackDeform3D\n3D tracker','RGB-D + mask\n+ initial graph','Geometric projection\n+ edges and anchors','Preserves local shape;\nassumes no occlusion'],
+ ['TAPIP3D\n3D tracker','RGB + depth\n+ camera poses','Image features matched\nin persistent 3D geometry','Geometry guides matching;\nno explicit material graph'],
+ ['SpatialTrackerV2\n3D tracker','RGB; can also use\nsupplied geometry','Interacting 2D / 3D branches;\njoint depth and camera motion','Combines image and 3D cues;\nno explicit material graph'],
+ ['CoTracker3\n2D tracker','RGB + queries','Joint sparse point tracking\nwith support-track attention','Shares evidence across tracks;\n3D needs external depth'],
+ ['AllTracker\n2D tracker','RGB + query frame','Dense correspondence\nfrom correlation volumes','Direct image matching;\n3D needs external depth'],
+ ['CoWTracker\n2D tracker','RGB + query frame','Dense correspondence\nfrom iterative feature warping','Direct image matching;\n3D needs external depth'],
+]
+widths=[2.05,2.2,3.85,4.05];hh=.53;rh=.56;y0=2.26
+for ri,row in enumerate([headers]+rows):
+ x=.58;y=y0 if ri==0 else y0+hh+(ri-1)*rh;h=hh if ri==0 else rh
+ for col,(value,w) in enumerate(zip(row,widths)):
+  rect(overview,x,y,w,h,INK if ri==0 else WHITE if ri%2 else 'EDF2F5')
+  txt(overview,value,x+.10,y+.10,w-.2,h-.14,12.8,ri==0 or col==0,WHITE if ri==0 else INK)
+  x+=w
+rect(overview,.56,6.25,12.2,.59,'E8F3F3')
+txt(overview,'Key distinction: finding the same material point is different from keeping a plausible surface or shape.',.74,6.38,11.9,.38,15,True,TEAL)
+txt(overview,'Design facts, not a performance ranking. Local accuracy, speed and failure modes follow; detailed evidence table later.',.58,7.03,11.7,.28,9.2,False,MUTED)
+txt(overview,'03',12.3,7,.5,.32,12,True,TEAL)
+overview.notes_slide.notes_text_frame.text='Introduce the trackers before the experimental results. The first three output native 3D trajectories; the last three output 2D tracks and need external geometry for 3D evaluation. TrackDeform3D uses an explicit object graph, while the neural methods do not impose explicit material connectivity. The table describes mechanisms and input dependencies, not an accuracy ranking. SpatialTrackerV2 supports a full RGB system and supplied-geometry tracking; our controlled DOT experiments use supplied geometry. Visibility prediction does not by itself prove material re-identification. Training data and quantitative evidence are deferred to the later six-method matrix.\n\nSources / provenance:\n'+notes['22'].split('Sources: ')[-1]
+slide_ids=prs.slides._sldIdLst;new_id=slide_ids[-1];slide_ids.remove(new_id);slide_ids.insert(2,new_id)
+for i,sl in enumerate(prs.slides,1):
+ for sh in sl.shapes:
+  if sh.has_text_frame and abs(sh.left/Inches(1)-12.3)<.01 and abs(sh.top/Inches(1)-7)<.01:settext(sh,f'{i:02d}',slide_num=i)
+
 # Apply the requested white slide background and remove the entire corner label box.
 for sl in prs.slides:
  sl.background.fill.solid();sl.background.fill.fore_color.rgb=RGBColor.from_string(WHITE)
@@ -221,20 +252,20 @@ for i,sl in enumerate(prs.slides,1):
     sz=p.font.size.pt;b=bool(p.font.bold);co=str(p.font.color.rgb);dr.text((round(x),round(yy)),p.text,font=font(sz,b),fill='#'+co,anchor='lt');yy+=sz/72*1.15*S
  im.save(DEST/f'previews/slide_{i:02d}.png');images.append(im)
 images[0].save(DEST/'Deformable_Tracking_PhD_Progress_EN_Preview.pdf','PDF',save_all=True,append_images=images[1:],resolution=S)
-images[21].save(DEST/'Six_Tracker_Evidence_Table_EN.pdf','PDF',resolution=S)
-sheet=Image.new('RGB',(1920,390*12),'#DCE4E8');dr=ImageDraw.Draw(sheet)
+images[22].save(DEST/'Six_Tracker_Evidence_Table_EN.pdf','PDF',resolution=S)
+sheet=Image.new('RGB',(1920,390*math.ceil(len(images)/3)),'#DCE4E8');dr=ImageDraw.Draw(sheet)
 for i,im in enumerate(images):
  thumb=im.resize((640,360));sheet.paste(thumb,((i%3)*640,(i//3)*390));dr.text(((i%3)*640+8,(i//3)*390+363),str(i+1),fill='black')
 sheet.save(DEST/'contact_sheet.jpg',quality=90)
-md=['# English PhD progress review','', '28 core slides + 8 backups. The PDF is a shared-layout preview, not a native Office export.','']
-page=['<!doctype html><meta charset="utf-8"><title>English PhD progress review</title><style>body{font:18px system-ui;max-width:1280px;margin:30px auto;color:#162D3B;background:#eaf0f3}img{width:100%}section,details{margin:18px 0}a{color:#087F83}</style><h1>Deformable Tracking — English PhD Progress</h1><p>28 core slides + 8 backups. PDF / HTML are shared-layout previews, not native Office exports.</p><p><a href="Deformable_Tracking_PhD_Progress_EN.pptx">PowerPoint</a> · <a href="Deformable_Tracking_PhD_Progress_EN_Preview.pdf">PDF preview</a> · <a href="Six_Tracker_Evidence_Table_EN.pdf">One-page comparison</a></p>']
+md=['# English PhD progress review','', '29 core slides + 8 backups. The PDF is a shared-layout preview, not a native Office export.','']
+page=['<!doctype html><meta charset="utf-8"><title>English PhD progress review</title><style>body{font:18px system-ui;max-width:1280px;margin:30px auto;color:#162D3B;background:#eaf0f3}img{width:100%}section,details{margin:18px 0}a{color:#087F83}</style><h1>Deformable Tracking — English PhD Progress</h1><p>29 core slides + 8 backups. PDF / HTML are shared-layout previews, not native Office exports.</p><p><a href="Deformable_Tracking_PhD_Progress_EN.pptx">PowerPoint</a> · <a href="Deformable_Tracking_PhD_Progress_EN_Preview.pdf">PDF preview</a> · <a href="Six_Tracker_Evidence_Table_EN.pdf">One-page comparison</a></p>']
 for i,sl in enumerate(prs.slides,1):
  title=next(sh.text.replace('\n',' ') for sh in sl.shapes if sh.has_text_frame and abs(sh.top/Inches(1)-.83)<.04) if i!=1 else 'Executive Summary'
  import html
  note=sl.notes_slide.notes_text_frame.text;md.extend([f'## {i:02d}. {title}','',note,'']);page.append(f'<section><h2>{i:02d}. {html.escape(title)}</h2><img src="previews/slide_{i:02d}.png"><details><summary>Speaker notes and sources</summary><p>{html.escape(note)}</p></details></section>')
 page += ['<video controls style="width:48%" src="assets/'+sc+'_comparison_h264.mp4"></video>' for sc in ['C01','C05']]
 (DEST/'index.html').write_text('\n'.join(page));(DOC/'SLIDE_NOTES_EN.md').write_text('\n'.join(md).rstrip()+'\n');(DEST/'SLIDE_NOTES_EN.md').write_text('\n'.join(md).rstrip()+'\n')
-assert len(prs.slides)==36
+assert len(prs.slides)==37
 from fontTools.ttLib import TTFont
 cmap=TTFont(FONT).getBestCmap()
 missing={c for r in fitted for c in r['text'] if not c.isspace() and ord(c) not in cmap};assert not missing,missing
@@ -246,6 +277,6 @@ with zipfile.ZipFile(out) as z:
  assert z.testzip() is None
  assert sum(sh.shape_type==MSO_SHAPE_TYPE.MEDIA for sl in prs.slides for sh in sl.shapes)==2
  assert not any(hascjk(z.read(n).decode()) for n in z.namelist() if re.fullmatch(r'ppt/(?:slides/slide|notesSlides/notesSlide)\d+.xml',n))
-validation=dict(slides=36,core=28,backup=8,executive_summary_first=True,english_text_and_notes=True,missing_font_glyphs=[],page_numbers_valid=True,original_accuracy_sources_preserved=True,corrected_dot_comparison=True,new_same_host_l40s_runs=72,invalid_spatial_attempts_excluded=12,preliminary_rng_correction_runs_excluded=12,spatial_attention_corrected=True,embedded_videos=2,native_office_render=False,min_font_pt=min(r['font_pt'] for r in fitted),artifacts={p.name:dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in [out,DEST/'Deformable_Tracking_PhD_Progress_EN_Preview.pdf']},source_pptx_sha256=hashlib.sha256((SRC/'Deformable_Tracking_PhD_Progress_zh_TW.pptx').read_bytes()).hexdigest(),benchmark_sha256=hashlib.sha256(BENCH.read_bytes()).hexdigest())
-validation.update(all_slide_backgrounds_white=True,corner_label_boxes_removed=True)
+validation=dict(slides=37,core=29,backup=8,executive_summary_first=True,english_text_and_notes=True,missing_font_glyphs=[],page_numbers_valid=True,original_accuracy_sources_preserved=True,corrected_dot_comparison=True,new_same_host_l40s_runs=72,invalid_spatial_attempts_excluded=12,preliminary_rng_correction_runs_excluded=12,spatial_attention_corrected=True,embedded_videos=2,native_office_render=False,min_font_pt=min(r['font_pt'] for r in fitted),artifacts={p.name:dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in [out,DEST/'Deformable_Tracking_PhD_Progress_EN_Preview.pdf']},source_pptx_sha256=hashlib.sha256((SRC/'Deformable_Tracking_PhD_Progress_zh_TW.pptx').read_bytes()).hexdigest(),benchmark_sha256=hashlib.sha256(BENCH.read_bytes()).hexdigest())
+validation.update(tracker_overview_slide=3,detailed_tracker_comparison_slide=23,all_slide_backgrounds_white=True,corner_label_boxes_removed=True)
 (DOC/'validation.json').write_text(json.dumps(validation,indent=2)+'\n');(DEST/'layout.json').write_text(json.dumps(fitted,indent=2)+'\n');print(json.dumps(validation,indent=2))
