@@ -1,5 +1,7 @@
 # μ₀ cloth tracking audit
 
+**繁體中文版（對應最新版英文 37 頁）：**[PPTX，內含逐頁中文講者備註](results/phd_progress_20260917_zh_TW/Deformable_Tracking_PhD_Progress_zh_TW.pptx) · [PDF 預覽](results/phd_progress_20260917_zh_TW/Deformable_Tracking_PhD_Progress_zh_TW_Preview.pdf) · [中文講者備註](docs/experiments/2026-09-17-review/zh_TW/SPEAKER_NOTES_zh_TW.md) · [重建與驗證紀錄](docs/experiments/2026-09-17-review/zh_TW/README.md)。保留第 3 頁 tracker 概覽、白底、L40S 重測與 SpatialTracker 更正。
+
 **English PhD progress deck — updated L40S evidence:** [PowerPoint](results/phd_progress_20260917_english/Deformable_Tracking_PhD_Progress_EN.pptx) · [PDF layout preview](results/phd_progress_20260917_english/Deformable_Tracking_PhD_Progress_EN_Preview.pdf) · [Six-tracker table](results/phd_progress_20260917_english/Six_Tracker_Evidence_Table_EN.pdf) · [Browser preview](results/phd_progress_20260917_english/index.html) · [L40S results](docs/experiments/2026-09-17-l40s/RESULTS.md). Executive summary first; explicit 2D/3D tracker labels; 72 valid same-device runs, including corrected SpatialTracker inference. No training.
 
 **SpatialTrackerV2 validity correction:** the original FP32 path silently skipped attention. Its prior local scores are invalid; [correction and replay record](docs/experiments/2026-09-17-l40s/SPATIAL_CORRECTION.md). Other methods are unaffected.

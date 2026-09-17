@@ -1,0 +1,36 @@
+{
+  "slides": 37,
+  "core": 29,
+  "backup": 8,
+  "source_english_sha256": "6317897f30be56f00bc6d596ec64c0aafedd2e7eb6e25c0fffccd8db1ed8330a",
+  "same_slide_order": true,
+  "tracker_overview_slide": 3,
+  "detailed_comparison_slide": 23,
+  "all_notes_traditional_chinese": true,
+  "media_unchanged": true,
+  "embedded_videos": 2,
+  "white_backgrounds": true,
+  "corner_labels_removed": true,
+  "missing_font_glyphs": [],
+  "min_font_pt": 9.19,
+  "native_office_render": false,
+  "chart_labels": "Original chart labels and method/metric identifiers retained; Chinese explanations in slide text and notes.",
+  "artifacts": {
+    "Deformable_Tracking_PhD_Progress_zh_TW.pptx": {
+      "bytes": 5700025,
+      "sha256": "6e189cad7e64ffb80e2a0a94d59e2037c6f931d16ec225b51d9f58ac7d6c2715"
+    },
+    "Deformable_Tracking_PhD_Progress_zh_TW_Preview.pdf": {
+      "bytes": 5628887,
+      "sha256": "dc3993df2d683f2322c6f7d4e3c5d9ed030465eb4af83d886ab38181c9883015"
+    },
+    "SPEAKER_NOTES_zh_TW.md": {
+      "bytes": 32442,
+      "sha256": "bf7897fd4f8c4a0c1624caf63b4bb7ba21564d2248a788040e54b42cf6979e48"
+    },
+    "Six_Tracker_Evidence_Table_zh_TW.pdf": {
+      "bytes": 218817,
+      "sha256": "70edc9f3abec07fc1cedf5fcc9774ed1056081187572890b01e85778aacf7c8d"
+    }
+  }
+}
