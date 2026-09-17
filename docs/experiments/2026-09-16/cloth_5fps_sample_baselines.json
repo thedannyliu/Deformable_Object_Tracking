@@ -1,0 +1,45 @@
+{
+  "object": "cloth",
+  "input_fps": 5.0,
+  "metrics": {
+    "trackdeform_official": {
+      "finite_fraction": 1.0,
+      "edge_fraction": 1.0,
+      "edge_rmse_mm": 7.687890401880282,
+      "point_to_surface_mm": 4.099319797059374
+    },
+    "alltracker_lifted": {
+      "finite_fraction": 0.8528464017185822,
+      "edge_fraction": 0.7895408163265306,
+      "edge_rmse_mm": 81.62315849270587,
+      "point_to_surface_mm": 21.08738202005731
+    },
+    "alltracker_native_depth_lifted": {
+      "finite_fraction": 0.8614393125671321,
+      "edge_fraction": 0.7995323129251701,
+      "edge_rmse_mm": 16.71213682105421,
+      "point_to_surface_mm": 3.0902643308122335
+    },
+    "cotracker3_online_lifted": {
+      "finite_fraction": 0.8356605800214822,
+      "edge_fraction": 0.7599914965986395,
+      "edge_rmse_mm": 94.51660323882159,
+      "point_to_surface_mm": 27.214207160855878
+    },
+    "cotracker3_online_native_depth_lifted": {
+      "finite_fraction": 0.8506981740064445,
+      "edge_fraction": 0.7810374149659863,
+      "edge_rmse_mm": 12.591191861672513,
+      "point_to_surface_mm": 3.1023265194744876
+    },
+    "tapip3d": {
+      "finite_fraction": 1.0,
+      "edge_fraction": 1.0,
+      "edge_rmse_mm": 2.1255667420050597,
+      "point_to_surface_mm": 5.771368222213449
+    }
+  },
+  "interpretation": "Common first-frame nodes and same sensor depth source/camera; shape agreement only, not independent material-point accuracy. TrackDeform3D uses native depth, masks/topology and optional EE association. Plain lifted baselines use 512x288 working depth; native_depth_lifted is an added post hoc resampling diagnostic. TAPIP3D uses 512x288 input.",
+  "frames": 50,
+  "queries": 57
+}

@@ -14,11 +14,23 @@
       "edge_rmse_mm": 30.62244980839818,
       "point_to_surface_mm": 8.284469435131314
     },
+    "alltracker_native_depth_lifted": {
+      "finite_fraction": 0.9629319955406913,
+      "edge_fraction": 0.9491638795986622,
+      "edge_rmse_mm": 13.721729377898917,
+      "point_to_surface_mm": 3.8811322547007268
+    },
     "cotracker3_online_lifted": {
       "finite_fraction": 0.9665551839464883,
       "edge_fraction": 0.9580267558528429,
       "edge_rmse_mm": 24.66550525185638,
       "point_to_surface_mm": 7.764172572218247
+    },
+    "cotracker3_online_native_depth_lifted": {
+      "finite_fraction": 0.9652545522110738,
+      "edge_fraction": 0.9563545150501672,
+      "edge_rmse_mm": 10.354040334133302,
+      "point_to_surface_mm": 4.004555235012542
     },
     "tapip3d": {
       "finite_fraction": 1.0,
@@ -27,7 +39,7 @@
       "point_to_surface_mm": 5.879621307555622
     }
   },
-  "interpretation": "Common first-frame nodes and same sensor depth/camera; shape agreement only, not independent material-point accuracy. TrackDeform3D additionally uses masks, topology and EE association.",
+  "interpretation": "Common first-frame nodes and same sensor depth source/camera; shape agreement only, not independent material-point accuracy. TrackDeform3D uses native depth, masks/topology and optional EE association. Plain lifted baselines use 512x288 working depth; native_depth_lifted is an added post hoc resampling diagnostic. TAPIP3D uses 512x288 input.",
   "frames": 300,
   "queries": 36
 }

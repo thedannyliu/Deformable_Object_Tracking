@@ -1,0 +1,18 @@
+{
+  "expected": {
+    "lsfodyssey": 20,
+    "sensor_baseline_settings": 8,
+    "trackdeform_runs": 15,
+    "six_clip_lifts": 12,
+    "dot_material_diagnostics": 1
+  },
+  "completed": {
+    "lsfodyssey": 20,
+    "sensor_baseline_settings": 8,
+    "trackdeform_runs": 15,
+    "six_clip_lifts": 12,
+    "dot_material_diagnostics": 1
+  },
+  "complete": true,
+  "scope": "First inference batch only. Scientific limitations and planned measurements not yet performed remain in RUNBOOK.md and RESULTS.md. No training."
+}

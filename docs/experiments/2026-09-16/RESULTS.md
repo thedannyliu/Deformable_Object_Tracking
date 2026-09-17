@@ -92,12 +92,140 @@ Adjacent clips and camera variants are grouped by source name before resampling.
 
 ## Sensor-sample neural baselines
 
-Completed object/frame-rate settings: 0/8. All methods share the finite first-frame official graph nodes (fabric 36; T-shirt 57). TAPIP3D receives their initial 3D positions; RGB trackers receive their projections. Future depth holes remain invalid. TrackDeform3D also receives masks/topology and EE association.
+Completed object/frame-rate settings: 8/8. All methods share the finite first-frame official graph nodes (fabric 36; T-shirt 57). TAPIP3D receives their initial 3D positions; RGB trackers receive their projections. Future depth holes remain invalid. TrackDeform3D also receives masks/topology and EE association.
 
 | Object | Input FPS | Method | Finite nodes | Edge RMSE mm | Point-to-input-cloud mm |
 |---|---:|---|---:|---:|---:|
+| cloth | 10 | trackdeform_official | 100.0% | 3.145 | 3.409 |
+| cloth | 10 | alltracker_lifted | 84.4% | 82.193 | 20.739 |
+| cloth | 10 | alltracker_native_depth_lifted | 85.8% | 18.940 | 3.374 |
+| cloth | 10 | cotracker3_online_lifted | 81.8% | 105.245 | 29.157 |
+| cloth | 10 | cotracker3_online_native_depth_lifted | 83.0% | 15.785 | 3.041 |
+| cloth | 10 | tapip3d | 100.0% | 1.930 | 5.561 |
+| cloth | 15 | trackdeform_official | 100.0% | 2.905 | 3.425 |
+| cloth | 15 | alltracker_lifted | 84.9% | 87.527 | 22.047 |
+| cloth | 15 | alltracker_native_depth_lifted | 86.3% | 21.124 | 3.684 |
+| cloth | 15 | cotracker3_online_lifted | 82.2% | 110.615 | 28.717 |
+| cloth | 15 | cotracker3_online_native_depth_lifted | 83.2% | 19.895 | 3.060 |
+| cloth | 15 | tapip3d | 100.0% | 1.972 | 5.390 |
+| cloth | 30 | trackdeform_official | 100.0% | 1.893 | 3.213 |
+| cloth | 30 | alltracker_lifted | 84.8% | 100.442 | 24.289 |
+| cloth | 30 | alltracker_native_depth_lifted | 86.0% | 34.680 | 5.479 |
+| cloth | 30 | cotracker3_online_lifted | 81.5% | 103.636 | 27.548 |
+| cloth | 30 | cotracker3_online_native_depth_lifted | 82.9% | 21.594 | 3.222 |
+| cloth | 30 | tapip3d | 100.0% | 2.046 | 5.324 |
+| cloth | 5 | trackdeform_official | 100.0% | 7.688 | 4.099 |
+| cloth | 5 | alltracker_lifted | 85.3% | 81.623 | 21.087 |
+| cloth | 5 | alltracker_native_depth_lifted | 86.1% | 16.712 | 3.090 |
+| cloth | 5 | cotracker3_online_lifted | 83.6% | 94.517 | 27.214 |
+| cloth | 5 | cotracker3_online_native_depth_lifted | 85.1% | 12.591 | 3.102 |
+| cloth | 5 | tapip3d | 100.0% | 2.126 | 5.771 |
+| fabric | 10 | trackdeform_official | 100.0% | 2.259 | 4.010 |
+| fabric | 10 | alltracker_lifted | 96.5% | 29.429 | 7.971 |
+| fabric | 10 | alltracker_native_depth_lifted | 96.6% | 15.862 | 3.847 |
+| fabric | 10 | cotracker3_online_lifted | 97.9% | 20.808 | 7.234 |
+| fabric | 10 | cotracker3_online_native_depth_lifted | 98.3% | 8.976 | 3.990 |
+| fabric | 10 | tapip3d | 100.0% | 3.365 | 5.849 |
+| fabric | 15 | trackdeform_official | 100.0% | 2.248 | 4.001 |
+| fabric | 15 | alltracker_lifted | 96.6% | 31.454 | 8.534 |
+| fabric | 15 | alltracker_native_depth_lifted | 96.4% | 15.584 | 3.861 |
+| fabric | 15 | cotracker3_online_lifted | 97.2% | 24.032 | 7.657 |
+| fabric | 15 | cotracker3_online_native_depth_lifted | 96.9% | 9.650 | 3.966 |
+| fabric | 15 | tapip3d | 100.0% | 3.197 | 5.789 |
+| fabric | 30 | trackdeform_official | 100.0% | 2.231 | 4.005 |
+| fabric | 30 | alltracker_lifted | 96.4% | 30.622 | 8.284 |
+| fabric | 30 | alltracker_native_depth_lifted | 96.3% | 13.722 | 3.881 |
+| fabric | 30 | cotracker3_online_lifted | 96.7% | 24.666 | 7.764 |
+| fabric | 30 | cotracker3_online_native_depth_lifted | 96.5% | 10.354 | 4.005 |
+| fabric | 30 | tapip3d | 100.0% | 3.338 | 5.880 |
+| fabric | 5 | trackdeform_official | 100.0% | 2.299 | 4.013 |
+| fabric | 5 | alltracker_lifted | 97.6% | 32.571 | 8.324 |
+| fabric | 5 | alltracker_native_depth_lifted | 97.3% | 15.507 | 3.898 |
+| fabric | 5 | cotracker3_online_lifted | 97.8% | 13.729 | 5.594 |
+| fabric | 5 | cotracker3_online_native_depth_lifted | 98.0% | 9.048 | 3.890 |
+| fabric | 5 | tapip3d | 100.0% | 3.283 | 5.821 |
 
-Point-to-input-cloud distance is not symmetric Chamfer and is not independent material accuracy. GPU timings are single inference calls including their first update, not repeated warmed measurements; model loading and rendering are excluded from recorded core forward time. Hardware differs from CPU graph tracking.
+Point-to-input-cloud distance is not symmetric Chamfer and is not independent material accuracy. TrackDeform3D explicitly optimizes graph length and surface agreement, so these metrics favor its design. It uses native depth; TAPIP3D and plain lifting use 512×288 depth. Additional native-depth lifting retains the same 2D predictions and diagnoses resampling without model inference. This extra diagnostic was added after the first fabric result. GPU timings are single inference calls including their first update, not repeated warmed measurements; model loading, depth lifting and rendering are excluded from recorded core forward time. Hardware differs from CPU graph tracking.
+
+Sensor baselines at common source timestamps (use this table for frequency comparisons):
+
+| Object | FPS | Method | Timestamps | Finite nodes | Edge RMSE mm | Point-to-cloud mm |
+|---|---:|---|---:|---:|---:|---:|
+| fabric | 10 | trackdeform_official | 49 | 100.0% | 2.264 | 3.927 |
+| fabric | 10 | alltracker_lifted | 49 | 96.7% | 30.605 | 8.549 |
+| fabric | 10 | alltracker_native_depth_lifted | 49 | 96.4% | 15.902 | 3.834 |
+| fabric | 10 | cotracker3_online_lifted | 49 | 97.9% | 14.935 | 6.070 |
+| fabric | 10 | cotracker3_online_native_depth_lifted | 49 | 98.1% | 8.916 | 4.002 |
+| fabric | 10 | tapip3d | 49 | 100.0% | 3.362 | 5.862 |
+| fabric | 15 | trackdeform_official | 49 | 100.0% | 2.264 | 4.033 |
+| fabric | 15 | alltracker_lifted | 49 | 96.8% | 36.869 | 9.676 |
+| fabric | 15 | alltracker_native_depth_lifted | 49 | 96.3% | 15.711 | 3.947 |
+| fabric | 15 | cotracker3_online_lifted | 49 | 97.1% | 18.416 | 6.666 |
+| fabric | 15 | cotracker3_online_native_depth_lifted | 49 | 96.9% | 9.653 | 4.004 |
+| fabric | 15 | tapip3d | 49 | 100.0% | 3.196 | 5.831 |
+| fabric | 30 | trackdeform_official | 49 | 100.0% | 2.243 | 4.017 |
+| fabric | 30 | alltracker_lifted | 49 | 96.4% | 36.119 | 9.204 |
+| fabric | 30 | alltracker_native_depth_lifted | 49 | 96.2% | 13.882 | 3.851 |
+| fabric | 30 | cotracker3_online_lifted | 49 | 96.5% | 22.240 | 7.149 |
+| fabric | 30 | cotracker3_online_native_depth_lifted | 49 | 96.6% | 10.370 | 3.999 |
+| fabric | 30 | tapip3d | 49 | 100.0% | 3.327 | 5.845 |
+| fabric | 5 | trackdeform_official | 49 | 100.0% | 2.299 | 4.013 |
+| fabric | 5 | alltracker_lifted | 49 | 97.6% | 32.571 | 8.324 |
+| fabric | 5 | alltracker_native_depth_lifted | 49 | 97.3% | 15.507 | 3.898 |
+| fabric | 5 | cotracker3_online_lifted | 49 | 97.8% | 13.729 | 5.594 |
+| fabric | 5 | cotracker3_online_native_depth_lifted | 49 | 98.0% | 9.048 | 3.890 |
+| fabric | 5 | tapip3d | 49 | 100.0% | 3.283 | 5.821 |
+| cloth | 10 | trackdeform_official | 49 | 100.0% | 3.205 | 3.430 |
+| cloth | 10 | alltracker_lifted | 49 | 84.4% | 78.140 | 20.256 |
+| cloth | 10 | alltracker_native_depth_lifted | 49 | 86.0% | 22.281 | 3.699 |
+| cloth | 10 | cotracker3_online_lifted | 49 | 82.0% | 112.292 | 30.137 |
+| cloth | 10 | cotracker3_online_native_depth_lifted | 49 | 82.8% | 16.403 | 3.070 |
+| cloth | 10 | tapip3d | 49 | 100.0% | 1.947 | 5.588 |
+| cloth | 15 | trackdeform_official | 49 | 100.0% | 2.942 | 3.448 |
+| cloth | 15 | alltracker_lifted | 49 | 84.3% | 77.984 | 20.259 |
+| cloth | 15 | alltracker_native_depth_lifted | 49 | 85.9% | 16.036 | 3.089 |
+| cloth | 15 | cotracker3_online_lifted | 49 | 82.2% | 116.150 | 30.007 |
+| cloth | 15 | cotracker3_online_native_depth_lifted | 49 | 83.3% | 20.514 | 3.066 |
+| cloth | 15 | tapip3d | 49 | 100.0% | 1.993 | 5.370 |
+| cloth | 30 | trackdeform_official | 49 | 100.0% | 1.947 | 3.216 |
+| cloth | 30 | alltracker_lifted | 49 | 84.5% | 92.364 | 23.359 |
+| cloth | 30 | alltracker_native_depth_lifted | 49 | 85.7% | 34.802 | 6.354 |
+| cloth | 30 | cotracker3_online_lifted | 49 | 81.6% | 106.335 | 28.988 |
+| cloth | 30 | cotracker3_online_native_depth_lifted | 49 | 82.6% | 19.807 | 3.007 |
+| cloth | 30 | tapip3d | 49 | 100.0% | 2.076 | 5.366 |
+| cloth | 5 | trackdeform_official | 49 | 100.0% | 7.688 | 4.099 |
+| cloth | 5 | alltracker_lifted | 49 | 85.3% | 81.623 | 21.087 |
+| cloth | 5 | alltracker_native_depth_lifted | 49 | 86.1% | 16.712 | 3.090 |
+| cloth | 5 | cotracker3_online_lifted | 49 | 83.6% | 94.517 | 27.214 |
+| cloth | 5 | cotracker3_online_native_depth_lifted | 49 | 85.1% | 12.591 | 3.102 |
+| cloth | 5 | tapip3d | 49 | 100.0% | 2.126 | 5.771 |
+
+| Object | Input FPS | GPU method | Core throughput FPS | GPU |
+|---|---:|---|---:|---|
+| fabric | 10 | alltracker | 60.08 | NVIDIA L40S |
+| fabric | 10 | cotracker3_online | 56.27 | NVIDIA L40S |
+| fabric | 10 | tapip3d | 45.93 | NVIDIA L40S |
+| fabric | 15 | alltracker | 64.57 | NVIDIA L40S |
+| fabric | 15 | cotracker3_online | 59.18 | NVIDIA L40S |
+| fabric | 15 | tapip3d | 47.89 | NVIDIA L40S |
+| fabric | 30 | alltracker | 68.13 | NVIDIA L40S |
+| fabric | 30 | cotracker3_online | 53.42 | NVIDIA L40S |
+| fabric | 30 | tapip3d | 46.12 | NVIDIA L40S |
+| fabric | 5 | alltracker | 49.00 | NVIDIA L40S |
+| fabric | 5 | cotracker3_online | 48.24 | NVIDIA L40S |
+| fabric | 5 | tapip3d | 34.84 | NVIDIA L40S |
+| cloth | 10 | alltracker | 59.69 | NVIDIA L40S |
+| cloth | 10 | cotracker3_online | 55.76 | NVIDIA L40S |
+| cloth | 10 | tapip3d | 43.35 | NVIDIA L40S |
+| cloth | 15 | alltracker | 64.00 | NVIDIA L40S |
+| cloth | 15 | cotracker3_online | 57.65 | NVIDIA L40S |
+| cloth | 15 | tapip3d | 45.25 | NVIDIA L40S |
+| cloth | 30 | alltracker | 65.99 | NVIDIA L40S |
+| cloth | 30 | cotracker3_online | 60.63 | NVIDIA L40S |
+| cloth | 30 | tapip3d | 44.18 | NVIDIA L40S |
+| cloth | 5 | alltracker | 44.85 | NVIDIA L40S |
+| cloth | 5 | cotracker3_online | 48.63 | NVIDIA L40S |
+| cloth | 5 | tapip3d | 35.62 | NVIDIA L40S |
 
 GT-2D lifting is an evaluator-only diagnostic. Missing predictions remain failures in PCK; EPE is conditional on finite predictions and is accompanied by coverage. Occluded TAPIP3D errors are stored separately.
 
