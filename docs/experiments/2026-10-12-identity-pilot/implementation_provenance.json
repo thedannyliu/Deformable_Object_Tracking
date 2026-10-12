@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-12",
+  "parent_commit": "b5a60e9dd1c727c618552719fd09822e6d461353",
+  "files": {
+    "scripts/event_diagnostics.py": "6ee03ffde271dc2210eb05ee840eabd58d0d6426ac4d565c1c919861b11ab883",
+    "scripts/plot_event_diagnostics.py": "e8435c3a641c0ad47d88defa2fafa2bd2c5df3ba276ed8cb705493f52880b944",
+    "scripts/run_event_oracle.py": "ddc0267707ec418b71acdf8c7380d619131712dc3e3681c70dbf3783704242bb",
+    "scripts/run_event_oracle.sbatch": "5aaace54c1230fa54e957d4d6bc424de3716c6424856228650ad67f2d104d9bd",
+    "scripts/templates/event_review.html": "c27737aacda0a730e9ef71a354a33fbb3f43fbb84b91aa250e6c67ca246a9f37"
+  },
+  "python": "Python 3.10.13",
+  "new_gpu_jobs": [],
+  "human_review_status": "pending",
+  "oracle_execution_status": "not_run"
+}

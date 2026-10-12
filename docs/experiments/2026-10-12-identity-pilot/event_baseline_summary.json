@@ -1,0 +1,1193 @@
+{
+  "scope": "Sparse v0 after unadjudicated candidate anchors; not dense event evaluation.",
+  "events": [
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "clip": "aloha_high_ep000_5to10",
+      "kind": "reappearance_candidate",
+      "methods": [
+        {
+          "method": "vggt_tapip3d_continuous",
+          "sparse_post_candidate": {
+            "position_count": 1,
+            "finite_count": 1,
+            "finite_epe_256": 4.600125782683572,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 0.4,
+            "visibility_count": 1,
+            "visible_gt": 1,
+            "hidden_gt": 0,
+            "false_hidden_count": 1,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "cotracker3_online",
+          "sparse_post_candidate": {
+            "position_count": 1,
+            "finite_count": 1,
+            "finite_epe_256": 18.717455034361937,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 1,
+            "visible_gt": 1,
+            "hidden_gt": 0,
+            "false_hidden_count": 1,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "bootstapir",
+          "sparse_post_candidate": {
+            "position_count": 1,
+            "finite_count": 1,
+            "finite_epe_256": 5.7913357438436455,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 0.4,
+            "visibility_count": 1,
+            "visible_gt": 1,
+            "hidden_gt": 0,
+            "false_hidden_count": 1,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "alltracker",
+          "sparse_post_candidate": {
+            "position_count": 1,
+            "finite_count": 1,
+            "finite_epe_256": 21.560757730399295,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 1,
+            "visible_gt": 1,
+            "hidden_gt": 0,
+            "false_hidden_count": 1,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        }
+      ]
+    },
+    {
+      "event_id": "aloha_high_ep000_5to10_e2",
+      "clip": "aloha_high_ep000_5to10",
+      "kind": "reappearance_candidate",
+      "methods": [
+        {
+          "method": "vggt_tapip3d_continuous",
+          "sparse_post_candidate": {
+            "position_count": 1,
+            "finite_count": 1,
+            "finite_epe_256": 20.014929394053404,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 1,
+            "visible_gt": 1,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "cotracker3_online",
+          "sparse_post_candidate": {
+            "position_count": 1,
+            "finite_count": 1,
+            "finite_epe_256": 17.48113970544872,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 1,
+            "visible_gt": 1,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "bootstapir",
+          "sparse_post_candidate": {
+            "position_count": 1,
+            "finite_count": 1,
+            "finite_epe_256": 11.757964099328282,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 1.0
+            },
+            "delta_avg": 0.2,
+            "visibility_count": 1,
+            "visible_gt": 1,
+            "hidden_gt": 0,
+            "false_hidden_count": 1,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "alltracker",
+          "sparse_post_candidate": {
+            "position_count": 1,
+            "finite_count": 1,
+            "finite_epe_256": 21.970724426365404,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 1,
+            "visible_gt": 1,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        }
+      ]
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "clip": "youtube_cloth",
+      "kind": "reappearance_candidate",
+      "methods": [
+        {
+          "method": "vggt_tapip3d_continuous",
+          "sparse_post_candidate": {
+            "position_count": 2,
+            "finite_count": 2,
+            "finite_epe_256": 0.6767620089184855,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 1.0,
+            "visibility_count": 2,
+            "visible_gt": 2,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "cotracker3_online",
+          "sparse_post_candidate": {
+            "position_count": 2,
+            "finite_count": 2,
+            "finite_epe_256": 0.7186809845069184,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 1.0,
+            "visibility_count": 2,
+            "visible_gt": 2,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "bootstapir",
+          "sparse_post_candidate": {
+            "position_count": 2,
+            "finite_count": 2,
+            "finite_epe_256": 0.6582555721693355,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 1.0,
+            "visibility_count": 2,
+            "visible_gt": 2,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "alltracker",
+          "sparse_post_candidate": {
+            "position_count": 2,
+            "finite_count": 2,
+            "finite_epe_256": 0.8008061203528313,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 1.0,
+            "visibility_count": 2,
+            "visible_gt": 2,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        }
+      ]
+    },
+    {
+      "event_id": "youtube_cloth_e2",
+      "clip": "youtube_cloth",
+      "kind": "reappearance_candidate",
+      "methods": [
+        {
+          "method": "vggt_tapip3d_continuous",
+          "sparse_post_candidate": {
+            "position_count": 1,
+            "finite_count": 1,
+            "finite_epe_256": 113.2558482550988,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 2,
+            "visible_gt": 1,
+            "hidden_gt": 1,
+            "false_hidden_count": 0,
+            "false_visible_count": 1
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "cotracker3_online",
+          "sparse_post_candidate": {
+            "position_count": 1,
+            "finite_count": 1,
+            "finite_epe_256": 137.66622821729803,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 2,
+            "visible_gt": 1,
+            "hidden_gt": 1,
+            "false_hidden_count": 1,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "bootstapir",
+          "sparse_post_candidate": {
+            "position_count": 1,
+            "finite_count": 1,
+            "finite_epe_256": 20.961865872382223,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 2,
+            "visible_gt": 1,
+            "hidden_gt": 1,
+            "false_hidden_count": 1,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "alltracker",
+          "sparse_post_candidate": {
+            "position_count": 1,
+            "finite_count": 1,
+            "finite_epe_256": 62.412821721266454,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 2,
+            "visible_gt": 1,
+            "hidden_gt": 1,
+            "false_hidden_count": 1,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        }
+      ]
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "clip": "youtube_wipe_table",
+      "kind": "reappearance_candidate",
+      "methods": [
+        {
+          "method": "vggt_tapip3d_continuous",
+          "sparse_post_candidate": {
+            "position_count": 2,
+            "finite_count": 2,
+            "finite_epe_256": 32.83990079726253,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 2,
+            "visible_gt": 2,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "cotracker3_online",
+          "sparse_post_candidate": {
+            "position_count": 2,
+            "finite_count": 2,
+            "finite_epe_256": 30.26293144490085,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 2,
+            "visible_gt": 2,
+            "hidden_gt": 0,
+            "false_hidden_count": 2,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "bootstapir",
+          "sparse_post_candidate": {
+            "position_count": 2,
+            "finite_count": 2,
+            "finite_epe_256": 27.50832952858341,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 2,
+            "visible_gt": 2,
+            "hidden_gt": 0,
+            "false_hidden_count": 2,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "alltracker",
+          "sparse_post_candidate": {
+            "position_count": 2,
+            "finite_count": 2,
+            "finite_epe_256": 37.72437638587117,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 2,
+            "visible_gt": 2,
+            "hidden_gt": 0,
+            "false_hidden_count": 2,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        }
+      ]
+    },
+    {
+      "event_id": "youtube_wipe_table_e2",
+      "clip": "youtube_wipe_table",
+      "kind": "reappearance_candidate",
+      "methods": [
+        {
+          "method": "vggt_tapip3d_continuous",
+          "sparse_post_candidate": {
+            "position_count": 2,
+            "finite_count": 2,
+            "finite_epe_256": 85.96633236228527,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 2,
+            "visible_gt": 2,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "cotracker3_online",
+          "sparse_post_candidate": {
+            "position_count": 2,
+            "finite_count": 2,
+            "finite_epe_256": 29.94790727238444,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 2,
+            "visible_gt": 2,
+            "hidden_gt": 0,
+            "false_hidden_count": 2,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "bootstapir",
+          "sparse_post_candidate": {
+            "position_count": 2,
+            "finite_count": 2,
+            "finite_epe_256": 21.15390568025664,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.5
+            },
+            "delta_avg": 0.1,
+            "visibility_count": 2,
+            "visible_gt": 2,
+            "hidden_gt": 0,
+            "false_hidden_count": 2,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "alltracker",
+          "sparse_post_candidate": {
+            "position_count": 2,
+            "finite_count": 2,
+            "finite_epe_256": 9.956023960279389,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 1.0
+            },
+            "delta_avg": 0.2,
+            "visibility_count": 2,
+            "visible_gt": 2,
+            "hidden_gt": 0,
+            "false_hidden_count": 2,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        }
+      ]
+    },
+    {
+      "event_id": "rigid_yellow_block_e1",
+      "clip": "rigid_yellow_block",
+      "kind": "reappearance_candidate",
+      "methods": [
+        {
+          "method": "vggt_tapip3d_continuous",
+          "sparse_post_candidate": {
+            "position_count": 0,
+            "finite_count": 0,
+            "finite_epe_256": null,
+            "missing_rate": null,
+            "pck": {
+              "1": null,
+              "2": null,
+              "4": null,
+              "8": null,
+              "16": null
+            },
+            "delta_avg": null,
+            "visibility_count": 5,
+            "visible_gt": 0,
+            "hidden_gt": 5,
+            "false_hidden_count": 0,
+            "false_visible_count": 4
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "cotracker3_online",
+          "sparse_post_candidate": {
+            "position_count": 0,
+            "finite_count": 0,
+            "finite_epe_256": null,
+            "missing_rate": null,
+            "pck": {
+              "1": null,
+              "2": null,
+              "4": null,
+              "8": null,
+              "16": null
+            },
+            "delta_avg": null,
+            "visibility_count": 5,
+            "visible_gt": 0,
+            "hidden_gt": 5,
+            "false_hidden_count": 0,
+            "false_visible_count": 5
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "bootstapir",
+          "sparse_post_candidate": {
+            "position_count": 0,
+            "finite_count": 0,
+            "finite_epe_256": null,
+            "missing_rate": null,
+            "pck": {
+              "1": null,
+              "2": null,
+              "4": null,
+              "8": null,
+              "16": null
+            },
+            "delta_avg": null,
+            "visibility_count": 5,
+            "visible_gt": 0,
+            "hidden_gt": 5,
+            "false_hidden_count": 0,
+            "false_visible_count": 5
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "alltracker",
+          "sparse_post_candidate": {
+            "position_count": 0,
+            "finite_count": 0,
+            "finite_epe_256": null,
+            "missing_rate": null,
+            "pck": {
+              "1": null,
+              "2": null,
+              "4": null,
+              "8": null,
+              "16": null
+            },
+            "delta_avg": null,
+            "visibility_count": 5,
+            "visible_gt": 0,
+            "hidden_gt": 5,
+            "false_hidden_count": 0,
+            "false_visible_count": 5
+          },
+          "actual_update_tensors_available": false
+        }
+      ]
+    },
+    {
+      "event_id": "rigid_yellow_block_e2",
+      "clip": "rigid_yellow_block",
+      "kind": "reappearance_candidate",
+      "methods": [
+        {
+          "method": "vggt_tapip3d_continuous",
+          "sparse_post_candidate": {
+            "position_count": 4,
+            "finite_count": 4,
+            "finite_epe_256": 12.326948821768053,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 1.0
+            },
+            "delta_avg": 0.2,
+            "visibility_count": 4,
+            "visible_gt": 4,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "cotracker3_online",
+          "sparse_post_candidate": {
+            "position_count": 4,
+            "finite_count": 4,
+            "finite_epe_256": 28.369678659727885,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 4,
+            "visible_gt": 4,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "bootstapir",
+          "sparse_post_candidate": {
+            "position_count": 4,
+            "finite_count": 4,
+            "finite_epe_256": 27.961158576724074,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 4,
+            "visible_gt": 4,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "alltracker",
+          "sparse_post_candidate": {
+            "position_count": 4,
+            "finite_count": 4,
+            "finite_epe_256": 28.409603807811433,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 4,
+            "visible_gt": 4,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        }
+      ]
+    },
+    {
+      "event_id": "rigid_patterned_tray_e1",
+      "clip": "rigid_patterned_tray",
+      "kind": "reappearance_candidate",
+      "methods": [
+        {
+          "method": "vggt_tapip3d_continuous",
+          "sparse_post_candidate": {
+            "position_count": 4,
+            "finite_count": 4,
+            "finite_epe_256": 23.53747190780058,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 4,
+            "visible_gt": 4,
+            "hidden_gt": 0,
+            "false_hidden_count": 4,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "cotracker3_online",
+          "sparse_post_candidate": {
+            "position_count": 4,
+            "finite_count": 4,
+            "finite_epe_256": 24.232418675116158,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 4,
+            "visible_gt": 4,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "bootstapir",
+          "sparse_post_candidate": {
+            "position_count": 4,
+            "finite_count": 4,
+            "finite_epe_256": 24.37990271275138,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 4,
+            "visible_gt": 4,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "alltracker",
+          "sparse_post_candidate": {
+            "position_count": 4,
+            "finite_count": 4,
+            "finite_epe_256": 24.68324679189771,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0
+            },
+            "delta_avg": 0.0,
+            "visibility_count": 4,
+            "visible_gt": 4,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        }
+      ]
+    },
+    {
+      "event_id": "rigid_patterned_tray_e2",
+      "clip": "rigid_patterned_tray",
+      "kind": "motion_control_candidate",
+      "methods": [
+        {
+          "method": "vggt_tapip3d_continuous",
+          "sparse_post_candidate": {
+            "position_count": 0,
+            "finite_count": 0,
+            "finite_epe_256": null,
+            "missing_rate": null,
+            "pck": {
+              "1": null,
+              "2": null,
+              "4": null,
+              "8": null,
+              "16": null
+            },
+            "delta_avg": null,
+            "visibility_count": 5,
+            "visible_gt": 0,
+            "hidden_gt": 5,
+            "false_hidden_count": 0,
+            "false_visible_count": 5
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "cotracker3_online",
+          "sparse_post_candidate": {
+            "position_count": 0,
+            "finite_count": 0,
+            "finite_epe_256": null,
+            "missing_rate": null,
+            "pck": {
+              "1": null,
+              "2": null,
+              "4": null,
+              "8": null,
+              "16": null
+            },
+            "delta_avg": null,
+            "visibility_count": 5,
+            "visible_gt": 0,
+            "hidden_gt": 5,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "bootstapir",
+          "sparse_post_candidate": {
+            "position_count": 0,
+            "finite_count": 0,
+            "finite_epe_256": null,
+            "missing_rate": null,
+            "pck": {
+              "1": null,
+              "2": null,
+              "4": null,
+              "8": null,
+              "16": null
+            },
+            "delta_avg": null,
+            "visibility_count": 5,
+            "visible_gt": 0,
+            "hidden_gt": 5,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "alltracker",
+          "sparse_post_candidate": {
+            "position_count": 0,
+            "finite_count": 0,
+            "finite_epe_256": null,
+            "missing_rate": null,
+            "pck": {
+              "1": null,
+              "2": null,
+              "4": null,
+              "8": null,
+              "16": null
+            },
+            "delta_avg": null,
+            "visibility_count": 5,
+            "visible_gt": 0,
+            "hidden_gt": 5,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        }
+      ]
+    },
+    {
+      "event_id": "rigid_rubiks_cube_e1",
+      "clip": "rigid_rubiks_cube",
+      "kind": "motion_control_candidate",
+      "methods": [
+        {
+          "method": "vggt_tapip3d_continuous",
+          "sparse_post_candidate": {
+            "position_count": 5,
+            "finite_count": 5,
+            "finite_epe_256": 1.543755877009811,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.2,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 0.8400000000000001,
+            "visibility_count": 5,
+            "visible_gt": 5,
+            "hidden_gt": 0,
+            "false_hidden_count": 2,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "cotracker3_online",
+          "sparse_post_candidate": {
+            "position_count": 5,
+            "finite_count": 5,
+            "finite_epe_256": 0.6556077160902016,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.8,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 0.96,
+            "visibility_count": 5,
+            "visible_gt": 5,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "bootstapir",
+          "sparse_post_candidate": {
+            "position_count": 5,
+            "finite_count": 5,
+            "finite_epe_256": 1.7298046916878191,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.0,
+              "2": 0.8,
+              "4": 1.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 0.76,
+            "visibility_count": 5,
+            "visible_gt": 5,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "alltracker",
+          "sparse_post_candidate": {
+            "position_count": 5,
+            "finite_count": 5,
+            "finite_epe_256": 1.7964858513510868,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 0.2,
+              "2": 0.4,
+              "4": 1.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 0.72,
+            "visibility_count": 5,
+            "visible_gt": 5,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        }
+      ]
+    },
+    {
+      "event_id": "rigid_rubiks_cube_e2",
+      "clip": "rigid_rubiks_cube",
+      "kind": "stable_control_candidate",
+      "methods": [
+        {
+          "method": "vggt_tapip3d_continuous",
+          "sparse_post_candidate": {
+            "position_count": 5,
+            "finite_count": 5,
+            "finite_epe_256": 0.5458285690663555,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 1.0,
+            "visibility_count": 5,
+            "visible_gt": 5,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "cotracker3_online",
+          "sparse_post_candidate": {
+            "position_count": 5,
+            "finite_count": 5,
+            "finite_epe_256": 0.5441228468996974,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 1.0,
+            "visibility_count": 5,
+            "visible_gt": 5,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "bootstapir",
+          "sparse_post_candidate": {
+            "position_count": 5,
+            "finite_count": 5,
+            "finite_epe_256": 0.4552349211600151,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 1.0,
+            "visibility_count": 5,
+            "visible_gt": 5,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        },
+        {
+          "method": "alltracker",
+          "sparse_post_candidate": {
+            "position_count": 5,
+            "finite_count": 5,
+            "finite_epe_256": 0.6181458434972198,
+            "missing_rate": 0.0,
+            "pck": {
+              "1": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0,
+              "16": 1.0
+            },
+            "delta_avg": 1.0,
+            "visibility_count": 5,
+            "visible_gt": 5,
+            "hidden_gt": 0,
+            "false_hidden_count": 0,
+            "false_visible_count": 0
+          },
+          "actual_update_tensors_available": false
+        }
+      ]
+    }
+  ]
+}

@@ -60,6 +60,10 @@
 
 ## 下一階段順序
 
+2026-10-12 已建立 [材料身分事件 pilot](../docs/experiments/2026-10-12-identity-pilot/RESULTS.md)：
+12 個待覆核候選、24 組工程檢查、不顯示預測的標註頁與具人工確認門檻的
+oracle requery 工具。現階段尚無新人工確認事件，未啟動 oracle GPU 推論。
+
 先做 query/material identity 與時間映射 audit，再補密集事件標註，最後做
 控制實驗。沿用 [既有整合提案](../docs/Deformable_Tracking_Top5_Integration_zh_TW.md)
 的 B0 原 tracker、B1 graph、B2 appearance memory、B3 兩者整合；匹配時間窗與

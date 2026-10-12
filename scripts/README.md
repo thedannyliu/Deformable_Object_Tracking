@@ -4,6 +4,10 @@ Stable script entry points; see [codebase map](../docs/CODEBASE.md) for recommen
 
 | Script | Purpose |
 |---|---|
+| [event_diagnostics.py](event_diagnostics.py) | Select v0-only event candidates, audit baseline structure, build blind review and validate dense exports. |
+| [plot_event_diagnostics.py](plot_event_diagnostics.py) | Post-blind RGB, raw-coordinate and visibility diagnostic panels. |
+| [run_event_oracle.py](run_event_oracle.py) | Prepare/execute/score privileged requery only with confirmed material-identity review. |
+| [run_event_oracle.sbatch](run_event_oracle.sbatch) | Bounded PACE GPU campaign for reviewed reappearance probes. |
 | [init_runbook.py](init_runbook.py) | Initialize local research memory without overwriting notes. |
 | [analyze_annotation_events.py](analyze_annotation_events.py) | Sparse annotation state transitions; descriptive, no inferred event timing. |
 | [analyze_lifting_coverage.py](analyze_lifting_coverage.py) | Fixed native-depth sampling controls on cached 2D correspondence; no GT tuning. |

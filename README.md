@@ -15,6 +15,10 @@ Originally developed as the μ₀ cloth tracking audit.
 
 ## Current evidence
 
+[Material identity pilot](docs/experiments/2026-10-12-identity-pilot/RESULTS.md):
+12 candidate event cards, 24 checked baseline runs, blind review interface and
+gated oracle requery tooling. Human adjudication and oracle inference are pending.
+
 Six development videos: three deformable and three rigid controls, 23 human queries.
 The [six-clip audit](docs/Six_Clip_Comparison_Results_zh.md) contains 42 scored settings
 and six unscored automatic-query runs. The [corrected L40S campaign](docs/experiments/2026-09-17-l40s/RESULTS.md)

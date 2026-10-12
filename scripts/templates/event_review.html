@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><title>材料點事件盲審</title>
+<style>body{font:16px system-ui;max-width:1200px;margin:24px auto;padding:0 16px;color:#17252a}button,select,input{font:inherit;margin:5px;padding:6px}canvas{max-width:100%;border:1px solid #aaa}section{padding:12px;background:#f1f5f8;margin:12px 0}.images{display:grid;grid-template-columns:1fr 1fr;gap:16px}textarea{width:95%;height:60px}#status{white-space:pre-wrap}.warning{color:#8c2900}</style>
+<h1>材料點事件盲審</h1>
+<p>本頁沒有模型預測。左圖只顯示原始 query，右圖是待覆核 RGB。candidate anchor 來自稀疏 v0，並非已確認的再現時間。左右／部位名稱請以原 query 身分為準。</p>
+<p class="warning">看不清楚身分時選 ambiguous；不要猜測遮擋中的位置。請先完成本頁，再看模型診斷。</p>
+<label>Reviewer <input id="reviewer" placeholder="姓名或代號"></label>
+<button id="save">匯出 JSON 備份</button><label>載入備份 <input id="load" type="file" accept="application/json"></label>
+<select id="events"></select><div id="info"></div>
+<div class="images"><div>原 query<canvas id="query"></canvas></div><div>目前影格（點擊標註位置）<canvas id="frame"></canvas></div></div>
+<section><button id="prev">上一幀</button><input id="slider" type="range"><button id="next">下一幀</button><span id="frameid"></span>
+<div><select id="state"><option value="unreviewed">尚未標註</option value="visible">visible：同一材料點可見</option><option value="occluded">occluded</option><option value="out_of_frame">out of frame</option><option value="ambiguous">ambiguous：身分不確定</option></select><button id="anchor">設目前影格為可見 anchor</button></div>
+<p>再現事件請找第一個可確認的 visible frame；上下鍵／左右鍵可換幀。需標 anchor 與之後 16 幀（影片結尾不足則保留實際長度）。可選 anchor 範圍見下方。</p></section>
+<section><label>身分定義 <select id="identity"><option value="">請選擇</option><option value="surface_side">特定表面側的材料點</option><option value="through_thickness">忽略厚度的材料位置</option><option value="semantic_landmark">語意位置（不進材料點 oracle）</option></select></label>
+<p><label><input id="first" type="checkbox">已確認 anchor 是此事件第一個可辨識的再現影格（對照事件不需要）</label></p>
+<p><label><input id="confirmed" type="checkbox">我已依原 query 確认材料身分與本事件標註</label></p>
+<textarea id="notes" placeholder="部位名稱、翻面定義、疑慮、候選事件是否應替換。若窗口不足，保持未確認並註明。"></textarea>
+<div id="status"></div></section>
+<p>資料暫存於本瀏覽器；完成後請匯出 JSON。尚未確認的事件不會啟動 oracle 推論。</p>
+<script>
+const pack=__PACK__;
+const $=id=>document.getElementById(id), key='material-review-'+pack.pack_id;
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+let records=saved.records||{}, idx=0, t=pack.events[0].anchor, currentImage=null, generation=0;
+$('reviewer').value=saved.reviewer||'';
+for(const e of pack.events){const o=document.createElement('option');o.textContent=e.event_id;o.value=e.event_id;$('events').append(o)}
+function event(){return pack.events[idx]}
+function rec(){const e=event();return records[e.event_id]||(records[e.event_id]={anchor:e.anchor,labels:{},confirmed:false,first_reappearance_confirmed:false,identity_definition:'',notes:''})}
+function persist(){try{localStorage.setItem(key,JSON.stringify({records,reviewer:$('reviewer').value}))}catch(e){$('status').textContent='儲存失敗，請立刻匯出 JSON'}}
+function label(){return rec().labels[t]||{state:'unreviewed',x:null,y:null}}
+function cross(ctx,x,y){ctx.strokeStyle='#ff253b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.moveTo(x-12,y);ctx.lineTo(x+12,y);ctx.moveTo(x,y-12);ctx.lineTo(x,y+12);ctx.stroke()}
+function image(canvas,path,point,token){const im=new Image();im.onload=()=>{if(token!==generation)return;canvas.width=im.width;canvas.height=im.height;const c=canvas.getContext('2d');c.drawImage(im,0,0);if(point)cross(c,point.x,point.y);if(canvas===$('frame'))currentImage=im};im.src=path}
+function draw(){const e=event(),r=rec(),l=label(),token=++generation;currentImage=null;
+ $('info').textContent=e.kind+' · '+e.point_id+' · anchor 可選 '+e.anchor_min+'–'+e.anchor_max+'；原候選 '+e.anchor+'。';
+ $('slider').min=e.start;$('slider').max=e.end;$('slider').value=t;
+ $('frameid').textContent='prepared frame '+t+' / source frame '+e.source_frames[t];
+ $('state').value=l.state;$('identity').value=r.identity_definition;$('confirmed').checked=r.confirmed;$('first').checked=r.first_reappearance_confirmed;$('notes').value=r.notes;
+ image($('query'),e.event_id+'/'+String(e.query.frame_id).padStart(6,'0')+'.jpg',e.query,token);
+ image($('frame'),e.event_id+'/'+String(t).padStart(6,'0')+'.jpg',l.state==='visible'?l:null,token);
+ const end=Math.min(e.total_frames-1,r.anchor+16),missing=[];for(let f=r.anchor;f<=end;f++){const x=r.labels[f];if(!x||x.state==='unreviewed'||(x.state==='visible'&&(x.x==null||x.y==null)))missing.push(f)}
+ $('status').textContent='目前 anchor '+r.anchor+'；評估 '+(r.anchor+1)+'–'+end+'（不含 anchor）。\n待標註：'+(missing.join(', ')||'無')+'\n確認狀態：'+(r.confirmed?'已勾選，匯入時仍會驗證':'待人工確認');
+}
+function move(v){t=Math.max(event().start,Math.min(event().end,v));draw()}
+$('events').onchange=()=>{idx=$('events').selectedIndex;t=rec().anchor;draw()};
+$('slider').oninput=()=>move(Number($('slider').value));$('prev').onclick=()=>move(t-1);$('next').onclick=()=>move(t+1);
+document.onkeydown=e=>{if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();move(t-1)}if(['ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();move(t+1)}};
+$('frame').onclick=e=>{if(!currentImage)return;const rect=$('frame').getBoundingClientRect(),w=event().working_wh;const x=Math.max(0,Math.min(w[0]-1e-6,(e.clientX-rect.left)/rect.width*w[0])),y=Math.max(0,Math.min(w[1]-1e-6,(e.clientY-rect.top)/rect.height*w[1]));rec().labels[t]={state:'visible',x,y};rec().confirmed=false;persist();draw()};
+$('state').onchange=()=>{const s=$('state').value,old=label();rec().labels[t]={state:s,x:s==='visible'?old.x:null,y:s==='visible'?old.y:null};rec().confirmed=false;persist();draw()};
+$('anchor').onclick=()=>{if(t<event().anchor_min||t>event().anchor_max){alert('超出候選 anchor 範圍，請在 notes 註明並保持未確認。');return}rec().anchor=t;rec().confirmed=false;rec().first_reappearance_confirmed=false;persist();draw()};
+for(const [id,field] of [['identity','identity_definition'],['notes','notes'],['confirmed','confirmed'],['first','first_reappearance_confirmed']])$(id).onchange=()=>{rec()[field]=$(id).type==='checkbox'?$(id).checked:$(id).value;if(id==='identity')rec().confirmed=false;persist();draw()};
+$('reviewer').onchange=persist;
+function exported(){return {schema:pack.schema,pack_id:pack.pack_id,manifest_sha256:pack.manifest_sha256,reviewer:$('reviewer').value,events:pack.events.map(e=>{const r=records[e.event_id]||{anchor:e.anchor,labels:{},confirmed:false};const rows=[];for(let f=r.anchor;f<=Math.min(e.total_frames-1,r.anchor+16);f++)rows.push({frame_id:f,source_frame_id:e.source_frames[f],...(r.labels[f]||{state:'unreviewed',x:null,y:null})});return {...r,event_id:e.event_id,labels:rows}})}}
+$('save').onclick=()=>{persist();const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(exported(),null,2)],{type:'application/json'}));a.href=url;a.download='event_review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('load').onchange=async()=>{try{const d=JSON.parse(await $('load').files[0].text());if(d.pack_id!==pack.pack_id||d.schema!==pack.schema)throw Error('備份不是這批事件');const fresh={};for(const r of d.events){if(!pack.events.some(e=>e.event_id===r.event_id))throw Error('未知事件');fresh[r.event_id]={...r,labels:Object.fromEntries(r.labels.map(l=>[l.frame_id,l]))}}records=fresh;$('reviewer').value=d.reviewer||'';persist();t=rec().anchor;draw()}catch(e){alert(e.message)}};
+draw();
+</script></html>
