@@ -1,0 +1,132 @@
+Source: https://drive.google.com/file/d/1VoCppg-K0yvZwR4bLh1Q4QBVziqkOKR0/view?usp=drivesdk
+Retrieved: 2026-10-12
+Format: connector text extraction; not a binary mirror or visual verification.
+
+World Models x Tracking
+Models Literature Review
+Sep, 05, 2026
+2026 world models · 8 core tracking papersAnchor: μ0: A Scalable 3D 
+Interaction-Trace World ModelAnchor: μ₀: where trace supervision comes from
+UMD / SNU · June 2026 · CoRL 2026
+μ₀, Fig. 2 and Appendix A | Paper | GitHub 02
+• DINOv2 selects entity points; VGGT aligns global and local geometry.
+• TAPIP3D tracks in 3D; chunk propagation, filtering and captions create episodes.μ₀: traces become an action prior
+Flow matching predicts spline control points; the action expert reads trace features
+μ₀, Fig. 3 | Paper | GitHub 03
+• Audit raw tracks, target processing and model predictions separately.
+• The released checkpoint enables rigidity loss; cloth compatibility is a hypothesis.World ModelsWhich world models use point tracks?
+μ₀: Paper / GitHub TraceGen: Paper / GitHub PointWorld: Paper / GitHub MolmoMotion: Paper / GitHub 04
+World model Tracker / geometry What the traces supervise
+μ₀
+CoRL 2026 · UMD/SNU
+TAPIP3D + VGGT
+DINOv2 query selection
+3D trace pretraining;
+action expert reads features
+TraceGen
+CVPR 2026
+TAPIP3D + SpaTrackerV2 frontend;
+CoTracker3 for 2D-only data
+Future grid traces;
+TraceForge builds labels
+PointWorld
+CVPR 2026 Highlight
+CoTracker3 + FoundationStereo;
+VGGT + robot-mesh pose refinement
+Action-conditioned scene flow;
+robot motion uses kinematics
+MolmoMotion
+2026 · Ai2 report
+AllTracker + ViPE;
+MolmoPoint / SAM3 selection
+Object-grounded 3D motion;
+language-conditioned forecastingTracking plays different roles
+Do not equate object masks, retrospective tracks and future prediction
+RoboFlow4D: Paper / GitHub Dream2Flow: Paper / GitHub MotionForesight: Paper / GitHub DreamZero: Paper / GitHub 05
+World model Tracker / geometry What the traces supervise
+RoboFlow4D
+ICML 2026*
+Grounded-SAM2 gripper masks;
+SpaTrackerV2 tracks; VGGT features
+3D flow planner + action policy;
+gripper tracking is the focus
+Dream2Flow
+ICRA 2026
+CoTracker3 tracks;
+SpaTrackerV2 depth; SAM2 masks
+3D flow extracted from generated
+video becomes a control goal
+MotionForesight
+July 2026 preprint
+TrackCraft3R + DepthAnything3;
+full-video pseudo labels
+Masked future latents learn
+3D motion forecasting
+DreamZero
+2026 · NVIDIA GEAR
+Core target: joint video / action prediction A different WAM family;
+no μ₀-style point-trace targetTracking Models1. TAPIP3D
+Tracking Any Point in Persistent 3D Geometry · NeurIPS 2025
+TAPIP3D, Fig. 2 | Paper | GitHub 06
+• Lift RGB features into persistent 3D clouds using depth and camera poses.
+• Iteratively update 3D point trajectories and visibility with a transformer.
+• World-model role: the core tracking teacher in μ₀ and TraceForge.1. TAPIP3D: correspondence in 3D
+Neighborhood-to-Neighborhood attention · why geometry needs its own audit
+TAPIP3D, Fig. 3 | Paper | GitHub 07
+• Build k-NN support and context groups around the query and current estimate.
+• Cross-attention compares neighborhoods instead of fixed image-plane patches.
+• Cloth hypothesis: depth errors can mix nearby layers before tracking is updated.2. CoTracker3
+Simpler and Better Point Tracking by Pseudo-Labelling Real Videos · ICCV 2025
+CoTracker3, Fig. 2 | Paper | GitHub 08
+• Image features + 4D correlations feed iterative joint point / time updates.
+• Pseudo-labels from real videos improve a simplified tracking architecture.
+• Used by PointWorld and Dream2Flow; compare offline and online separately.3. AllTracker
+Efficient Dense Point Tracking at High Resolution · ICCV 2025
+AllTracker, Fig. 2 | Paper | GitHub 09
+• Track every query-frame pixel 
+using long-range flow fields.
+• Cost volumes + spatial 
+convolutions + temporal attention 
+refine tracks.
+• Used by MolmoMotion. Score 
+the same material-point queries 
+as sparse trackers.4. CoWTracker
+Tracking by Warping instead of Correlation · CVPR 2026 · Oxford / Meta
+CoWTracker, Fig. 3 | Paper | GitHub 10
+• Warp target-frame features to the query frame using the current track estimate.
+• A spatial-temporal transformer refines dense tracks, visibility and confidence.
+• 2026 challenger: test thin structures, large motion and cloth-layer ambiguity.5. TAPNext++
+What’s Next for Tracking Any Point? · CVPR 2026 Findings · Google / DeepMind et al.
+TAPNext++, Fig. 3 | Paper | GitHub 11
+• Frame-by-frame tracking with ViT spatial blocks and recurrent SSM state.
+• Parallel sequence training enables long clips, up to 1,024 frames.
+• Online candidate: persistent state may help reconnect points after occlusion.5. TAPNext++: make re-entry measurable
+A dedicated probe for towel corners that disappear and return
+TAPNext++, Fig. 4 | Paper | GitHub 12
+• Roll augmentation creates wrap-around exits and re-entries during training.
+• Long-sequence and occluded-point supervision target recovery failures.
+• Report reappearance accuracy and delay; reserve AJ_RD for the official protocol.6. SpatialTrackerV2
+3D Point Tracking Made Easy · ICCV 2025
+SpatialTrackerV2, Fig. 2 | Paper | GitHub 13
+• Frontend estimates consistent depth, scale and camera motion.
+• SyncFormer jointly refines 2D / 3D tracks and camera estimates.
+• Used in RoboFlow4D; its geometry frontend also supports other trace pipelines.7. TrackCraft3R
+Repurposing Video Diffusion Transformers for Dense 3D Tracking · May 2026 preprint
+TrackCraft3R, Fig. 1 | Paper | GitHub 14
+• Repurpose a pretrained video DiT with geometry and reference-track latents.
+• Temporal RoPE aligns correspondence; one pass decodes 3D tracks and visibility.
+• Used by MotionForesight for pseudo labels; test as a full 3D pipeline candidate.8. MVTracker
+Multi-View 3D Point Tracking · ICCV 2025 Oral · ETH Zürich
+MVTracker, Fig. 2 | Paper | GitHub 15
+• Fuse calibrated multi-view RGB features and depth into a shared 3D cloud.
+• k-NN correlations + an iterative transformer update 3D tracks and visibility.
+• Useful with extra cameras; keep this privileged-input result in a separate table.How to choose trackers
+16
+Anchor TAPIP3D + cached VGGT geometry
+Reproduce the μ₀-style supervision dependency.
+2D tracks CoTracker3 · AllTracker · CoWTracker
+Hold video and queries fixed; measure material identity.
+Recovery TAPNext++ (online)
+Evaluate reappearance separately from visible tracking.
+3D follow-up SpaTrackerV2 · TrackCraft3R; MVTracker if multi-view
+Separate geometry gains from correspondence gains.

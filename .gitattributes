@@ -1,0 +1,6 @@
+# Preserve byte-for-byte upstream skill content and extracted source text.
+# Whitespace lint applies normally to project-authored code and documentation.
+.agents/skills/jupyter-notebook/** -whitespace
+.agents/skills/ml-paper-writing/** -whitespace
+.agents/skills/scientific-critical-thinking/** -whitespace
+reference/materials/*.txt -whitespace

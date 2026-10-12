@@ -11,4 +11,8 @@ annotations/
 *.pptx
 *.zip
 *.tar.gz
+runbook/
+.env
+.env.*
+!.env.example
 
