@@ -1,0 +1,53 @@
+[
+  {
+    "command": [
+      ".venv/bin/python",
+      "scripts/run_automatic_relocalization.py",
+      "--clip",
+      "data/youtube_prepared/youtube_wipe_table",
+      "--queries",
+      "annotations/completed/youtube_wipe_table_queries.json",
+      "--features",
+      "results/relocalization_20261013/wipe_features",
+      "--variant",
+      "fixed",
+      "--output",
+      "results/relocalization_20261013/auto_fixed_v2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      ".venv/bin/python",
+      "scripts/run_automatic_relocalization.py",
+      "--clip",
+      "data/youtube_prepared/youtube_wipe_table",
+      "--queries",
+      "annotations/completed/youtube_wipe_table_queries.json",
+      "--features",
+      "results/relocalization_20261013/wipe_features",
+      "--variant",
+      "history",
+      "--output",
+      "results/relocalization_20261013/auto_history_v2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      ".venv/bin/python",
+      "scripts/run_automatic_relocalization.py",
+      "--clip",
+      "data/youtube_prepared/youtube_wipe_table",
+      "--queries",
+      "annotations/completed/youtube_wipe_table_queries.json",
+      "--features",
+      "results/relocalization_20261013/wipe_features",
+      "--variant",
+      "support",
+      "--output",
+      "results/relocalization_20261013/auto_support_v2"
+    ],
+    "exit_code": 0
+  }
+]

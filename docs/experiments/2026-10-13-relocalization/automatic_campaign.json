@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      ".venv/bin/python",
+      "scripts/run_automatic_relocalization.py",
+      "--clip",
+      "data/youtube_prepared/youtube_wipe_table",
+      "--queries",
+      "annotations/completed/youtube_wipe_table_queries.json",
+      "--features",
+      "results/relocalization_20261013/wipe_features",
+      "--variant",
+      "no_reset",
+      "--output",
+      "results/relocalization_20261013/auto_no_reset"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      ".venv/bin/python",
+      "scripts/run_automatic_relocalization.py",
+      "--clip",
+      "data/youtube_prepared/youtube_wipe_table",
+      "--queries",
+      "annotations/completed/youtube_wipe_table_queries.json",
+      "--features",
+      "results/relocalization_20261013/wipe_features",
+      "--variant",
+      "fixed",
+      "--output",
+      "results/relocalization_20261013/auto_fixed"
+    ],
+    "exit_code": 1
+  }
+]

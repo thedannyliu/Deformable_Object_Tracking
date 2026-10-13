@@ -1,0 +1,779 @@
+{
+  "auto_no_reset": {
+    "variant": "no_reset",
+    "checkpoint_sha256": "cb96a43444ccb4fbdb25d800b88c7ba196179a526e78f01b021a16b1c1eff6da",
+    "feature_provenance": {
+      "start": 102,
+      "frames": 393,
+      "working_wh": [
+        960,
+        540
+      ],
+      "feature_hw": [
+        21,
+        37
+      ],
+      "input_hw": [
+        294,
+        518
+      ],
+      "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+      "rgb_sha256": "43dffd94ea223796830bef7215e473249d82095f3ecd93617200a283461056ef",
+      "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+      "precision": "FP32 extraction; FP16 storage",
+      "temporal_access": "single-frame features, no temporal/future input",
+      "repo_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "wall_seconds": 18.45574940100778
+    },
+    "query": {
+      "point_id": "p1",
+      "frame_id": 102,
+      "x": 384.14282836005987,
+      "y": 332.4285583496094,
+      "role": "object",
+      "description": "1",
+      "clip_id": "youtube_wipe_table",
+      "protocol_id": "60f7c39990945fe6d250f6fe7b5783eb1a25b70935dfafb0a780f0733e68fba3",
+      "source_sha256": "3e848b6dea89982de7bb998c873493ff28859640868a406f7784b0b8cf995571"
+    },
+    "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+    "adapter_sha256": "4e594d316ad3268146bedd2a148d2229f01e4ae5465844f66b5728ec441792f0",
+    "matcher_sha256": "021e63c7387adf2f6433b3dfddf57c72cd10814338c9c8962910ab07ff556915",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "job_id": "6236387",
+    "wall_seconds": 13.883833838975988,
+    "reset_frames": [],
+    "memory_admission_frames": [
+      102
+    ],
+    "temporal_access": "causal frame-by-frame; no future RGB in matcher decisions",
+    "scope": "single original-query TAPNext++ recovery ablation; no event GT or event time read",
+    "precision": "TAPNext++ FP16 autocast; matcher FP32 on FP16 cached DINO",
+    "seed": 0
+  },
+  "wipe_features": {
+    "start": 102,
+    "frames": 393,
+    "working_wh": [
+      960,
+      540
+    ],
+    "feature_hw": [
+      21,
+      37
+    ],
+    "input_hw": [
+      294,
+      518
+    ],
+    "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "rgb_sha256": "43dffd94ea223796830bef7215e473249d82095f3ecd93617200a283461056ef",
+    "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+    "precision": "FP32 extraction; FP16 storage",
+    "temporal_access": "single-frame features, no temporal/future input",
+    "repo_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "wall_seconds": 18.45574940100778
+  },
+  "smoke_tapnextpp_v2": {
+    "model": "tapnextpp",
+    "source_sha256": "3e848b6dea89982de7bb998c873493ff28859640868a406f7784b0b8cf995571",
+    "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+    "metadata_sha256": "411a446efed2f6dc9d7c74d4f4e72a2ba5280a59e09cf13dc8d7783596557853",
+    "checkpoint_sha256": "cb96a43444ccb4fbdb25d800b88c7ba196179a526e78f01b021a16b1c1eff6da",
+    "repo_commit": "c2cbab81cc06092b5f05bfe2da7bfec54e2079c9",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 106,
+    "query_start": 102,
+    "wall_seconds": 69.37271470099222,
+    "peak_gpu_gib": 1.6077141761779785,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "internal_hw": [
+      256,
+      256
+    ],
+    "precision": "FP16 autocast, FP32 stored weights",
+    "visibility_threshold": 0.5,
+    "temporal_access": "strict per-frame causal recurrence",
+    "pixel_convention": "official wrapper display/model scale ratios, no extra offset",
+    "support_grid": null
+  },
+  "auto_fixed_v2": {
+    "variant": "fixed",
+    "checkpoint_sha256": "cb96a43444ccb4fbdb25d800b88c7ba196179a526e78f01b021a16b1c1eff6da",
+    "feature_provenance": {
+      "start": 102,
+      "frames": 393,
+      "working_wh": [
+        960,
+        540
+      ],
+      "feature_hw": [
+        21,
+        37
+      ],
+      "input_hw": [
+        294,
+        518
+      ],
+      "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+      "rgb_sha256": "43dffd94ea223796830bef7215e473249d82095f3ecd93617200a283461056ef",
+      "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+      "precision": "FP32 extraction; FP16 storage",
+      "temporal_access": "single-frame features, no temporal/future input",
+      "repo_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "wall_seconds": 18.45574940100778
+    },
+    "query": {
+      "point_id": "p1",
+      "frame_id": 102,
+      "x": 384.14282836005987,
+      "y": 332.4285583496094,
+      "role": "object",
+      "description": "1",
+      "clip_id": "youtube_wipe_table",
+      "protocol_id": "60f7c39990945fe6d250f6fe7b5783eb1a25b70935dfafb0a780f0733e68fba3",
+      "source_sha256": "3e848b6dea89982de7bb998c873493ff28859640868a406f7784b0b8cf995571"
+    },
+    "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+    "adapter_sha256": "4e594d316ad3268146bedd2a148d2229f01e4ae5465844f66b5728ec441792f0",
+    "matcher_sha256": "21bfb5a2a485ee5cfdfc7eaee0911fe3e3ce3e86f6e9109bd2674cc1dc83b1cd",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "job_id": "6236387",
+    "wall_seconds": 14.331120715010911,
+    "reset_frames": [],
+    "memory_admission_frames": [
+      102
+    ],
+    "temporal_access": "causal frame-by-frame; no future RGB in matcher decisions",
+    "scope": "single original-query TAPNext++ recovery ablation; no event GT or event time read",
+    "precision": "TAPNext++ FP16 autocast; matcher FP32 on FP16 cached DINO",
+    "seed": 0
+  },
+  "smoke_trackon2_v3": {
+    "model": "trackon2",
+    "source_sha256": "3e848b6dea89982de7bb998c873493ff28859640868a406f7784b0b8cf995571",
+    "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+    "metadata_sha256": "411a446efed2f6dc9d7c74d4f4e72a2ba5280a59e09cf13dc8d7783596557853",
+    "checkpoint_sha256": "34c35ea64ea68f3c633c901c2d7876964c34212455dfbb2d508aaea1c4978973",
+    "repo_commit": "7672a5e5432a20930d8a9fbba3340fff383138f7",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 106,
+    "query_start": 102,
+    "wall_seconds": 48.02910338703077,
+    "peak_gpu_gib": 0.3475213050842285,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "config": {
+      "input_size": [
+        384,
+        512
+      ],
+      "M": 24,
+      "D": 256,
+      "K": 16,
+      "decoder_layer_num": 3,
+      "predicton_head_layer_num": 3,
+      "rerank_layer_num": 3,
+      "vit_backbone": "dinov2_s",
+      "vit_upsample_factor": 1.0,
+      "M_i": 72,
+      "delta_v": 0.8,
+      "grad_checkpoint": true
+    },
+    "config_sha256": "e1c3eb4acdba8693fc09781f79b3572141ba11b150e8b6b19dc3d0304cd67c5e",
+    "attention_backend": {
+      "backend": "MMCV2.2.0 official PyTorch grid_sample reference, on CUDA; compiled extension unused",
+      "source_sha256": "b281995a765c245b182d9cad33781cd5f3dd1650e05967b7c8272982981fd9c3",
+      "calls": 64
+    },
+    "precision": "FP32",
+    "internal_hw": [
+      384,
+      512
+    ],
+    "visibility_threshold": 0.8,
+    "visibility_score_kind": "binary from official predictor; not raw confidence",
+    "temporal_access": "strict per-frame causal memory M_i72",
+    "support_grid": 0,
+    "pixel_convention": "official predictor resize and coordinate transforms"
+  },
+  "auto_history_v2": {
+    "variant": "history",
+    "checkpoint_sha256": "cb96a43444ccb4fbdb25d800b88c7ba196179a526e78f01b021a16b1c1eff6da",
+    "feature_provenance": {
+      "start": 102,
+      "frames": 393,
+      "working_wh": [
+        960,
+        540
+      ],
+      "feature_hw": [
+        21,
+        37
+      ],
+      "input_hw": [
+        294,
+        518
+      ],
+      "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+      "rgb_sha256": "43dffd94ea223796830bef7215e473249d82095f3ecd93617200a283461056ef",
+      "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+      "precision": "FP32 extraction; FP16 storage",
+      "temporal_access": "single-frame features, no temporal/future input",
+      "repo_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "wall_seconds": 18.45574940100778
+    },
+    "query": {
+      "point_id": "p1",
+      "frame_id": 102,
+      "x": 384.14282836005987,
+      "y": 332.4285583496094,
+      "role": "object",
+      "description": "1",
+      "clip_id": "youtube_wipe_table",
+      "protocol_id": "60f7c39990945fe6d250f6fe7b5783eb1a25b70935dfafb0a780f0733e68fba3",
+      "source_sha256": "3e848b6dea89982de7bb998c873493ff28859640868a406f7784b0b8cf995571"
+    },
+    "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+    "adapter_sha256": "4e594d316ad3268146bedd2a148d2229f01e4ae5465844f66b5728ec441792f0",
+    "matcher_sha256": "21bfb5a2a485ee5cfdfc7eaee0911fe3e3ce3e86f6e9109bd2674cc1dc83b1cd",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "job_id": "6236387",
+    "wall_seconds": 14.118807596969418,
+    "reset_frames": [],
+    "memory_admission_frames": [
+      102
+    ],
+    "temporal_access": "causal frame-by-frame; no future RGB in matcher decisions",
+    "scope": "single original-query TAPNext++ recovery ablation; no event GT or event time read",
+    "precision": "TAPNext++ FP16 autocast; matcher FP32 on FP16 cached DINO",
+    "seed": 0
+  },
+  "auto_support_v2": {
+    "variant": "support",
+    "checkpoint_sha256": "cb96a43444ccb4fbdb25d800b88c7ba196179a526e78f01b021a16b1c1eff6da",
+    "feature_provenance": {
+      "start": 102,
+      "frames": 393,
+      "working_wh": [
+        960,
+        540
+      ],
+      "feature_hw": [
+        21,
+        37
+      ],
+      "input_hw": [
+        294,
+        518
+      ],
+      "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+      "rgb_sha256": "43dffd94ea223796830bef7215e473249d82095f3ecd93617200a283461056ef",
+      "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+      "precision": "FP32 extraction; FP16 storage",
+      "temporal_access": "single-frame features, no temporal/future input",
+      "repo_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "wall_seconds": 18.45574940100778
+    },
+    "query": {
+      "point_id": "p1",
+      "frame_id": 102,
+      "x": 384.14282836005987,
+      "y": 332.4285583496094,
+      "role": "object",
+      "description": "1",
+      "clip_id": "youtube_wipe_table",
+      "protocol_id": "60f7c39990945fe6d250f6fe7b5783eb1a25b70935dfafb0a780f0733e68fba3",
+      "source_sha256": "3e848b6dea89982de7bb998c873493ff28859640868a406f7784b0b8cf995571"
+    },
+    "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+    "adapter_sha256": "4e594d316ad3268146bedd2a148d2229f01e4ae5465844f66b5728ec441792f0",
+    "matcher_sha256": "21bfb5a2a485ee5cfdfc7eaee0911fe3e3ce3e86f6e9109bd2674cc1dc83b1cd",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "job_id": "6236387",
+    "wall_seconds": 14.08320149895735,
+    "reset_frames": [],
+    "memory_admission_frames": [
+      102
+    ],
+    "temporal_access": "causal frame-by-frame; no future RGB in matcher decisions",
+    "scope": "single original-query TAPNext++ recovery ablation; no event GT or event time read",
+    "precision": "TAPNext++ FP16 autocast; matcher FP32 on FP16 cached DINO",
+    "seed": 0
+  },
+  "tapnextpp/youtube_cloth": {
+    "model": "tapnextpp",
+    "source_sha256": "75242cfa2f537b4fd5f3379656ba5c56ede4863013b4cddf6cab38a977ded55b",
+    "query_sha256": "22d900a98fdc70e66926eb2720180f7287b2cb1981cedf69bf07bfc9bf8d9d33",
+    "metadata_sha256": "2ca0bdef890e2b6b0a11446a3d54df29427f810ff34254ff1b6a1cb93c9dd669",
+    "checkpoint_sha256": "cb96a43444ccb4fbdb25d800b88c7ba196179a526e78f01b021a16b1c1eff6da",
+    "repo_commit": "c2cbab81cc06092b5f05bfe2da7bfec54e2079c9",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 761,
+    "query_start": 0,
+    "wall_seconds": 21.25034653407056,
+    "peak_gpu_gib": 1.610121250152588,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "internal_hw": [
+      256,
+      256
+    ],
+    "precision": "FP16 autocast, FP32 stored weights",
+    "visibility_threshold": 0.5,
+    "temporal_access": "strict per-frame causal recurrence",
+    "pixel_convention": "official wrapper display/model scale ratios, no extra offset",
+    "support_grid": null
+  },
+  "tapnextpp/youtube_wipe_table": {
+    "model": "tapnextpp",
+    "source_sha256": "3e848b6dea89982de7bb998c873493ff28859640868a406f7784b0b8cf995571",
+    "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+    "metadata_sha256": "411a446efed2f6dc9d7c74d4f4e72a2ba5280a59e09cf13dc8d7783596557853",
+    "checkpoint_sha256": "cb96a43444ccb4fbdb25d800b88c7ba196179a526e78f01b021a16b1c1eff6da",
+    "repo_commit": "c2cbab81cc06092b5f05bfe2da7bfec54e2079c9",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 393,
+    "query_start": 102,
+    "wall_seconds": 11.437229439034127,
+    "peak_gpu_gib": 1.6095166206359863,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "internal_hw": [
+      256,
+      256
+    ],
+    "precision": "FP16 autocast, FP32 stored weights",
+    "visibility_threshold": 0.5,
+    "temporal_access": "strict per-frame causal recurrence",
+    "pixel_convention": "official wrapper display/model scale ratios, no extra offset",
+    "support_grid": null
+  },
+  "tapnextpp/rigid_rubiks_cube": {
+    "model": "tapnextpp",
+    "source_sha256": "93fe8f4953d546680592f4ed239463ff55cb48cf4f4751e9c26ccc52680a1593",
+    "query_sha256": "2f2369dbe03d29b8d8c4dd16a5269689d50e4311ea031e33ea591c633101dd3a",
+    "metadata_sha256": "eeacced73186c4073987da608fc72debf996991c16902dd354f3de0a1007a3eb",
+    "checkpoint_sha256": "cb96a43444ccb4fbdb25d800b88c7ba196179a526e78f01b021a16b1c1eff6da",
+    "repo_commit": "c2cbab81cc06092b5f05bfe2da7bfec54e2079c9",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 100,
+    "query_start": 0,
+    "wall_seconds": 8.223470913013443,
+    "peak_gpu_gib": 1.6094632148742676,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "internal_hw": [
+      256,
+      256
+    ],
+    "precision": "FP16 autocast, FP32 stored weights",
+    "visibility_threshold": 0.5,
+    "temporal_access": "strict per-frame causal recurrence",
+    "pixel_convention": "official wrapper display/model scale ratios, no extra offset",
+    "support_grid": null
+  },
+  "tapnextpp/rigid_yellow_block": {
+    "model": "tapnextpp",
+    "source_sha256": "fa71298db42aa89a3461a3b42f3344156539e355bd5e1a0afd1869dbd3ee0091",
+    "query_sha256": "eda808df4fdf77035266a62adc8d9bce2f3f5b617e94d9be9937c068b0f37486",
+    "metadata_sha256": "4e3ccbf666504945007d1a5bd79d79eb59fffabf08e6739239d745f34c19f35c",
+    "checkpoint_sha256": "cb96a43444ccb4fbdb25d800b88c7ba196179a526e78f01b021a16b1c1eff6da",
+    "repo_commit": "c2cbab81cc06092b5f05bfe2da7bfec54e2079c9",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 100,
+    "query_start": 0,
+    "wall_seconds": 7.971752768033184,
+    "peak_gpu_gib": 1.6090474128723145,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "internal_hw": [
+      256,
+      256
+    ],
+    "precision": "FP16 autocast, FP32 stored weights",
+    "visibility_threshold": 0.5,
+    "temporal_access": "strict per-frame causal recurrence",
+    "pixel_convention": "official wrapper display/model scale ratios, no extra offset",
+    "support_grid": null
+  },
+  "tapnextpp/aloha_high_ep000_5to10": {
+    "model": "tapnextpp",
+    "source_sha256": "50026c56daf953e413d8238b50317299353fb7195bde77204e0902fe205ab71a",
+    "query_sha256": "68348102fa3b956646c9e921b907f57265808263855930742b388af516206aee",
+    "metadata_sha256": "427e639042e53b54053f92a461bbc6b732395057dfa39097d945b853649f2fe3",
+    "checkpoint_sha256": "cb96a43444ccb4fbdb25d800b88c7ba196179a526e78f01b021a16b1c1eff6da",
+    "repo_commit": "c2cbab81cc06092b5f05bfe2da7bfec54e2079c9",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 250,
+    "query_start": 0,
+    "wall_seconds": 10.962938911980018,
+    "peak_gpu_gib": 1.610180377960205,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "internal_hw": [
+      256,
+      256
+    ],
+    "precision": "FP16 autocast, FP32 stored weights",
+    "visibility_threshold": 0.5,
+    "temporal_access": "strict per-frame causal recurrence",
+    "pixel_convention": "official wrapper display/model scale ratios, no extra offset",
+    "support_grid": null
+  },
+  "tapnextpp/rigid_patterned_tray": {
+    "model": "tapnextpp",
+    "source_sha256": "c46642a8efad239d41ca959175fa1e9fb86becd18e7da86d7c1cdc5bfa6cc54b",
+    "query_sha256": "4ea1ecebe41034de116e345075ffa490da1e62bff035d3fc26280f01b6c817ea",
+    "metadata_sha256": "96c3118f4b5f05e92ea5a5159defea1228b72ef44c1342632e8f7b4bdedd6688",
+    "checkpoint_sha256": "cb96a43444ccb4fbdb25d800b88c7ba196179a526e78f01b021a16b1c1eff6da",
+    "repo_commit": "c2cbab81cc06092b5f05bfe2da7bfec54e2079c9",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 132,
+    "query_start": 0,
+    "wall_seconds": 8.726691866992041,
+    "peak_gpu_gib": 1.6091961860656738,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "internal_hw": [
+      256,
+      256
+    ],
+    "precision": "FP16 autocast, FP32 stored weights",
+    "visibility_threshold": 0.5,
+    "temporal_access": "strict per-frame causal recurrence",
+    "pixel_convention": "official wrapper display/model scale ratios, no extra offset",
+    "support_grid": null
+  },
+  "trackon2/youtube_cloth": {
+    "model": "trackon2",
+    "source_sha256": "75242cfa2f537b4fd5f3379656ba5c56ede4863013b4cddf6cab38a977ded55b",
+    "query_sha256": "22d900a98fdc70e66926eb2720180f7287b2cb1981cedf69bf07bfc9bf8d9d33",
+    "metadata_sha256": "2ca0bdef890e2b6b0a11446a3d54df29427f810ff34254ff1b6a1cb93c9dd669",
+    "checkpoint_sha256": "34c35ea64ea68f3c633c901c2d7876964c34212455dfbb2d508aaea1c4978973",
+    "repo_commit": "7672a5e5432a20930d8a9fbba3340fff383138f7",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 761,
+    "query_start": 0,
+    "wall_seconds": 41.833995794993825,
+    "peak_gpu_gib": 0.3475213050842285,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "config": {
+      "input_size": [
+        384,
+        512
+      ],
+      "M": 24,
+      "D": 256,
+      "K": 16,
+      "decoder_layer_num": 3,
+      "predicton_head_layer_num": 3,
+      "rerank_layer_num": 3,
+      "vit_backbone": "dinov2_s",
+      "vit_upsample_factor": 1.0,
+      "M_i": 72,
+      "delta_v": 0.8,
+      "grad_checkpoint": true
+    },
+    "config_sha256": "e1c3eb4acdba8693fc09781f79b3572141ba11b150e8b6b19dc3d0304cd67c5e",
+    "attention_backend": {
+      "backend": "MMCV2.2.0 official PyTorch grid_sample reference, on CUDA; compiled extension unused",
+      "source_sha256": "b281995a765c245b182d9cad33781cd5f3dd1650e05967b7c8272982981fd9c3",
+      "calls": 12176
+    },
+    "precision": "FP32",
+    "internal_hw": [
+      384,
+      512
+    ],
+    "visibility_threshold": 0.8,
+    "visibility_score_kind": "binary from official predictor; not raw confidence",
+    "temporal_access": "strict per-frame causal memory M_i72",
+    "support_grid": 0,
+    "pixel_convention": "official predictor resize and coordinate transforms"
+  },
+  "trackon2/youtube_wipe_table": {
+    "model": "trackon2",
+    "source_sha256": "3e848b6dea89982de7bb998c873493ff28859640868a406f7784b0b8cf995571",
+    "query_sha256": "ec388c3702ab741b73aef5ad3639a0039d4d2205849dc426d334264c2dcf7f29",
+    "metadata_sha256": "411a446efed2f6dc9d7c74d4f4e72a2ba5280a59e09cf13dc8d7783596557853",
+    "checkpoint_sha256": "34c35ea64ea68f3c633c901c2d7876964c34212455dfbb2d508aaea1c4978973",
+    "repo_commit": "7672a5e5432a20930d8a9fbba3340fff383138f7",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 393,
+    "query_start": 102,
+    "wall_seconds": 15.584753976901993,
+    "peak_gpu_gib": 0.3475213050842285,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "config": {
+      "input_size": [
+        384,
+        512
+      ],
+      "M": 24,
+      "D": 256,
+      "K": 16,
+      "decoder_layer_num": 3,
+      "predicton_head_layer_num": 3,
+      "rerank_layer_num": 3,
+      "vit_backbone": "dinov2_s",
+      "vit_upsample_factor": 1.0,
+      "M_i": 72,
+      "delta_v": 0.8,
+      "grad_checkpoint": true
+    },
+    "config_sha256": "e1c3eb4acdba8693fc09781f79b3572141ba11b150e8b6b19dc3d0304cd67c5e",
+    "attention_backend": {
+      "backend": "MMCV2.2.0 official PyTorch grid_sample reference, on CUDA; compiled extension unused",
+      "source_sha256": "b281995a765c245b182d9cad33781cd5f3dd1650e05967b7c8272982981fd9c3",
+      "calls": 4656
+    },
+    "precision": "FP32",
+    "internal_hw": [
+      384,
+      512
+    ],
+    "visibility_threshold": 0.8,
+    "visibility_score_kind": "binary from official predictor; not raw confidence",
+    "temporal_access": "strict per-frame causal memory M_i72",
+    "support_grid": 0,
+    "pixel_convention": "official predictor resize and coordinate transforms"
+  },
+  "trackon2/rigid_rubiks_cube": {
+    "model": "trackon2",
+    "source_sha256": "93fe8f4953d546680592f4ed239463ff55cb48cf4f4751e9c26ccc52680a1593",
+    "query_sha256": "2f2369dbe03d29b8d8c4dd16a5269689d50e4311ea031e33ea591c633101dd3a",
+    "metadata_sha256": "eeacced73186c4073987da608fc72debf996991c16902dd354f3de0a1007a3eb",
+    "checkpoint_sha256": "34c35ea64ea68f3c633c901c2d7876964c34212455dfbb2d508aaea1c4978973",
+    "repo_commit": "7672a5e5432a20930d8a9fbba3340fff383138f7",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 100,
+    "query_start": 0,
+    "wall_seconds": 9.237375417957082,
+    "peak_gpu_gib": 0.3475213050842285,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "config": {
+      "input_size": [
+        384,
+        512
+      ],
+      "M": 24,
+      "D": 256,
+      "K": 16,
+      "decoder_layer_num": 3,
+      "predicton_head_layer_num": 3,
+      "rerank_layer_num": 3,
+      "vit_backbone": "dinov2_s",
+      "vit_upsample_factor": 1.0,
+      "M_i": 72,
+      "delta_v": 0.8,
+      "grad_checkpoint": true
+    },
+    "config_sha256": "e1c3eb4acdba8693fc09781f79b3572141ba11b150e8b6b19dc3d0304cd67c5e",
+    "attention_backend": {
+      "backend": "MMCV2.2.0 official PyTorch grid_sample reference, on CUDA; compiled extension unused",
+      "source_sha256": "b281995a765c245b182d9cad33781cd5f3dd1650e05967b7c8272982981fd9c3",
+      "calls": 1600
+    },
+    "precision": "FP32",
+    "internal_hw": [
+      384,
+      512
+    ],
+    "visibility_threshold": 0.8,
+    "visibility_score_kind": "binary from official predictor; not raw confidence",
+    "temporal_access": "strict per-frame causal memory M_i72",
+    "support_grid": 0,
+    "pixel_convention": "official predictor resize and coordinate transforms"
+  },
+  "trackon2/rigid_yellow_block": {
+    "model": "trackon2",
+    "source_sha256": "fa71298db42aa89a3461a3b42f3344156539e355bd5e1a0afd1869dbd3ee0091",
+    "query_sha256": "eda808df4fdf77035266a62adc8d9bce2f3f5b617e94d9be9937c068b0f37486",
+    "metadata_sha256": "4e3ccbf666504945007d1a5bd79d79eb59fffabf08e6739239d745f34c19f35c",
+    "checkpoint_sha256": "34c35ea64ea68f3c633c901c2d7876964c34212455dfbb2d508aaea1c4978973",
+    "repo_commit": "7672a5e5432a20930d8a9fbba3340fff383138f7",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 100,
+    "query_start": 0,
+    "wall_seconds": 9.323608689941466,
+    "peak_gpu_gib": 0.3475213050842285,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "config": {
+      "input_size": [
+        384,
+        512
+      ],
+      "M": 24,
+      "D": 256,
+      "K": 16,
+      "decoder_layer_num": 3,
+      "predicton_head_layer_num": 3,
+      "rerank_layer_num": 3,
+      "vit_backbone": "dinov2_s",
+      "vit_upsample_factor": 1.0,
+      "M_i": 72,
+      "delta_v": 0.8,
+      "grad_checkpoint": true
+    },
+    "config_sha256": "e1c3eb4acdba8693fc09781f79b3572141ba11b150e8b6b19dc3d0304cd67c5e",
+    "attention_backend": {
+      "backend": "MMCV2.2.0 official PyTorch grid_sample reference, on CUDA; compiled extension unused",
+      "source_sha256": "b281995a765c245b182d9cad33781cd5f3dd1650e05967b7c8272982981fd9c3",
+      "calls": 1600
+    },
+    "precision": "FP32",
+    "internal_hw": [
+      384,
+      512
+    ],
+    "visibility_threshold": 0.8,
+    "visibility_score_kind": "binary from official predictor; not raw confidence",
+    "temporal_access": "strict per-frame causal memory M_i72",
+    "support_grid": 0,
+    "pixel_convention": "official predictor resize and coordinate transforms"
+  },
+  "trackon2/aloha_high_ep000_5to10": {
+    "model": "trackon2",
+    "source_sha256": "50026c56daf953e413d8238b50317299353fb7195bde77204e0902fe205ab71a",
+    "query_sha256": "68348102fa3b956646c9e921b907f57265808263855930742b388af516206aee",
+    "metadata_sha256": "427e639042e53b54053f92a461bbc6b732395057dfa39097d945b853649f2fe3",
+    "checkpoint_sha256": "34c35ea64ea68f3c633c901c2d7876964c34212455dfbb2d508aaea1c4978973",
+    "repo_commit": "7672a5e5432a20930d8a9fbba3340fff383138f7",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 250,
+    "query_start": 0,
+    "wall_seconds": 14.501947077922523,
+    "peak_gpu_gib": 0.3456258773803711,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "config": {
+      "input_size": [
+        384,
+        512
+      ],
+      "M": 24,
+      "D": 256,
+      "K": 16,
+      "decoder_layer_num": 3,
+      "predicton_head_layer_num": 3,
+      "rerank_layer_num": 3,
+      "vit_backbone": "dinov2_s",
+      "vit_upsample_factor": 1.0,
+      "M_i": 72,
+      "delta_v": 0.8,
+      "grad_checkpoint": true
+    },
+    "config_sha256": "e1c3eb4acdba8693fc09781f79b3572141ba11b150e8b6b19dc3d0304cd67c5e",
+    "attention_backend": {
+      "backend": "MMCV2.2.0 official PyTorch grid_sample reference, on CUDA; compiled extension unused",
+      "source_sha256": "b281995a765c245b182d9cad33781cd5f3dd1650e05967b7c8272982981fd9c3",
+      "calls": 4000
+    },
+    "precision": "FP32",
+    "internal_hw": [
+      384,
+      512
+    ],
+    "visibility_threshold": 0.8,
+    "visibility_score_kind": "binary from official predictor; not raw confidence",
+    "temporal_access": "strict per-frame causal memory M_i72",
+    "support_grid": 0,
+    "pixel_convention": "official predictor resize and coordinate transforms"
+  },
+  "trackon2/rigid_patterned_tray": {
+    "model": "trackon2",
+    "source_sha256": "c46642a8efad239d41ca959175fa1e9fb86becd18e7da86d7c1cdc5bfa6cc54b",
+    "query_sha256": "4ea1ecebe41034de116e345075ffa490da1e62bff035d3fc26280f01b6c817ea",
+    "metadata_sha256": "96c3118f4b5f05e92ea5a5159defea1228b72ef44c1342632e8f7b4bdedd6688",
+    "checkpoint_sha256": "34c35ea64ea68f3c633c901c2d7876964c34212455dfbb2d508aaea1c4978973",
+    "repo_commit": "7672a5e5432a20930d8a9fbba3340fff383138f7",
+    "adapter_sha256": "b8602e78af6a1ecc754325a628f97dbaf43497815d33263ee5dd77f8e29f664f",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.6.0+cu124",
+    "job_id": "6236387",
+    "seed": 0,
+    "frames_run": 132,
+    "query_start": 0,
+    "wall_seconds": 10.51172746589873,
+    "peak_gpu_gib": 0.3475213050842285,
+    "scope": "Released baseline with official inference; separate native settings, no GT beyond original initialization",
+    "config": {
+      "input_size": [
+        384,
+        512
+      ],
+      "M": 24,
+      "D": 256,
+      "K": 16,
+      "decoder_layer_num": 3,
+      "predicton_head_layer_num": 3,
+      "rerank_layer_num": 3,
+      "vit_backbone": "dinov2_s",
+      "vit_upsample_factor": 1.0,
+      "M_i": 72,
+      "delta_v": 0.8,
+      "grad_checkpoint": true
+    },
+    "config_sha256": "e1c3eb4acdba8693fc09781f79b3572141ba11b150e8b6b19dc3d0304cd67c5e",
+    "attention_backend": {
+      "backend": "MMCV2.2.0 official PyTorch grid_sample reference, on CUDA; compiled extension unused",
+      "source_sha256": "b281995a765c245b182d9cad33781cd5f3dd1650e05967b7c8272982981fd9c3",
+      "calls": 2112
+    },
+    "precision": "FP32",
+    "internal_hw": [
+      384,
+      512
+    ],
+    "visibility_threshold": 0.8,
+    "visibility_score_kind": "binary from official predictor; not raw confidence",
+    "temporal_access": "strict per-frame causal memory M_i72",
+    "support_grid": 0,
+    "pixel_convention": "official predictor resize and coordinate transforms"
+  }
+}

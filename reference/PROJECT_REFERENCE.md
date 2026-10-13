@@ -107,3 +107,11 @@ runbook 是當前作業狀態。改名不改歷史 job ID、hash、checkpoint �
 Slurm6229613在L40S完成；283–306兩模型均24/24位置追準且可見，
 第120幀持續追蹤分別0/24及4/24；固定282座標0/24。這段移動約285工作像素。
 支持研究自動重定位，但尚未隔離query/歷史狀態影響，也不是自動方法成果。
+
+## 公開 GT 與資料擴展
+
+[材料點追蹤資料集與接入方案](DATASETS_FOR_MATERIAL_TRACKING_zh_TW.md)：2026-10-13 查核 DOT、RoboTAP、VR-Folding、PointOdyssey／LSFO 與 3D 候選；區分實測、合成與重建 GT，已有 development sources 不作新 held-out。
+
+## 10/13 stronger baseline 與 paper 方向
+
+[TAPNext++／Track-On2 和自動恢復結果](../docs/experiments/2026-10-13-relocalization/RESULTS.md)：12組六片推論、4組單點消融完成；擦桌候選recall與自動恢復未改善。[研究方向分析](RELOCALIZATION_RESEARCH_DIRECTION_zh_TW.md)區分已測證據、未啟動的memory/support干預，以及候選生成、可靠記憶與材料關係的下一輪實驗。
