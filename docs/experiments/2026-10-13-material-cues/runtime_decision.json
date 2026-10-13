@@ -1,0 +1,38 @@
+{
+  "rates": {
+    "tapnextpp": {
+      "overhead": 5.882313302950934,
+      "per_frame": 0.14162267078462915,
+      "measured_scope": "inclusive model wall, including model load; conservative per-frame forecast"
+    },
+    "trackonr": {
+      "overhead": 10.808512623072602,
+      "per_frame": 0.06163170033444961,
+      "measured_scope": "synchronized forward loop"
+    }
+  },
+  "cold_start_warmup": [
+    {
+      "model": "tapnextpp",
+      "process_seconds": 155.8731674090959,
+      "run": "results/material_cue_controls_20261013/development/texture_hold3_vr_ray_material_v2_00369_Trousers_000077/tapnextpp"
+    },
+    {
+      "model": "trackonr",
+      "process_seconds": 114.45042103505693,
+      "run": "results/material_cue_controls_20261013/development/texture_hold3_vr_ray_material_v2_00369_Trousers_000077/trackonr"
+    }
+  ],
+  "requested_budget_seconds": 14400,
+  "effective_budget_seconds": 14400,
+  "remaining_allocation_seconds": 17910.40170454979,
+  "overlay_reserve_seconds": 1200,
+  "forecast_with_2x_margin_seconds": 4096.656931271594,
+  "selected_assets": 12,
+  "available_assets": 12,
+  "excluded_for_time": [],
+  "job_id": "6236383",
+  "host": "atl1-1-03-017-2-0.pace.gatech.edu",
+  "development_hardware": "H200; cached uniform controls remain H100 provenance",
+  "scope": "counts fixed from runtime and allocation budget, never fresh outcomes; first invocation per model warmup reported separately, all subsequent invocations fit max cost"
+}

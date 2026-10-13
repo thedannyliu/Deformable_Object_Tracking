@@ -158,9 +158,18 @@ VR整體66.19%，大位移僅1.43%；同backbone的改善未建立材料恢復�
 
 [下一輪實驗選項與決策門檻](NEXT_EXPERIMENT_OPTIONS_zh_TW.md)：
 六候選診斷、DINOv3 proposal、state對照、材料鄰接、stride與真實cloth驗證。
-全為下一輪提案，當前96次固定對照繼續；不把選項清單當新工作已啟動。
+全為下一輪提案；96次固定對照已完成。紋理對moving候選聯集增加10.97pp，
+family-adjusted97.5% CI[5.15,17.14]；重複更新−0.94pp，CI跨0。
+見[已完成材料對照](../docs/experiments/2026-10-13-material-cues/RESULTS.md)，
+不把下一輪選項清單當新工作已啟動。
 
 [20分鐘進度報告設計](../docs/presentations/progress_20261013/DESIGN_AND_OUTLINE_zh_TW.md)：
 第一頁high-level summary；六片觀察→密集GT／stronger trackers→oracle與跨dataset→
 identity persistence／multihypothesis／verified recovery。英文投影片、中文講稿；
 flow/diffusion為文獻支持的方法提案，未聲稱已驗證。
+
+[實際進度投影片與使用方式](../docs/presentations/progress_20261013/README.md)、
+[逐頁中文純文稿](../docs/presentations/progress_20261013/MANUSCRIPT_zh_TW.md)：
+19頁主線約20分鐘＋7頁備用；六片逐模型人工觀察完整保留，三個dataset的
+best-case overlay內嵌PPTX。第15頁更新剛完成的96次對照，第16–17頁在方法
+提案之前列明下一輪假設、對照、反駁與驗收方式。可播放HTML及靜態PDF亦有本地輸出。

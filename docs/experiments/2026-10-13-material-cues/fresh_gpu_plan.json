@@ -1,0 +1,300 @@
+{
+  "clips": [
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_02816_Trousers_000556",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "02816_Trousers_000556",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_hold3_02816_Trousers_000556",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "02816_Trousers_000556",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_02816_Trousers_000556",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "02816_Trousers_000556",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_hold3_02816_Trousers_000556",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "02816_Trousers_000556",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_04651_Tshirt_000598",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "04651_Tshirt_000598",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_hold3_04651_Tshirt_000598",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "04651_Tshirt_000598",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_04651_Tshirt_000598",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "04651_Tshirt_000598",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_hold3_04651_Tshirt_000598",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "04651_Tshirt_000598",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_06819_Trousers_001375",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "06819_Trousers_001375",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_hold3_06819_Trousers_001375",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "06819_Trousers_001375",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_06819_Trousers_001375",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "06819_Trousers_001375",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_hold3_06819_Trousers_001375",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "06819_Trousers_001375",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_06105_Tshirt_000789",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "06105_Tshirt_000789",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_hold3_06105_Tshirt_000789",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "06105_Tshirt_000789",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_06105_Tshirt_000789",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "06105_Tshirt_000789",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_hold3_06105_Tshirt_000789",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "06105_Tshirt_000789",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_00845_Trousers_000173",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "00845_Trousers_000173",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_hold3_00845_Trousers_000173",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "00845_Trousers_000173",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_00845_Trousers_000173",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "00845_Trousers_000173",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_hold3_00845_Trousers_000173",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "00845_Trousers_000173",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_02501_Tshirt_000318",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "02501_Tshirt_000318",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_hold3_02501_Tshirt_000318",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "02501_Tshirt_000318",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_02501_Tshirt_000318",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "02501_Tshirt_000318",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_hold3_02501_Tshirt_000318",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "02501_Tshirt_000318",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_04124_Trousers_000831",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "04124_Trousers_000831",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_hold3_04124_Trousers_000831",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "04124_Trousers_000831",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_04124_Trousers_000831",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "04124_Trousers_000831",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_hold3_04124_Trousers_000831",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "04124_Trousers_000831",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_04510_Tshirt_000564",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "04510_Tshirt_000564",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_hold3_04510_Tshirt_000564",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "04510_Tshirt_000564",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_04510_Tshirt_000564",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "04510_Tshirt_000564",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_hold3_04510_Tshirt_000564",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "04510_Tshirt_000564",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_05571_Trousers_001123",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "05571_Trousers_001123",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_hold3_05571_Trousers_001123",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "05571_Trousers_001123",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_05571_Trousers_001123",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "05571_Trousers_001123",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_hold3_05571_Trousers_001123",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "05571_Trousers_001123",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_00368_Tshirt_000049",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "00368_Tshirt_000049",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_hold3_00368_Tshirt_000049",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "00368_Tshirt_000049",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_00368_Tshirt_000049",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "00368_Tshirt_000049",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_hold3_00368_Tshirt_000049",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "00368_Tshirt_000049",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_02517_Trousers_000491",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "02517_Trousers_000491",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_hold3_02517_Trousers_000491",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "02517_Trousers_000491",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_02517_Trousers_000491",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "02517_Trousers_000491",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_hold3_02517_Trousers_000491",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "02517_Trousers_000491",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_07191_Tshirt_000932",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "07191_Tshirt_000932",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/texture_hold3_07191_Tshirt_000932",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "07191_Tshirt_000932",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_07191_Tshirt_000932",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "07191_Tshirt_000932",
+      "split": "fresh_confirmation"
+    },
+    {
+      "path": "data/material_cue_controls_v1/fresh/uniform_hold3_07191_Tshirt_000932",
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "source_group": "07191_Tshirt_000932",
+      "split": "fresh_confirmation"
+    }
+  ],
+  "models": [
+    "tapnextpp",
+    "trackonr"
+  ],
+  "protocol": "material-cue-update-v1",
+  "frozen_source_plan_sha256": "7bd77f71c24b3445f789868cee6c173311afec0cf7a023dfd3b8465895609741",
+  "source_selection": "development timing only, before any fresh inference",
+  "input_asset_count": 12
+}

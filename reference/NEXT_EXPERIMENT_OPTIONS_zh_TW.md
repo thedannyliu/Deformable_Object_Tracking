@@ -7,12 +7,15 @@
 5.36pp；校正VR的Track-On-R大位移PCK4仍只有1.43%。原四候選的VR大位移
 聯集10.88%還沒有加入新完成的DINOv3-2/R，不能當六候選的上限。
 
-## 正在準備的批次
+## 已完成的授權批次（製作進度報告時更新）
 
 12個新garment assets（6T-shirt、6trousers）、2tracker、uniform/texture ×
-1/3相同影格更新，最多96次推論。12個development新推論完成；截至本次讀取，
-10/12新來源的四條件資料準備完成，fresh推論尚未開始。實時狀態以runbook及
-[固定協定](../docs/experiments/2026-10-13-material-cues/PROTOCOL.md)為準。
+1/3相同影格更新，96/96次fresh推論與overlay評分已完成；另有12個development
+新推論。原先本文件描述的是准备阶段，現以sealed completion更新。
+主要two-tracker union moving PCK4的紋理效果+10.97pp，family-adjusted97.5%
+CI[5.15,17.14]；重複更新−0.94pp，CI[−5.45,3.04]。
+見[完整結果](../docs/experiments/2026-10-13-material-cues/RESULTS.md)與
+[固定協定](../docs/experiments/2026-10-13-material-cues/PROTOCOL.md)。
 
 它測人工材質線索及重複更新的效果，不測真正新增運動觀察的FPS效果。
 原primary兩個對比與來源清單保持固定，不根據中途分數增樣本／改threshold。
@@ -99,7 +102,7 @@ Memory／learned ranking已有[Track-On系列官方實作](https://github.com/go
 
 ## 建議順序與共同驗收
 
-完成當前批次，同時做A；A若顯示候選不足，做B。C可用development平行釐清
+已完成當前批次，接著先做A；A若顯示候選不足，做B。C可用development平行釐清
 重啟機制。D在候選或oracle支持後進入方法實作，F為真實泛化的驗收；E適合優先
 回答「時間間隔是否導致失追」，不以repeat單独結論替代。
 

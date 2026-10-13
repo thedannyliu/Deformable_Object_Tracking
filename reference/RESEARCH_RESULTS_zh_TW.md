@@ -1,6 +1,6 @@
 # Deformable Object Tracking：已完成結果與研究洞見
 
-更新：2026-10-13T19:49:30+00:00。本文件由既有評分產生；數據快照與SHA-256見 [results_snapshot.json](../docs/experiments/2026-10-13-research-summary/results_snapshot.json)。
+更新：2026-10-13T20:29:32+00:00。本文件由既有評分產生；數據快照與SHA-256見 [results_snapshot.json](../docs/experiments/2026-10-13-research-summary/results_snapshot.json)。
 
 目前最強的證據指向三個需分開評估的環節：**候選是否包含原材料位置、能否選對、選對後能否持續追蹤且正確判可見**。較高整體PCK尚不足以宣稱已解決翻面／自接觸後的材料身分恢復。
 
@@ -17,11 +17,11 @@
 | DINOv3公開擴展 | 138/138 | 推論完成 |
 | DINOv3原六片 | 12/12 | 推論完成 |
 | 材料對照開發 | 12/12 | 推論完成 |
-| 新材料對照 | 0/96 | 資料準備／待啟動 |
+| 新材料對照 | 96/96 | 推論完成 |
 
 主報表有 **496 個評分列**，包含development與多種control，並非同等數量的獨立scene。校正VR與舊版使用相同資產，不重複計為新樣本。
 
-推論完成與評分／overlay全流程完成分開：DINOv3公開配對整批推論與評分已完成，overlay仍在生成；下表包含已封存的完整macro分數。新材料對照全流程尚未完成，尚不能對紋理或重複更新的假說下結論。
+推論完成與評分／overlay全流程完成分開：DINOv3公開配對推論、評分與overlay已完成。新材料對照全流程已完成。
 
 ## 2. 公開GT benchmark數字
 
@@ -164,6 +164,10 @@ H100：公開72來源的配對DINOv3 Track-On2／Track-On-R，144次推論。R-v
 
 兩個primary效果是材料紋理與重複更新對two-tracker candidate union大位移PCK的影響；source-paired bootstrap10000、family-adjusted97.5% CI、預設有意義效果5pp。重複影格不增加GT樣本或scene數，也沒有新增真實運動觀察；同時改變compute及memory的physical-time span，不能當純FPS效果。人工材質紋理不建立真實cloth transfer。
 
+完整批次完成後的primary對比（GT candidate union，並非部署selector）：
+
+- texture effect：10.97 pp [5.81, 16.36]（n=12）；family-adjusted97.5% CI [5.15, 17.14] pp。
+- repeat effect：-0.94 pp [-4.93, 2.54]（n=12）；family-adjusted97.5% CI [-5.45, 3.04] pp。
 [材料對照協定](../docs/experiments/2026-10-13-material-cues/PROTOCOL.md)。完整批次與新分母在可用後才更新本總結；進度快照不作提早停跑或調參依據。
 
 - [主benchmark overlay review](../results/public_gt_20261013/primary_review/review.html)
