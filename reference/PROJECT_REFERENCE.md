@@ -139,7 +139,7 @@ Slurm6229613在L40S完成；283–306兩模型均24/24位置追準且可見，
 
 [VR參考校正](../docs/experiments/2026-10-13-public-gt/VR_REFERENCE_CORRECTION.md)
 固定原query與預測，單獨修正visibility reference；分數改變不是模型收益。
-Matched初始化／oracle controls與full material-ray-v2推論已完成；官方CNN verifier72clips完成，matching DINOv3的144公開推論與評分完成、overlay生成中，依[公開GT協定](../docs/experiments/2026-10-13-public-gt/PROTOCOL.md)執行。
+Matched初始化／oracle controls與full material-ray-v2推論已完成；官方CNN verifier72clips完成，matching DINOv3的144公開推論、評分與overlay全流程完成，依[公開GT協定](../docs/experiments/2026-10-13-public-gt/PROTOCOL.md)執行。
 exact DINOv3 ViT-S+授權已取得，固定權重下載與6組公開GPU smoke通過。verifier本身無需DINOv3。
 
 [研究推進路徑](RESEARCH_TRAJECTORY_zh_TW.md)串起六片觀察、oracle、密集GT、自動候選負結果、公開GT與候選上限，區分已排除的錯誤與尚待驗證的機制。
@@ -170,6 +170,13 @@ flow/diffusion為文獻支持的方法提案，未聲稱已驗證。
 
 [實際進度投影片與使用方式](../docs/presentations/progress_20261013/README.md)、
 [逐頁中文純文稿](../docs/presentations/progress_20261013/MANUSCRIPT_zh_TW.md)：
-19頁主線約20分鐘＋7頁備用；六片逐模型人工觀察完整保留，三個dataset的
+19頁主線約20分鐘＋12頁備用；六片逐模型人工觀察完整保留，三個dataset的
 best-case overlay內嵌PPTX。第15頁更新剛完成的96次對照，第16–17頁在方法
 提案之前列明下一輪假設、對照、反駁與驗收方式。可播放HTML及靜態PDF亦有本地輸出。
+
+[投影片完整量化表](../docs/presentations/progress_20261013/QUANTITATIVE_RESULTS_zh_TW.md)：
+八模型×六片48個PCK4、三個公開dataset的21個system摘要與各metric的CI／n、
+密集擦桌分母、四候選上限及12個材料condition-system平均。第7／26頁更新八模型，
+第27–31頁補全benchmark、材料條件與配對差值。所有數字從sealed完成報表匯出；
+未新增推論、未改GT。人工紋理的moving兩候選聯集由13.50%到24.47%；
+重複更新的individual-model方向不同，仍按預設primary paired interval解讀。

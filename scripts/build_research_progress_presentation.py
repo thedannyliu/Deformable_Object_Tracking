@@ -7,6 +7,7 @@ import hashlib
 import html
 import json
 import re
+import shutil
 import subprocess
 import zipfile
 from datetime import datetime, timezone
@@ -20,6 +21,7 @@ from pptx import Presentation
 from pptx.util import Inches
 
 import build_tracking_presentation as h
+from build_presentation_quantitative_results import build as build_quantitative, ORDER, PUBLIC_ORDER, CLIPS, LABELS, DATASETS, table as md_table
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / 'docs/presentations/progress_20261013'
@@ -242,6 +244,93 @@ def txt(text, x, y, w, height, size=21, color=INK, bold=False):
     raise ValueError(('Text cannot fit', len(h.slides), text))
 
 
+def update_quantitative_content(q):
+    """Use the same verified unrounded values for slides and manuscript tables."""
+    pct=lambda x:'N/A' if x is None else f'{100*x:.2f}'
+    by={(r['model'],r['clip']):r for r in q['six_sparse']}
+    public={(r['dataset'],r['model']):r for r in q['public_summary']}
+    main=CONTENT[6]
+    main['title']='Eight Trackers: Gains on Paper, Persistent Wiping Failure'
+    clips=[c for c,_ in CLIPS if c not in ['rigid_yellow_block','rigid_patterned_tray']]
+    main['rows']=[[LABELS[m]]+[pct(by[m,c]['pck4']) for c in clips] for m in ORDER]
+    main['compact']=True
+    main['details']='Sparse PCK4 (%); visible n = 79 / 642 / 49 / 91. All six clips are development.'
+    main['notes']+='\n\n量化補充：原四模型與新四模型現在同表。紙巾BootsTAPIR '+pct(by['bootstapir',CLIPS[0][0]]['pck4'])+'%，Track-On-R '+pct(by['trackonr',CLIPS[0][0]]['pck4'])+'%；擦桌最好的原baseline也僅2/49=4.08%。這是同片可見樣本micro，不能作跨場景顯著性推論。'
+    full=CONTENT[25]
+    full['title']='Full Six-Clip Results: All Eight Trackers'
+    full['rows']=[[LABELS[m]]+[pct(by[m,c]['pck4']) for c,_ in CLIPS] for m in ORDER]
+    full['compact']=True
+    full['details']='Sparse PCK4 (%); visible n = 79 / 642 / 49 / 109 / 131 / 91. Development only.'
+    full['notes']+='\n\n'+md_table(['Model']+[label for _,label in CLIPS],full['rows'])
+    full['source']='docs/presentations/progress_20261013/QUANTITATIVE_RESULTS_zh_TW.md'
+    def ci(stat):
+        if stat is None:return 'N/A'
+        if stat.get('ci95') is None:return pct(stat['mean'])+'; CI N/A'
+        return f'{100*stat["mean"]:.2f} [{100*stat["ci95"][0]:.2f}, {100*stat["ci95"][1]:.2f}]'
+    def notes_table(dataset):
+        rows=[]
+        for m in PUBLIC_ORDER:
+            r=public[dataset,m]
+            rows.append([LABELS[m]]+[ci(r[k])+('；n='+str(r[k]['groups']) if r.get(k) is not None else '') for k in ['pck4','correct_visible4','large_displacement_pck4','AJ_RD']])
+        return md_table(['Model','PCK4 [95% CI]','Correct+visible4 [95% CI]','Moving [95% CI]','AJ_RD [95% CI]'],rows)
+    for index,dataset,model in [(10,'DOT','alltracker'),(11,'RoboTAP','verifier_custom4'),(12,'VR-Folding-rendered-material-ray-v2','verifier_custom4')]:
+        s=CONTENT[index];r=public[dataset,model]
+        if dataset=='DOT':
+            s['stats']=['AllTracker / C23','PCK4 '+ci(r['pck4'])+'; n=20','Demo: 4296 / 4296',
+                        'Stationary control: '+pct(q['stationary'][dataset]['mean'])+'%','Moving-source n = 1']
+        elif dataset=='RoboTAP':
+            s['stats']=['Custom4 (offline) / rgb2','PCK4 '+ci(r['pck4']),
+                        'Correct+visible '+pct(r['correct_visible4']['mean'])+'; n=29',
+                        'Moving '+ci(r['large_displacement_pck4']),
+                        'AJ_RD '+pct(r['AJ_RD']['mean'])+'; n=23','Demo: 1979 / 1979; moving n=20']
+        else:
+            s['stats']=['Custom4 (offline) / 06016','PCK4 '+ci(r['pck4'])+'; n=8',
+                        'Correct+visible '+pct(r['correct_visible4']['mean']),
+                        'Moving '+ci(r['large_displacement_pck4']),
+                        'Demo: 144 / 193','Demo moving: 0 / 45']
+        s['notes']+='\n\n### 最新完整量化表（備查）\n\n'+notes_table(dataset)+'\n\n所有CI為source bootstrap的描述區間；PCK與correct+visible使用同一位置分母，moving與AJ_RD的source數另列。'
+    # All full tables live in backup; the 19-page, 20-minute main story is stable.
+    for dataset,label in DATASETS.items():
+        rows=[]
+        for m in PUBLIC_ORDER:
+            r=public[dataset,m]
+            rows.append([LABELS[m]]+[pct(r[k]['mean']) if r.get(k) is not None else 'N/A' for k in ['pck4','correct_visible4','large_displacement_pck4','AJ_RD']])
+        n=public[dataset,'alltracker']['pck4']['groups'];moving=public[dataset,'alltracker']['large_displacement_pck4']['groups']
+        aj=public[dataset,'alltracker'].get('AJ_RD');aj_n=0 if aj is None else aj['groups']
+        add('Quantitative Backup: '+label,kind='table',headers=['System','PCK4','Correct+vis','Moving','AJ_RD'],
+            rows=rows,widths=[4.3,2,2,2,1.9],compact=True,
+            details=f'Values (%): overall n={n}; moving n={moving}; AJ_RD n={aj_n if aj_n else "N/A"}. Full 95% CIs in notes.',
+            takeaway='Source-macro, custom held-out subsets. Custom4 is offline; missing / hidden positions remain scored.',
+            notes=notes_table(dataset)+'\n\n不同metric的source數不同，N/A不能填0。這不是完整官方leaderboard；原始six-video micro不可與source macro混池。',
+            source='docs/presentations/progress_20261013/QUANTITATIVE_RESULTS_zh_TW.md',seconds=0,backup=True)
+    lookup={(r['condition'],r['model']):r for r in q['cue_conditions']}
+    union='GT union of two candidates'
+    CONTENT[14]['details']='12 fresh assets × 4 matched conditions × 2 causal trackers = 96 runs.\nMoving GT union: uniform '+pct(lookup['uniform',union]['moving_pck4'])+'% → texture '+pct(lookup['texture',union]['moving_pck4'])+'%; paired effect +10.97 pp.'
+    CONTENT[14]['notes']+='\n\n四條件量化補充：两候選聯集uniform1 13.50%、texture1 24.47%、uniform3 12.56%、texture3 13.65%。TAPNext++在uniform重複時5.60→0.74%，R則9.53→12.10%；這是個別模型次要描述，primary union差值與family-adjusted CI仍以封存contrast為準，不能從這張表隔離memory機制。'
+    cue_rows=[[c]+[pct(lookup[c,m]['moving_pck4']) for m in ['tapnextpp','trackonr','GT union of two candidates']] for c in ['uniform','texture','uniform_hold3','texture_hold3']]
+    add('Quantitative Backup: Four Material-Cue Conditions',kind='table',
+        headers=['Condition','TAPNext++','Track-On-R','GT union (2)'],rows=cue_rows,widths=[4,2.7,2.7,2.8],
+        details='Moving PCK4 (%); 12 fresh assets / condition. Last-copy predictions scored on original timestamps.\nCondition means are secondary descriptions; paired primary contrasts retain adjusted 97.5% CIs.',
+        takeaway='Texture changes synthetic appearance cues; repeats add updates, not physical observations.',
+        notes=md_table(['Condition','TAPNext++ moving PCK4','Track-On-R moving PCK4','Two-candidate union'],cue_rows)+'\n\n12個新asset source-macro，不能按repeat複製數擴充分母。Primary兩contrast才使用family-adjusted97.5%區間；單條件平均是描述性補充。',
+        source='docs/presentations/progress_20261013/QUANTITATIVE_RESULTS_zh_TW.md',seconds=0,backup=True)
+    effects=[]
+    for r in q['paired_effects']:
+        if r['dataset']=='DOT':continue
+        e=r['effect'];c=e['ci95']
+        effects.append([DATASETS[r['dataset']].replace(' material-ray-v2',''),r['comparison'].replace('trackon2_dinov3','DINOv3-2').replace('trackon2','DINOv2-2').replace('trackonr','Track-On-R'),f'{100*e["mean"]:+.2f} [{100*c[0]:+.2f}, {100*c[1]:+.2f}]'])
+    for r in q['verifier_effects']:
+        if r['baseline']=='alltracker' and r['dataset']!='DOT':
+            e=r['verifier_minus_baseline_pck4'];c=e['ci95']
+            effects.append([DATASETS[r['dataset']].replace(' material-ray-v2',''),'Custom4 − AllTracker',f'{100*e["mean"]:+.2f} [{100*c[0]:+.2f}, {100*c[1]:+.2f}]'])
+    add('Quantitative Backup: Paired Effects and Uncertainty',kind='table',
+        headers=['Dataset','Paired comparison','PCK4 difference [95% CI]'],rows=effects,widths=[2.4,5.7,4.1],
+        details='Differences in percentage points; source-paired descriptive bootstrap: RoboTAP n=29, VR n=8.\nReleased systems differ in task-trained checkpoints; these are not encoder-only causal estimates.',
+        takeaway='A CI crossing zero does not establish a consistent average improvement.',
+        notes=md_table(['Dataset','Comparison','Difference pp [95% CI]'],effects)+'\n\n探索性配對比較，不將全部contrast當確認性familywise結果，不隔離encoder、memory或特定訓練因素。',
+        source='docs/presentations/progress_20261013/QUANTITATIVE_RESULTS_zh_TW.md',seconds=0,backup=True)
+
+
 def start(s, index):
     h.slide = h.prs.slides.add_slide(h.prs.slide_layouts[6])
     h.canvas = Image.new('RGB', (1600,900), 'white')
@@ -261,10 +350,11 @@ def start(s, index):
 
 def table(s):
     widths = s['widths']
+    compact=s.get('compact',False)
     y = 2.17
-    header_h = .62
+    header_h = .55 if compact else .62
     n = len(s['rows'])
-    row_h = min(.85, 2.8/n)
+    row_h = .4 if compact else min(.85, 2.8/n)
     x = .55
     for v,w in zip(s['headers'],widths):
         h.box(x,y,w,header_h,INK)
@@ -275,9 +365,9 @@ def table(s):
         for j,(v,w) in enumerate(zip(row,widths)):
             yy=y+header_h+i*row_h
             h.box(x,yy,w,row_h, LIGHT if i%2==0 else WHITE)
-            txt(v,x+.12,yy+.1,w-.24,row_h-.15,20,INK,j==0)
+            txt(v,x+.12,yy+(.06 if compact else .1),w-.24,row_h-(.08 if compact else .15),19 if compact else 20,INK,j==0)
             x+=w
-    txt(s.get('details',''),.6,y+header_h+n*row_h+.22,12.05,.62,18,MUTED)
+    txt(s.get('details',''),.6,y+header_h+n*row_h+(.13 if compact else .22),12.05,.34 if compact else .62,16 if compact else 18,MUTED)
 
 
 def columns(s):
@@ -338,7 +428,7 @@ def movie(s, manifest, entries):
     bounds=[.55+(8.05-iw)/2,2.15+(4.08-ih)/2,iw,ih]
     for i,text in enumerate(s['stats']):
         txt(text,8.85,2.2+i*.48,3.9,.43,21,INK,i==0)
-    txt('Best-case held-out selection\nGT: green ring; pred: magenta\nHollow pred: model hidden\n15 fps review playback\nClick video in Slide Show',8.85,5.03,3.9,1.22,14,MUTED)
+    txt('Best-case; full-source scores\nScores (%); 95% source CI\nGT green / prediction magenta\nHollow = model hidden\n15 fps; click to play',8.85,5.03,3.9,1.22,14,MUTED)
     entries.append(dict(slide=len(h.slides),file=str(path.relative_to(OUT)),bounds=bounds,caption=a['caption_en'],**provenance))
 
 
@@ -361,6 +451,8 @@ def main():
     if cue_report.exists():
         assert hashlib.sha256(cue_report.read_bytes()).hexdigest()==json.loads(cue_marker.read_text())['report_sha256']
     content()
+    quantitative=build_quantitative()
+    update_quantitative_content(quantitative)
     # Traditional Chinese speaking copy; leave quoted source chapters intact.
     traditional = str.maketrans('纸张旧断区间复后时单这标现还术义学习图刚实对种线类属从见为进识当与说减',
                                '紙張舊斷區間復後時單這標現還術義學習圖剛實對種線類屬從見為進識當與說減')
@@ -399,8 +491,9 @@ def main():
     contact.save(OUT/'contact_sheet.jpg',quality=93)
     main_seconds=sum(s['seconds'] for s in CONTENT)
     manuscript=['# Deformable Object Tracking — 逐頁中文報告文稿',
-                '\n英文投影片／中文文稿；2026-10-13。主線19頁，建議約20分鐘，備用頁不計入主線。每節編號與PPTX及HTML一致。',
+                '\n英文投影片／中文文稿；2026-10-13。主線19頁，建議約20分鐘，另有12頁備用，不計入主線。每節編號與PPTX及HTML一致。',
                 '\n本版補上tracker與公開dataset的高層次介紹。第3、7、10–13頁先給整合背景的「20分鐘口述版」；其後的背景補充與原有實驗解讀為備查，不需全部逐字念。',
+                '\n最新量化補充：第7與26頁是八模型六片PCK4；第11–13頁備註及第27–29頁是三個benchmark完整metric／CI／n；第30頁是材料四條件，第31頁是配對差值。數字來自sealed完成報表，非新增推論。',
                 '\n所有六片人工觀察為質性 review；計算、oracle與提案另行標示。fresh cue96 在製作期間完成，因此以已完成結果呈現。',
                 '\n影片示範以完整來源分數挑選 best case，不代表平均或困難事件；PPTX內嵌影片，PDF僅靜態版面預覽。']
     english=['# English slide text — exact deck correspondence']
@@ -428,7 +521,7 @@ def main():
 <nav><button onclick="go(-1)">← Previous</button><span id="counter"></span><button onclick="go(1)">Next →</button><button onclick="toggleNotes()">Chinese script</button><span>Arrow keys · click video to play · PDF is static</span></nav>'''+''.join(companions)+'''<article id="notes" hidden></article>
 <script>const slides=[...document.querySelectorAll('.slide')];let n=0;function show(){slides.forEach((s,i)=>{s.classList.toggle('active',i===n);if(i!==n)s.querySelectorAll('video').forEach(v=>v.pause())});document.querySelector('#counter').textContent=`${n+1} / ${slides.length}`;document.querySelector('#notes').textContent=slides[n].dataset.notes;history.replaceState(null,'',`#s${n+1}`)}function go(d){n=Math.max(0,Math.min(slides.length-1,n+d));show()}function toggleNotes(){let el=document.querySelector('#notes');el.hidden=!el.hidden}document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});let m=location.hash.match(/^#s(\d+)$/);if(m)n=Math.max(0,Math.min(slides.length-1,Number(m[1])-1));show()</script></html>'''
     (OUT/'review.html').write_text(page)
-    hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [DOC/'overlay_manifest.json',briefing_path,ROOT/'reference/SIX_VIDEO_INSIGHTS_zh_TW.md',ROOT/'reference/RESEARCH_RESULTS_zh_TW.md',cue_marker,ROOT/'docs/experiments/2026-10-13-material-cues/results.json']}
+    hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [DOC/'quantitative_results.json',DOC/'overlay_manifest.json',briefing_path,ROOT/'reference/SIX_VIDEO_INSIGHTS_zh_TW.md',ROOT/'reference/RESEARCH_RESULTS_zh_TW.md',cue_marker,ROOT/'docs/experiments/2026-10-13-material-cues/results.json']}
     with zipfile.ZipFile(pptx) as z:
         assert z.testzip() is None
         assert len([p for p in z.namelist() if re.match(r'ppt/notesSlides/notesSlide\d+.xml$',p)])==len(CONTENT)
@@ -453,7 +546,7 @@ def main():
     (OUT/'media_manifest.json').write_text(json.dumps(entries,indent=2,ensure_ascii=False)+'\n')
     (DOC/'README.md').write_text('# Research progress deck — 13 October 2026\n\n'
         'English slides with corresponding Chinese manuscript and embedded notes. '
-        '19 main slides and 7 backup slides; main speaking budget '+str(main_seconds)+' seconds. '
+        '19 main slides and 12 backup slides; main speaking budget '+str(main_seconds)+' seconds. '
         'The original six-video human review is retained on main slides 3–4 and backup slides 20–25.\n\n'
         'Build: `.venv/bin/python scripts/build_research_progress_presentation.py`. '
         'Outputs are local under `results/progress_report_20261013/`: editable PPTX, static PDF, '
@@ -462,13 +555,19 @@ def main():
         'HTML: open `review.html` alongside its assets and previews; arrow keys change slides, '
         'the Chinese script button shows the corresponding manuscript. PDF cannot play video. '
         'Native Office rendering/playback was not available for validation.\n\n'
-        '[Chinese manuscript](MANUSCRIPT_zh_TW.md) · [Tracker / dataset background](TRACKER_DATASET_BRIEFINGS_zh_TW.md) · [English text](SLIDE_TEXT_EN.md) · '
+        '[Chinese manuscript](MANUSCRIPT_zh_TW.md) · [Complete quantitative results](QUANTITATIVE_RESULTS_zh_TW.md) · [Tracker / dataset background](TRACKER_DATASET_BRIEFINGS_zh_TW.md) · [English text](SLIDE_TEXT_EN.md) · '
         '[Media evidence](ASSETS_AND_EVIDENCE.md) · [Literature](LITERATURE_SOURCES.md).\n\n'
         'Public demonstrations are GT-selected best cases, not representative or inference-time selections. '
         'Scores describe full sources/datasets rather than the 12-second playback excerpts. '
         'Custom4 verifier is offline and uses four teachers. Fresh cue96 completed during deck creation; '
         'the earlier asset-audit pending snapshot is superseded for this experiment by its sealed completion marker. '
         'Next experiments and potential method are explicitly proposals.\n')
+    for name in ['QUANTITATIVE_RESULTS_zh_TW.md','quantitative_results.json','six_clip_pck4.csv','public_benchmark_metrics.csv','cue_condition_means.csv']:
+        shutil.copy2(DOC/name,OUT/name)
+    bundle=OUT/'Progress_Report_Package.zip'
+    files=sorted(p for p in OUT.rglob('*') if p.is_file() and p!=bundle)
+    with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+        for p in files:z.write(p,p.relative_to(OUT))
     print(json.dumps(validation,ensure_ascii=False,indent=2))
 
 

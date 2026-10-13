@@ -130,7 +130,7 @@ Frames 282–306
 Follow-up labels preserve the original point. Hidden coordinates are still position-scored.
 Some models predict visible in the late interval, but their positions remain wrong.
 
-## Slide 07 — Stronger Trackers Help Some Cases, but Not Wiping
+## Slide 07 — Eight Trackers: Gains on Paper, Persistent Wiping Failure
 
 A stronger feature backbone is not a universal recovery mechanism.
 
@@ -144,6 +144,46 @@ Wiping
 
 Cube
 
+VGGT + TAPIP3D
+
+5.06
+
+54.21
+
+2.04
+
+67.03
+
+CoTracker3 online
+
+13.92
+
+66.67
+
+4.08
+
+85.71
+
+BootsTAPIR
+
+55.70
+
+54.98
+
+2.04
+
+93.41
+
+AllTracker
+
+32.91
+
+65.42
+
+4.08
+
+79.12
+
 TAPNext++
 
 32.91
@@ -154,7 +194,7 @@ TAPNext++
 
 81.32
 
-Track-On2 / DINOv2
+Track-On2 DINOv2
 
 34.18
 
@@ -164,7 +204,7 @@ Track-On2 / DINOv2
 
 94.51
 
-Track-On2 / DINOv3
+Track-On2 DINOv3
 
 2.53
 
@@ -184,8 +224,7 @@ Track-On-R
 
 98.90
 
-Sparse PCK4 (%). Per-clip visible denominators: 79 / 642 / 49 / 91.
-All six clips are development cases; this is not a general model ranking.
+Sparse PCK4 (%); visible n = 79 / 642 / 49 / 91. All six clips are development.
 
 ## Slide 08 — Oracle Re-query: The Late Point Is Trackable Once Located
 
@@ -291,7 +330,7 @@ Best-case demo; DOT here has little diagnostic power for difficult motion or re-
 
 AllTracker / C23
 
-Dataset macro PCK4: 100.00%
+PCK4 100.00 [100.00, 100.00]; n=20
 
 Demo: 4296 / 4296
 
@@ -299,53 +338,55 @@ Stationary control: 98.83%
 
 Moving-source n = 1
 
-Best-case held-out selection
-GT: green ring; pred: magenta
-Hollow pred: model hidden
-15 fps review playback
-Click video in Slide Show
+Best-case; full-source scores
+Scores (%); 95% source CI
+GT green / prediction magenta
+Hollow = model hidden
+15 fps; click to play
 
 ## Slide 12 — RoboTAP: Good Candidates Exist, but Selection Still Matters
 
 Best-case demo; paired verifier − AllTracker: +1.12 pp, 95% CI [−0.09, 2.72].
 
-Custom4 verifier / rgb2
+Custom4 (offline) / rgb2
 
-OFFLINE, four-teacher pool
+PCK4 95.16 [92.05, 97.80]
 
-Dataset PCK4: 95.16%
+Correct+visible 92.47; n=29
 
-Moving PCK4: 88.84%
+Moving 88.84 [83.20, 93.94]
 
-Demo: 1979 / 1979
+AJ_RD 55.19; n=23
 
-Best-case held-out selection
-GT: green ring; pred: magenta
-Hollow pred: model hidden
-15 fps review playback
-Click video in Slide Show
+Demo: 1979 / 1979; moving n=20
+
+Best-case; full-source scores
+Scores (%); 95% source CI
+GT green / prediction magenta
+Hollow = model hidden
+15 fps; click to play
 
 ## Slide 13 — VR Folding: Overall Accuracy Hides Large-Motion Failure
 
 Even the best selected demo fails on its moving points; two-sided material GT is not surface-side GT.
 
-Custom4 / 06016 Trousers
+Custom4 (offline) / 06016
 
-OFFLINE, four-teacher pool
+PCK4 69.18 [65.74, 72.11]; n=8
 
-Dataset PCK4: 69.18%
+Correct+visible 55.87
 
-Moving PCK4: 3.72%
+Moving 3.72 [1.67, 5.93]
 
 Demo: 144 / 193
 
 Demo moving: 0 / 45
 
-Best-case held-out selection
-GT: green ring; pred: magenta
-Hollow pred: model hidden
-15 fps review playback
-Click video in Slide Show
+Best-case; full-source scores
+Scores (%); 95% source CI
+GT green / prediction magenta
+Hollow = model hidden
+15 fps; click to play
 
 ## Slide 14 — Candidate Availability and Verification Are Different Bottlenecks
 
@@ -400,8 +441,8 @@ More identical-image updates improve recovery
 
 [−5.45, +3.04]
 
-12 fresh assets × uniform / texture × 1 / 3 identical-image updates × 2 causal trackers = 96 runs.
-Primary: moving PCK4 of the two-candidate GT union; asset-motion paired bootstrap.
+12 fresh assets × 4 matched conditions × 2 causal trackers = 96 runs.
+Moving GT union: uniform 13.50% → texture 24.47%; paired effect +10.97 pp.
 
 ## Slide 16 — Next Experiments I: Locate the Bottleneck Before a New Method
 
@@ -672,7 +713,7 @@ Almost always hidden; one transient rim prediction is not the queried corner.
 
 Qualitative review by the original annotator. Semantic point descriptions are not all mapped to point IDs.
 
-## Slide 26 — Backup: Full Six-Clip Stronger-Baseline Results
+## Slide 26 — Full Six-Clip Results: All Eight Trackers
 
 Original human observations and computed scores answer different questions.
 
@@ -690,6 +731,62 @@ Tray
 
 Cube
 
+VGGT + TAPIP3D
+
+5.06
+
+54.21
+
+2.04
+
+61.47
+
+50.38
+
+67.03
+
+CoTracker3 online
+
+13.92
+
+66.67
+
+4.08
+
+62.39
+
+50.38
+
+85.71
+
+BootsTAPIR
+
+55.70
+
+54.98
+
+2.04
+
+60.55
+
+64.12
+
+93.41
+
+AllTracker
+
+32.91
+
+65.42
+
+4.08
+
+62.39
+
+45.80
+
+79.12
+
 TAPNext++
 
 32.91
@@ -704,7 +801,7 @@ TAPNext++
 
 81.32
 
-Track-On2 / v2
+Track-On2 DINOv2
 
 34.18
 
@@ -718,7 +815,7 @@ Track-On2 / v2
 
 94.51
 
-Track-On2 / v3
+Track-On2 DINOv3
 
 2.53
 
@@ -746,5 +843,358 @@ Track-On-R
 
 98.90
 
-Sparse PCK4 (%); denominators: 79 / 642 / 49 / 109 / 131 / 91.
-Do not pool these development clips as independent evidence for a universal ranking.
+Sparse PCK4 (%); visible n = 79 / 642 / 49 / 109 / 131 / 91. Development only.
+
+## Slide 27 — Quantitative Backup: DOT
+
+Source-macro, custom held-out subsets. Custom4 is offline; missing / hidden positions remain scored.
+
+System
+
+PCK4
+
+Correct+vis
+
+Moving
+
+AJ_RD
+
+AllTracker
+
+100.00
+
+100.00
+
+100.00
+
+N/A
+
+CoTracker3 online
+
+100.00
+
+99.99
+
+100.00
+
+N/A
+
+TAPNext++
+
+99.98
+
+99.97
+
+100.00
+
+N/A
+
+Track-On2 DINOv2
+
+99.69
+
+99.52
+
+100.00
+
+N/A
+
+Track-On2 DINOv3
+
+99.82
+
+99.76
+
+100.00
+
+N/A
+
+Track-On-R
+
+99.96
+
+99.88
+
+100.00
+
+N/A
+
+Verifier custom4
+
+100.00
+
+100.00
+
+100.00
+
+N/A
+
+Values (%): overall n=20; moving n=1; AJ_RD n=N/A. Full 95% CIs in notes.
+
+## Slide 28 — Quantitative Backup: RoboTAP
+
+Source-macro, custom held-out subsets. Custom4 is offline; missing / hidden positions remain scored.
+
+System
+
+PCK4
+
+Correct+vis
+
+Moving
+
+AJ_RD
+
+AllTracker
+
+94.04
+
+92.98
+
+86.22
+
+59.89
+
+CoTracker3 online
+
+92.93
+
+91.25
+
+81.64
+
+52.33
+
+TAPNext++
+
+86.86
+
+86.14
+
+55.76
+
+41.93
+
+Track-On2 DINOv2
+
+88.23
+
+86.25
+
+75.57
+
+40.84
+
+Track-On2 DINOv3
+
+87.31
+
+85.54
+
+65.60
+
+32.95
+
+Track-On-R
+
+92.67
+
+91.93
+
+78.15
+
+48.03
+
+Verifier custom4
+
+95.16
+
+92.47
+
+88.84
+
+55.19
+
+Values (%): overall n=29; moving n=20; AJ_RD n=23. Full 95% CIs in notes.
+
+## Slide 29 — Quantitative Backup: VR material-ray-v2
+
+Source-macro, custom held-out subsets. Custom4 is offline; missing / hidden positions remain scored.
+
+System
+
+PCK4
+
+Correct+vis
+
+Moving
+
+AJ_RD
+
+AllTracker
+
+64.28
+
+56.29
+
+1.71
+
+2.81
+
+CoTracker3 online
+
+65.51
+
+63.78
+
+0.49
+
+11.66
+
+TAPNext++
+
+65.52
+
+55.19
+
+4.47
+
+4.75
+
+Track-On2 DINOv2
+
+64.21
+
+51.85
+
+5.31
+
+4.13
+
+Track-On2 DINOv3
+
+62.30
+
+52.04
+
+4.13
+
+2.11
+
+Track-On-R
+
+66.19
+
+60.77
+
+1.43
+
+8.51
+
+Verifier custom4
+
+69.18
+
+55.87
+
+3.72
+
+1.42
+
+Values (%): overall n=8; moving n=8; AJ_RD n=8. Full 95% CIs in notes.
+
+## Slide 30 — Quantitative Backup: Four Material-Cue Conditions
+
+Texture changes synthetic appearance cues; repeats add updates, not physical observations.
+
+Condition
+
+TAPNext++
+
+Track-On-R
+
+GT union (2)
+
+uniform
+
+5.60
+
+9.53
+
+13.50
+
+texture
+
+13.18
+
+16.68
+
+24.47
+
+uniform_hold3
+
+0.74
+
+12.10
+
+12.56
+
+texture_hold3
+
+1.68
+
+12.95
+
+13.65
+
+Moving PCK4 (%); 12 fresh assets / condition. Last-copy predictions scored on original timestamps.
+Condition means are secondary descriptions; paired primary contrasts retain adjusted 97.5% CIs.
+
+## Slide 31 — Quantitative Backup: Paired Effects and Uncertainty
+
+A CI crossing zero does not establish a consistent average improvement.
+
+Dataset
+
+Paired comparison
+
+PCK4 difference [95% CI]
+
+RoboTAP
+
+Track-On-R minus DINOv3-2
+
++5.36 [+2.98, +8.24]
+
+RoboTAP
+
+DINOv3-2 minus DINOv2-2
+
+-0.92 [-2.86, +1.21]
+
+VR
+
+Track-On-R minus DINOv3-2
+
++3.88 [+1.68, +6.03]
+
+VR
+
+DINOv3-2 minus DINOv2-2
+
+-1.90 [-5.28, +1.63]
+
+RoboTAP
+
+Custom4 − AllTracker
+
++1.12 [-0.09, +2.72]
+
+VR
+
+Custom4 − AllTracker
+
++4.91 [+2.84, +7.26]
+
+Differences in percentage points; source-paired descriptive bootstrap: RoboTAP n=29, VR n=8.
+Released systems differ in task-trained checkpoints; these are not encoder-only causal estimates.

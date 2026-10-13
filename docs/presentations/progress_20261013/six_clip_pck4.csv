@@ -1,0 +1,49 @@
+clip,model,visible_samples,correct_at4,pck4,aggregation,source
+aloha_high_ep000_5to10,vggt_tapip3d_continuous,79,4,0.05063291139240506,visible-sample micro within clip; all six are development,results/common_metrics.json
+youtube_cloth,vggt_tapip3d_continuous,642,348,0.5420560747663551,visible-sample micro within clip; all six are development,results/common_metrics.json
+youtube_wipe_table,vggt_tapip3d_continuous,49,1,0.02040816326530612,visible-sample micro within clip; all six are development,results/common_metrics.json
+rigid_yellow_block,vggt_tapip3d_continuous,109,67,0.6146788990825688,visible-sample micro within clip; all six are development,results/common_metrics.json
+rigid_patterned_tray,vggt_tapip3d_continuous,131,66,0.5038167938931297,visible-sample micro within clip; all six are development,results/common_metrics.json
+rigid_rubiks_cube,vggt_tapip3d_continuous,91,61,0.6703296703296703,visible-sample micro within clip; all six are development,results/common_metrics.json
+aloha_high_ep000_5to10,cotracker3_online,79,11,0.13924050632911392,visible-sample micro within clip; all six are development,results/common_metrics.json
+youtube_cloth,cotracker3_online,642,428,0.6666666666666666,visible-sample micro within clip; all six are development,results/common_metrics.json
+youtube_wipe_table,cotracker3_online,49,2,0.04081632653061224,visible-sample micro within clip; all six are development,results/common_metrics.json
+rigid_yellow_block,cotracker3_online,109,68,0.6238532110091743,visible-sample micro within clip; all six are development,results/common_metrics.json
+rigid_patterned_tray,cotracker3_online,131,66,0.5038167938931297,visible-sample micro within clip; all six are development,results/common_metrics.json
+rigid_rubiks_cube,cotracker3_online,91,78,0.8571428571428571,visible-sample micro within clip; all six are development,results/common_metrics.json
+aloha_high_ep000_5to10,bootstapir,79,44,0.5569620253164557,visible-sample micro within clip; all six are development,results/common_metrics.json
+youtube_cloth,bootstapir,642,353,0.5498442367601246,visible-sample micro within clip; all six are development,results/common_metrics.json
+youtube_wipe_table,bootstapir,49,1,0.02040816326530612,visible-sample micro within clip; all six are development,results/common_metrics.json
+rigid_yellow_block,bootstapir,109,66,0.6055045871559633,visible-sample micro within clip; all six are development,results/common_metrics.json
+rigid_patterned_tray,bootstapir,131,84,0.6412213740458015,visible-sample micro within clip; all six are development,results/common_metrics.json
+rigid_rubiks_cube,bootstapir,91,85,0.9340659340659341,visible-sample micro within clip; all six are development,results/common_metrics.json
+aloha_high_ep000_5to10,alltracker,79,26,0.3291139240506329,visible-sample micro within clip; all six are development,results/common_metrics.json
+youtube_cloth,alltracker,642,420,0.6542056074766355,visible-sample micro within clip; all six are development,results/common_metrics.json
+youtube_wipe_table,alltracker,49,2,0.04081632653061224,visible-sample micro within clip; all six are development,results/common_metrics.json
+rigid_yellow_block,alltracker,109,68,0.6238532110091743,visible-sample micro within clip; all six are development,results/common_metrics.json
+rigid_patterned_tray,alltracker,131,60,0.4580152671755725,visible-sample micro within clip; all six are development,results/common_metrics.json
+rigid_rubiks_cube,alltracker,91,72,0.7912087912087912,visible-sample micro within clip; all six are development,results/common_metrics.json
+aloha_high_ep000_5to10,tapnextpp,79,26,0.3291139240506329,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+youtube_cloth,tapnextpp,642,413,0.6433021806853583,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+youtube_wipe_table,tapnextpp,49,1,0.02040816326530612,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+rigid_yellow_block,tapnextpp,109,100,0.9174311926605505,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+rigid_patterned_tray,tapnextpp,131,73,0.5572519083969466,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+rigid_rubiks_cube,tapnextpp,91,74,0.8131868131868132,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+aloha_high_ep000_5to10,trackon2,79,27,0.34177215189873417,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+youtube_cloth,trackon2,642,418,0.6510903426791277,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+youtube_wipe_table,trackon2,49,1,0.02040816326530612,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+rigid_yellow_block,trackon2,109,64,0.5871559633027523,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+rigid_patterned_tray,trackon2,131,64,0.48854961832061067,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+rigid_rubiks_cube,trackon2,91,86,0.945054945054945,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+aloha_high_ep000_5to10,trackon2_dinov3,79,2,0.02531645569620253,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+youtube_cloth,trackon2_dinov3,642,455,0.7087227414330218,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+youtube_wipe_table,trackon2_dinov3,49,1,0.02040816326530612,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+rigid_yellow_block,trackon2_dinov3,109,74,0.6788990825688074,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+rigid_patterned_tray,trackon2_dinov3,131,68,0.5190839694656488,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+rigid_rubiks_cube,trackon2_dinov3,91,90,0.989010989010989,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+aloha_high_ep000_5to10,trackonr,79,52,0.6582278481012658,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+youtube_cloth,trackonr,642,444,0.6915887850467289,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+youtube_wipe_table,trackonr,49,1,0.02040816326530612,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+rigid_yellow_block,trackonr,109,85,0.7798165137614679,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+rigid_patterned_tray,trackonr,131,87,0.6641221374045801,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
+rigid_rubiks_cube,trackonr,91,90,0.989010989010989,visible-sample micro within clip; all six are development,completed six-clip evaluator via collect()
