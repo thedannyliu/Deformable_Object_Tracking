@@ -31,9 +31,10 @@ The six clips are exploratory, single-annotator sparse 2D evidence; rigid/deform
 conditions are not matched. Qualitative ratings are not accuracy measurements.
 
 [Public-GT scaling](reference/PUBLIC_GT_RESEARCH_INSIGHTS_zh_TW.md):288 four-baseline
-runs completed across DOT, RoboTAP and a new VR-Folding render. Matched controls,
-corrected material-ray VR reference inference and the released CNN verifier are
-queued on one H100. These are custom query subsets, not official full benchmarks.
+runs completed across DOT, RoboTAP and a new VR-Folding render. Matched controls and corrected material-ray VR inference are complete; the
+released CNN verifier completed72clips; matching DINOv3 models are running on H100.
+Paired material-texture/repeated-update controls are running on an additional user-authorized H200;
+see [protocol](docs/experiments/2026-10-13-material-cues/PROTOCOL.md). These are custom query subsets, not official full benchmarks.
 
 ## Workspace
 

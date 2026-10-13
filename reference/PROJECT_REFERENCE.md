@@ -118,7 +118,7 @@ Slurm6229613在L40S完成；283–306兩模型均24/24位置追準且可見，
 
 ## 實驗總表與擴展批次
 
-[實驗總表、待跑優先順序與scale計畫](EXPERIMENT_STATUS_AND_SCALE_zh_TW.md)：整合新舊六片PCK@4、oracle與自動消融，列出P0驗收／P1候選診斷及公開GT分批擴展。公開GT四baseline的288組已完成；matched controls、校正VR與verifier仍在單卡隊列，見下方更新。
+[實驗總表、待跑優先順序與scale計畫](EXPERIMENT_STATUS_AND_SCALE_zh_TW.md)：整合新舊六片PCK@4、oracle與自動消融，列出P0驗收／P1候選診斷及公開GT分批擴展。公開GT四baseline的288組已完成；matched controls、校正VR與72clip verifier均完成；matching DINOv3擴展執行中，見下方更新。
 
 ## 問題定義與來源
 
@@ -126,7 +126,7 @@ Slurm6229613在L40S完成；283–306兩模型均24/24位置追準且可見，
 
 ## Re-detection與verifier的文獻定位
 
-[TAPNext++／Track-On2／R與材料身分恢復](TAPNEXT_TRACKON_AND_MATERIAL_IDENTITY_zh_TW.md)：官方AJ_RD接入、已有benchmark機制、材料關係貢獻門檻，以及DINOv3授權待辦。
+[TAPNext++／Track-On2／R與材料身分恢復](TAPNEXT_TRACKON_AND_MATERIAL_IDENTITY_zh_TW.md)：官方AJ_RD接入、已有benchmark機制、材料關係貢獻門檻，以及DINOv3配對比較。
 
 ## 公開GT擴展的当前證據
 
@@ -138,6 +138,15 @@ Slurm6229613在L40S完成；283–306兩模型均24/24位置追準且可見，
 
 [VR參考校正](../docs/experiments/2026-10-13-public-gt/VR_REFERENCE_CORRECTION.md)
 固定原query與預測，單獨修正visibility reference；分數改變不是模型收益。
-Matched初始化／oracle controls、full material-ray-v2推論與官方CNN verifier尚在
-隊列，依[公開GT協定](../docs/experiments/2026-10-13-public-gt/PROTOCOL.md)執行。
-DINOv3帳號已登入，但exact ViT-S+尚待授權；使用者會通知。verifier本身無需DINOv3。
+Matched初始化／oracle controls與full material-ray-v2推論已完成；官方CNN verifier72clips完成，matching DINOv3擴展執行中，依[公開GT協定](../docs/experiments/2026-10-13-public-gt/PROTOCOL.md)執行。
+exact DINOv3 ViT-S+授權已取得，固定權重下載與6組公開GPU smoke通過。verifier本身無需DINOv3。
+
+[研究推進路徑](RESEARCH_TRAJECTORY_zh_TW.md)串起六片觀察、oracle、密集GT、自動候選負結果、公開GT與候選上限，區分已排除的錯誤與尚待驗證的機制。
+
+## 新的假設驗證：材料外觀與更新次數
+
+[成對對照協定](../docs/experiments/2026-10-13-material-cues/PROTOCOL.md)：
+uniform／canonical material texture ×1／3次相同影格更新，TAPNext++及Track-On-R。
+新H2006236383執行開發測試；規劃12個未用過的garment assets，GT/query及評估時間點保持一致。
+來源数依開發耗時在新推論前固定；duplicate frames不增加獨立樣本數。
+人工合成紋理及重複觀察的干預，不是新方法成果或真實cloth benchmark增益。

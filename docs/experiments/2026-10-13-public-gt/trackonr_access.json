@@ -4,10 +4,14 @@
   "trackonr_checkpoint": "checkpoints/track_on_r.pt",
   "verifier_checkpoint": "checkpoints/verifier.pt",
   "backbone": "facebook/dinov3-vits16plus-pretrain-lvd1689m",
-  "status": "gated401; user requests later reminder, no backbone substitution",
+  "status": "authenticated successfully; exact ViT-S+ config403 account not authorized; user has applied and will notify",
   "track_on_r.pt_sha256": "a77165e6e84b8c4ffe735a6da5fb8554bcd616bb522a3a911fae22abe9f2e214",
   "verifier.pt_sha256": "96de11d84f62bd6b874469b1d5fe51a154f1bb73af3550d86dcba3760ede11b3",
   "matched_dinov3_trackon2_checkpoint_revision": "672a47c4614f6d661edc36b7999a5bb5c3a5d2c9",
   "matched_comparison": "DINOv3 Track-On2 vs DINOv3 Track-On-R needed to isolate real-world training; earlier DINOv2 Track-On2 is a system comparison",
-  "adapter_status": "prepared, inference unvalidated until licensed DINOv3 access"
+  "adapter_status": "prepared, inference unvalidated until licensed DINOv3 access",
+  "backbone_revision": "c93d816fc9e567563bc068f01475bec89cc634a6",
+  "verifier_dependency_correction": "released verifier uses CoTracker3 CNN; no DINOv3 required; CPU strict all212tensors verified; GPU queued",
+  "verifier_checkpoint_tensors": 212,
+  "verifier_cnn_checkpoint_tensors": 44
 }

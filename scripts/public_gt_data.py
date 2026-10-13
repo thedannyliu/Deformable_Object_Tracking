@@ -12,9 +12,20 @@ def trial_group(name):
     if name.startswith('gear_v2_'):return re.match(r'gear_v2_\d+',name)[0]
     return re.split(r'-(?:robot\d|basket|wrist|sawyer)|-pixels',name)[0]
 
-def raster(v,faces,k,wh,colors=None):
+def material_pattern_parameters(seed=0):
+    rng=np.random.default_rng(seed);direction=rng.normal(size=(6,3));direction/=np.linalg.norm(direction,axis=1,keepdims=True)
+    return direction*rng.uniform(4,12,size=(6,1)),rng.uniform(0,2*np.pi,size=(6,3))
+
+
+def sample_material_pattern(coordinates,parameters):
+    frequencies,phase=parameters
+    return np.sin(2*np.pi*(np.asarray(coordinates)@frequencies.T)[...,None]+phase).mean(-2)
+
+
+def raster(v,faces,k,wh,colors=None,material_coordinates=None,texture_amplitude=0,texture_seed=0,texture_lighting=None):
     w,h=wh;depth=np.full((h,w),np.inf,np.float32);rgb=np.full((h,w,3),[42,45,48],np.uint8)
-    uv=v@k.T;uv=uv[:,:2]/uv[:,2:]
+    uv=v@k.T;uv=uv[:,:2]/uv[:,2:];pattern=material_pattern_parameters(texture_seed) if texture_amplitude else None
+    if texture_amplitude and (material_coordinates is None or colors is None):raise ValueError('Texture requires canonical coordinates and unchanged base colors')
     for i,face in enumerate(faces):
         tri=uv[face];z=v[face,2]
         if (z<=0).any() or not np.isfinite(tri).all():continue
@@ -28,7 +39,15 @@ def raster(v,faces,k,wh,colors=None):
         inv=a/z[0]+b/z[1]+c/z[2];candidate=1/np.maximum(inv,1e-8)
         patch=depth[lo[1]:hi[1]+1,lo[0]:hi[0]+1];mask=(a>=-1e-6)&(b>=-1e-6)&(c>=-1e-6)&(candidate<patch)
         patch[mask]=candidate[mask]
-        if colors is not None:rgb[lo[1]:hi[1]+1,lo[0]:hi[0]+1][mask]=colors[i]
+        if colors is not None:
+            color=colors[i]
+            if texture_amplitude and mask.any():
+                # Perspective-correct interpolation of material coordinates. No point/query IDs.
+                weights=np.stack([a/z[0],b/z[1],c/z[2]],-1)[mask]/np.maximum(inv[mask,None],1e-8)
+                coordinates=weights@material_coordinates[face]
+                lighting=1 if texture_lighting is None else texture_lighting[i]
+                color=np.clip(colors[i]+texture_amplitude*lighting*sample_material_pattern(coordinates,pattern),0,255).astype(np.uint8)
+            rgb[lo[1]:hi[1]+1,lo[0]:hi[0]+1][mask]=color
     return depth,rgb,uv
 
 def geometry_visibility(v,uv,depth,diag):

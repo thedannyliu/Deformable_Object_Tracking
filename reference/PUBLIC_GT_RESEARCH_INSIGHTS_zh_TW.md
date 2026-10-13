@@ -1,7 +1,8 @@
 # 公開 GT 擴展：目前證據與研究決策
 
-2026-10-13。原始四 baseline 的 288 組推論已完成；初始化／重啟對照、
-VR material-ray-v2 與 learned verifier 正在單卡隊列中。下表只使用已完成證據，
+2026-10-13。原始四 baseline 288組、初始化／重啟188組、校正VR40baseline＋36controls
+已完成；主報表496組（舊VR版本不重複納入）。learned verifier72clips已完成；matching DINOv3
+擴展正在H100執行。下表只使用已完成證據，
 不把排程當結果。完成後以 dated experiment package 的主結果取代進度快照。
 
 ## 已測量的結果
@@ -81,12 +82,50 @@ DOT 的低投影位移與 VR 的無手渲染，不能靠增加相同類型影片
 ## 新 baseline 狀態
 
 官方 verifier 使用 CoTracker3 CNN，**不需要 DINOv3**。212 checkpoint tensors
-（含 44 CNN tensors）已完成 CPU strict equality 驗證；GPU 推論尚未完成。另在相同development8幀驗證native forward與efficient forward：
+（含 44 CNN tensors）已完成 CPU strict equality 驗證；CPU驗證完成；GPU推論仍在單卡隊列中。另在相同development8幀驗證native forward與efficient forward：
 ranking及選出座標max差異皆0，共54次reference attention；[CPU實作一致性](../docs/experiments/2026-10-13-public-gt/verifier_cpu_parity.json)，不當作GPU速度或完整clip分數。
 本輪是 TAPNext++／DINOv2 Track-On2／CoTracker3 online／AllTracker 的自訂四候選池，
 不是官方六 teacher leaderboard。完整序列的 verifier temporal attention 是
 bidirectional，不能稱 causal online。成本包含所有 teacher 加 verifier。
 
-Track-On-R student 與配對 DINOv3 Track-On2 需要 exact ViT-S+ backbone。
-節點 token 登入已成功，但模型下載仍回覆帳號尚未授權的 403；使用者已申請，
-獲准後會通知。未用不同 backbone 替代，未宣稱這兩個模式已有結果。
+Track-On-R student 與配對 DINOv3 Track-On2 的exact ViT-S+授權已取得；
+backbone固定在c93d816fc9e567563bc068f01475bec89cc634a6與權重SHA256。
+CPU載入與三個公開development sources共6組GPU smoke通過；原六片12組正在跑，
+擴展source數只由smoke時間決定，未完成前不報held-out新模型成績。
+
+## 校正主結果與對照結論
+
+[主結果表](../docs/experiments/2026-10-13-public-gt/RESULTS.md)與
+[496-run overlay](../results/public_gt_20261013/primary_review/review.html)已完成。
+校正後VR8held-outassets，四模型整體PCK4約64.2–65.5%，大位移僅0.5–5.3%。
+四候選聯集大位移PCK4也只有10.9%（95%descriptive source bootstrap5.4–16.5%），
+對照RoboTAP大位移候選聯集95.1%（20groups）。資料／GT／渲染／query角色不同，
+不作跨dataset因果比較；VR的低候選涵蓋支持先研究候選生成，不能期待selector
+單獨超過現有候選上限。這仍是無手、uniform two-sided renderer的探索性任務。
+
+GT requery匹配原query budget与post-anchor frames，完整尾段RoboTAP23groups：
+TAPNext++平均+6.3pp，95%CI[-6.8,+19.9]；CoTracker3平均-2.9pp，
+95%CI[-12.2,+5.8]。皆跨0，沒有穩健通用oracle收益的證據；不等同證明oracle
+永遠無效。VR只有3個reappearance與2個motion-control sources，不能confirm機制。
+表現可能同時受當前query appearance、狀態、保留歷史與後续運動影響。
+
+初始foreground footprint對大位移定位的關聯，在7個可比較VR source的四模型
+CI均跨0。這是幾何patch proxy的事後觀察，不是實際encoder attention或causal
+initialization intervention；不能以此證明或否定background feature污染。
+
+初始化+8normalized x-offset對照保留原material GT；它測annotation-noise敏感度，
+本來就會改變實際query到的點。大幅掉分不能當作新的模型缺陷，更不能倒推
+原六片標錯。公開GT exact-condition的query輸入誤差0、第一幀模型輸出最大<0.5
+normalizedpixel，可排除顯著座標／時間對齊錯誤，但不保證feature身分綁定正確。
+
+## 已完成的 learned verifier 與新的配對干預
+
+[官方custom4 verifier](../docs/experiments/2026-10-13-public-gt/VERIFIER_RESULTS.md)：
+RoboTAP29來源PCK4 95.16%、correct+visible92.47%；VR8來源69.18%、correct+visible55.87%。
+VR大位移僅3.72%，候選不足仍是限制；不能將overall增益當作翻面後身分恢復。
+相對AllTracker的Robo source-paired差值CI跨0，VR差值為探索性的8來源效果。
+
+[新對照協定](../docs/experiments/2026-10-13-material-cues/PROTOCOL.md)已固定：
+同材料點與motion/camera/light，uniform vs material-attached texture；1 vs3相同影格更新。
+用12新資產確認候選聯集大位移PCK是否增加，實際數量依開發耗時在fresh inference前固定。
+新H2006236383已啟動開發推論，完成與假設成立分開報告。

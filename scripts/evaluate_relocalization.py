@@ -6,9 +6,9 @@ from event_diagnostics import ROOT,read_json,write_json,sha,reference_rows,posit
 from build_followup_review import validate
 
 
-def evaluate(base):
+def evaluate(base,methods=('tapnextpp','trackon2')):
     manifest=read_json(ROOT/'results/tracker_comparison_jobs.json');records=[]
-    for method in ('tapnextpp','trackon2'):
+    for method in methods:
         for clip,s in manifest['clips'].items():
             folder=base/method/clip
             if not (folder/'run.json').exists():continue
@@ -26,7 +26,7 @@ def evaluate(base):
                         rows.append(dict(frame_id=int(r['frame_id']),state=state,x=float(r['x']) if state=='visible' else None,y=float(r['y']) if state=='visible' else None))
                     records.append(dict(method=method,clip=clip,point=q['point_id'],evidence='original sparse v0',metrics=position_metrics(z['tracks'][:,k],z['visible'][:,k],rows,meta['working_wh'])))
     fp=ROOT/'results/material_identity_followup_20261012';review=read_json(fp/'followup_review (2).json');pack=read_json(fp/'pack.json');windows=validate(pack,review)
-    runs={m:base/m/'youtube_wipe_table' for m in ('tapnextpp','trackon2')}
+    runs={m:base/m/'youtube_wipe_table' for m in methods}
     for m in ('no_reset','fixed','history','support'):runs['auto_'+m]=base/('auto_'+m+('_v2' if m!='no_reset' else ''))
     for m in manifest['methods']:
         if m['id'] in ('alltracker','cotracker3_online','bootstapir','vggt_tapip3d_continuous'):runs[m['id']]=ROOT/m['runs']['youtube_wipe_table']['path']
@@ -72,7 +72,7 @@ def evaluate(base):
     for reviewed in initial_review['events']:
         if not reviewed['confirmed']:continue
         event=events[reviewed['event_id']];rows=[x for x in reviewed['labels'] if reviewed['anchor']<x['frame_id']<=reviewed['anchor']+16]
-        for method in ('tapnextpp','trackon2'):
+        for method in methods:
             folder=base/method/event['clip']
             if not (folder/'run.json').exists():continue
             with np.load(folder/'predictions.npz') as z:
@@ -84,4 +84,4 @@ def evaluate(base):
     return report
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);evaluate(p.parse_args().root)
+    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--methods',nargs='+',default=['tapnextpp','trackon2']);a=p.parse_args();evaluate(a.root,a.methods)

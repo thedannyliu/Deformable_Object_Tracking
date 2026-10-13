@@ -133,3 +133,24 @@ def test_reappearance_candidate_ceiling_counts_missing_and_hidden_separately(tmp
     assert a['5']['candidate_union_pck4']==1 and a['5']['candidate_union_correct_visible4']==0
     assert b['5']['all_candidates_fail_count']==5 and b['5']['candidate_union_pck4']==0
     assert result['summary'][0]['candidate_union_pck4']['ci95'] is None
+
+
+def test_material_texture_replays_zero_amplitude_and_moves_with_material():
+    k=np.array([[20,0,16],[0,20,16],[0,0,1.]])
+    v=np.array([[-.5,-.5,1],[.5,-.5,1],[0,.5,1]],float);faces=np.array([[0,1,2]]);material=np.array([[0,0,0],[1,0,0],[.5,1,0]]);colors=np.array([[75,120,185]],np.uint8)
+    d,plain,uv=raster(v,faces,k,[32,32],colors)
+    d0,plain0,uv0=raster(v,faces,k,[32,32],colors,material_coordinates=material,texture_amplitude=0)
+    np.testing.assert_array_equal(plain,plain0);np.testing.assert_array_equal(d,d0);np.testing.assert_array_equal(uv,uv0)
+    _,texture,_=raster(v,faces,k,[32,32],colors,material_coordinates=material,texture_amplitude=64)
+    moved=v.copy();moved[:,0]+=.1
+    _,after,_=raster(moved,faces,k,[32,32],colors,material_coordinates=material,texture_amplitude=64)
+    np.testing.assert_array_equal(texture[12,16],after[12,18])
+    assert np.any(texture!=plain)
+
+
+def test_repeated_updates_map_to_original_observations_without_interpolation():
+    from prepare_material_cue_controls import held_indices
+    original=np.array([10,20,40]);repeated=np.repeat(original,3)
+    np.testing.assert_array_equal(repeated[held_indices(3,3)],original)
+    np.testing.assert_array_equal(repeated[held_indices(3,3,False)],original)
+    assert held_indices(3,3).tolist()==[2,5,8]

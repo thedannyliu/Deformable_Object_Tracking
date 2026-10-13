@@ -1,0 +1,437 @@
+{
+  "scope": "Additional exploratory comparisons with source-matched custom4 teacher pool; 95% descriptive paired bootstrap, no primary familywise significance claim",
+  "rows": [
+    {
+      "dataset": "DOT",
+      "baseline": "tapnextpp",
+      "verifier_minus_baseline_pck4": {
+        "mean": 0.00017283930712799767,
+        "ci95": [
+          1.2550200803213008e-05,
+          0.0004065949515750011
+        ],
+        "groups": 20,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "source_groups": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30"
+      ]
+    },
+    {
+      "dataset": "DOT",
+      "baseline": "trackon2",
+      "verifier_minus_baseline_pck4": {
+        "mean": 0.003116232142260472,
+        "ci95": [
+          0.0023995784314195944,
+          0.0038802381387484735
+        ],
+        "groups": 20,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "source_groups": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30"
+      ]
+    },
+    {
+      "dataset": "DOT",
+      "baseline": "cotracker3_online",
+      "verifier_minus_baseline_pck4": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "groups": 20,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "source_groups": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30"
+      ]
+    },
+    {
+      "dataset": "DOT",
+      "baseline": "alltracker",
+      "verifier_minus_baseline_pck4": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "groups": 20,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "source_groups": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30"
+      ]
+    },
+    {
+      "dataset": "RoboTAP",
+      "baseline": "tapnextpp",
+      "verifier_minus_baseline_pck4": {
+        "mean": 0.08294067853253205,
+        "ci95": [
+          0.03753967204756044,
+          0.14011931581696907
+        ],
+        "groups": 29,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "source_groups": [
+        "7331553429615017985",
+        "gear1",
+        "gear2",
+        "gear_v2_10",
+        "gear_v2_11",
+        "gear_v2_14",
+        "gear_v2_15",
+        "gear_v2_17",
+        "gear_v2_2",
+        "gear_v2_3",
+        "gear_v2_4",
+        "gear_v2_7",
+        "gear_v2_8",
+        "gearsblocks2",
+        "gearsblocks3",
+        "gearsblocks4",
+        "nist_cables2",
+        "nist_nuts_bolts1",
+        "nist_nuts_bolts2",
+        "plush1",
+        "plush2",
+        "plush3",
+        "rgb2-obs_basket_back_left_pixels",
+        "shoe_black2",
+        "shoe_gray",
+        "shoe_tall",
+        "sketchy1",
+        "sketchy2",
+        "sketchy3"
+      ]
+    },
+    {
+      "dataset": "RoboTAP",
+      "baseline": "trackon2",
+      "verifier_minus_baseline_pck4": {
+        "mean": 0.06926825997546485,
+        "ci95": [
+          0.0437090943933786,
+          0.09898207183552472
+        ],
+        "groups": 29,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "source_groups": [
+        "7331553429615017985",
+        "gear1",
+        "gear2",
+        "gear_v2_10",
+        "gear_v2_11",
+        "gear_v2_14",
+        "gear_v2_15",
+        "gear_v2_17",
+        "gear_v2_2",
+        "gear_v2_3",
+        "gear_v2_4",
+        "gear_v2_7",
+        "gear_v2_8",
+        "gearsblocks2",
+        "gearsblocks3",
+        "gearsblocks4",
+        "nist_cables2",
+        "nist_nuts_bolts1",
+        "nist_nuts_bolts2",
+        "plush1",
+        "plush2",
+        "plush3",
+        "rgb2-obs_basket_back_left_pixels",
+        "shoe_black2",
+        "shoe_gray",
+        "shoe_tall",
+        "sketchy1",
+        "sketchy2",
+        "sketchy3"
+      ]
+    },
+    {
+      "dataset": "RoboTAP",
+      "baseline": "cotracker3_online",
+      "verifier_minus_baseline_pck4": {
+        "mean": 0.022278378829596254,
+        "ci95": [
+          0.005750045873913249,
+          0.04219330910708554
+        ],
+        "groups": 29,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "source_groups": [
+        "7331553429615017985",
+        "gear1",
+        "gear2",
+        "gear_v2_10",
+        "gear_v2_11",
+        "gear_v2_14",
+        "gear_v2_15",
+        "gear_v2_17",
+        "gear_v2_2",
+        "gear_v2_3",
+        "gear_v2_4",
+        "gear_v2_7",
+        "gear_v2_8",
+        "gearsblocks2",
+        "gearsblocks3",
+        "gearsblocks4",
+        "nist_cables2",
+        "nist_nuts_bolts1",
+        "nist_nuts_bolts2",
+        "plush1",
+        "plush2",
+        "plush3",
+        "rgb2-obs_basket_back_left_pixels",
+        "shoe_black2",
+        "shoe_gray",
+        "shoe_tall",
+        "sketchy1",
+        "sketchy2",
+        "sketchy3"
+      ]
+    },
+    {
+      "dataset": "RoboTAP",
+      "baseline": "alltracker",
+      "verifier_minus_baseline_pck4": {
+        "mean": 0.011183235972894305,
+        "ci95": [
+          -0.000911506107455737,
+          0.027216982284663307
+        ],
+        "groups": 29,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "source_groups": [
+        "7331553429615017985",
+        "gear1",
+        "gear2",
+        "gear_v2_10",
+        "gear_v2_11",
+        "gear_v2_14",
+        "gear_v2_15",
+        "gear_v2_17",
+        "gear_v2_2",
+        "gear_v2_3",
+        "gear_v2_4",
+        "gear_v2_7",
+        "gear_v2_8",
+        "gearsblocks2",
+        "gearsblocks3",
+        "gearsblocks4",
+        "nist_cables2",
+        "nist_nuts_bolts1",
+        "nist_nuts_bolts2",
+        "plush1",
+        "plush2",
+        "plush3",
+        "rgb2-obs_basket_back_left_pixels",
+        "shoe_black2",
+        "shoe_gray",
+        "shoe_tall",
+        "sketchy1",
+        "sketchy2",
+        "sketchy3"
+      ]
+    },
+    {
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "baseline": "tapnextpp",
+      "verifier_minus_baseline_pck4": {
+        "mean": 0.03662332879690773,
+        "ci95": [
+          0.0061748133896827135,
+          0.06875241066520414
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "source_groups": [
+        "00392_Trousers_000083",
+        "01605_Trousers_000339",
+        "02710_Trousers_000533",
+        "03710_Trousers_000728",
+        "03992_Trousers_000802",
+        "04657_Trousers_000961",
+        "05602_Trousers_001134",
+        "06016_Trousers_001213"
+      ]
+    },
+    {
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "baseline": "trackon2",
+      "verifier_minus_baseline_pck4": {
+        "mean": 0.04977986812966867,
+        "ci95": [
+          0.01947343003981572,
+          0.08272190789374005
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "source_groups": [
+        "00392_Trousers_000083",
+        "01605_Trousers_000339",
+        "02710_Trousers_000533",
+        "03710_Trousers_000728",
+        "03992_Trousers_000802",
+        "04657_Trousers_000961",
+        "05602_Trousers_001134",
+        "06016_Trousers_001213"
+      ]
+    },
+    {
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "baseline": "cotracker3_online",
+      "verifier_minus_baseline_pck4": {
+        "mean": 0.03671584731666129,
+        "ci95": [
+          0.009777147307232874,
+          0.06740931558279244
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "source_groups": [
+        "00392_Trousers_000083",
+        "01605_Trousers_000339",
+        "02710_Trousers_000533",
+        "03710_Trousers_000728",
+        "03992_Trousers_000802",
+        "04657_Trousers_000961",
+        "05602_Trousers_001134",
+        "06016_Trousers_001213"
+      ]
+    },
+    {
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "baseline": "alltracker",
+      "verifier_minus_baseline_pck4": {
+        "mean": 0.04908354501536044,
+        "ci95": [
+          0.028420791698368184,
+          0.0726203091572511
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "source_groups": [
+        "00392_Trousers_000083",
+        "01605_Trousers_000339",
+        "02710_Trousers_000533",
+        "03710_Trousers_000728",
+        "03992_Trousers_000802",
+        "04657_Trousers_000961",
+        "05602_Trousers_001134",
+        "06016_Trousers_001213"
+      ]
+    }
+  ]
+}

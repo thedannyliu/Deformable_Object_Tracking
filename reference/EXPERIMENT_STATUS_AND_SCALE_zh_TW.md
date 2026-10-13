@@ -7,11 +7,14 @@
 
 原始scale四baseline **288組完成**：DOT30motions、RoboTAP32trials、VR10assets；
 held-out為20／29／8獨立分組。初始化偏移／GT重啟188組、同VR資產的校正版本
-40baseline＋36controls，以及官方CNN verifier仍在序列GPU隊列。verifier已完成
-CPU strict checkpoint及native/efficient forward一致性驗證，沒有GPU分數尚不稱完成。
+40baseline＋36controls均完成。官方CNN verifier完成72clips，RoboTAP held-out29來源PCK4為95.16%，
+校正VR8來源69.18%；VR大位移只有3.72%，不代表材料恢復已解決。
+見[verifier測量](../docs/experiments/2026-10-13-public-gt/VERIFIER_RESULTS.md)。
 詳見[公開GT洞見](PUBLIC_GT_RESEARCH_INSIGHTS_zh_TW.md)與[執行協定](../docs/experiments/2026-10-13-public-gt/PROTOCOL.md)。
 下方四階段表保留初始規劃；實際批次由source inventory與smoke時間決定，
-不把規劃数量或排程當作已有結果。DINOv3目前等待使用者的授權通知。
+不把規劃数量或排程當作已有結果。DINOv3授權已取得，公開6組GPU smoke完成，matching擴展正在H100執行。材料紋理×同影格重複更新的對照已在追加H2006236383執行開發測試，
+規劃12個新獨立布料資產、最多96次成對推論；數量在新資料推論前依開發耗時凍結。
+見[固定協定](../docs/experiments/2026-10-13-material-cues/PROTOCOL.md)，不把啟動當完成。
 
 ## 已完成實驗總表
 

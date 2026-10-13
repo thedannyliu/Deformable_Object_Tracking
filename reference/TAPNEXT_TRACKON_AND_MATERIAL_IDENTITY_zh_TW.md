@@ -20,7 +20,7 @@
 [Track-On2原論文](https://arxiv.org/abs/2509.19115)與[官方實作](https://github.com/gorkaydemir/track_on/tree/track-on2)已有causal memory、coarse classification、candidate refinement。它已跑完六片，也列入公開GT四baseline批次；目前DINOv2分支使用明確記錄的MMCV reference attention，尚欠compiled-kernel parity。
 
 [Track-On-R論文](https://arxiv.org/abs/2603.12217)與[官方main](https://github.com/gorkaydemir/track_on)區分student real-world fine-tuning後的Track-On-R，與直接部署多teacher＋verifier的ensemble。Teacher或學生的單模型性能與ensemble成本分列。
-我們已取得官方Track-On-R／verifier checkpoints及source commit。**更正依賴：Track-On-R student 與配對的 DINOv3 Track-On2 需要受限制的 ViT-S+；verifier 本身使用 CoTracker3 CNN，不需要 DINOv3。** token 登入成功但 exact ViT-S+ config 回覆403（帳號尚未授權）；使用者已申請，獲准後會通知。verifier 的212個checkpoint張量（含44個CNN張量）已完成CPU strict驗證，GPU推論排入既有單卡隊列；尚無新的推論分數。不替換不同backbone假裝重現。見[model card](https://huggingface.co/gorkaydemir/track_on_r)。
+我們已取得官方Track-On-R／verifier checkpoints及source commit。**更正依賴：Track-On-R student 與配對的 DINOv3 Track-On2 需要受限制的 ViT-S+；verifier 本身使用 CoTracker3 CNN，不需要 DINOv3。** exact ViT-S+授權已取得，固定revision/檔案hash後GPU smoke與原始六片比較均完成，公開GT matching擴展進行中。verifier的212個checkpoint張量（含44個CNN張量）strict驗證及native/efficient forward一致性檢查通過，72clips GPU推論與評分已完成，見[結果](../docs/experiments/2026-10-13-public-gt/VERIFIER_RESULTS.md)。見[model card](https://huggingface.co/gorkaydemir/track_on_r)。
 
 ## 研究空间的成立條件
 

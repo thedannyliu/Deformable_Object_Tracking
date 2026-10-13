@@ -16,15 +16,16 @@ def campaign(plan,output):
         if not (clip/'metadata.json').exists():
             jobs.append(dict(clip=clip.name,status='data_unavailable',source_group=spec['source_group']));write_json(output/'campaign.json',dict(plan=str(plan),plan_sha256=plan_hash,jobs=jobs));continue
         for model in manifest.get('models',MODELS):
+            queries=ROOT/spec['queries'] if 'queries' in spec else clip/'queries.json'
             folder=output/clip.name/model;job=dict(clip=clip.name,dataset=spec['dataset'],source_group=spec['source_group'],split=spec['split'],model=model,plan_sha256=plan_hash)
             if (folder/'run.json').exists() and (folder/'predictions.npz').exists():
-                record=read_json(folder/'run.json');assert record['query_sha256']==sha(clip/'queries.json');job.update(status='cached',run_sha256=sha(folder/'run.json'),predictions_sha256=sha(folder/'predictions.npz'));jobs.append(job);continue
+                record=read_json(folder/'run.json');assert record['query_sha256']==sha(queries);job.update(status='cached',output=str(folder.relative_to(ROOT)),run_sha256=sha(folder/'run.json'),predictions_sha256=sha(folder/'predictions.npz'));jobs.append(job);continue
             if folder.exists():
                 n=1
                 while folder.with_name(model+f'_attempt{n}').exists():n+=1
                 folder=folder.with_name(model+f'_attempt{n}')
-            script='run_relocalization_baseline.py' if model in ['tapnextpp','trackon2'] else 'run_rgb_tracker.py'
-            cmd=[sys.executable,str(ROOT/'scripts'/script),'--model',model,'--clip',str(clip),'--queries',str(clip/'queries.json'),'--output',str(folder)]
+            script='run_trackonr_baseline.py' if model in ['trackonr','trackon2_dinov3'] else 'run_relocalization_baseline.py' if model in ['tapnextpp','trackon2'] else 'run_rgb_tracker.py'
+            cmd=[sys.executable,str(ROOT/'scripts'/script),'--model',model,'--clip',str(clip),'--queries',str(queries),'--output',str(folder)]
             log=output/(clip.name+'_'+folder.name+'.log');env=os.environ.copy();env['PYTHONPATH']=str(ROOT/'results/relocalization_deps')+os.pathsep+str(ROOT/'results/public_gt_deps');env['SLURM_CPUS_PER_TASK']='4';env['OMP_NUM_THREADS']='4';env['OPENBLAS_NUM_THREADS']='4'
             t=time.monotonic();job.update(status='running',command=cmd,output=str(folder.relative_to(ROOT)),log=str(log.relative_to(ROOT)));jobs.append(job);write_json(output/'campaign.json',dict(plan=str(plan),plan_sha256=plan_hash,jobs=jobs))
             with log.open('w') as f:r=subprocess.run(cmd,cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,env=env)

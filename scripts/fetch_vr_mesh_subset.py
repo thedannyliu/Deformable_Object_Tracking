@@ -5,7 +5,7 @@ import requests
 from event_diagnostics import sha,read_json,write_json
 
 
-def fetch_subset(inventory,archive_inventory,out,assets=10,frames=32):
+def fetch_subset(inventory,archive_inventory,out,assets=10,frames=32,exclude_assets=(),type_limits=None):
     meta=read_json(inventory);files=read_json(archive_inventory);files=sorted([x for x in files if '.z' in x['path']],key=lambda x: int(x['path'].rsplit('.z',1)[1]) if not x['path'].endswith('.zip') else 99999)
     base='https://huggingface.co/datasets/robotflow/vr-folding/resolve/'+meta['sha']+'/'
     out.mkdir(parents=True,exist_ok=True);cache=out/'central';cache.mkdir(exist_ok=True)
@@ -41,7 +41,7 @@ def fetch_subset(inventory,archive_inventory,out,assets=10,frames=32):
         with central.open('wb') as f:
             for p in paths:f.write(p.read_bytes())
     # Select first assets in central-directory order, metadata-only; one motion per asset.
-    groups=[];entries=[];chosen_asset={};samples={}
+    groups=[];entries=[];chosen_asset={};samples={};exclude_assets=set(exclude_assets);type_counts={}
     with central.open('rb') as f:
         b=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ);p=0
         while p+46<=len(b):
@@ -49,7 +49,10 @@ def fetch_subset(inventory,archive_inventory,out,assets=10,frames=32):
             v=struct.unpack('<4s6H3L5H2L',b[p:p+46]);n,e,c=v[10:13];name=b[p+46:p+46+n].decode();p+=46+n+e+c
             if '/samples/' not in name or '/mesh/' not in name:continue
             sample=name.split('/samples/')[1].split('/')[0];group=sample.rsplit('_',1)[0];asset=sample.split('_')[0]
-            if asset not in chosen_asset and len(chosen_asset)<assets:chosen_asset[asset]=group;groups.append(group)
+            garment=group.split('_')[1]
+            if asset in exclude_assets:continue
+            if type_limits is not None and (garment not in type_limits or (asset not in chosen_asset and type_counts.get(garment,0)>=type_limits[garment])):continue
+            if asset not in chosen_asset and len(chosen_asset)<assets:chosen_asset[asset]=group;groups.append(group);type_counts[garment]=type_counts.get(garment,0)+1
             if chosen_asset.get(asset)!=group:continue
             leaf=name.split('/mesh/')[1]
             if not any(leaf.startswith(k+'/') for k in ['cloth_verts','cloth_faces_tri','cloth_nocs_verts']):continue
@@ -57,7 +60,7 @@ def fetch_subset(inventory,archive_inventory,out,assets=10,frames=32):
             row=dict(name=name,sample=sample,group=group,method=v[4],crc32=v[7],compressed_size=v[8],size=v[9],disk=v[13],offset=v[16]);entries.append(row);samples.setdefault(group,set()).add(sample)
         b.close()
     selected={g:sorted(samples[g])[:frames] for g in groups};entries=[x for x in entries if x['sample'] in selected[x['group']]]
-    write_json(out/'selection.json',dict(revision=meta['sha'],groups=groups,selection='first10 unique asset IDs in ZIP central order, first motion per asset, first32 sorted exported frames; no scores',samples=selected,entries=entries,central_sha256=sha(central)))
+    write_json(out/'selection.json',dict(revision=meta['sha'],groups=groups,selection=f'first{assets} eligible unique asset IDs in ZIP central order, first motion per asset, first{frames} sorted exported frames; no scores',excluded_assets=sorted(exclude_assets),garment_type_limits=type_limits,type_counts=type_counts,samples=selected,entries=entries,central_sha256=sha(central)))
     blocks={}
     for x in entries:
         # Coalesce nearby ZIP local entries into 2MiB source ranges.
@@ -72,10 +75,11 @@ def fetch_subset(inventory,archive_inventory,out,assets=10,frames=32):
     with concurrent.futures.ThreadPoolExecutor(6) as pool:list(pool.map(extract,blocks.items()))
     # Add only group metadata; numeric arrays are exactly released ZIP members.
     for p in (out/'extracted').rglob('.zarray'):
-        for parent in [p.parent.parent,p.parent.parent.parent]:
+        for parent in p.parent.parents:
+            if parent==out/'extracted':break
             if not (parent/'.zgroup').exists():(parent/'.zgroup').write_text('{"zarr_format":2}')
     write_json(out/'download.json',dict(revision=meta['sha'],central_bytes=total,selected_entries=len(entries),selected_assets=len(groups),source_ranges=len(blocks),archive_source='official HF split ZIP, pinned revision',numeric_crc_verified=True,files={str(p.relative_to(out)):sha(p) for p in (out/'extracted').rglob('*') if p.is_file()}))
     print('VR SELECTIVE COMPLETE',len(groups),len(entries),flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--inventory',type=Path,required=True);p.add_argument('--archive-inventory',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--assets',type=int,default=10);p.add_argument('--frames',type=int,default=32);a=p.parse_args();fetch_subset(a.inventory,a.archive_inventory,a.output,a.assets,a.frames)
+    p=argparse.ArgumentParser();p.add_argument('--inventory',type=Path,required=True);p.add_argument('--archive-inventory',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--assets',type=int,default=10);p.add_argument('--frames',type=int,default=32);p.add_argument('--exclude-assets',nargs='*',default=[]);p.add_argument('--type-limits',type=json.loads);a=p.parse_args();fetch_subset(a.inventory,a.archive_inventory,a.output,a.assets,a.frames,a.exclude_assets,a.type_limits)

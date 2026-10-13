@@ -49,5 +49,5 @@ DOT直接使用校準後固定mesh投影，保留未縮放TXT差異；30motions�
 frame0可見前8point IDs為customsubset，未完成官方全first-visible benchmark。
 VR欠缺原RGB相機，採明列的新fixed-camera cloth-only render；10Trousers assets
 的material-ray visibility reference取代pixel proxy，固定原query；同資產版本不能
-增加独立n。校正後完整時序推論仍在隊列。這些實際限制取代「資料名即代表覆蓋
+增加独立n。校正後完整時序40baseline與36controls已完成。這些實際限制取代「資料名即代表覆蓋
 完整布料恢復任務」的假設；下一輪先補任務／GT覆蓋再增加數量。

@@ -7,15 +7,15 @@ from public_gt_data import raster,select_spread,save_clip
 from public_gt_ray_visibility import exact_visibility,material_equivalence
 
 
-def prepare(root,group,out):
+def prepare(root,group,out,frozen_queries=None):
     if (out/'metadata.json').exists():return
     selection=read_json(root/'selection.json');names=selection['samples'][group];z=zarr.open(root/'extracted/vr_folding_dataset.zarr'/group.split('_')[1],mode='r');mesh=z['samples'][names[0]]['mesh'];v0=mesh['cloth_verts'][:];faces=mesh['cloth_faces_tri'][:];canonical=mesh['cloth_nocs_verts'][:];poses=np.array([z['samples'][n]['mesh/cloth_verts'][:] for n in names]);classes,representatives=material_equivalence(canonical,poses);representative_for_vertex=representatives[classes]
     center=(v0.min(0)+v0.max(0))/2;scale=max(np.ptp(v0[:,[0,2]],axis=0))*1.5;k=np.array([[220/scale,0,128],[0,220/scale,128],[0,0,1.]])
     def camera(v):return np.c_[v[:,0]-center[0],v[:,2]-center[2],1-(v[:,1]-center[1])]
-    initial=camera(v0);project=initial@k.T;u0=project[:,:2]/project[:,2:];visible=[];known=[]
-    for start in range(0,len(v0),128):
-        ids=np.arange(start,min(start+128,len(v0)));v,kn,_=exact_visibility(initial,faces,k,ids,[256,256],material_classes=classes);visible.extend(v);known.extend(kn)
-    frozen=read_json(ROOT/'data/public_gt_v1'/('vr_'+group)/'queries.json');ids=np.array([int(q['point_id']) for q in frozen]);assert (np.array(visible)[ids]&np.array(known)[ids]).all(), 'Frozen original queries are not unambiguously visible';rgb=[];uv=[];vis=[];kn=[];source_frames=[]
+    initial=camera(v0);project=initial@k.T;u0=project[:,:2]/project[:,2:]
+    frozen=read_json(frozen_queries or ROOT/'data/public_gt_v1'/('vr_'+group)/'queries.json');ids=np.array([int(q['point_id']) for q in frozen])
+    visible,known,_=exact_visibility(initial,faces,k,ids,[256,256],material_classes=classes)
+    assert (visible&known).all(), 'Frozen original queries are not unambiguously visible';np.testing.assert_allclose(u0[ids],[[q['x'],q['y']] for q in frozen],atol=1e-5,rtol=0);rgb=[];uv=[];vis=[];kn=[];source_frames=[]
     for name in names:
         mesh=z['samples'][name]['mesh'];v=mesh['cloth_verts'][:];np.testing.assert_array_equal(mesh['cloth_faces_tri'][:],faces);np.testing.assert_allclose(mesh['cloth_nocs_verts'][:],canonical,atol=1e-6);vc=camera(v)
         np.testing.assert_allclose(v,v[representative_for_vertex],atol=1e-6,rtol=0)
@@ -28,4 +28,4 @@ def prepare(root,group,out):
     save_clip(out,np.array(rgb),np.array(uv),np.array(vis),np.array(kn),ids,meta,source_frames,quality);print('VR RAY V2',group,len(names),flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--group',required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();prepare(a.source,a.group,a.output)
+    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--group',required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--frozen-queries',type=Path);a=p.parse_args();prepare(a.source,a.group,a.output,a.frozen_queries)

@@ -37,6 +37,8 @@ def run(root,budget):
     smoke=[next(s for s in source_specs if s['dataset']==d and s['split'] in ('development','smoke_development')) for d in datasets]
     write_json(out/'predeclared_sources.json',dict(clips=source_specs,smoke=smoke,budget_process_seconds=budget,forecast_margin=2,scope='source order and development smoke fixed before verifier outcomes; size chosen from smoke timing only, no outcome-driven selection'))
     wait_campaign(root/'vr_ray_v2_controls/campaign.json')
+    if (root/'dinov3_matching/requested.json').exists():
+        while not (root/'dinov3_matching/smoke_ready.json').exists():time.sleep(5)
     base=merge_campaigns([root/'scale/campaign.json',root/'vr_ray_v2/campaign.json'],out/'baseline_sources')
     lookup={(j['clip'],j['model']):j for j in read_json(base)['jobs']}
     jobs=[];ratios={};chosen=list(smoke)
@@ -104,4 +106,8 @@ def run(root,budget):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--budget-seconds',type=int,default=7200)
-    a=p.parse_args();run(a.root,a.budget_seconds)
+    a=p.parse_args()
+    try:run(a.root,a.budget_seconds)
+    except Exception:
+        write_json(a.root/'verifier_custom4/completion.json',dict(status='failed',scope='inspect preserved campaign/logs; no completed result claimed'))
+        raise

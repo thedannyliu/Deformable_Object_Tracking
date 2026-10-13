@@ -1,0 +1,16 @@
+{
+  "allocation": "6236383",
+  "node": "atl1-1-03-017-2-0",
+  "gpu": "NVIDIA H200",
+  "gpu_total_mib": 143771,
+  "cpus": 4,
+  "host_memory_gib": 64,
+  "end_time_local": "2026-10-13T20:56:54-04:00",
+  "user_authorization": "User supplied OOD session d863b5fb-2d62-49aa-a55e-4fbfce7c58b8 and authorized additional GPU use; verified ownership/allocation with scontrol",
+  "commands": [
+    "srun --jobid=6236383 --overlap --nodes=1 --ntasks=1 --cpus-per-task=4 --gres=gpu:1 --nodelist=atl1-1-03-017-2-0 .venv/bin/python scripts/run_public_gt_campaign.py --plan results/material_cue_controls_20261013/development_plan.json --output results/material_cue_controls_20261013/development",
+    "srun --jobid=6236383 --overlap --nodes=1 --ntasks=1 --cpus-per-task=4 --gres=gpu:1 --nodelist=atl1-1-03-017-2-0 .venv/bin/python scripts/run_material_cue_pipeline.py --root results/material_cue_controls_20261013 --budget-seconds 14400"
+  ],
+  "fresh_budget_seconds": 14400,
+  "budget_scope": "Up to4hours with2x development-timing forecast; fixed count before fresh inference, within verified remaining allocation. No new Slurm allocation requested."
+}
