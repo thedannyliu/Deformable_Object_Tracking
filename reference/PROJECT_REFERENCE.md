@@ -169,7 +169,7 @@ identity persistence／multihypothesis／verified recovery。英文投影片、�
 flow/diffusion為文獻支持的方法提案，未聲稱已驗證。
 
 [實際進度投影片與使用方式](../docs/presentations/progress_20261013/README.md)、
-[逐頁中文純文稿](../docs/presentations/progress_20261013/MANUSCRIPT_zh_TW.md)：
+[逐頁中文純文稿](MANUSCRIPT_zh_TW.md)：
 19頁主線約20分鐘＋12頁備用；六片逐模型人工觀察完整保留，三個dataset的
 best-case overlay內嵌PPTX。第15頁更新剛完成的96次對照，第16–17頁在方法
 提案之前列明下一輪假設、對照、反駁與驗收方式。可播放HTML及靜態PDF亦有本地輸出。

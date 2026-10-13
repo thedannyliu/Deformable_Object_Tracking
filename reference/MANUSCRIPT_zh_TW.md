@@ -1,8 +1,10 @@
 # Deformable Object Tracking — 逐頁中文報告文稿
 
-英文投影片／中文文稿；2026-10-13。主線19頁，建議約20分鐘，備用頁不計入主線。每節編號與PPTX及HTML一致。
+英文投影片／中文文稿；2026-10-13。主線19頁，建議約20分鐘，另有12頁備用，不計入主線。每節編號與PPTX及HTML一致。
 
 本版補上tracker與公開dataset的高層次介紹。第3、7、10–13頁先給整合背景的「20分鐘口述版」；其後的背景補充與原有實驗解讀為備查，不需全部逐字念。
+
+最新量化補充：第7與26頁是八模型六片PCK4；第11–13頁備註及第27–29頁是三個benchmark完整metric／CI／n；第30頁是材料四條件，第31頁是配對差值。數字來自sealed完成報表，非新增推論。
 
 所有六片人工觀察為質性 review；計算、oracle與提案另行標示。fresh cue96 在製作期間完成，因此以已完成結果呈現。
 
@@ -86,7 +88,7 @@
 
 證據：`docs/experiments/2026-10-12-identity-pilot/LATE_REQUERY_RESULTS_zh_TW.md`。
 
-## Slide 07 — Stronger Trackers Help Some Cases, but Not Wiping
+## Slide 07 — Eight Trackers: Gains on Paper, Persistent Wiping Failure
 
 類別：主線；建議時間：63秒。
 
@@ -104,11 +106,13 @@
 
 **Track-On-R：先提高 pseudo-label 品質，再訓練單模型。** 原作者讓多個 tracker 提出候選，用 learned verifier 判斷可靠度，以較乾淨的真實影片軌跡 fine-tune Track-On2。得到的 Track-On-R 本身是 online 單模型，部署時不用每幀同時跑所有教師。本專案用發布模型，沒有在這些 benchmark 上重新訓練。[Track-On-R 原論文](https://arxiv.org/html/2603.12217v1)。
 
-**Custom4 verifier：推論時直接選已有候選。** 它不是 Track-On-R student，也不是本專案新訓練的方法。我們把 AllTracker、CoTracker3 online、TAPNext++、DINOv2 Track-On2 四條候選交給發布 verifier，根據 query／候選外觀和時間上下文排序。這個設定讀取整段時間資訊，是 offline；成本須包含四個教師。若四個位置全錯，它不能僅靠選擇產生正確位置。[Verifier 原論文](https://arxiv.org/html/2603.12217v1)、[本專案 verifier 設定](../../experiments/2026-10-13-public-gt/VERIFIER_RESULTS.md)。
+**Custom4 verifier：推論時直接選已有候選。** 它不是 Track-On-R student，也不是本專案新訓練的方法。我們把 AllTracker、CoTracker3 online、TAPNext++、DINOv2 Track-On2 四條候選交給發布 verifier，根據 query／候選外觀和時間上下文排序。這個設定讀取整段時間資訊，是 offline；成本須包含四個教師。若四個位置全錯，它不能僅靠選擇產生正確位置。[Verifier 原論文](https://arxiv.org/html/2603.12217v1)、[本專案 verifier 設定](../docs/experiments/2026-10-13-public-gt/VERIFIER_RESULTS.md)。
 
 ### 原有實驗解讀（備查）
 
 接著我們換更強的現成模型，看原問題是否只是 baseline 太弱。這張表只放四個代表案例，完整六片數字在備用表。所有數字都是同一份原始稀疏真值的 PCK4，不能和前頁密集區間的分母混用。Track-On-R 在紙巾明顯比較好，魔術方塊也很好；但四個新系統在擦桌都只有百分之二點零四，密集窗口更都是零。DINOv3 的 Track-On2 在紙巾甚至比較差，這說明預訓練特徵更強並不保證找回材料點。我們比較的是完整已訓練系統，Track-On-R 與 Track-On2 還有訓練方法差異，因此不能把所有效果說成 encoder 因果。這六片也都已用於診斷，沒有獨立測試排名的意義。
+
+量化補充：原四模型與新四模型現在同表。紙巾BootsTAPIR 55.70%，Track-On-R 65.82%；擦桌最好的原baseline也僅2/49=4.08%。這是同片可見樣本micro，不能作跨場景顯著性推論。
 
 投影片重點：A stronger feature backbone is not a universal recovery mechanism.
 
@@ -154,7 +158,7 @@
 
 資料集名称本身不能代表我們覆蓋了所有 modality 或官方 query 協定。DOT 的 GT 有重建誤差，RoboTAP 不是 cloth-only，VR 的主結果也不是原始 RGB benchmark。新的12個紋理控制 assets 與這10個VR benchmark assets分開，不重複增加原 benchmark 的n。
 
-原始資料背景：[DOT 作者介紹](https://fluorescentdot.github.io/)、[RoboTAP 官方發布說明](https://github.com/google-deepmind/tapnet/blob/main/README.md)、[VR-Folding 作者資料卡](https://huggingface.co/datasets/robotflow/vr-folding)。本地子集與GT取法：[固定協定](../../experiments/2026-10-13-public-gt/PROTOCOL.md)、[實際資料adapter](../../../scripts/public_gt_data.py)。
+原始資料背景：[DOT 作者介紹](https://fluorescentdot.github.io/)、[RoboTAP 官方發布說明](https://github.com/google-deepmind/tapnet/blob/main/README.md)、[VR-Folding 作者資料卡](https://huggingface.co/datasets/robotflow/vr-folding)。本地子集與GT取法：[固定協定](../docs/experiments/2026-10-13-public-gt/PROTOCOL.md)、[實際資料adapter](../scripts/public_gt_data.py)。
 
 ### 原有實驗解讀（備查）
 
@@ -178,11 +182,25 @@ DOT 的特色是讓材料表面在正常光下保持低紋理，但在 UV 光下
 
 DOT 來自 *Textureless Deformable Object Tracking with Invisible Markers*。作者設計分時多視角成像，正常光記錄原外觀，UV 光顯示標記，利用後者建立低紋理物體的材料對應與三維重建；公開設計涵蓋繩、紙、布和手。本次只取cloth C系列，tracker不讀UV影格。[原作者介紹](https://fluorescentdot.github.io/)、[實際公開資料頁](https://dataverse.orc.gmu.edu/dataset.xhtml?persistentId=doi:10.13021/orc2020/XXLVXM)。
 
-我們保留固定vertex ID，依camera calibration投影；没有直接使用存在場景尺度差異的原始TXT作這輪GT，也沒有靜默縮放修正它。重建reference不等於無誤差真值。幾何self-visibility無法認證外部遮擋；ambiguous depth band不評分；目前也未證明30個motions是30件不同布料。這輪支持motion層級的比較，不支持獨立garment泛化或完整3D身分結論。[本專案協定](../../experiments/2026-10-13-public-gt/PROTOCOL.md)。
+我們保留固定vertex ID，依camera calibration投影；没有直接使用存在場景尺度差異的原始TXT作這輪GT，也沒有靜默縮放修正它。重建reference不等於無誤差真值。幾何self-visibility無法認證外部遮擋；ambiguous depth band不評分；目前也未證明30個motions是30件不同布料。這輪支持motion層級的比較，不支持獨立garment泛化或完整3D身分結論。[本專案協定](../docs/experiments/2026-10-13-public-gt/PROTOCOL.md)。
 
 ### 原有實驗解讀（備查）
 
 DOT 這裡示範的是 AllTracker 的 C23，在已跑的 held-out 来源上它的 macro PCK4 是百分之百，這部 best-case 也是四千二百九十六個樣本全部正確。但我們不把這當作難問題已解決，因為把點完全固定在初始位置的對照就有百分之九十八點八三。而符合大位移條件的來源只有一個，無法估計可信的 moving uncertainty。這就是為什麼平均追蹤分數可能很漂亮，卻不足以回答遮擋或形變之後是否追回同一點。影片播放十五 FPS 只是 review 速度，不是來源時間介入；我們的評分沿用原 source frame IDs。
+
+### 最新完整量化表（備查）
+
+| Model | PCK4 [95% CI] | Correct+visible4 [95% CI] | Moving [95% CI] | AJ_RD [95% CI] |
+| --- | --- | --- | --- | --- |
+| AllTracker | 100.00 [100.00, 100.00]；n=20 | 100.00 [100.00, 100.00]；n=20 | 100.00; CI N/A；n=1 | N/A |
+| CoTracker3 online | 100.00 [100.00, 100.00]；n=20 | 99.99 [99.98, 100.00]；n=20 | 100.00; CI N/A；n=1 | N/A |
+| TAPNext++ | 99.98 [99.96, 100.00]；n=20 | 99.97 [99.95, 99.99]；n=20 | 100.00; CI N/A；n=1 | N/A |
+| Track-On2 DINOv2 | 99.69 [99.61, 99.76]；n=20 | 99.52 [99.37, 99.64]；n=20 | 100.00; CI N/A；n=1 | N/A |
+| Track-On2 DINOv3 | 99.82 [99.77, 99.87]；n=20 | 99.76 [99.70, 99.82]；n=20 | 100.00; CI N/A；n=1 | N/A |
+| Track-On-R | 99.96 [99.93, 99.98]；n=20 | 99.88 [99.85, 99.92]；n=20 | 100.00; CI N/A；n=1 | N/A |
+| Verifier custom4 | 100.00 [100.00, 100.00]；n=20 | 100.00 [99.99, 100.00]；n=20 | 100.00; CI N/A；n=1 | N/A |
+
+所有CI為source bootstrap的描述區間；PCK與correct+visible使用同一位置分母，moving與AJ_RD的source數另列。
 
 投影片重點：Best-case demo; DOT here has little diagnostic power for difficult motion or re-detection.
 
@@ -202,13 +220,27 @@ RoboTAP 的公開 benchmark 有265部真實機械手操作影片，沿用 TAP-Vi
 
 RoboTAP 同時是機器人 imitation 方法與其公開資料集的名稱。原研究用 point tracks 表達示範中與動作相關的物體運動；公開benchmark則包含265部真實操作影片及人工標註，供tracker評估。本專案使用資料集，沒有重現RoboTAP robot policy。這是2D reference，沒有自動提供任意query的材料UV或獨立3D真值。[原作者專案](https://robotap.github.io/)、[官方資料發布說明](https://github.com/google-deepmind/tapnet/blob/main/README.md)。
 
-為避免多camera膨脹樣本數，我們保守地以trial group為單位。不是官方完整first-visible評測；query也未盲審分類成cloth／object／fixture。過去已看過的pilot來源不當新的held-out。這些限制是下一輪真實cloth驗證需要補上的資料角色與材料身分審查。[本專案協定](../../experiments/2026-10-13-public-gt/PROTOCOL.md)。
+為避免多camera膨脹樣本數，我們保守地以trial group為單位。不是官方完整first-visible評測；query也未盲審分類成cloth／object／fixture。過去已看過的pilot來源不當新的held-out。這些限制是下一輪真實cloth驗證需要補上的資料角色與材料身分審查。[本專案協定](../docs/experiments/2026-10-13-public-gt/PROTOCOL.md)。
 
-原作者verifier擷取query與候選附近的局部特徵，以Candidate Transformer結合候選與時間關係，輸出每幀可靠度。我們的四教師pool不含新增DINOv3 Track-On2／Track-On-R；位置採最高rank，visibility另用教師多數決。全序列時間attention沒有causal mask，所以不能標成online，也不保證選中的是原材料點。[Verifier 原論文](https://arxiv.org/html/2603.12217v1)、[本專案推論adapter](../../../scripts/run_public_gt_verifier.py)。
+原作者verifier擷取query與候選附近的局部特徵，以Candidate Transformer結合候選與時間關係，輸出每幀可靠度。我們的四教師pool不含新增DINOv3 Track-On2／Track-On-R；位置採最高rank，visibility另用教師多數決。全序列時間attention沒有causal mask，所以不能標成online，也不保證選中的是原材料點。[Verifier 原論文](https://arxiv.org/html/2603.12217v1)、[本專案推論adapter](../scripts/run_public_gt_verifier.py)。
 
 ### 原有實驗解讀（備查）
 
 RoboTAP 的示範是 rgb2 的 Custom4 verifier，這部位置分數是一千九百七十九個全部正確，但資料集 macro 是百分之九十五點一六，moving 子集是八十八點八四。一定要標示這是 offline verifier，使用完整序列和四個已快取教師輸出，不能和單一 causal tracker 談相同部署成本。四個教師是 AllTracker、CoTracker3 online、TAPNext++ 和 DINOv2 Track-On2，没有新增的 DINOv3 或 Track-On-R。它相對 AllTracker 的來源配對提升約一點一二個百分點，信賴區間跨零，所以不宣稱整體可靠勝出。不過 moving 候選聯集相當高，這個環境的候選常已存在，選擇與可見性仍有可研究空間。也別把混合 robot 物件與 fixture 的成果直接當真實布料結論。
+
+### 最新完整量化表（備查）
+
+| Model | PCK4 [95% CI] | Correct+visible4 [95% CI] | Moving [95% CI] | AJ_RD [95% CI] |
+| --- | --- | --- | --- | --- |
+| AllTracker | 94.04 [89.97, 97.40]；n=29 | 92.98 [88.06, 97.05]；n=29 | 86.22 [80.47, 91.32]；n=20 | 59.89 [49.97, 68.90]；n=23 |
+| CoTracker3 online | 92.93 [88.47, 96.66]；n=29 | 91.25 [85.71, 95.94]；n=29 | 81.64 [73.56, 89.17]；n=20 | 52.33 [41.13, 62.30]；n=23 |
+| TAPNext++ | 86.86 [79.13, 93.11]；n=29 | 86.14 [78.49, 92.58]；n=29 | 55.76 [42.14, 68.86]；n=20 | 41.93 [32.42, 51.83]；n=23 |
+| Track-On2 DINOv2 | 88.23 [82.94, 92.74]；n=29 | 86.25 [79.65, 91.79]；n=29 | 75.57 [66.65, 84.46]；n=20 | 40.84 [30.64, 51.95]；n=23 |
+| Track-On2 DINOv3 | 87.31 [82.15, 91.68]；n=29 | 85.54 [79.49, 90.61]；n=29 | 65.60 [53.45, 76.40]；n=20 | 32.95 [22.72, 43.39]；n=23 |
+| Track-On-R | 92.67 [88.66, 95.99]；n=29 | 91.93 [87.55, 95.47]；n=29 | 78.15 [67.74, 87.73]；n=20 | 48.03 [38.18, 57.52]；n=23 |
+| Verifier custom4 | 95.16 [92.05, 97.80]；n=29 | 92.47 [87.46, 96.80]；n=29 | 88.84 [83.20, 93.94]；n=20 | 55.19 [44.45, 64.71]；n=23 |
+
+所有CI為source bootstrap的描述區間；PCK與correct+visible使用同一位置分母，moving與AJ_RD的source數另列。
 
 投影片重點：Best-case demo; paired verifier − AllTracker: +1.12 pp, 95% CI [−0.09, 2.72].
 
@@ -228,13 +260,27 @@ VR-Folding 來自 GarmentTracking：人戴VR裝置，在Unity裡展平和摺疊�
 
 原始VR-Folding不是純自動隨機動作，而是讓人類透過VR手操作模擬衣物，結合人類動作與可取得完整mesh GT的優點。原論文報告5,871段展平和3,896段摺疊序列；這是序列數，不等於獨立garment數。公開zarr包括cloth vertices／faces、canonical NOCS、手姿態、grip vertex IDs及彩色點雲。[GarmentTracking 原論文](https://openaccess.thecvf.com/content/CVPR2023/papers/Xue_GarmentTracking_Category-Level_Garment_Pose_Tracking_CVPR_2023_paper.pdf)、[作者資料卡](https://huggingface.co/datasets/robotflow/vr-folding)。
 
-NOCS可理解為材料在canonical衣物形狀中的歸一化座標：當下位置變了，仍可透過固定材料索引建立對應。但我們取得的mesh exports不能直接當成已知原始RGB相機，因此新建cloth-only固定相機渲染。GT由固定vertex投影與continuous ray／triangle可見性建立，非incident的歧義接觸保留unknown；這是雙面薄殼材料位置reference，不認證surface-side identity。模型只讀RGB及初始query，後续mesh／GT僅用於評分。[實際渲染與reference](../../../scripts/prepare_vr_ray_v2.py)。
+NOCS可理解為材料在canonical衣物形狀中的歸一化座標：當下位置變了，仍可透過固定材料索引建立對應。但我們取得的mesh exports不能直接當成已知原始RGB相機，因此新建cloth-only固定相機渲染。GT由固定vertex投影與continuous ray／triangle可見性建立，非incident的歧義接觸保留unknown；這是雙面薄殼材料位置reference，不認證surface-side identity。模型只讀RGB及初始query，後续mesh／GT僅用於評分。[實際渲染與reference](../scripts/prepare_vr_ray_v2.py)。
 
-主表用10個trousers assets；後來的紋理×重複更新控制另取12個新assets：6件T-shirt、6件trousers。它們的geometry、motion、camera、GT和query匹配，只改人工材料紋理或相同影格的更新次數。原始VR系統有手部資料，不代表我們這輪影片也含手。[已完成控制協定](../../experiments/2026-10-13-material-cues/PROTOCOL.md)。
+主表用10個trousers assets；後來的紋理×重複更新控制另取12個新assets：6件T-shirt、6件trousers。它們的geometry、motion、camera、GT和query匹配，只改人工材料紋理或相同影格的更新次數。原始VR系統有手部資料，不代表我們這輪影片也含手。[已完成控制協定](../docs/experiments/2026-10-13-material-cues/PROTOCOL.md)。
 
 ### 原有實驗解讀（備查）
 
 VR 這頁最值得注意的是整體與 moving 分數的反差。Custom4 verifier 的整體 macro PCK4 是六十九點一八，但大位移只有三點七二。按最高 PCK4 挑出的這部 Trousers 最佳示範，整體一百四十四除以一百九十三，但它的大位移樣本是零除以四十五。這不是挑一個最差的片段來證明失敗，而是連最佳整體示範也不能反映大位移能力。原四個候選的 moving 聯集也不高，所以在這個 uniform cloth、無手、固定相機的合成條件下，不能只靠 verifier 或 visibility 調整期待全面恢復。另一方面，我們使用的是雙面薄殼材料位置真值，不能把它說成解決真實 self-contact 後的表面層身分。這些結果先定位搜尋與外觀線索的限制，再用真實資料驗證外部有效性。
+
+### 最新完整量化表（備查）
+
+| Model | PCK4 [95% CI] | Correct+visible4 [95% CI] | Moving [95% CI] | AJ_RD [95% CI] |
+| --- | --- | --- | --- | --- |
+| AllTracker | 64.28 [59.44, 68.44]；n=8 | 56.29 [51.72, 60.57]；n=8 | 1.71 [0.66, 2.99]；n=8 | 2.81 [0.63, 5.81]；n=8 |
+| CoTracker3 online | 65.51 [60.02, 70.53]；n=8 | 63.78 [57.71, 69.38]；n=8 | 0.49 [0.00, 1.16]；n=8 | 11.66 [4.62, 19.11]；n=8 |
+| TAPNext++ | 65.52 [60.84, 69.71]；n=8 | 55.19 [51.33, 58.98]；n=8 | 4.47 [1.52, 7.32]；n=8 | 4.75 [0.45, 12.27]；n=8 |
+| Track-On2 DINOv2 | 64.21 [61.47, 66.89]；n=8 | 51.85 [46.43, 57.20]；n=8 | 5.31 [1.43, 10.63]；n=8 | 4.13 [0.74, 9.66]；n=8 |
+| Track-On2 DINOv3 | 62.30 [58.52, 65.68]；n=8 | 52.04 [49.21, 54.90]；n=8 | 4.13 [1.08, 8.02]；n=8 | 2.11 [0.43, 4.33]；n=8 |
+| Track-On-R | 66.19 [61.06, 70.78]；n=8 | 60.77 [56.50, 64.82]；n=8 | 1.43 [0.39, 2.52]；n=8 | 8.51 [1.04, 17.76]；n=8 |
+| Verifier custom4 | 69.18 [65.74, 72.11]；n=8 | 55.87 [51.98, 59.67]；n=8 | 3.72 [1.67, 5.93]；n=8 | 1.42 [0.39, 2.65]；n=8 |
+
+所有CI為source bootstrap的描述區間；PCK與correct+visible使用同一位置分母，moving與AJ_RD的source數另列。
 
 投影片重點：Even the best selected demo fails on its moving points; two-sided material GT is not surface-side GT.
 
@@ -255,6 +301,8 @@ VR 這頁最值得注意的是整體與 moving 分數的反差。Custom4 verifie
 類別：主線；建議時間：78秒。
 
 這個批次在製作投影片時剛完成，所以把之前正在跑的實驗更新成已完成結果。它使用十二個新的 asset，六件 T-shirt、六件 trousers，每個做 uniform 和人工程序紋理，再交叉一張影格更新一次或同張更新三次，兩個 causal tracker，共九十六次推論。材料 ID、初始 query、真值、camera、motion 和光線都保持相同。事先指定的主要指標是大位移位置的兩候選真值聯集，配對 bootstrap 以 asset-motion 為單位，兩個 primary contrast 用百分之九十七點五的 family-adjusted 區間。紋理效果增加十點九七個百分點，區間完全正向；重複更新是負零點九四，區間跨零。這支持人工材質線索能提高這個候選池的覆盖，但不證明真實布料身分已解決。重複影格也没有增加新的物理觀察，而且會同時改變 compute 和 memory 的時間跨度，所以不能簡化成純 FPS 實驗。
+
+四條件量化補充：两候選聯集uniform1 13.50%、texture1 24.47%、uniform3 12.56%、texture3 13.65%。TAPNext++在uniform重複時5.60→0.74%，R則9.53→12.10%；這是個別模型次要描述，primary union差值與family-adjusted CI仍以封存contrast為準，不能從這張表隔離memory機制。
 
 投影片重點：Controlled texture improves candidate coverage; repeats alone show no clear mean benefit.
 
@@ -466,12 +514,119 @@ B：後來離開視野的角；C、D：全程清楚可見的兩角。A 的部分
 
 證據：`reference/SIX_VIDEO_INSIGHTS_zh_TW.md`。
 
-## Slide 26 — Backup: Full Six-Clip Stronger-Baseline Results
+## Slide 26 — Full Six-Clip Results: All Eight Trackers
 
 類別：備用；建議時間：0秒。
 
 這是六片新 baseline 的完整數字表，全部是原始稀疏真值的 PCK4。每片分母不同且都是 development case，所以不把它們直接池化或宣稱模型排名。原始四個模型的完整人工觀察保留在前六張備用頁，正式歷史指標仍在原六片結果文件；不混用 delta average、主觀評分與 PCK4。
 
+| Model | Paper | Shirt | Wipe | Block | Tray | Cube |
+| --- | --- | --- | --- | --- | --- | --- |
+| VGGT + TAPIP3D | 5.06 | 54.21 | 2.04 | 61.47 | 50.38 | 67.03 |
+| CoTracker3 online | 13.92 | 66.67 | 4.08 | 62.39 | 50.38 | 85.71 |
+| BootsTAPIR | 55.70 | 54.98 | 2.04 | 60.55 | 64.12 | 93.41 |
+| AllTracker | 32.91 | 65.42 | 4.08 | 62.39 | 45.80 | 79.12 |
+| TAPNext++ | 32.91 | 64.33 | 2.04 | 91.74 | 55.73 | 81.32 |
+| Track-On2 DINOv2 | 34.18 | 65.11 | 2.04 | 58.72 | 48.85 | 94.51 |
+| Track-On2 DINOv3 | 2.53 | 70.87 | 2.04 | 67.89 | 51.91 | 98.90 |
+| Track-On-R | 65.82 | 69.16 | 2.04 | 77.98 | 66.41 | 98.90 |
+
 投影片重點：Original human observations and computed scores answer different questions.
 
-證據：`reference/RESEARCH_RESULTS_zh_TW.md`。
+證據：`docs/presentations/progress_20261013/QUANTITATIVE_RESULTS_zh_TW.md`。
+
+## Slide 27 — Quantitative Backup: DOT
+
+類別：備用；建議時間：0秒。
+
+| Model | PCK4 [95% CI] | Correct+visible4 [95% CI] | Moving [95% CI] | AJ_RD [95% CI] |
+| --- | --- | --- | --- | --- |
+| AllTracker | 100.00 [100.00, 100.00]；n=20 | 100.00 [100.00, 100.00]；n=20 | 100.00; CI N/A；n=1 | N/A |
+| CoTracker3 online | 100.00 [100.00, 100.00]；n=20 | 99.99 [99.98, 100.00]；n=20 | 100.00; CI N/A；n=1 | N/A |
+| TAPNext++ | 99.98 [99.96, 100.00]；n=20 | 99.97 [99.95, 99.99]；n=20 | 100.00; CI N/A；n=1 | N/A |
+| Track-On2 DINOv2 | 99.69 [99.61, 99.76]；n=20 | 99.52 [99.37, 99.64]；n=20 | 100.00; CI N/A；n=1 | N/A |
+| Track-On2 DINOv3 | 99.82 [99.77, 99.87]；n=20 | 99.76 [99.70, 99.82]；n=20 | 100.00; CI N/A；n=1 | N/A |
+| Track-On-R | 99.96 [99.93, 99.98]；n=20 | 99.88 [99.85, 99.92]；n=20 | 100.00; CI N/A；n=1 | N/A |
+| Verifier custom4 | 100.00 [100.00, 100.00]；n=20 | 100.00 [99.99, 100.00]；n=20 | 100.00; CI N/A；n=1 | N/A |
+
+不同metric的source數不同，N/A不能填0。這不是完整官方leaderboard；原始six-video micro不可與source macro混池。
+
+投影片重點：Source-macro, custom held-out subsets. Custom4 is offline; missing / hidden positions remain scored.
+
+證據：`docs/presentations/progress_20261013/QUANTITATIVE_RESULTS_zh_TW.md`。
+
+## Slide 28 — Quantitative Backup: RoboTAP
+
+類別：備用；建議時間：0秒。
+
+| Model | PCK4 [95% CI] | Correct+visible4 [95% CI] | Moving [95% CI] | AJ_RD [95% CI] |
+| --- | --- | --- | --- | --- |
+| AllTracker | 94.04 [89.97, 97.40]；n=29 | 92.98 [88.06, 97.05]；n=29 | 86.22 [80.47, 91.32]；n=20 | 59.89 [49.97, 68.90]；n=23 |
+| CoTracker3 online | 92.93 [88.47, 96.66]；n=29 | 91.25 [85.71, 95.94]；n=29 | 81.64 [73.56, 89.17]；n=20 | 52.33 [41.13, 62.30]；n=23 |
+| TAPNext++ | 86.86 [79.13, 93.11]；n=29 | 86.14 [78.49, 92.58]；n=29 | 55.76 [42.14, 68.86]；n=20 | 41.93 [32.42, 51.83]；n=23 |
+| Track-On2 DINOv2 | 88.23 [82.94, 92.74]；n=29 | 86.25 [79.65, 91.79]；n=29 | 75.57 [66.65, 84.46]；n=20 | 40.84 [30.64, 51.95]；n=23 |
+| Track-On2 DINOv3 | 87.31 [82.15, 91.68]；n=29 | 85.54 [79.49, 90.61]；n=29 | 65.60 [53.45, 76.40]；n=20 | 32.95 [22.72, 43.39]；n=23 |
+| Track-On-R | 92.67 [88.66, 95.99]；n=29 | 91.93 [87.55, 95.47]；n=29 | 78.15 [67.74, 87.73]；n=20 | 48.03 [38.18, 57.52]；n=23 |
+| Verifier custom4 | 95.16 [92.05, 97.80]；n=29 | 92.47 [87.46, 96.80]；n=29 | 88.84 [83.20, 93.94]；n=20 | 55.19 [44.45, 64.71]；n=23 |
+
+不同metric的source數不同，N/A不能填0。這不是完整官方leaderboard；原始six-video micro不可與source macro混池。
+
+投影片重點：Source-macro, custom held-out subsets. Custom4 is offline; missing / hidden positions remain scored.
+
+證據：`docs/presentations/progress_20261013/QUANTITATIVE_RESULTS_zh_TW.md`。
+
+## Slide 29 — Quantitative Backup: VR material-ray-v2
+
+類別：備用；建議時間：0秒。
+
+| Model | PCK4 [95% CI] | Correct+visible4 [95% CI] | Moving [95% CI] | AJ_RD [95% CI] |
+| --- | --- | --- | --- | --- |
+| AllTracker | 64.28 [59.44, 68.44]；n=8 | 56.29 [51.72, 60.57]；n=8 | 1.71 [0.66, 2.99]；n=8 | 2.81 [0.63, 5.81]；n=8 |
+| CoTracker3 online | 65.51 [60.02, 70.53]；n=8 | 63.78 [57.71, 69.38]；n=8 | 0.49 [0.00, 1.16]；n=8 | 11.66 [4.62, 19.11]；n=8 |
+| TAPNext++ | 65.52 [60.84, 69.71]；n=8 | 55.19 [51.33, 58.98]；n=8 | 4.47 [1.52, 7.32]；n=8 | 4.75 [0.45, 12.27]；n=8 |
+| Track-On2 DINOv2 | 64.21 [61.47, 66.89]；n=8 | 51.85 [46.43, 57.20]；n=8 | 5.31 [1.43, 10.63]；n=8 | 4.13 [0.74, 9.66]；n=8 |
+| Track-On2 DINOv3 | 62.30 [58.52, 65.68]；n=8 | 52.04 [49.21, 54.90]；n=8 | 4.13 [1.08, 8.02]；n=8 | 2.11 [0.43, 4.33]；n=8 |
+| Track-On-R | 66.19 [61.06, 70.78]；n=8 | 60.77 [56.50, 64.82]；n=8 | 1.43 [0.39, 2.52]；n=8 | 8.51 [1.04, 17.76]；n=8 |
+| Verifier custom4 | 69.18 [65.74, 72.11]；n=8 | 55.87 [51.98, 59.67]；n=8 | 3.72 [1.67, 5.93]；n=8 | 1.42 [0.39, 2.65]；n=8 |
+
+不同metric的source數不同，N/A不能填0。這不是完整官方leaderboard；原始six-video micro不可與source macro混池。
+
+投影片重點：Source-macro, custom held-out subsets. Custom4 is offline; missing / hidden positions remain scored.
+
+證據：`docs/presentations/progress_20261013/QUANTITATIVE_RESULTS_zh_TW.md`。
+
+## Slide 30 — Quantitative Backup: Four Material-Cue Conditions
+
+類別：備用；建議時間：0秒。
+
+| Condition | TAPNext++ moving PCK4 | Track-On-R moving PCK4 | Two-candidate union |
+| --- | --- | --- | --- |
+| uniform | 5.60 | 9.53 | 13.50 |
+| texture | 13.18 | 16.68 | 24.47 |
+| uniform_hold3 | 0.74 | 12.10 | 12.56 |
+| texture_hold3 | 1.68 | 12.95 | 13.65 |
+
+12個新asset source-macro，不能按repeat複製數擴充分母。Primary兩contrast才使用family-adjusted97.5%區間；單條件平均是描述性補充。
+
+投影片重點：Texture changes synthetic appearance cues; repeats add updates, not physical observations.
+
+證據：`docs/presentations/progress_20261013/QUANTITATIVE_RESULTS_zh_TW.md`。
+
+## Slide 31 — Quantitative Backup: Paired Effects and Uncertainty
+
+類別：備用；建議時間：0秒。
+
+| Dataset | Comparison | Difference pp [95% CI] |
+| --- | --- | --- |
+| RoboTAP | Track-On-R minus DINOv3-2 | +5.36 [+2.98, +8.24] |
+| RoboTAP | DINOv3-2 minus DINOv2-2 | -0.92 [-2.86, +1.21] |
+| VR | Track-On-R minus DINOv3-2 | +3.88 [+1.68, +6.03] |
+| VR | DINOv3-2 minus DINOv2-2 | -1.90 [-5.28, +1.63] |
+| RoboTAP | Custom4 − AllTracker | +1.12 [-0.09, +2.72] |
+| VR | Custom4 − AllTracker | +4.91 [+2.84, +7.26] |
+
+探索性配對比較，不將全部contrast當確認性familywise結果，不隔離encoder、memory或特定訓練因素。
+
+投影片重點：A CI crossing zero does not establish a consistent average improvement.
+
+證據：`docs/presentations/progress_20261013/QUANTITATIVE_RESULTS_zh_TW.md`。
