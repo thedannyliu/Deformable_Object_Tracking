@@ -1,0 +1,276 @@
+{
+  "scope": "GT-requery diagnostic, not a deployable method or fair new-method ranking.",
+  "confounders": [
+    "Later GT position is supplied",
+    "History/temporal context changes",
+    "Single reviewed query replaces original joint human query set",
+    "Follow-up truncated at 16 frames; original baselines retain original context"
+  ],
+  "results": [
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "alltracker",
+      "anchor_excluded": true,
+      "oracle_predictions_sha256": "6363336b09b31c958c199f46eaf2dd2c33f57833b58e7e989658917c34b8233d",
+      "baseline": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 22.011648541581174,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.0
+        },
+        "delta_avg": 0.0,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 16,
+        "false_visible_count": 0
+      },
+      "oracle_requery": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 1.1066483426079743,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.375,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.875,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      }
+    },
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "cotracker3_online",
+      "anchor_excluded": true,
+      "oracle_predictions_sha256": "7ae9146b8fb0fd62e151ca57cd5fc6b6c73b9ea34ccc939cfd6c59848f3d3b96",
+      "baseline": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 18.953848046157628,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.0
+        },
+        "delta_avg": 0.0,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 16,
+        "false_visible_count": 0
+      },
+      "oracle_requery": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.8191352941397545,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.6875,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.9375,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "alltracker",
+      "anchor_excluded": true,
+      "oracle_predictions_sha256": "4efc12b482211463accb5e13b23b9de56e7035e1fb176f46b2c5e4cd1a2f9aa3",
+      "baseline": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.8956846293733556,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.4375,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.8875,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      },
+      "oracle_requery": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.9213104508841774,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.5,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.9,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "cotracker3_online",
+      "anchor_excluded": true,
+      "oracle_predictions_sha256": "426d12b440d6c2725ad930ce605a321a12bf37e3dd1134208f19794c68ad8561",
+      "baseline": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.5556839222011387,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.9375,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.9875,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      },
+      "oracle_requery": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.5586973032854461,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.6875,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.9375,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "alltracker",
+      "anchor_excluded": true,
+      "oracle_predictions_sha256": "68f2c65667413271e01b833dc168f0f904516f707bf46addfbde854a378eaa2f",
+      "baseline": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 35.9093657251243,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.0
+        },
+        "delta_avg": 0.0,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 16,
+        "false_visible_count": 0
+      },
+      "oracle_requery": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.8945390199649014,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.625,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.925,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "cotracker3_online",
+      "anchor_excluded": true,
+      "oracle_predictions_sha256": "b0de11b6e3813ef6e87ed4cf5fea8d9415588e768ab210fb9809d89f4f6ef651",
+      "baseline": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 29.41725919482512,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.0
+        },
+        "delta_avg": 0.0,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 16,
+        "false_visible_count": 0
+      },
+      "oracle_requery": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.7322628483816485,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.875,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.975,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      }
+    }
+  ],
+  "identity_switch_status": "Requires separate post-blind human inspection; PCK does not prove material identity"
+}

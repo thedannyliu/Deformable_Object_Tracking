@@ -62,7 +62,11 @@
 
 2026-10-12 已建立 [材料身分事件 pilot](../docs/experiments/2026-10-12-identity-pilot/RESULTS.md)：
 12 個待覆核候選、24 組工程檢查、不顯示預測的標註頁與具人工確認門檻的
-oracle requery 工具。現階段尚無新人工確認事件，未啟動 oracle GPU 推論。
+oracle requery 工具。後續已收到三個人工確認事件並完成六次 GPU 推論，見
+[人工覆核 oracle 結果](../docs/experiments/2026-10-12-identity-pilot/ORACLE_REVIEW_V1.md)。
+紙巾與擦桌子的兩模型在後續 16 幀 PCK@4 均由 0% 提升至 100%；
+摺衣服原本即為 100%。這是提供未來 GT 的短時間診斷，不是自動方法改善；
+歷史、時間窗與 query 數量也改變，尚未隔離失敗機制。
 
 先做 query/material identity 與時間映射 audit，再補密集事件標註，最後做
 控制實驗。沿用 [既有整合提案](../docs/Deformable_Tracking_Top5_Integration_zh_TW.md)

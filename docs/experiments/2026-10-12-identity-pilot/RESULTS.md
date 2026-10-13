@@ -1,6 +1,6 @@
 # Material identity pilot: initial findings
 
-2026-10-12. Structural audit completed. **Human event adjudication and oracle inference have not run.**
+2026-10-12 initial snapshot, before human review. **Update: three reviewed events and six oracle runs are now complete; see [human-reviewed results](ORACLE_REVIEW_V1.md).** The sections below preserve the pre-review findings and candidate selection.
 
 ## Engineering checks
 
