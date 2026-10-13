@@ -70,11 +70,13 @@ def render(clip,folder,output):
         if snap:cv2.imwrite(str(output/'contact_sheet.jpg'),cv2.cvtColor(np.concatenate(snap,axis=1),cv2.COLOR_RGB2BGR))
     return video
 
-def bootstrap(values,seed=0,n=2000):
+def bootstrap(values,seed=0,n=2000,family=None):
     x=np.array(values,float)
     if not len(x):return None
     rng=np.random.default_rng(seed);means=x[rng.integers(0,len(x),(n,len(x)))].mean(1)
-    return dict(mean=float(x.mean()),ci95=np.quantile(means,[.025,.975]).tolist(),groups=len(x),scope='paired group bootstrap when differences supplied; small samples exploratory',seed=seed,resamples=n)
+    result=dict(mean=float(x.mean()),ci95=np.quantile(means,[.025,.975]).tolist(),groups=len(x),scope='paired group bootstrap when differences supplied; small samples exploratory',seed=seed,resamples=n)
+    if family is not None:result.update(family_size=family,familywise_confidence=1-.05/family,familywise_ci=np.quantile(means,[.025/family,1-.025/family]).tolist())
+    return result
 
 def report(campaign_paths,output,overlays=False):
     output.mkdir(parents=True,exist_ok=True);rows=[]
@@ -100,7 +102,7 @@ def report(campaign_paths,output,overlays=False):
             exact={x['source_group']:x for x in rows if x['dataset']==dataset and x['model']==model and x['control']=='exact_frame0_GT' and x['split']=='heldout'}
             pert={x['source_group']:x for x in rows if x['dataset']==dataset and x['model']==model and x['control'].startswith('query x-offset') and x['split']=='heldout'}
             gs=sorted(set(exact)&set(pert))
-            if gs:contrasts.append(dict(dataset=dataset,model=model,comparison='exact minus perturbed PCK4',effect=bootstrap([exact[g]['metrics']['pck']['4']-pert[g]['metrics']['pck']['4'] for g in gs]),group_ids=gs))
+            if gs:contrasts.append(dict(dataset=dataset,model=model,comparison='exact minus perturbed PCK4',effect=bootstrap([exact[g]['metrics']['pck']['4']-pert[g]['metrics']['pck']['4'] for g in gs],n=10000,family=12),group_ids=gs))
     write_json(output/'report.json',dict(scope='custom frame0 GT queries; DOT visibility proxy; VR new render; scene/trial macro not frames as independent',rows=rows,summary=summary,paired_initialization=contrasts,source_campaign_hashes={str(x):sha(x) for x in campaign_paths}))
     make_html(output,rows,summary,contrasts)
     print('SCORED',len(rows),'summaries',len(summary),flush=True)

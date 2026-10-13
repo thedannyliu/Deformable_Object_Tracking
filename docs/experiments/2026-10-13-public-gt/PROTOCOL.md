@@ -129,3 +129,14 @@ paired independent-source differences. Report95% bootstrap effect CI; a wide
 interval or n<10 is exploratory, not confirmation. A pilot variance-based
 sample-size estimate may inform a NEW source batch, not retroactively certify
 power for this batch or select until significance. No per-frame significance.
+
+Before control outcomes: two primary contrasts × three source datasets × two
+local trackers give a maximum12-comparison family. Retain95% descriptive intervals;
+paired primary effects also report Bonferroni-adjusted99.583% bootstrap bounds
+(10000resamples,seed0). This is an approximate bootstrap uncertainty safeguard,
+not an exact finite-sample test. Oracle reappearance and motion-control events
+are separated; motion controls cannot support a re-detection claim. No-event
+sources contribute to initialization contrast but not oracle effect. VR short
+exported prefixes may contain no eligible event: report this as data coverage,
+not method failure. Minimum useful effect remains5percentagepoints. Do not select
+more samples until significance; subsequent samples require a new source plan.

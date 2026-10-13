@@ -36,8 +36,9 @@ def pairs(scale_campaign,control_campaign,plan,output):
     summaries=[]
     for dataset in sorted({x['dataset'] for x in rows}):
         for model in spec['models']:
-            rs=[x for x in rows if x['dataset']==dataset and x['model']==model];values=[x['conditions']['oracle']['full_after_anchor']['pck']['4']-x['conditions']['original']['full_after_anchor']['pck']['4'] for x in rs if x['conditions']['oracle']['full_after_anchor']['pck']['4'] is not None]
-            if values:summaries.append(dict(dataset=dataset,model=model,contrast='oracle minus matched original-query PCK4, complete post-anchor',effect=bootstrap(values),groups=[x['source_group'] for x in rs]))
+          for event_kind in ['reappearance','motion_control']:
+            rs=[x for x in rows if x['dataset']==dataset and x['model']==model and x['event_kind']==event_kind];values=[x['conditions']['oracle']['full_after_anchor']['pck']['4']-x['conditions']['original']['full_after_anchor']['pck']['4'] for x in rs if x['conditions']['oracle']['full_after_anchor']['pck']['4'] is not None]
+            if values:summaries.append(dict(dataset=dataset,model=model,event_kind=event_kind,contrast='oracle minus matched original-query PCK4, complete post-anchor',effect=bootstrap(values,n=10000,family=12),groups=[x['source_group'] for x in rs]))
     output.mkdir(parents=True,exist_ok=True);write_json(output/'oracle_pairs.json',dict(scope='privileged GT restart; original and oracle query sets and post-anchor denominators matched; no mechanism attribution',rows=rows,summary=summaries));print('ORACLE PAIRS',len(rows),flush=True)
 
 if __name__=='__main__':
