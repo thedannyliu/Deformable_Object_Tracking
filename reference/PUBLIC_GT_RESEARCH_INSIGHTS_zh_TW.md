@@ -3,7 +3,7 @@
 2026-10-13。原始四 baseline 288組、初始化／重啟188組、校正VR40baseline＋36controls
 已完成；主報表496組（舊VR版本不重複納入）。learned verifier72clips已完成；matching DINOv3
 擴展正在H100執行。下表只使用已完成證據，
-不把排程當結果。完成後以 dated experiment package 的主結果取代進度快照。
+不把排程當結果。統一數字與更新時間見[已完成結果總結](RESEARCH_RESULTS_zh_TW.md)。
 
 ## 已測量的結果
 
@@ -48,7 +48,7 @@ DOT 的幾何 self-visibility 也不能驗證機械手臂外部遮擋。
 相同 canonical 座標本身不足以合併材料點。
 
 新 VR 使用同一批 10 資產的全部 466 exported frames；原版共 310 frames。
-主報表將用 material-ray-v2 取代 pixel-proxy v1，不能把版本差異算成新的獨立樣本。
+主報表已用 material-ray-v2 取代 pixel-proxy v1，不能把版本差異算成新的獨立樣本。
 它是新 cloth-only 相機渲染、uniform appearance、無手，且目前都是 Trousers；
 8 held-out 資產仍是探索性規模。薄殼兩面等價不能驗證 surface-side 身分。
 
@@ -82,7 +82,7 @@ DOT 的低投影位移與 VR 的無手渲染，不能靠增加相同類型影片
 ## 新 baseline 狀態
 
 官方 verifier 使用 CoTracker3 CNN，**不需要 DINOv3**。212 checkpoint tensors
-（含 44 CNN tensors）已完成 CPU strict equality 驗證；CPU驗證完成；GPU推論仍在單卡隊列中。另在相同development8幀驗證native forward與efficient forward：
+（含 44 CNN tensors）已完成 CPU strict equality 驗證；72clips GPU推論、評分與overlay完成。另在相同development8幀驗證native forward與efficient forward：
 ranking及選出座標max差異皆0，共54次reference attention；[CPU實作一致性](../docs/experiments/2026-10-13-public-gt/verifier_cpu_parity.json)，不當作GPU速度或完整clip分數。
 本輪是 TAPNext++／DINOv2 Track-On2／CoTracker3 online／AllTracker 的自訂四候選池，
 不是官方六 teacher leaderboard。完整序列的 verifier temporal attention 是
@@ -90,7 +90,7 @@ bidirectional，不能稱 causal online。成本包含所有 teacher 加 verifie
 
 Track-On-R student 與配對 DINOv3 Track-On2 的exact ViT-S+授權已取得；
 backbone固定在c93d816fc9e567563bc068f01475bec89cc634a6與權重SHA256。
-CPU載入與三個公開development sources共6組GPU smoke通過；原六片12組正在跑，
+CPU載入與三個公開development sources共6組GPU smoke通過；原六片12組已完成，
 擴展source數只由smoke時間決定，未完成前不報held-out新模型成績。
 
 ## 校正主結果與對照結論
@@ -115,8 +115,8 @@ initialization intervention；不能以此證明或否定background feature污�
 
 初始化+8normalized x-offset對照保留原material GT；它測annotation-noise敏感度，
 本來就會改變實際query到的點。大幅掉分不能當作新的模型缺陷，更不能倒推
-原六片標錯。公開GT exact-condition的query輸入誤差0、第一幀模型輸出最大<0.5
-normalizedpixel，可排除顯著座標／時間對齊錯誤，但不保證feature身分綁定正確。
+原六片標錯。公開GT exact-condition的query由同幀GT產生（float32存檔最大roundoff約1.39e-5）；
+四原baseline在57個held-out來源的第一幀輸出最大0.49822normalizedpixel，可排除顯著座標／時間對齊錯誤，但不保證feature身分綁定正確。
 
 ## 已完成的 learned verifier 與新的配對干預
 
@@ -128,4 +128,4 @@ VR大位移僅3.72%，候選不足仍是限制；不能將overall增益當作翻
 [新對照協定](../docs/experiments/2026-10-13-material-cues/PROTOCOL.md)已固定：
 同材料點與motion/camera/light，uniform vs material-attached texture；1 vs3相同影格更新。
 用12新資產確認候選聯集大位移PCK是否增加，實際數量依開發耗時在fresh inference前固定。
-新H2006236383已啟動開發推論，完成與假設成立分開報告。
+新H2006236383的12組開發推論已完成，新來源對照準備中，完成與假設成立分開報告。

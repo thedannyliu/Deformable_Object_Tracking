@@ -113,7 +113,9 @@ Unknown DOT/VR visibility is not converted to hidden. Report eligible point/even
 and source denominators; exported frames are the duration unit. This is additional
 literature-informed analysis requested during the run, not threshold tuning.
 
-User also requests Track-On-R and verifier comparison. Official checkpoints
+Historical access state before the subsequent dependency/access corrections
+(design preserved; not current status): user requests Track-On-R and verifier
+comparison. Official checkpoints
 and matching DINOv3 Track-On2 acquired; DINOv3 backbone access returns gated401.
 Both new inference modes pending licensed backbone. Earlier DINOv2 Track-On2 vs
 DINOv3 Track-On-R would conflate backbone and training; matching DINOv3 models
@@ -179,8 +181,8 @@ limitations, not tracking failures.
 
 2026-10-13 DINOv3 access retry after user added token: authentication succeeded,
 but exact ViT-S+ config returned403: account not in model authorization list.
-No credentials recorded and no backbone substituted. Released R/verifier inference
-remains pending exact-model authorization.
+No credentials recorded and no backbone substituted. At that earlier check inference was still pending; the next section corrects
+the verifier dependency. Exact-model access has since been authorized.
 
 ## Released verifier extension
 
@@ -207,3 +209,13 @@ exploratory95% paired source bootstrap, separate from original primary family.
 Teacher inference cost is added to verifier cost; cached candidates are not free
 at deployment. CNN extraction chunk16 changes memory batching, not the full
 sequence supplied to temporal attention. FP32 inference, no quantization/training.
+
+## Execution evidence update (2026-10-13)
+
+Original288baselines+188controls and correctedVR40+36 completed; primary496score
+rows/overlays complete. CNNverifier72complete; exactDINOv3S+authorized, public
+smoke6 and own6clips×2complete, publicmatching138active. Earlier401/403 records
+are retained as failed access attempts, not current licensing state. No model
+substitution. [Measured summary](../../../reference/RESEARCH_RESULTS_zh_TW.md)
+contains source denominators, paired uncertainty, visibility and negative results.
+This evidence update does not change the frozen experiment/GT contract.

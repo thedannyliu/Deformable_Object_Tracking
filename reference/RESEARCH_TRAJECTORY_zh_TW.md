@@ -16,7 +16,7 @@
 | 自動候選消融 | 兩段擦桌candidate top5 recall0、零reset、零新memory admission | 先增加候選涵蓋；沒有候選的selector上限受限 | 尚未得到有效memory／graph介入，不能宣稱它們無效 |
 | 強baseline | TAPNext++／DINOv2-2仍失敗；matchingDINOv3-2／R六片完成 | 更強／real-world訓練會改善部分場景，但擦桌密集兩段仍0/37與0/25 | 單clip變好不是通用材料恢復；尚需獨立source驗證 |
 | 公開GT與reference audit | 正確query下仍有失敗；校正VRvisibility，保留query與舊預測 | 排除顯著座標／時間初始化錯誤，辨識評分分母偏差 | feature綁定與材料可觀測性未被單獨驗證 |
-| 候選與oracle上限 | Robo大位移四候選聯集95.1%，VR10.9%；Robooracle效果CI跨0 | 分開candidate生成、selection、visibility與survival瓶頸 | 跨dataset不隔離形變原因；learned verifier全batch結果仍待完成 |
+| 候選與oracle上限 | Robo大位移四候選聯集95.1%，VR10.9%；Robooracle效果CI跨0 | 分開candidate生成、selection、visibility與survival瓶頸 | 跨dataset不隔離形變原因；verifier72clips完成，VR大位移仍僅3.72% |
 
 ## 原六片與公開資料各自回答什麼
 
@@ -50,11 +50,18 @@ VR版本替換同一批資產，沒有增加獨立source數。
 報恢复率與右設限survival，不能只平均成功case的delay。
 
 最值得保留的方向是**material-aware proposal generation＋identity verification＋
-持續恢復**；這仍是方法提案。Learned verifier與DINOv3的獨立source結果將決定
-哪個環節值得實作，尚未開始訓練新模型，也未測下游policy／world model收益。
+持續恢復**；這仍是方法提案。Learned verifier已完成，DINOv3的完整獨立source比較仍在執行；
+VR候選與位置／visibility缺口將決定下一個介入，尚未開始訓練新模型，也未測下游policy／world model收益。
 
 要確認形變／紋理／layer ambiguity的機制，下一輪固定motion、camera與material GT，
 做配對texture／surface-side／temporal sampling控制；development選擇與新test來源分離。
 初始foreground footprint事後關聯的CI跨0，不能當作background污染的因果證據。
 對fully unobservable identity保留不確定性；不能僅由uniform texture斷言RGB毫無線索，
 因為輪廓、鄰接與動作歷史仍可能提供資訊。
+
+## 目前統一數據入口
+
+[已完成結果與研究洞見](RESEARCH_RESULTS_zh_TW.md)列出精確分母、source宏平均與CI，
+將72clip learned verifier及六片DINOv3/R結果接到上述推進路徑。
+Robo verifier定位95.16%／correct+visible92.47%；VR69.18%／55.87%，大位移3.72%。
+Robo−AllTracker配對CI跨0；VR8來源效果探索性，不當作材料恢復已解決。

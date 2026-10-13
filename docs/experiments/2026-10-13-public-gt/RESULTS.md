@@ -58,6 +58,6 @@ Official AJ_RD from pinned TAPNext++ code is evaluated only on fully known visib
 
 [Local overlay review](../../../results/public_gt_20261013/primary_review/review.html). GTgreen, predictionmagenta (hollow=predictedhidden), ambiguous GTyellow. Full source IDs/queries/hashes in local quality_manifest and versioned source manifest. User exports public_gt_qualitative_review.json; save under results/public_gt_20261013/. Qualitative notes do not silently change GT.
 
-DINOv3 exact ViT-S+ access is now authorized; backbone revision and hashes are pinned,6public development GPU smokes passed. Six-clip replay and source matching expansion are in progress. The independent CNN verifier is queued. Their held-out scores remain pending; no completed result is claimed.
+DINOv3 exact ViT-S+ access is now authorized; backbone revision and hashes are pinned,6public development GPU smokes passed. Six-clip replay completed12runs; public source-matched expansion remains in progress. The independent CNN verifier completed72clips with scores and overlays: [verifier results](VERIFIER_RESULTS.md). Full held-out scores for the matching DINOv3 pair remain pending; no completed matched-batch result is claimed. See the [consolidated measured summary](../../../reference/RESEARCH_RESULTS_zh_TW.md) for update time, completed tables and exact denominators.
 
 Evidence: [source metrics](per_source_metrics.csv), [results](results.json), [run provenance](run_provenance.json), [protocol](PROTOCOL.md).

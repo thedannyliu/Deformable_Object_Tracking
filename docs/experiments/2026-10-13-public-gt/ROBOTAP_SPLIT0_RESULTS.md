@@ -19,4 +19,4 @@ Four-tracker privileged candidate union PCK4 is 98.2% [97.0%,99.2%]. For large-d
 
 Agent-inspected four-frame contact sheets: plush2 includesfixedfixture points andtoy points; sketchy3 includescloth/rope manipulation. Qualitative observation only; noGTedit. Userreview remainsimportant for visibility/materialinterpretation.
 
-[Compact measured evidence](robotap_split0_results.json). Fullthree-dataset batch andinitialization/oracle controls stillrunning; do not infer their results fromthis completedsubset. DINOv3 Track-On-R/verifier pending access.
+[Compact measured evidence](robotap_split0_results.json). The full four-baseline batch, initialization/oracle controls and corrected VR references are completed. CNN verifier72clips completed; DINOv3 access is authorized and its matched public expansion is running. See [consolidated results](../../../reference/RESEARCH_RESULTS_zh_TW.md) for dated current evidence; this file retains the original RoboTAP subset analysis.

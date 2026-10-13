@@ -30,6 +30,10 @@ contains 72 valid inference runs. No downstream world-model gain is established.
 The six clips are exploratory, single-annotator sparse 2D evidence; rigid/deformable
 conditions are not matched. Qualitative ratings are not accuracy measurements.
 
+[Measured results and research insights](reference/RESEARCH_RESULTS_zh_TW.md):
+completed benchmarks, confidence intervals, six-clip diagnostics, oracle controls
+and separate execution status; regenerated from fingerprinted evidence.
+
 [Public-GT scaling](reference/PUBLIC_GT_RESEARCH_INSIGHTS_zh_TW.md):288 four-baseline
 runs completed across DOT, RoboTAP and a new VR-Folding render. Matched controls and corrected material-ray VR inference are complete; the
 released CNN verifier completed72clips; matching DINOv3 models are running on H100.

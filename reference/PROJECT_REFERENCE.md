@@ -6,6 +6,7 @@
 
 ## 閱讀路徑
 
+0. [已完成結果與研究洞見](RESEARCH_RESULTS_zh_TW.md)：benchmark／CI／六片／密集GT／oracle／候選負結果的統一數據入口。
 1. [六部影片逐模型觀察](SIX_VIDEO_INSIGHTS_zh_TW.md)：使用者觀察、失敗類型與待查事項。
 2. [Drive 同步索引](DRIVE_SYNC.md)：既有簡報、文獻回顧與來源版本。
 3. [研究協定與下一步](RESEARCH_PROTOCOL.md)：從診斷到可反駁的實驗。

@@ -1,7 +1,23 @@
 # Public-GT batch status
 
-Started2026-10-13, allocation6236387 H10080GB. Smoke12/12 completed; frozen72source×4models=288 baseline jobs RUNNING,188 paired-control jobs queued serially afterward. Plans and dependencies are versioned. Raw arrays, downloads and overlay videos remain local.
+Updated2026-10-13. [Dated measured summary](../../../reference/RESEARCH_RESULTS_zh_TW.md)
+and its fingerprinted snapshot are the current status/evidence entrypoint.
 
-Live status: results/public_gt_20261013/scale/campaign.json and controls/campaign.json. A plan or submitted job is not a completed result. Final evidence will be promoted after scoring.
+Original baselines288/288, original controls188/188, corrected VR baselines40/40
+and corrected VR controls36/36 completed. Primary scoring496rows and overlays
+completed; same VR assets are counted only once in held-out macros.
+CNN custom4 verifier72/72 completed with scoring/overlays. It uses CoTracker3 CNN,
+not DINOv3, and is an offline selector. See VERIFIER_RESULTS.md.
 
-Track-On-R/verifier pending gated DINOv3 license access; user requests reminder at handoff. Released checkpoints pinned, no inference result claimed.
+Exact DINOv3 access is authorized and pinned. Publicsmoke6/6 and originalsix12/12
+completed; public matching expansion138runs is active on H100allocation6236387.
+Do not infer full matched-batch scores from its completed prefix.
+
+Additional user-authorized H200allocation6236383:12development cue runs completed;
+12freshgarment assets fixed, texture inputs being prepared for up to96paired runs.
+No new material-cue effect is claimed before full scoring.
+
+Raw arrays, downloads and overlay media remain local; plans, measured results and
+hash provenance are versioned. A submitted job is not a result. Local summary
+can refresh every5minutes until the allocation deadline, without adding compute
+or automatically publishing to Git.
