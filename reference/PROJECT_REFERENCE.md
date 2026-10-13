@@ -155,3 +155,7 @@ uniform／canonical material texture ×1／3次相同影格更新，TAPNext++及
 [配對DINOv3整批評分](../docs/experiments/2026-10-13-public-gt/DINOV3_SCORED_RESULTS_zh_TW.md)：
 Track-On-R在Robo PCK4為92.67%，相對DINOv3-2增加5.36pp（95%CI2.98–8.24）。
 VR整體66.19%，大位移僅1.43%；同backbone的改善未建立材料恢復已解的結論。
+
+[下一輪實驗選項與決策門檻](NEXT_EXPERIMENT_OPTIONS_zh_TW.md)：
+六候選診斷、DINOv3 proposal、state對照、材料鄰接、stride與真實cloth驗證。
+全為下一輪提案，當前96次固定對照繼續；不把選項清單當新工作已啟動。
