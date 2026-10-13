@@ -63,7 +63,7 @@ def run(pack_path,review_path,campaign_path,output):
                              'Reviewer received previous summaries; this is not an independent fully blinded replication.'],results=results)
     write_json(output/'comparison.json',report)
     with (output/'per_frame.csv').open('w') as f:
-        writer=csv.DictWriter(f,fieldnames=list(details[0]));writer.writeheader();writer.writerows(details)
+        writer=csv.DictWriter(f,fieldnames=list(details[0]),lineterminator="\n");writer.writeheader();writer.writerows(details)
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
