@@ -1,0 +1,56 @@
+method_id,method,clip,position_count,pck4,delta_avg,evidence,source
+vggt_tapip3d_progressive,VGGT + TAPIP3D progressive,aloha_high_ep000_5to10,79,0.0379746835443038,0.14177215189873418,sparse v0,results/common_metrics.json
+vggt_tapip3d_progressive,VGGT + TAPIP3D progressive,youtube_cloth,642,0.29127725856697817,0.3034267912772585,sparse v0,results/common_metrics.json
+vggt_tapip3d_progressive,VGGT + TAPIP3D progressive,youtube_wipe_table,49,0.02040816326530612,0.024489795918367346,sparse v0,results/common_metrics.json
+vggt_tapip3d_progressive,VGGT + TAPIP3D progressive,rigid_yellow_block,109,0.48623853211009177,0.4807339449541284,sparse v0,results/common_metrics.json
+vggt_tapip3d_progressive,VGGT + TAPIP3D progressive,rigid_patterned_tray,131,0.37404580152671757,0.3847328244274809,sparse v0,results/common_metrics.json
+vggt_tapip3d_progressive,VGGT + TAPIP3D progressive,rigid_rubiks_cube,91,0.5054945054945055,0.4989010989010989,sparse v0,results/common_metrics.json
+vggt_tapip3d_continuous,VGGT + TAPIP3D continuous,aloha_high_ep000_5to10,79,0.05063291139240506,0.1518987341772152,sparse v0,results/common_metrics.json
+vggt_tapip3d_continuous,VGGT + TAPIP3D continuous,youtube_cloth,642,0.5420560747663551,0.4788161993769469,sparse v0,results/common_metrics.json
+vggt_tapip3d_continuous,VGGT + TAPIP3D continuous,youtube_wipe_table,49,0.02040816326530612,0.020408163265306124,sparse v0,results/common_metrics.json
+vggt_tapip3d_continuous,VGGT + TAPIP3D continuous,rigid_yellow_block,109,0.6146788990825688,0.6422018348623852,sparse v0,results/common_metrics.json
+vggt_tapip3d_continuous,VGGT + TAPIP3D continuous,rigid_patterned_tray,131,0.5038167938931297,0.4687022900763358,sparse v0,results/common_metrics.json
+vggt_tapip3d_continuous,VGGT + TAPIP3D continuous,rigid_rubiks_cube,91,0.6703296703296703,0.6615384615384615,sparse v0,results/common_metrics.json
+cotracker3_online,CoTracker3 online,aloha_high_ep000_5to10,79,0.13924050632911392,0.3037974683544304,sparse v0,results/common_metrics.json
+cotracker3_online,CoTracker3 online,youtube_cloth,642,0.6666666666666666,0.6186915887850467,sparse v0,results/common_metrics.json
+cotracker3_online,CoTracker3 online,youtube_wipe_table,49,0.04081632653061224,0.05714285714285714,sparse v0,results/common_metrics.json
+cotracker3_online,CoTracker3 online,rigid_yellow_block,109,0.6238532110091743,0.6256880733944954,sparse v0,results/common_metrics.json
+cotracker3_online,CoTracker3 online,rigid_patterned_tray,131,0.5038167938931297,0.47022900763358777,sparse v0,results/common_metrics.json
+cotracker3_online,CoTracker3 online,rigid_rubiks_cube,91,0.8571428571428571,0.8373626373626373,sparse v0,results/common_metrics.json
+bootstapir,BootsTAPIR,aloha_high_ep000_5to10,79,0.5569620253164557,0.5189873417721518,sparse v0,results/common_metrics.json
+bootstapir,BootsTAPIR,youtube_cloth,642,0.5498442367601246,0.481619937694704,sparse v0,results/common_metrics.json
+bootstapir,BootsTAPIR,youtube_wipe_table,49,0.02040816326530612,0.04897959183673469,sparse v0,results/common_metrics.json
+bootstapir,BootsTAPIR,rigid_yellow_block,109,0.6055045871559633,0.4954128440366973,sparse v0,results/common_metrics.json
+bootstapir,BootsTAPIR,rigid_patterned_tray,131,0.6412213740458015,0.5725190839694656,sparse v0,results/common_metrics.json
+bootstapir,BootsTAPIR,rigid_rubiks_cube,91,0.9340659340659341,0.8043956043956044,sparse v0,results/common_metrics.json
+alltracker,AllTracker,aloha_high_ep000_5to10,79,0.3291139240506329,0.32151898734177214,sparse v0,results/common_metrics.json
+alltracker,AllTracker,youtube_cloth,642,0.6542056074766355,0.6102803738317757,sparse v0,results/common_metrics.json
+alltracker,AllTracker,youtube_wipe_table,49,0.04081632653061224,0.1346938775510204,sparse v0,results/common_metrics.json
+alltracker,AllTracker,rigid_yellow_block,109,0.6238532110091743,0.6165137614678899,sparse v0,results/common_metrics.json
+alltracker,AllTracker,rigid_patterned_tray,131,0.4580152671755725,0.47175572519083975,sparse v0,results/common_metrics.json
+alltracker,AllTracker,rigid_rubiks_cube,91,0.7912087912087912,0.7692307692307692,sparse v0,results/common_metrics.json
+cotracker3_offline,"CoTracker3 offline (historical, one clip)",aloha_high_ep000_5to10,79,0.08860759493670886,0.24303797468354432,sparse v0,results/common_metrics.json
+dino_support,DINO support + VGGT/TAPIP3D (paired probes),aloha_high_ep000_5to10,79,0.05063291139240506,0.1468354430379747,sparse v0,results/common_metrics.json
+dino_support,DINO support + VGGT/TAPIP3D (paired probes),youtube_cloth,642,0.2819314641744548,0.3052959501557632,sparse v0,results/common_metrics.json
+dino_support,DINO support + VGGT/TAPIP3D (paired probes),youtube_wipe_table,49,0.02040816326530612,0.02857142857142857,sparse v0,results/common_metrics.json
+dino_support,DINO support + VGGT/TAPIP3D (paired probes),rigid_yellow_block,109,0.4954128440366973,0.48990825688073397,sparse v0,results/common_metrics.json
+dino_support,DINO support + VGGT/TAPIP3D (paired probes),rigid_patterned_tray,131,0.37404580152671757,0.41984732824427484,sparse v0,results/common_metrics.json
+dino_support,DINO support + VGGT/TAPIP3D (paired probes),rigid_rubiks_cube,91,0.5714285714285714,0.5098901098901099,sparse v0,results/common_metrics.json
+uniform_support,Uniform support + VGGT/TAPIP3D (64-point control),aloha_high_ep000_5to10,79,0.05063291139240506,0.14177215189873418,sparse v0,results/common_metrics.json
+uniform_support,Uniform support + VGGT/TAPIP3D (64-point control),youtube_cloth,642,0.29127725856697817,0.29439252336448596,sparse v0,results/common_metrics.json
+uniform_support,Uniform support + VGGT/TAPIP3D (64-point control),youtube_wipe_table,49,0.02040816326530612,0.02857142857142857,sparse v0,results/common_metrics.json
+uniform_support,Uniform support + VGGT/TAPIP3D (64-point control),rigid_yellow_block,109,0.4954128440366973,0.45504587155963294,sparse v0,results/common_metrics.json
+uniform_support,Uniform support + VGGT/TAPIP3D (64-point control),rigid_patterned_tray,131,0.37404580152671757,0.39389312977099233,sparse v0,results/common_metrics.json
+uniform_support,Uniform support + VGGT/TAPIP3D (64-point control),rigid_rubiks_cube,91,0.5274725274725275,0.49010989010989015,sparse v0,results/common_metrics.json
+tapnextpp,TAPNext++,aloha_high_ep000_5to10,79,0.3291139240506329,0.2962025316455696,sparse v0,docs/experiments/2026-10-13-relocalization/evaluation.json
+tapnextpp,TAPNext++,youtube_cloth,642,0.6433021806853583,0.5906542056074767,sparse v0,docs/experiments/2026-10-13-relocalization/evaluation.json
+tapnextpp,TAPNext++,youtube_wipe_table,49,0.02040816326530612,0.03265306122448979,sparse v0,docs/experiments/2026-10-13-relocalization/evaluation.json
+tapnextpp,TAPNext++,rigid_yellow_block,109,0.9174311926605505,0.8807339449541285,sparse v0,docs/experiments/2026-10-13-relocalization/evaluation.json
+tapnextpp,TAPNext++,rigid_patterned_tray,131,0.5572519083969466,0.5251908396946565,sparse v0,docs/experiments/2026-10-13-relocalization/evaluation.json
+tapnextpp,TAPNext++,rigid_rubiks_cube,91,0.8131868131868132,0.7912087912087912,sparse v0,docs/experiments/2026-10-13-relocalization/evaluation.json
+trackon2,Track-On2 (reference attention),aloha_high_ep000_5to10,79,0.34177215189873417,0.25569620253164554,sparse v0,docs/experiments/2026-10-13-relocalization/evaluation.json
+trackon2,Track-On2 (reference attention),youtube_cloth,642,0.6510903426791277,0.5947040498442367,sparse v0,docs/experiments/2026-10-13-relocalization/evaluation.json
+trackon2,Track-On2 (reference attention),youtube_wipe_table,49,0.02040816326530612,0.03673469387755102,sparse v0,docs/experiments/2026-10-13-relocalization/evaluation.json
+trackon2,Track-On2 (reference attention),rigid_yellow_block,109,0.5871559633027523,0.5247706422018348,sparse v0,docs/experiments/2026-10-13-relocalization/evaluation.json
+trackon2,Track-On2 (reference attention),rigid_patterned_tray,131,0.48854961832061067,0.4946564885496183,sparse v0,docs/experiments/2026-10-13-relocalization/evaluation.json
+trackon2,Track-On2 (reference attention),rigid_rubiks_cube,91,0.945054945054945,0.9164835164835166,sparse v0,docs/experiments/2026-10-13-relocalization/evaluation.json

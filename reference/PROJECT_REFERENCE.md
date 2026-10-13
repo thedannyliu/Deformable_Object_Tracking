@@ -115,3 +115,7 @@ Slurm6229613在L40S完成；283–306兩模型均24/24位置追準且可見，
 ## 10/13 stronger baseline 與 paper 方向
 
 [TAPNext++／Track-On2 和自動恢復結果](../docs/experiments/2026-10-13-relocalization/RESULTS.md)：12組六片推論、4組單點消融完成；擦桌候選recall與自動恢復未改善。[研究方向分析](RELOCALIZATION_RESEARCH_DIRECTION_zh_TW.md)區分已測證據、未啟動的memory/support干預，以及候選生成、可靠記憶與材料關係的下一輪實驗。
+
+## 實驗總表與擴展批次
+
+[實驗總表、待跑優先順序與scale計畫](EXPERIMENT_STATUS_AND_SCALE_zh_TW.md)：整合新舊六片PCK@4、oracle與自動消融，列出P0驗收／P1候選診斷及公開GT分批擴展。新批次尚未執行。
