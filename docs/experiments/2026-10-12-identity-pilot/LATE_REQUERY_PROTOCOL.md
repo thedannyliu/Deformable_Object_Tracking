@@ -1,5 +1,7 @@
 # Frame282 privileged restart
 
+Completed: see [results](LATE_REQUERY_RESULTS_zh_TW.md).
+
 User authorized this experiment after both wiping follow-up windows were reviewed.
 Slurm **6229613**: two runs, AllTracker and CoTracker3, one L40S, 8 CPUs, 64 GiB,
 30-minute bound. Submission is not a result; consult job/campaign state for outcome.

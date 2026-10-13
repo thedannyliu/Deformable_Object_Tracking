@@ -102,3 +102,8 @@ runbook 是當前作業狀態。改名不改歷史 job ID、hash、checkpoint �
 [兩段覆核完成](../docs/experiments/2026-10-12-identity-pilot/FOLLOWUP_REVIEW_V2_zh_TW.md)：
 282–306新增25個可見GT；oracle AllTracker0/25、CoTracker3 4/25位置追準，
 但兩者25/25都判不可見。第一段標註和結果未改。沒有新增推論或再次reset。
+
+[第282幀重新初始化結果](../docs/experiments/2026-10-12-identity-pilot/LATE_REQUERY_RESULTS_zh_TW.md)：
+Slurm6229613在L40S完成；283–306兩模型均24/24位置追準且可見，
+第120幀持續追蹤分別0/24及4/24；固定282座標0/24。這段移動約285工作像素。
+支持研究自動重定位，但尚未隔離query/歷史狀態影響，也不是自動方法成果。
