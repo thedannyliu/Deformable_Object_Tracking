@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>擦桌子：後續移動標註</title>
+<style>body{font:16px system-ui;max-width:1400px;margin:24px auto;padding:0 16px;color:#182a35}button,input,select{font:inherit;padding:7px;margin:4px}canvas{width:100%;border:1px solid #bbb;box-sizing:content-box}.images{display:grid;grid-template-columns:1fr 1.7fr;gap:20px}section{background:#f1f5f8;padding:12px;margin:16px 0}#slider{width:60%}#status{white-space:pre-wrap}textarea{width:95%;height:70px}.warning{color:#903411}button:disabled{opacity:.45}</style>
+<h1>擦桌子：後續移動標註</h1>
+<p>兩段共 86 幀，每幀只標原來的同一個材料點。先前 120–136 幀已保留，不需重標。本頁內含全部圖片，下載這一個 HTML 即可離線使用。</p>
+<p class="warning">不確定是不是同一個材料位置，請選 ambiguous；不要沿用現在的右邊角落。沒有模型預測，也不會自動補點。</p>
+<label>Reviewer <input id="reviewer"></label><button id="save">匯出 JSON 備份</button><label>載入備份 <input id="load" type="file" accept="application/json"></label>
+<section><select id="windows"></select><span id="identity"></span><div id="status"></div></section>
+<div class="images"><div><label>身分參考 <select id="reference"><option value="query">原始 query（102）</option><option value="anchor">你確認的再現點（120）</option><option value="last">你已標的最後一幀（136）</option></select></label><canvas id="query"></canvas></div><div><div id="frameid"></div><canvas id="frame"></canvas></div></div>
+<section><button id="prev">上一幀</button><input id="slider" type="range"><button id="next">下一幀</button><br>
+<button id="start">回到本段起點</button><button id="missing">下一個待標幀</button><label>跳到影格 <input id="jump" type="number" style="width:90px"></label><button id="go">前往</button>
+<div><select id="state"><option value="unreviewed">尚未標註</option><option value="visible">visible：同一材料點可見（點擊右圖）</option><option value="occluded">occluded：確定被遮擋</option><option value="out_of_frame">out of frame：確定出界</option><option value="ambiguous">ambiguous：身分／位置不確定</option></select></div>
+<p>右圖點擊即記錄 visible 座標，再按下一幀。左右方向鍵也能切換。可瀏覽整段影片協助判斷；目前選取區間外只供查看。這次不用設定 anchor，也不用勾選「第一個再現影格」。</p></section>
+<section><textarea id="notes" placeholder="此區間的身分疑慮、翻面、看不清楚的原因等"></textarea><br><label><input type="checkbox" id="confirmed">本段每幀已覆核；不確定處已標 ambiguous</label></section>
+<p>每完成一段請匯出 followup_review.json。瀏覽器暫存只是輔助，請保留 JSON 備份。資料不會自動上傳。</p>
+<script>
+const pack=__PACK__, images=__IMAGES__, $=id=>document.getElementById(id),key='followup-'+pack.pack_id;
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+let records=saved.records||{},idx=0,t=pack.windows[0].start,generation=0,currentImage=null;
+$('reviewer').value=saved.reviewer||pack.reviewer;
+$('identity').textContent='材料身分：'+(pack.identity_definition==='through_thickness'?'忽略厚度的同一材料位置（沿用原覆核）':'指定表面側（沿用原覆核）');
+for(const w of pack.windows){const o=new Option(w.title,w.id);$('windows').add(o)}
+const windowSpec=()=>pack.windows[idx], rec=()=>records[windowSpec().id]||(records[windowSpec().id]={labels:{},notes:'',confirmed:false});
+const editable=()=>t>=windowSpec().start&&t<=windowSpec().end;
+function currentLabel(){if(editable())return rec().labels[t]||{state:'unreviewed',x:null,y:null};return pack.previous_labels.find(r=>r.frame_id===t)||{state:'unreviewed',x:null,y:null}}
+function persist(){try{localStorage.setItem(key,JSON.stringify({records,reviewer:$('reviewer').value}))}catch(e){alert('暫存失敗，請匯出 JSON 備份')}}
+function missing(){const w=windowSpec(),r=rec();return Array.from({length:w.end-w.start+1},(_,i)=>w.start+i).filter(f=>{const l=r.labels[f];return !l||l.state==='unreviewed'||(l.state==='visible'&&(!Number.isFinite(l.x)||!Number.isFinite(l.y)))})}
+function paint(canvas,f,point,token){const im=new Image();im.onload=()=>{if(token!==generation)return;canvas.width=im.width;canvas.height=im.height;const c=canvas.getContext('2d');c.drawImage(im,0,0);if(point&&point.x!=null){c.strokeStyle='#ff2545';c.lineWidth=2;c.beginPath();c.arc(point.x,point.y,7,0,Math.PI*2);c.moveTo(point.x-12,point.y);c.lineTo(point.x+12,point.y);c.moveTo(point.x,point.y-12);c.lineTo(point.x,point.y+12);c.stroke()}if(canvas===$('frame'))currentImage=im};im.src=images[f]}
+function draw(){const token=++generation,l=currentLabel(),r=rec(),w=windowSpec(),todo=missing();currentImage=null;
+ $('slider').min=pack.context_start;$('slider').max=pack.context_end;$('slider').value=t;$('jump').value=t;
+ $('frameid').textContent='prepared '+t+' / source '+pack.source_frames[t]+(editable()?' · 請標註':' · 區間外：僅供查看');
+ $('state').value=l.state;$('state').disabled=!editable();$('notes').value=r.notes;$('confirmed').checked=r.confirmed;$('confirmed').disabled=todo.length>0||!$('reviewer').value.trim();
+ $('status').textContent='本段 '+w.start+'–'+w.end+'：已標 '+(w.end-w.start+1-todo.length)+' / '+(w.end-w.start+1)+' 幀\n待標：'+(todo.join(', ')||'無')+'\n確認：'+(r.confirmed?'已確認':'未確認');
+ let ref=pack.query;if($('reference').value==='anchor')ref=pack.previous_labels[0];if($('reference').value==='last')ref=pack.previous_labels.at(-1);
+ paint($('query'),ref.frame_id,ref,token);paint($('frame'),t,l.state==='visible'?l:null,token);
+}
+function move(f){if(!Number.isInteger(f))return;t=Math.max(pack.context_start,Math.min(pack.context_end,f));draw()}
+$('prev').onclick=()=>move(t-1);$('next').onclick=()=>move(t+1);$('slider').oninput=()=>move(Number($('slider').value));$('go').onclick=()=>move(Number($('jump').value));$('start').onclick=()=>move(windowSpec().start);$('missing').onclick=()=>{const a=missing();if(a.length)move(a.find(f=>f>t)??a[0])};
+$('windows').onchange=()=>{idx=$('windows').selectedIndex;move(windowSpec().start)};$('reference').onchange=draw;
+document.onkeydown=e=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(t+(e.key==='ArrowRight'?1:-1))}};
+$('frame').onclick=e=>{if(!editable()||!currentImage)return;const c=$('frame'),rect=c.getBoundingClientRect(),x=Math.max(0,Math.min(c.width-1e-6,(e.clientX-rect.left-c.clientLeft)/c.clientWidth*c.width)),y=Math.max(0,Math.min(c.height-1e-6,(e.clientY-rect.top-c.clientTop)/c.clientHeight*c.height));rec().labels[t]={state:'visible',x,y};rec().confirmed=false;persist();draw()};
+$('state').onchange=()=>{if(!editable())return;const old=currentLabel(),s=$('state').value;rec().labels[t]={state:s,x:s==='visible'?old.x:null,y:s==='visible'?old.y:null};rec().confirmed=false;persist();draw()};
+$('notes').oninput=()=>{rec().notes=$('notes').value;rec().confirmed=false;$('confirmed').checked=false;persist()};$('confirmed').onchange=()=>{rec().confirmed=$('confirmed').checked;persist();draw()};$('reviewer').onchange=()=>{persist();draw()};
+function exported(){return {schema:pack.schema,pack_id:pack.pack_id,parent_review_sha256:pack.parent_review_sha256,reviewer:$('reviewer').value,windows:pack.windows.map(w=>{const r=records[w.id]||{labels:{},confirmed:false,notes:''};return {id:w.id,identity_definition:pack.identity_definition,confirmed:r.confirmed,notes:r.notes,labels:Array.from({length:w.end-w.start+1},(_,i)=>{const f=w.start+i;return {frame_id:f,source_frame_id:pack.source_frames[f],...(r.labels[f]||{state:'unreviewed',x:null,y:null})}})}})}}
+$('save').onclick=()=>{persist();const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(exported(),null,2)],{type:'application/json'}));a.href=url;a.download='followup_review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('load').onchange=async()=>{try{const d=JSON.parse(await $('load').files[0].text());if(d.pack_id!==pack.pack_id||d.schema!==pack.schema||d.parent_review_sha256!==pack.parent_review_sha256)throw Error('備份不屬於這批後續標註');const fresh={};for(const r of d.windows){const w=pack.windows.find(w=>w.id===r.id);if(!w||fresh[r.id]||r.identity_definition!==pack.identity_definition)throw Error('區間或身分不符');if(r.labels.length!==w.end-w.start+1)throw Error('備份影格不完整');for(const [i,l] of r.labels.entries()){if(l.frame_id!==w.start+i||l.source_frame_id!==pack.source_frames[l.frame_id]||!['visible','occluded','out_of_frame','ambiguous','unreviewed'].includes(l.state))throw Error('影格或狀態不符');if(l.state==='visible'&&!(l.x===null&&l.y===null)&&(!Number.isFinite(l.x)||!Number.isFinite(l.y)||l.x<0||l.y<0||l.x>=pack.working_wh[0]||l.y>=pack.working_wh[1]))throw Error('座標無效')}fresh[r.id]={labels:Object.fromEntries(r.labels.map(l=>[l.frame_id,{state:l.state,x:l.x,y:l.y}])),notes:r.notes||'',confirmed:r.confirmed===true&&r.labels.every(l=>l.state!=='unreviewed'&&(l.state!=='visible'||(Number.isFinite(l.x)&&Number.isFinite(l.y))))}}records=fresh;$('reviewer').value=d.reviewer||'';persist();draw()}catch(e){alert(e.message)}};
+draw();
+</script></html>

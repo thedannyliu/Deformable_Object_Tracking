@@ -4,6 +4,7 @@ Stable script entry points; see [codebase map](../docs/CODEBASE.md) for recommen
 
 | Script | Purpose |
 |---|---|
+| [build_followup_review.py](build_followup_review.py) | Standalone blind dense wiping follow-up HTML (138–198, 282–306), inherited identity and separate review validation. |
 | [event_diagnostics.py](event_diagnostics.py) | Select v0-only event candidates, audit baseline structure, build blind review and validate dense exports. |
 | [plot_event_diagnostics.py](plot_event_diagnostics.py) | Post-blind RGB, raw-coordinate and visibility diagnostic panels. |
 | [run_event_oracle.py](run_event_oracle.py) | Prepare/execute/score privileged requery only with confirmed material-identity review. |

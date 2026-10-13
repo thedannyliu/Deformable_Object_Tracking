@@ -53,3 +53,9 @@
 - `38 passed`；測試涵蓋原短區間、延長 timeline、anchor 排除、缺失位置、ambiguous 分母、稀疏後段及靜止對照。
 
 相較原短推論，延長推論也可能改變短區間輸出：紙巾 AllTracker 的短區間 PCK@4 仍為 100%，但 false-hidden 從 0 變為 1。保留此時間上下文差異，不宣稱短／長推論完全等價。原 baseline 與 oracle 都到片尾，但起點、歷史與 query 數量仍不同。
+
+## 後續標註頁
+
+[下載獨立 HTML（本地，17 MiB）](../../../results/material_identity_followup_20261012/followup_review.html)。圖片全部內嵌，無須伺服器或解壓。兩段擦桌區間共86幀，沿用原身分定義與已標參考，只補新區間。匯出 `followup_review.json` 存至 `results/material_identity_followup_20261012/`，不覆蓋原 `event_review.json`。
+
+驗證：`python scripts/build_followup_review.py --pack results/material_identity_followup_20261012/pack.json --review results/material_identity_followup_20261012/followup_review.json`。
