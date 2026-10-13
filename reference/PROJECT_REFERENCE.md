@@ -159,3 +159,8 @@ VR整體66.19%，大位移僅1.43%；同backbone的改善未建立材料恢復�
 [下一輪實驗選項與決策門檻](NEXT_EXPERIMENT_OPTIONS_zh_TW.md)：
 六候選診斷、DINOv3 proposal、state對照、材料鄰接、stride與真實cloth驗證。
 全為下一輪提案，當前96次固定對照繼續；不把選項清單當新工作已啟動。
+
+[20分鐘進度報告設計](../docs/presentations/progress_20261013/DESIGN_AND_OUTLINE_zh_TW.md)：
+第一頁high-level summary；六片觀察→密集GT／stronger trackers→oracle與跨dataset→
+identity persistence／multihypothesis／verified recovery。英文投影片、中文講稿；
+flow/diffusion為文獻支持的方法提案，未聲稱已驗證。
