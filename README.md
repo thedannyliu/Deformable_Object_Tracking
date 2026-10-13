@@ -36,7 +36,7 @@ and separate execution status; regenerated from fingerprinted evidence.
 
 [Public-GT scaling](reference/PUBLIC_GT_RESEARCH_INSIGHTS_zh_TW.md):288 four-baseline
 runs completed across DOT, RoboTAP and a new VR-Folding render. Matched controls and corrected material-ray VR inference are complete; the
-released CNN verifier completed72clips; matching DINOv3 models are running on H100.
+released CNN verifier completed72clips; matching DINOv3 inference/scoring completed144runs; overlays are generating on H100.
 Paired material-texture/repeated-update controls are running on an additional user-authorized H200;
 see [protocol](docs/experiments/2026-10-13-material-cues/PROTOCOL.md). These are custom query subsets, not official full benchmarks.
 

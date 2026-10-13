@@ -10,8 +10,9 @@ CNN custom4 verifier72/72 completed with scoring/overlays. It uses CoTracker3 CN
 not DINOv3, and is an offline selector. See VERIFIER_RESULTS.md.
 
 Exact DINOv3 access is authorized and pinned. Publicsmoke6/6 and originalsix12/12
-completed; public matching expansion138runs is active on H100allocation6236387.
-Do not infer full matched-batch scores from its completed prefix.
+completed; public matching expansion138runs completed on H100allocation6236387, and full
+432-row scoring is sealed (DINOV3_SCORED_RESULTS_zh_TW.md). Overlays are generating;
+scoring-only completion is not full visual-review completion.
 
 Additional user-authorized H200allocation6236383:12development cue runs completed;
 12freshgarment assets fixed, texture inputs being prepared for up to96paired runs.

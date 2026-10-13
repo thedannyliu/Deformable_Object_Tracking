@@ -65,6 +65,7 @@ def collect():
     oracle = load(PUBLIC/'primary_review/oracle_pairs.json', sources)
     verifier = completed_result(PUBLIC/'verifier_custom4/completion.json', PUBLIC/'verifier_custom4/review/report.json', sources)
     matched = completed_result(PUBLIC/'dinov3_matching/completion.json', PUBLIC/'dinov3_matching/review/report.json', sources)
+    matched_scored = matched or completed_result(PUBLIC/'dinov3_matching/scoring_complete.json', PUBLIC/'dinov3_matching/scored_stage_report.json', sources)
     cues = completed_result(CUES/'completion.json', CUES/'fresh_review/report.json', sources)
     old_six = load(ROOT/'docs/experiments/2026-10-13-relocalization/evaluation.json', sources)
     new_six_path = PUBLIC/'dinov3_matching/six_clips/evaluation.json'
@@ -92,10 +93,13 @@ def collect():
         if label == '新材料對照' and (CUES/'fresh_gpu_plan.json').exists():
             plan=load(CUES/'fresh_gpu_plan.json',sources);expected=len(plan['clips'])*len(plan['models'])
         statuses.append(dict(batch=label, expected=expected, counts=dict(counts)))
-    summary = matched['summary'] if matched else primary['summary']
+    summary = matched_scored['summary'] if matched_scored else primary['summary']
     summary = list(summary) + ([s for s in verifier['summary'] if s['model']=='verifier_custom4'] if verifier else [])
     effects = load(PUBLIC/'verifier_custom4/review/verifier_paired_effects.json',sources)['rows'] if verifier else []
-    matched_effects=load(PUBLIC/'dinov3_matching/review/matched_effects.json',sources)['rows'] if matched else []
+    matched_effect_path=PUBLIC/('dinov3_matching/review/matched_effects.json' if matched else 'dinov3_matching/scored_matched_effects.json')
+    matched_effects=load(matched_effect_path,sources)['rows'] if matched_scored else []
+    if matched_scored and not matched:
+        assert sources[str(matched_effect_path.relative_to(ROOT))]==matched_scored['matched_effects_sha256']
     stationary = {}
     for dataset in DATASETS:
         rows=[r for r in primary['rows'] if r['dataset']==dataset and r['split']=='heldout' and r['control']=='exact_frame0_GT' and r['model']=='alltracker']
@@ -106,7 +110,7 @@ def collect():
     heldout=[r for r in exact if r['split']=='heldout']
     initial_predictions=dict(all_sources_max256=max(v for r in exact for v in r['metrics']['initial_prediction_error256']),heldout_max256=max(v for r in heldout for v in r['metrics']['initial_prediction_error256']),heldout_source_count=len({(r['dataset'],r['source_group']) for r in heldout}))
     late=load(ROOT/'docs/experiments/2026-10-12-identity-pilot/late_requery_comparison.json',sources)
-    return dict(statuses=statuses,public_summary=summary,stationary=stationary,candidate_ceiling=ceiling['summary'],oracle_effects=oracle['summary'],verifier_effects=effects,matched_effects=matched_effects,six_sparse=sparse,six_dense=list(dense.values()),late_restart=late['results'],primary_scored_rows=len(primary['rows']),matched_complete=matched is not None,cues_complete=cues is not None,cue_primary=[x for x in cues['contrasts'] if x['primary']] if cues else [],initial_query_roundoff_max256=initial_max,original_four_initial_predictions=initial_predictions,sources=sources)
+    return dict(statuses=statuses,public_summary=summary,stationary=stationary,candidate_ceiling=ceiling['summary'],oracle_effects=oracle['summary'],verifier_effects=effects,matched_effects=matched_effects,six_sparse=sparse,six_dense=list(dense.values()),late_restart=late['results'],primary_scored_rows=len(primary['rows']),matched_complete=matched is not None,matched_scored=matched_scored is not None,cues_complete=cues is not None,cue_primary=[x for x in cues['contrasts'] if x['primary']] if cues else [],initial_query_roundoff_max256=initial_max,original_four_initial_predictions=initial_predictions,sources=sources)
 
 
 def document(d, timestamp):
@@ -120,7 +124,7 @@ def document(d, timestamp):
         if c.get('failed',0) or c.get('data_unavailable',0):state+='；存在失敗／缺資料，見原始log'
         lines.append(f"| {row['batch']} | {done}/{row['expected']} | {state} |")
     lines += ['',f"主報表有 **{d['primary_scored_rows']} 個評分列**，包含development與多種control，並非同等數量的獨立scene。校正VR與舊版使用相同資產，不重複計為新樣本。",'',
-    '推論完成與評分／overlay全流程完成分開：DINOv3公開配對全流程'+('已完成。' if d['matched_complete'] else '尚未完成，未發布整批新模型macro分數。')+'新材料對照全流程'+('已完成。' if d['cues_complete'] else '尚未完成，尚不能對紋理或重複更新的假說下結論。'),'',
+    '推論完成與評分／overlay全流程完成分開：DINOv3公開配對'+('推論、評分與overlay已完成。' if d['matched_complete'] else '整批推論與評分已完成，overlay仍在生成；下表包含已封存的完整macro分數。' if d['matched_scored'] else '全流程尚未完成，未發布整批新模型macro分數。')+'新材料對照全流程'+('已完成。' if d['cues_complete'] else '尚未完成，尚不能對紋理或重複更新的假說下結論。'),'',
     '## 2. 公開GT benchmark數字','',
     'PCK4：每軸縮放至256後距離嚴格小於4；排除query影格，只以GT確定可見且位置有標註的樣本評分。預測hidden仍評位置，缺失算失敗。先在來源內平均，再計source macro；下列為95% descriptive source bootstrap，不將幀或點當獨立實驗。大位移指離初始GT位置至少16 normalized pixels。','',
     'DOT是mesh投影與self-visibility；RoboTAP為split0自訂frame0八點／單camera trial子集，包含fixture與object點；VR是新cloth-only、無手、uniform渲染及校正material-ray-v2 reference。不是三個官方完整benchmark，分數不跨資料集混池。','']

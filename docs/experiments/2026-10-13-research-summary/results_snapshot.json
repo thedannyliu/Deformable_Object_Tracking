@@ -219,6 +219,80 @@
       "AJ_RD": null
     },
     {
+      "dataset": "DOT",
+      "model": "trackon2_dinov3",
+      "pck4": {
+        "mean": 0.9982149406417857,
+        "ci95": [
+          0.9976563800853486,
+          0.9987348575716267
+        ],
+        "groups": 20,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "correct_visible4": {
+        "mean": 0.9976314194990955,
+        "ci95": [
+          0.9969785118393277,
+          0.9982173487382657
+        ],
+        "groups": 20,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "large_displacement_pck4": {
+        "mean": 1.0,
+        "ci95": null,
+        "groups": 1,
+        "scope": "one independent source; uncertainty not estimable",
+        "seed": 0,
+        "resamples": 0,
+        "family_size": null,
+        "familywise_ci": null
+      },
+      "AJ_RD": null
+    },
+    {
+      "dataset": "DOT",
+      "model": "trackonr",
+      "pck4": {
+        "mean": 0.9995724626603772,
+        "ci95": [
+          0.999323426627227,
+          0.9997867457911103
+        ],
+        "groups": 20,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "correct_visible4": {
+        "mean": 0.9988312751758828,
+        "ci95": [
+          0.9984794758208063,
+          0.9991748630467361
+        ],
+        "groups": 20,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "large_displacement_pck4": {
+        "mean": 1.0,
+        "ci95": null,
+        "groups": 1,
+        "scope": "one independent source; uncertainty not estimable",
+        "seed": 0,
+        "resamples": 0,
+        "family_size": null,
+        "familywise_ci": null
+      },
+      "AJ_RD": null
+    },
+    {
       "dataset": "RoboTAP",
       "model": "alltracker",
       "pck4": {
@@ -411,6 +485,102 @@
       }
     },
     {
+      "dataset": "RoboTAP",
+      "model": "trackon2_dinov3",
+      "pck4": {
+        "mean": 0.8731097020725003,
+        "ci95": [
+          0.8214529685170857,
+          0.9167818740325325
+        ],
+        "groups": 29,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "correct_visible4": {
+        "mean": 0.8554064286865303,
+        "ci95": [
+          0.7948885474005196,
+          0.9061407588812946
+        ],
+        "groups": 29,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "large_displacement_pck4": {
+        "mean": 0.6560035320450397,
+        "ci95": [
+          0.5345009192528544,
+          0.7639966082991606
+        ],
+        "groups": 20,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "AJ_RD": {
+        "mean": 0.32945633374552746,
+        "ci95": [
+          0.22717347067548807,
+          0.4339448202926703
+        ],
+        "groups": 23,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      }
+    },
+    {
+      "dataset": "RoboTAP",
+      "model": "trackonr",
+      "pck4": {
+        "mean": 0.926671032197627,
+        "ci95": [
+          0.8865737091947692,
+          0.9599099663736756
+        ],
+        "groups": 29,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "correct_visible4": {
+        "mean": 0.919312358435912,
+        "ci95": [
+          0.8754595379297436,
+          0.9546949335260155
+        ],
+        "groups": 29,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "large_displacement_pck4": {
+        "mean": 0.781521160688658,
+        "ci95": [
+          0.6773742606119718,
+          0.8772745032050002
+        ],
+        "groups": 20,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "AJ_RD": {
+        "mean": 0.4802607060993847,
+        "ci95": [
+          0.38184413429541997,
+          0.5751748235280072
+        ],
+        "groups": 23,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      }
+    },
+    {
       "dataset": "VR-Folding-rendered-material-ray-v2",
       "model": "alltracker",
       "pck4": {
@@ -595,6 +765,102 @@
         "ci95": [
           0.007406853839832669,
           0.0965704322895423
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      }
+    },
+    {
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "model": "trackon2_dinov3",
+      "pck4": {
+        "mean": 0.6230471351371614,
+        "ci95": [
+          0.5851769668131782,
+          0.6567908798270498
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "correct_visible4": {
+        "mean": 0.5203701038129647,
+        "ci95": [
+          0.4920948631213523,
+          0.5490280363991406
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "large_displacement_pck4": {
+        "mean": 0.041299355521552686,
+        "ci95": [
+          0.01075307017484887,
+          0.08019421078673925
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "AJ_RD": {
+        "mean": 0.021070942731845815,
+        "ci95": [
+          0.004297330926856376,
+          0.04325617022404913
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      }
+    },
+    {
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "model": "trackonr",
+      "pck4": {
+        "mean": 0.6618856103636287,
+        "ci95": [
+          0.6105601750225246,
+          0.707755279045027
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "correct_visible4": {
+        "mean": 0.6077053493134438,
+        "ci95": [
+          0.5649939462947187,
+          0.6481890145006963
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "large_displacement_pck4": {
+        "mean": 0.014284246055009359,
+        "ci95": [
+          0.00390625,
+          0.025153811272400663
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "AJ_RD": {
+        "mean": 0.08509370061607721,
+        "ci95": [
+          0.010418930496089163,
+          0.1775587310247646
         ],
         "groups": 8,
         "scope": "paired group bootstrap when differences supplied; small samples exploratory",
@@ -1542,7 +1808,224 @@
       ]
     }
   ],
-  "matched_effects": [],
+  "matched_effects": [
+    {
+      "dataset": "DOT",
+      "comparison": "trackonr minus trackon2_dinov3",
+      "effect": {
+        "mean": 0.001357522018591556,
+        "ci95": [
+          0.0008150373561390629,
+          0.0019253034114613077
+        ],
+        "groups": 20,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "groups": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30"
+      ]
+    },
+    {
+      "dataset": "DOT",
+      "comparison": "trackon2_dinov3 minus trackon2",
+      "effect": {
+        "mean": 0.0013311727840461085,
+        "ci95": [
+          0.0005352243414251043,
+          0.002065830109678213
+        ],
+        "groups": 20,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "groups": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30"
+      ]
+    },
+    {
+      "dataset": "RoboTAP",
+      "comparison": "trackonr minus trackon2_dinov3",
+      "effect": {
+        "mean": 0.053561330125126705,
+        "ci95": [
+          0.029806678113726295,
+          0.08235462694002285
+        ],
+        "groups": 29,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "groups": [
+        "7331553429615017985",
+        "gear1",
+        "gear2",
+        "gear_v2_10",
+        "gear_v2_11",
+        "gear_v2_14",
+        "gear_v2_15",
+        "gear_v2_17",
+        "gear_v2_2",
+        "gear_v2_3",
+        "gear_v2_4",
+        "gear_v2_7",
+        "gear_v2_8",
+        "gearsblocks2",
+        "gearsblocks3",
+        "gearsblocks4",
+        "nist_cables2",
+        "nist_nuts_bolts1",
+        "nist_nuts_bolts2",
+        "plush1",
+        "plush2",
+        "plush3",
+        "rgb2-obs_basket_back_left_pixels",
+        "shoe_black2",
+        "shoe_gray",
+        "shoe_tall",
+        "sketchy1",
+        "sketchy2",
+        "sketchy3"
+      ]
+    },
+    {
+      "dataset": "RoboTAP",
+      "comparison": "trackon2_dinov3 minus trackon2",
+      "effect": {
+        "mean": -0.009179294282458601,
+        "ci95": [
+          -0.028556206588166214,
+          0.012073960122623326
+        ],
+        "groups": 29,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "groups": [
+        "7331553429615017985",
+        "gear1",
+        "gear2",
+        "gear_v2_10",
+        "gear_v2_11",
+        "gear_v2_14",
+        "gear_v2_15",
+        "gear_v2_17",
+        "gear_v2_2",
+        "gear_v2_3",
+        "gear_v2_4",
+        "gear_v2_7",
+        "gear_v2_8",
+        "gearsblocks2",
+        "gearsblocks3",
+        "gearsblocks4",
+        "nist_cables2",
+        "nist_nuts_bolts1",
+        "nist_nuts_bolts2",
+        "plush1",
+        "plush2",
+        "plush3",
+        "rgb2-obs_basket_back_left_pixels",
+        "shoe_black2",
+        "shoe_gray",
+        "shoe_tall",
+        "sketchy1",
+        "sketchy2",
+        "sketchy3"
+      ]
+    },
+    {
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "comparison": "trackonr minus trackon2_dinov3",
+      "effect": {
+        "mean": 0.0388384752264672,
+        "ci95": [
+          0.016823429409658724,
+          0.06034000592062741
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "groups": [
+        "00392_Trousers_000083",
+        "01605_Trousers_000339",
+        "02710_Trousers_000533",
+        "03710_Trousers_000728",
+        "03992_Trousers_000802",
+        "04657_Trousers_000961",
+        "05602_Trousers_001134",
+        "06016_Trousers_001213"
+      ]
+    },
+    {
+      "dataset": "VR-Folding-rendered-material-ray-v2",
+      "comparison": "trackon2_dinov3 minus trackon2",
+      "effect": {
+        "mean": -0.01902173707910898,
+        "ci95": [
+          -0.052846973968172936,
+          0.01634115919366161
+        ],
+        "groups": 8,
+        "scope": "paired group bootstrap when differences supplied; small samples exploratory",
+        "seed": 0,
+        "resamples": 2000
+      },
+      "groups": [
+        "00392_Trousers_000083",
+        "01605_Trousers_000339",
+        "02710_Trousers_000533",
+        "03710_Trousers_000728",
+        "03992_Trousers_000802",
+        "04657_Trousers_000961",
+        "05602_Trousers_001134",
+        "06016_Trousers_001213"
+      ]
+    }
+  ],
   "six_sparse": [
     {
       "clip": "aloha_high_ep000_5to10",
@@ -2491,6 +2974,7 @@
   ],
   "primary_scored_rows": 496,
   "matched_complete": false,
+  "matched_scored": true,
   "cues_complete": false,
   "cue_primary": [],
   "initial_query_roundoff_max256": 1.386301097475752e-05,
@@ -2505,6 +2989,8 @@
     "results/public_gt_20261013/primary_review/oracle_pairs.json": "ef438ab4924a271df1930de6a2bb4be6fbe86d805e006b3843527a4cdca0d086",
     "results/public_gt_20261013/verifier_custom4/completion.json": "7d417ee8c115db3951ce114e4bbeeef6ff68dcf0dadf46d4608a2e2dc205b582",
     "results/public_gt_20261013/verifier_custom4/review/report.json": "3dae4223b1ffed756649c38716f41695430b12785359ab1d92428d02b1eae4df",
+    "results/public_gt_20261013/dinov3_matching/scoring_complete.json": "b734166ba3491489eae0721f4fd9965f281be58ce79e5031363fe38ec61f195a",
+    "results/public_gt_20261013/dinov3_matching/scored_stage_report.json": "f9a979af0f1791aed0c65fa805a180209f34b6358427bc12c49c562cd961d6d1",
     "docs/experiments/2026-10-13-relocalization/evaluation.json": "1c35103a3f325b5a37fd30179cb088b4bd178ef3f0506d496521e0caa4443a53",
     "results/public_gt_20261013/dinov3_matching/six_clips/campaign.json": "15ecda766b8a2d7ea4a2ada180972a21bfa0e9a34c551447555c92eff6cfc24c",
     "results/public_gt_20261013/dinov3_matching/six_clips/evaluation.json": "6e89fe3cb784cfbc73edcdb164d37921318e6c97f4e3bb07ff5e937ff8baae4f",
@@ -2517,9 +3003,10 @@
     "results/public_gt_20261013/dinov3_matching/scale/campaign.json": "a781892e35cdfe92f196bcfcc60dc3e64d6da1a1b3b358fe1b2e609d377d1c89",
     "results/material_cue_controls_20261013/development/campaign.json": "8b9d06c7058bfb6adcbbd60a20bcf194e12ddf70b33118f3c62315935659e9eb",
     "results/public_gt_20261013/verifier_custom4/review/verifier_paired_effects.json": "6918762533755245c04b8ed203cfa977a27eb5b5807015c154319e20417956f6",
+    "results/public_gt_20261013/dinov3_matching/scored_matched_effects.json": "da8232dfc96693940fec87a653b3b1c99aca0048f0c9d1855d4f33e141d85834",
     "docs/experiments/2026-10-12-identity-pilot/late_requery_comparison.json": "bef1f2432d1a6fb6f62589a8506859cc3932d6db0112b87fcfe3f65e23d3d4e0"
   },
-  "updated_utc": "2026-10-13T19:45:07+00:00",
-  "evidence_fingerprint": "e5ae1e8b107e4952135fae32f30cfc1e31d35273cc053379929a5072a347405c",
-  "generator_sha256": "7a54f25879a21bab5ea5b2580a1fca7ab6a80b4aee5373872577ac0fabf03255"
+  "updated_utc": "2026-10-13T19:49:30+00:00",
+  "evidence_fingerprint": "95d963d30c5ac27b246ad57c1625cdc81be0a50ca6496b41635097eebf453832",
+  "generator_sha256": "e617ddbc9c51a6a9061b8549dc16cdadc937a95b28b9cc19e91421323a94cbc0"
 }

@@ -50,7 +50,7 @@ VR版本替換同一批資產，沒有增加獨立source數。
 報恢复率與右設限survival，不能只平均成功case的delay。
 
 最值得保留的方向是**material-aware proposal generation＋identity verification＋
-持續恢復**；這仍是方法提案。Learned verifier已完成，DINOv3的完整獨立source比較仍在執行；
+持續恢復**；這仍是方法提案。Learned verifier已完成，DINOv3的完整獨立source評分也已完成（overlay生成中）；
 VR候選與位置／visibility缺口將決定下一個介入，尚未開始訓練新模型，也未測下游policy／world model收益。
 
 要確認形變／紋理／layer ambiguity的機制，下一輪固定motion、camera與material GT，
@@ -65,3 +65,7 @@ VR候選與位置／visibility缺口將決定下一個介入，尚未開始訓�
 將72clip learned verifier及六片DINOv3/R結果接到上述推進路徑。
 Robo verifier定位95.16%／correct+visible92.47%；VR69.18%／55.87%，大位移3.72%。
 Robo−AllTracker配對CI跨0；VR8來源效果探索性，不當作材料恢復已解決。
+
+MatchingR相對DINOv3-2的Robo overall提升5.36pp，但VR moving僅1.43%。
+這將「更強訓練是否解決問題」收斂為更精確的判斷：部分真實追蹤能力改善，
+uniform cloth的大位移候選／身分恢復仍需獨立干預；新紋理×更新控制正在執行準備。

@@ -2,7 +2,7 @@
 
 2026-10-13。原始四 baseline 288組、初始化／重啟188組、校正VR40baseline＋36controls
 已完成；主報表496組（舊VR版本不重複納入）。learned verifier72clips已完成；matching DINOv3
-擴展正在H100執行。下表只使用已完成證據，
+144次公開推論及整批評分已完成，overlay正在H100生成。下表只使用已完成證據，
 不把排程當結果。統一數字與更新時間見[已完成結果總結](RESEARCH_RESULTS_zh_TW.md)。
 
 ## 已測量的結果
@@ -91,7 +91,7 @@ bidirectional，不能稱 causal online。成本包含所有 teacher 加 verifie
 Track-On-R student 與配對 DINOv3 Track-On2 的exact ViT-S+授權已取得；
 backbone固定在c93d816fc9e567563bc068f01475bec89cc634a6與權重SHA256。
 CPU載入與三個公開development sources共6組GPU smoke通過；原六片12組已完成，
-擴展source數只由smoke時間決定，未完成前不報held-out新模型成績。
+擴展source數只由smoke時間決定；144推論與整批評分完成，成績見統一總結。
 
 ## 校正主結果與對照結論
 
@@ -129,3 +129,12 @@ VR大位移僅3.72%，候選不足仍是限制；不能將overall增益當作翻
 同材料點與motion/camera/light，uniform vs material-attached texture；1 vs3相同影格更新。
 用12新資產確認候選聯集大位移PCK是否增加，實際數量依開發耗時在fresh inference前固定。
 新H2006236383的12組開發推論已完成，新來源對照準備中，完成與假設成立分開報告。
+
+## 新完成的matching DINOv3測量
+
+[整批評分](../docs/experiments/2026-10-13-public-gt/DINOV3_SCORED_RESULTS_zh_TW.md)：
+RoboTAP29來源DINOv3-2 PCK4 87.31%、R92.67%；R−DINOv3-2 +5.36pp
+（95%descriptive CI2.98–8.24）。VR8來源DINOv3-262.30%、R66.19%；
+大位移分別4.13%、1.43%。同backbone／architecture／config的released checkpoint
+比較仍未隔離單一training因素；較高overall不等於大位移材料恢復已解。
+DINOv3-2−DINOv2-2在Robo及VR的配對CI均跨0，不建立encoder-only收益。
