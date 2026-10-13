@@ -1,0 +1,2838 @@
+{
+  "campaign_sha256": "5b2c189b0027738ebc7199f0521c71de885ab9ba65b7b7024329503be7e8b2be",
+  "review_sha256": "9e1bf6e18f03c3930e0c5d5f3d89c34d9491929db6a11b3366374c4742ff7b74",
+  "scope": "Full remaining clip after one privileged requery; v0 tail is exploratory, not new identity-certified GT.",
+  "limitations": [
+    "Sparse labels cannot establish exact failure/recovery time.",
+    "No position interpolation over occlusion or ambiguous labels.",
+    "Motion bins are exploratory anchor displacements, not instantaneous speed or deformation.",
+    "History and joint query count still differ; baseline uses original queries.",
+    "Anchor hold predicts visible everywhere; its hidden-GT errors must be retained."
+  ],
+  "results": [
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "alltracker",
+      "segment": "reviewed_first16",
+      "evidence": "human-reviewed dense",
+      "annotated_frames": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 16,
+        "max_anchor_displacement_256": 2.41901610760249,
+        "duration_seconds": 0.3200000000000003,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 22.011648541581174,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 16,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 1.0962763233333672,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.375,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.875,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 1,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 1.1695833453304723,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.375,
+            "2": 0.875,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.85,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "alltracker",
+      "segment": "v0_later_all",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        249
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 15,
+        "max_anchor_displacement_256": 15.297890841789025,
+        "duration_seconds": 3.4400000000000004,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 12.413957070667648,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.2,
+          "visibility_count": 16,
+          "visible_gt": 15,
+          "hidden_gt": 1,
+          "false_hidden_count": 14,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 10.118371897998452,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.26666666666666666,
+            "16": 1.0
+          },
+          "delta_avg": 0.2533333333333333,
+          "visibility_count": 16,
+          "visible_gt": 15,
+          "hidden_gt": 1,
+          "false_hidden_count": 13,
+          "false_visible_count": 1
+        },
+        "anchor_hold": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 12.404773953602081,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.2,
+          "visibility_count": 16,
+          "visible_gt": 15,
+          "hidden_gt": 1,
+          "false_hidden_count": 0,
+          "false_visible_count": 1
+        }
+      }
+    },
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "alltracker",
+      "segment": "v0_later_near_anchor_lt4",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [],
+      "ambiguous_count": 0,
+      "motion": null,
+      "conditions": {
+        "baseline": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "alltracker",
+      "segment": "v0_later_displaced_4_to16",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        100,
+        110,
+        120,
+        130,
+        140,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        249
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 15,
+        "max_anchor_displacement_256": 15.297890841789025,
+        "duration_seconds": 3.4400000000000004,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 12.413957070667648,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.2,
+          "visibility_count": 15,
+          "visible_gt": 15,
+          "hidden_gt": 0,
+          "false_hidden_count": 14,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 10.118371897998452,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.26666666666666666,
+            "16": 1.0
+          },
+          "delta_avg": 0.2533333333333333,
+          "visibility_count": 15,
+          "visible_gt": 15,
+          "hidden_gt": 0,
+          "false_hidden_count": 13,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 12.404773953602081,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.2,
+          "visibility_count": 15,
+          "visible_gt": 15,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "alltracker",
+      "segment": "v0_later_displaced_ge16",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [],
+      "ambiguous_count": 0,
+      "motion": null,
+      "conditions": {
+        "baseline": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "cotracker3_online",
+      "segment": "reviewed_first16",
+      "evidence": "human-reviewed dense",
+      "annotated_frames": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 16,
+        "max_anchor_displacement_256": 2.41901610760249,
+        "duration_seconds": 0.3200000000000003,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 18.953848046157628,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 16,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 0.7683461240934077,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.75,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.95,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 1.1695833453304723,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.375,
+            "2": 0.875,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.85,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "cotracker3_online",
+      "segment": "v0_later_all",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        249
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 15,
+        "max_anchor_displacement_256": 15.297890841789025,
+        "duration_seconds": 3.4400000000000004,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 6.800711431593387,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.06666666666666667,
+            "8": 0.8666666666666667,
+            "16": 1.0
+          },
+          "delta_avg": 0.38666666666666666,
+          "visibility_count": 16,
+          "visible_gt": 15,
+          "hidden_gt": 1,
+          "false_hidden_count": 15,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 11.250891023671246,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.2,
+          "visibility_count": 16,
+          "visible_gt": 15,
+          "hidden_gt": 1,
+          "false_hidden_count": 0,
+          "false_visible_count": 1
+        },
+        "anchor_hold": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 12.404773953602081,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.2,
+          "visibility_count": 16,
+          "visible_gt": 15,
+          "hidden_gt": 1,
+          "false_hidden_count": 0,
+          "false_visible_count": 1
+        }
+      }
+    },
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "cotracker3_online",
+      "segment": "v0_later_near_anchor_lt4",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [],
+      "ambiguous_count": 0,
+      "motion": null,
+      "conditions": {
+        "baseline": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "cotracker3_online",
+      "segment": "v0_later_displaced_4_to16",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        100,
+        110,
+        120,
+        130,
+        140,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        249
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 15,
+        "max_anchor_displacement_256": 15.297890841789025,
+        "duration_seconds": 3.4400000000000004,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 6.800711431593387,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.06666666666666667,
+            "8": 0.8666666666666667,
+            "16": 1.0
+          },
+          "delta_avg": 0.38666666666666666,
+          "visibility_count": 15,
+          "visible_gt": 15,
+          "hidden_gt": 0,
+          "false_hidden_count": 15,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 11.250891023671246,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.2,
+          "visibility_count": 15,
+          "visible_gt": 15,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 12.404773953602081,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.2,
+          "visibility_count": 15,
+          "visible_gt": 15,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "cotracker3_online",
+      "segment": "v0_later_displaced_ge16",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [],
+      "ambiguous_count": 0,
+      "motion": null,
+      "conditions": {
+        "baseline": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "alltracker",
+      "segment": "reviewed_first16",
+      "evidence": "human-reviewed dense",
+      "annotated_frames": [
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 16,
+        "max_anchor_displacement_256": 0.8777673908617,
+        "duration_seconds": 0.5333333333333332,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 0.8956846293733556,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.4375,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.8875,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 0.9229432823191169,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.5,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.9,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 0.4649228150977507,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 1.0,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 1.0,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "alltracker",
+      "segment": "v0_later_all",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        114,
+        120,
+        126,
+        132,
+        138,
+        144,
+        150,
+        156,
+        162,
+        168,
+        174,
+        180,
+        186,
+        192,
+        198,
+        204,
+        210,
+        216,
+        222,
+        228,
+        234,
+        240,
+        246,
+        252,
+        258,
+        264,
+        270,
+        276,
+        282,
+        288,
+        294,
+        300,
+        306,
+        312,
+        318,
+        324,
+        330,
+        336,
+        342,
+        348,
+        354,
+        360,
+        366,
+        372,
+        378,
+        384,
+        390,
+        396,
+        402,
+        408,
+        414,
+        420,
+        426,
+        432,
+        438,
+        444,
+        450,
+        456,
+        462,
+        468,
+        474,
+        480,
+        486,
+        492,
+        498,
+        504,
+        510,
+        516,
+        522,
+        528,
+        534,
+        540,
+        546,
+        552,
+        558,
+        564,
+        570,
+        576,
+        582,
+        588,
+        594,
+        600,
+        606,
+        612,
+        618,
+        624,
+        630,
+        636,
+        642,
+        648,
+        654,
+        660,
+        666,
+        672,
+        678,
+        684,
+        690,
+        696,
+        702,
+        708,
+        714,
+        720,
+        726,
+        732,
+        738,
+        744,
+        750,
+        756,
+        760
+      ],
+      "ambiguous_count": 7,
+      "motion": {
+        "visible_samples": 74,
+        "max_anchor_displacement_256": 86.84189378601884,
+        "duration_seconds": 22.23333333333333,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 74,
+          "finite_count": 74,
+          "finite_epe_256": 17.501592111067755,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.43243243243243246,
+            "2": 0.5540540540540541,
+            "4": 0.5540540540540541,
+            "8": 0.5540540540540541,
+            "16": 0.5540540540540541
+          },
+          "delta_avg": 0.5297297297297298,
+          "visibility_count": 102,
+          "visible_gt": 74,
+          "hidden_gt": 28,
+          "false_hidden_count": 33,
+          "false_visible_count": 2
+        },
+        "oracle_clip_end": {
+          "position_count": 74,
+          "finite_count": 74,
+          "finite_epe_256": 50.106077293132536,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.013513513513513514,
+            "2": 0.1891891891891892,
+            "4": 0.21621621621621623,
+            "8": 0.22972972972972974,
+            "16": 0.24324324324324326
+          },
+          "delta_avg": 0.1783783783783784,
+          "visibility_count": 102,
+          "visible_gt": 74,
+          "hidden_gt": 28,
+          "false_hidden_count": 55,
+          "false_visible_count": 1
+        },
+        "anchor_hold": {
+          "position_count": 74,
+          "finite_count": 74,
+          "finite_epe_256": 37.71757190474621,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.3783783783783784,
+            "2": 0.527027027027027,
+            "4": 0.527027027027027,
+            "8": 0.5405405405405406,
+            "16": 0.5540540540540541
+          },
+          "delta_avg": 0.5054054054054055,
+          "visibility_count": 102,
+          "visible_gt": 74,
+          "hidden_gt": 28,
+          "false_hidden_count": 0,
+          "false_visible_count": 28
+        }
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "alltracker",
+      "segment": "v0_later_near_anchor_lt4",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        114,
+        120,
+        126,
+        132,
+        138,
+        144,
+        150,
+        156,
+        162,
+        168,
+        174,
+        180,
+        186,
+        192,
+        198,
+        204,
+        210,
+        216,
+        222,
+        228,
+        234,
+        240,
+        264,
+        270,
+        276,
+        282,
+        312,
+        318,
+        324,
+        330,
+        336,
+        348,
+        354,
+        360,
+        366,
+        372,
+        378,
+        384,
+        390
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 39,
+        "max_anchor_displacement_256": 1.3394720807696734,
+        "duration_seconds": 9.9,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 39,
+          "finite_count": 39,
+          "finite_epe_256": 0.7860943115918031,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.7948717948717948,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.9589743589743589,
+          "visibility_count": 39,
+          "visible_gt": 39,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 39,
+          "finite_count": 39,
+          "finite_epe_256": 37.663127736988294,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.02564102564102564,
+            "2": 0.358974358974359,
+            "4": 0.41025641025641024,
+            "8": 0.4358974358974359,
+            "16": 0.4358974358974359
+          },
+          "delta_avg": 0.33333333333333337,
+          "visibility_count": 39,
+          "visible_gt": 39,
+          "hidden_gt": 0,
+          "false_hidden_count": 22,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 39,
+          "finite_count": 39,
+          "finite_epe_256": 0.7439530101363311,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.717948717948718,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.9435897435897436,
+          "visibility_count": 39,
+          "visible_gt": 39,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "alltracker",
+      "segment": "v0_later_displaced_4_to16",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        396,
+        402
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 2,
+        "max_anchor_displacement_256": 8.005107047951704,
+        "duration_seconds": 10.3,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 2,
+          "finite_count": 2,
+          "finite_epe_256": 1.1554645413486448,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.5,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.9,
+          "visibility_count": 2,
+          "visible_gt": 2,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 2,
+          "finite_count": 2,
+          "finite_epe_256": 38.398362918126985,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 2,
+          "visible_gt": 2,
+          "hidden_gt": 0,
+          "false_hidden_count": 1,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 2,
+          "finite_count": 2,
+          "finite_epe_256": 6.538251765423798,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.5,
+            "16": 1.0
+          },
+          "delta_avg": 0.3,
+          "visibility_count": 2,
+          "visible_gt": 2,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "alltracker",
+      "segment": "v0_later_displaced_ge16",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        438,
+        444,
+        450,
+        456,
+        480,
+        486,
+        492,
+        498,
+        504,
+        510,
+        516,
+        522,
+        528,
+        534,
+        540,
+        546,
+        552,
+        558,
+        564,
+        570,
+        576,
+        582,
+        588,
+        594,
+        600,
+        606,
+        612,
+        618,
+        624,
+        630,
+        636,
+        642,
+        648
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 33,
+        "max_anchor_displacement_256": 86.84189378601884,
+        "duration_seconds": 18.5,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 33,
+          "finite_count": 33,
+          "finite_epe_256": 38.24694572679504,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 33,
+          "visible_gt": 33,
+          "hidden_gt": 0,
+          "false_hidden_count": 33,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 33,
+          "finite_count": 33,
+          "finite_epe_256": 65.52093976100032,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.030303030303030304
+          },
+          "delta_avg": 0.006060606060606061,
+          "visibility_count": 33,
+          "visible_gt": 33,
+          "hidden_gt": 0,
+          "false_hidden_count": 32,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 33,
+          "finite_count": 33,
+          "finite_epe_256": 83.30332272803194,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 33,
+          "visible_gt": 33,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "cotracker3_online",
+      "segment": "reviewed_first16",
+      "evidence": "human-reviewed dense",
+      "annotated_frames": [
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 16,
+        "max_anchor_displacement_256": 0.8777673908617,
+        "duration_seconds": 0.5333333333333332,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 0.5556839222011387,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.9375,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.9875,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 0.5555687436121979,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.75,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.95,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 0.4649228150977507,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 1.0,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 1.0,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "cotracker3_online",
+      "segment": "v0_later_all",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        114,
+        120,
+        126,
+        132,
+        138,
+        144,
+        150,
+        156,
+        162,
+        168,
+        174,
+        180,
+        186,
+        192,
+        198,
+        204,
+        210,
+        216,
+        222,
+        228,
+        234,
+        240,
+        246,
+        252,
+        258,
+        264,
+        270,
+        276,
+        282,
+        288,
+        294,
+        300,
+        306,
+        312,
+        318,
+        324,
+        330,
+        336,
+        342,
+        348,
+        354,
+        360,
+        366,
+        372,
+        378,
+        384,
+        390,
+        396,
+        402,
+        408,
+        414,
+        420,
+        426,
+        432,
+        438,
+        444,
+        450,
+        456,
+        462,
+        468,
+        474,
+        480,
+        486,
+        492,
+        498,
+        504,
+        510,
+        516,
+        522,
+        528,
+        534,
+        540,
+        546,
+        552,
+        558,
+        564,
+        570,
+        576,
+        582,
+        588,
+        594,
+        600,
+        606,
+        612,
+        618,
+        624,
+        630,
+        636,
+        642,
+        648,
+        654,
+        660,
+        666,
+        672,
+        678,
+        684,
+        690,
+        696,
+        702,
+        708,
+        714,
+        720,
+        726,
+        732,
+        738,
+        744,
+        750,
+        756,
+        760
+      ],
+      "ambiguous_count": 7,
+      "motion": {
+        "visible_samples": 74,
+        "max_anchor_displacement_256": 86.84189378601884,
+        "duration_seconds": 22.23333333333333,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 74,
+          "finite_count": 74,
+          "finite_epe_256": 25.027284988680215,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.5,
+            "2": 0.5405405405405406,
+            "4": 0.5540540540540541,
+            "8": 0.5540540540540541,
+            "16": 0.5540540540540541
+          },
+          "delta_avg": 0.5405405405405406,
+          "visibility_count": 102,
+          "visible_gt": 74,
+          "hidden_gt": 28,
+          "false_hidden_count": 33,
+          "false_visible_count": 2
+        },
+        "oracle_clip_end": {
+          "position_count": 74,
+          "finite_count": 74,
+          "finite_epe_256": 18.458293153900417,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.32432432432432434,
+            "2": 0.44594594594594594,
+            "4": 0.5540540540540541,
+            "8": 0.5540540540540541,
+            "16": 0.5540540540540541
+          },
+          "delta_avg": 0.4864864864864865,
+          "visibility_count": 102,
+          "visible_gt": 74,
+          "hidden_gt": 28,
+          "false_hidden_count": 33,
+          "false_visible_count": 6
+        },
+        "anchor_hold": {
+          "position_count": 74,
+          "finite_count": 74,
+          "finite_epe_256": 37.71757190474621,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.3783783783783784,
+            "2": 0.527027027027027,
+            "4": 0.527027027027027,
+            "8": 0.5405405405405406,
+            "16": 0.5540540540540541
+          },
+          "delta_avg": 0.5054054054054055,
+          "visibility_count": 102,
+          "visible_gt": 74,
+          "hidden_gt": 28,
+          "false_hidden_count": 0,
+          "false_visible_count": 28
+        }
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "cotracker3_online",
+      "segment": "v0_later_near_anchor_lt4",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        114,
+        120,
+        126,
+        132,
+        138,
+        144,
+        150,
+        156,
+        162,
+        168,
+        174,
+        180,
+        186,
+        192,
+        198,
+        204,
+        210,
+        216,
+        222,
+        228,
+        234,
+        240,
+        264,
+        270,
+        276,
+        282,
+        312,
+        318,
+        324,
+        330,
+        336,
+        348,
+        354,
+        360,
+        366,
+        372,
+        378,
+        384,
+        390
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 39,
+        "max_anchor_displacement_256": 1.3394720807696734,
+        "duration_seconds": 9.9,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 39,
+          "finite_count": 39,
+          "finite_epe_256": 0.6012373199856175,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.9487179487179487,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.9897435897435898,
+          "visibility_count": 39,
+          "visible_gt": 39,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 39,
+          "finite_count": 39,
+          "finite_epe_256": 0.9724637110925175,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.6153846153846154,
+            "2": 0.8461538461538461,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.8923076923076924,
+          "visibility_count": 39,
+          "visible_gt": 39,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 39,
+          "finite_count": 39,
+          "finite_epe_256": 0.7439530101363311,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.717948717948718,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.9435897435897436,
+          "visibility_count": 39,
+          "visible_gt": 39,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "cotracker3_online",
+      "segment": "v0_later_displaced_4_to16",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        396,
+        402
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 2,
+        "max_anchor_displacement_256": 8.005107047951704,
+        "duration_seconds": 10.3,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 2,
+          "finite_count": 2,
+          "finite_epe_256": 1.951628221753503,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.5,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.7,
+          "visibility_count": 2,
+          "visible_gt": 2,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 2,
+          "finite_count": 2,
+          "finite_epe_256": 2.2382784598854775,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.6,
+          "visibility_count": 2,
+          "visible_gt": 2,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 2,
+          "finite_count": 2,
+          "finite_epe_256": 6.538251765423798,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.5,
+            "16": 1.0
+          },
+          "delta_avg": 0.3,
+          "visibility_count": 2,
+          "visible_gt": 2,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "cotracker3_online",
+      "segment": "v0_later_displaced_ge16",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        438,
+        444,
+        450,
+        456,
+        480,
+        486,
+        492,
+        498,
+        504,
+        510,
+        516,
+        522,
+        528,
+        534,
+        540,
+        546,
+        552,
+        558,
+        564,
+        570,
+        576,
+        582,
+        588,
+        594,
+        600,
+        606,
+        612,
+        618,
+        624,
+        630,
+        636,
+        642,
+        648
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 33,
+        "max_anchor_displacement_256": 86.84189378601884,
+        "duration_seconds": 18.5,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 33,
+          "finite_count": 33,
+          "finite_epe_256": 55.29295688604212,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 33,
+          "visible_gt": 33,
+          "hidden_gt": 0,
+          "false_hidden_count": 33,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 33,
+          "finite_count": 33,
+          "finite_epe_256": 40.10639550715914,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 33,
+          "visible_gt": 33,
+          "hidden_gt": 0,
+          "false_hidden_count": 33,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 33,
+          "finite_count": 33,
+          "finite_epe_256": 83.30332272803194,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 33,
+          "visible_gt": 33,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "alltracker",
+      "segment": "reviewed_first16",
+      "evidence": "human-reviewed dense",
+      "annotated_frames": [
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 16,
+        "max_anchor_displacement_256": 21.39853329692789,
+        "duration_seconds": 0.5333333333333332,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 35.9093657251243,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 16,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 0.8909589324888603,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.625,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.925,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 6.110010474813368,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.1875,
+            "4": 0.5625,
+            "8": 0.75,
+            "16": 0.9375
+          },
+          "delta_avg": 0.4875,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "alltracker",
+      "segment": "v0_later_all",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        138,
+        144,
+        150,
+        156,
+        162,
+        168,
+        174,
+        180,
+        186,
+        192,
+        198,
+        204,
+        210,
+        216,
+        222,
+        228,
+        234,
+        240,
+        246,
+        252,
+        258,
+        264,
+        270,
+        276,
+        282,
+        288,
+        294,
+        300,
+        306,
+        312,
+        318,
+        324,
+        330,
+        336,
+        342,
+        348,
+        354,
+        360,
+        366,
+        372,
+        378,
+        384,
+        390
+      ],
+      "ambiguous_count": 17,
+      "motion": {
+        "visible_samples": 15,
+        "max_anchor_displacement_256": 141.90646492647826,
+        "duration_seconds": 9.0,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 15.111258752827322,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.2,
+            "16": 0.6
+          },
+          "delta_avg": 0.16,
+          "visibility_count": 26,
+          "visible_gt": 15,
+          "hidden_gt": 11,
+          "false_hidden_count": 15,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 12.904480120187392,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.13333333333333333,
+            "2": 0.2,
+            "4": 0.2,
+            "8": 0.3333333333333333,
+            "16": 0.4666666666666667
+          },
+          "delta_avg": 0.2666666666666667,
+          "visibility_count": 26,
+          "visible_gt": 15,
+          "hidden_gt": 11,
+          "false_hidden_count": 11,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 76.14518840110249,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.06666666666666667
+          },
+          "delta_avg": 0.013333333333333332,
+          "visibility_count": 26,
+          "visible_gt": 15,
+          "hidden_gt": 11,
+          "false_hidden_count": 0,
+          "false_visible_count": 11
+        }
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "alltracker",
+      "segment": "v0_later_near_anchor_lt4",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [],
+      "ambiguous_count": 0,
+      "motion": null,
+      "conditions": {
+        "baseline": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "alltracker",
+      "segment": "v0_later_displaced_4_to16",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        198
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 1,
+        "max_anchor_displacement_256": 9.921937980334445,
+        "duration_seconds": 2.5999999999999996,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 1,
+          "finite_count": 1,
+          "finite_epe_256": 23.5969792650372,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 1,
+          "visible_gt": 1,
+          "hidden_gt": 0,
+          "false_hidden_count": 1,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 1,
+          "finite_count": 1,
+          "finite_epe_256": 20.129203602973718,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 1,
+          "visible_gt": 1,
+          "hidden_gt": 0,
+          "false_hidden_count": 1,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 1,
+          "finite_count": 1,
+          "finite_epe_256": 9.921937980334445,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.2,
+          "visibility_count": 1,
+          "visible_gt": 1,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "alltracker",
+      "segment": "v0_later_displaced_ge16",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        138,
+        144,
+        156,
+        162,
+        168,
+        282,
+        288,
+        294,
+        300,
+        306,
+        348,
+        354,
+        360,
+        366
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 14,
+        "max_anchor_displacement_256": 141.90646492647826,
+        "duration_seconds": 8.2,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 14,
+          "finite_count": 14,
+          "finite_epe_256": 14.505135859098045,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.21428571428571427,
+            "16": 0.6428571428571429
+          },
+          "delta_avg": 0.17142857142857143,
+          "visibility_count": 14,
+          "visible_gt": 14,
+          "hidden_gt": 0,
+          "false_hidden_count": 14,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 14,
+          "finite_count": 14,
+          "finite_epe_256": 12.388428442845509,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.14285714285714285,
+            "2": 0.21428571428571427,
+            "4": 0.21428571428571427,
+            "8": 0.35714285714285715,
+            "16": 0.5
+          },
+          "delta_avg": 0.2857142857142857,
+          "visibility_count": 14,
+          "visible_gt": 14,
+          "hidden_gt": 0,
+          "false_hidden_count": 10,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 14,
+          "finite_count": 14,
+          "finite_epe_256": 80.87542057401448,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 14,
+          "visible_gt": 14,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "cotracker3_online",
+      "segment": "reviewed_first16",
+      "evidence": "human-reviewed dense",
+      "annotated_frames": [
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 16,
+        "max_anchor_displacement_256": 21.39853329692789,
+        "duration_seconds": 0.5333333333333332,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 29.41725919482512,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 16,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 0.7536107034789687,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.875,
+            "2": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.975,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 16,
+          "finite_count": 16,
+          "finite_epe_256": 6.110010474813368,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.1875,
+            "4": 0.5625,
+            "8": 0.75,
+            "16": 0.9375
+          },
+          "delta_avg": 0.4875,
+          "visibility_count": 16,
+          "visible_gt": 16,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "cotracker3_online",
+      "segment": "v0_later_all",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        138,
+        144,
+        150,
+        156,
+        162,
+        168,
+        174,
+        180,
+        186,
+        192,
+        198,
+        204,
+        210,
+        216,
+        222,
+        228,
+        234,
+        240,
+        246,
+        252,
+        258,
+        264,
+        270,
+        276,
+        282,
+        288,
+        294,
+        300,
+        306,
+        312,
+        318,
+        324,
+        330,
+        336,
+        342,
+        348,
+        354,
+        360,
+        366,
+        372,
+        378,
+        384,
+        390
+      ],
+      "ambiguous_count": 17,
+      "motion": {
+        "visible_samples": 15,
+        "max_anchor_displacement_256": 141.90646492647826,
+        "duration_seconds": 9.0,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 32.27502813021843,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.06666666666666667,
+            "8": 0.06666666666666667,
+            "16": 0.26666666666666666
+          },
+          "delta_avg": 0.08,
+          "visibility_count": 26,
+          "visible_gt": 15,
+          "hidden_gt": 11,
+          "false_hidden_count": 15,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 16.4515088579519,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.06666666666666667,
+            "2": 0.13333333333333333,
+            "4": 0.2,
+            "8": 0.3333333333333333,
+            "16": 0.5333333333333333
+          },
+          "delta_avg": 0.2533333333333333,
+          "visibility_count": 26,
+          "visible_gt": 15,
+          "hidden_gt": 11,
+          "false_hidden_count": 12,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 15,
+          "finite_count": 15,
+          "finite_epe_256": 76.14518840110249,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.06666666666666667
+          },
+          "delta_avg": 0.013333333333333332,
+          "visibility_count": 26,
+          "visible_gt": 15,
+          "hidden_gt": 11,
+          "false_hidden_count": 0,
+          "false_visible_count": 11
+        }
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "cotracker3_online",
+      "segment": "v0_later_near_anchor_lt4",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [],
+      "ambiguous_count": 0,
+      "motion": null,
+      "conditions": {
+        "baseline": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 0,
+          "finite_count": 0,
+          "finite_epe_256": null,
+          "missing_rate": null,
+          "pck": {
+            "1": null,
+            "2": null,
+            "4": null,
+            "8": null,
+            "16": null
+          },
+          "delta_avg": null,
+          "visibility_count": 0,
+          "visible_gt": 0,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "cotracker3_online",
+      "segment": "v0_later_displaced_4_to16",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        198
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 1,
+        "max_anchor_displacement_256": 9.921937980334445,
+        "duration_seconds": 2.5999999999999996,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 1,
+          "finite_count": 1,
+          "finite_epe_256": 30.91550977991561,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 1,
+          "visible_gt": 1,
+          "hidden_gt": 0,
+          "false_hidden_count": 1,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 1,
+          "finite_count": 1,
+          "finite_epe_256": 27.008633200562215,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 1,
+          "visible_gt": 1,
+          "hidden_gt": 0,
+          "false_hidden_count": 1,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 1,
+          "finite_count": 1,
+          "finite_epe_256": 9.921937980334445,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 1.0
+          },
+          "delta_avg": 0.2,
+          "visibility_count": 1,
+          "visible_gt": 1,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "cotracker3_online",
+      "segment": "v0_later_displaced_ge16",
+      "evidence": "original v0 sparse; identity/sidedness not re-adjudicated",
+      "annotated_frames": [
+        138,
+        144,
+        156,
+        162,
+        168,
+        282,
+        288,
+        294,
+        300,
+        306,
+        348,
+        354,
+        360,
+        366
+      ],
+      "ambiguous_count": 0,
+      "motion": {
+        "visible_samples": 14,
+        "max_anchor_displacement_256": 141.90646492647826,
+        "duration_seconds": 8.2,
+        "note": "Displacement from anchor is not speed, path length, deformation, or object-normalized motion."
+      },
+      "conditions": {
+        "baseline": {
+          "position_count": 14,
+          "finite_count": 14,
+          "finite_epe_256": 32.37213658381149,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.07142857142857142,
+            "8": 0.07142857142857142,
+            "16": 0.2857142857142857
+          },
+          "delta_avg": 0.08571428571428572,
+          "visibility_count": 14,
+          "visible_gt": 14,
+          "hidden_gt": 0,
+          "false_hidden_count": 14,
+          "false_visible_count": 0
+        },
+        "oracle_clip_end": {
+          "position_count": 14,
+          "finite_count": 14,
+          "finite_epe_256": 15.697428547765451,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.07142857142857142,
+            "2": 0.14285714285714285,
+            "4": 0.21428571428571427,
+            "8": 0.35714285714285715,
+            "16": 0.5714285714285714
+          },
+          "delta_avg": 0.27142857142857146,
+          "visibility_count": 14,
+          "visible_gt": 14,
+          "hidden_gt": 0,
+          "false_hidden_count": 11,
+          "false_visible_count": 0
+        },
+        "anchor_hold": {
+          "position_count": 14,
+          "finite_count": 14,
+          "finite_epe_256": 80.87542057401448,
+          "missing_rate": 0.0,
+          "pck": {
+            "1": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "delta_avg": 0.0,
+          "visibility_count": 14,
+          "visible_gt": 14,
+          "hidden_gt": 0,
+          "false_hidden_count": 0,
+          "false_visible_count": 0
+        }
+      }
+    }
+  ]
+}

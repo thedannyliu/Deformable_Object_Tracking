@@ -1,5 +1,7 @@
 # Human-reviewed oracle requery pilot
 
+**Follow-up correction:** stationary-anchor PCK@4 is also 100% for towel/shirt in this short window. Full remaining-clip evaluation does not sustain the short-window success; see [subsequent-motion results](HORIZON_RESULTS_zh_TW.md).
+
 Three human-reviewed development events; two models per event. This is privileged GT requery, not a deployable tracking improvement.
 
 | Event | Model | EPE256 baseline → oracle | PCK@4 baseline → oracle | False hidden baseline → oracle |

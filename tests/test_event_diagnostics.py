@@ -100,7 +100,8 @@ def test_short_tail_requires_actual_dense_length():
     assert [r['frame_id'] for r in accepted[0]['adjudication']['labels'][1:]] == list(range(121, 126))
 
 
-def test_oracle_prepare_and_score_preserve_absolute_timeline(tmp_path, monkeypatch):
+@pytest.mark.parametrize("horizon", ["reviewed", "clip_end"])
+def test_oracle_prepare_and_score_preserve_absolute_timeline(tmp_path, monkeypatch, horizon):
     """CPU synthetic integration; no reviewed data or real model output created."""
     monkeypatch.setattr(oracle, 'ROOT', tmp_path)
     monkeypatch.setattr(oracle.subprocess, 'check_output', lambda *a, **k: 'synthetic-test-commit\n')
@@ -137,19 +138,20 @@ def test_oracle_prepare_and_score_preserve_absolute_timeline(tmp_path, monkeypat
     pack_path, review_path = tmp_path / 'pack.json', tmp_path / 'review.json'
     write_json(pack_path, pack)
     write_json(review_path, review)
-    campaign = oracle.prepare(pack_path, review_path, tmp_path / 'output')
+    campaign = oracle.prepare(pack_path, review_path, tmp_path / 'output', horizon=horizon)
     assert len(campaign['jobs']) == 2
     for job in campaign['jobs']:
-        assert job['command'][-1] == '137'
+        length = 150 if horizon == 'clip_end' else 137
+        assert job['command'][-1] == str(length)
         assert job['labels'][0]['frame_id'] == 121
         folder = Path(job['output'])
         folder.mkdir()
-        tracks = np.tile([1., 2.], (137, 1, 1))
+        tracks = np.tile([1., 2.], (length, 1, 1))
         tracks[:120] = np.nan
         tracks[120] = 999  # Deliberately wrong anchor output must not affect score.
         tracks[121] = np.nan
         np.savez(folder / 'predictions.npz', point_ids=['p0'], queries=[[120, 1., 2.]],
-                 tracks=tracks, visible=np.zeros((137, 1), bool))
+                 tracks=tracks, visible=np.zeros((length, 1), bool))
         write_json(folder / 'run.json', dict(oracle=True, checkpoint_sha256='same', review_sha256=campaign['review_sha256']))
         job['status'] = 'completed'
     path = tmp_path / 'output/campaign.json'
@@ -159,6 +161,41 @@ def test_oracle_prepare_and_score_preserve_absolute_timeline(tmp_path, monkeypat
         assert r['baseline']['pck']['1'] == 1
         assert r['oracle_requery']['position_count'] == 16
         assert r['oracle_requery']['pck']['1'] == 15 / 16
+    if horizon == 'clip_end':
+        import score_event_horizon as long_score
+        monkeypatch.setattr(long_score, 'ROOT', tmp_path)
+        # Independent sparse tail: one moving visible point, one ambiguous, one hidden.
+        (tmp_path / 'v0.csv').write_text(
+            'frame_id,source_frame_id,point_id,state,x,y,position_labeled,visibility_labeled\n'
+            '140,390,p0,visible,10,2,true,true\n'
+            '145,395,p0,ambiguous,,,false,false\n'
+            '149,399,p0,occluded,,,false,true\n')
+        (prepared / 'frame_mapping.csv').write_text(
+            'frame_id,source_time_sec\n' + ''.join(f'{t},{t/30}\n' for t in range(150)))
+        e['reference_sha256'] = sha(tmp_path / 'v0.csv')
+        e['frame_mapping_sha256'] = sha(prepared / 'frame_mapping.csv')
+        pack['pack_id'] = pack_fingerprint(pack)
+        review['pack_id'] = pack['pack_id']
+        write_json(pack_path, pack)
+        write_json(review_path, review)
+        campaign.update(pack_sha256=sha(pack_path), review_sha256=sha(review_path))
+        for job in campaign['jobs']:
+            rp = Path(job['output']) / 'run.json'
+            meta = json.loads(rp.read_text())
+            meta['review_sha256'] = campaign['review_sha256']
+            write_json(rp, meta)
+        write_json(path, campaign)
+        extended = long_score.score_horizon(path)
+        for result in extended['results']:
+            if result['segment'] == 'v0_later_all':
+                assert result['ambiguous_count'] == 1
+                for condition in result['conditions'].values():
+                    assert condition['position_count'] == 1
+                    assert condition['visibility_count'] == 2
+                    assert condition['pck']['4'] == 0
+                assert result['conditions']['anchor_hold']['false_visible_count'] == 1
+            if result['segment'] == 'v0_later_displaced_ge16':
+                assert result['conditions']['oracle_clip_end']['position_count'] == 0
     # A changed label file invalidates even otherwise complete output.
     review['reviewer'] = 'changed'
     write_json(review_path, review)

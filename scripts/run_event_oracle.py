@@ -46,7 +46,9 @@ def validate_inputs(pack, events):
     return manifest
 
 
-def prepare(pack_path, review_path, output):
+def prepare(pack_path, review_path, output, horizon="reviewed"):
+    if horizon not in ("reviewed", "clip_end"):
+        raise ValueError("Unknown inference horizon")
     pack, review = read_json(pack_path), read_json(review_path)
     events = eligible_events(pack, review)
     manifest = validate_inputs(pack, events)
@@ -66,14 +68,14 @@ def prepare(pack_path, review_path, output):
             baseline = next(m for m in manifest['methods'] if m['id'] == model)['runs'][e['clip']]['path']
             command = [sys.executable, str(ROOT / 'scripts/run_rgb_tracker.py'), '--model', model,
                        '--clip', str(ROOT / e['prepared']), '--queries', str(query_path.resolve()),
-                       '--output', str((folder / 'run').resolve()), '--max-frames', str(labels[-1]['frame_id'] + 1)]
+                       '--output', str((folder / 'run').resolve()), '--max-frames', str(e['total_frames'] if horizon == 'clip_end' else labels[-1]['frame_id'] + 1)]
             jobs.append(dict(event_id=e['event_id'], model=model, point_id=e['point_id'],
                              anchor=anchor['frame_id'], labels=labels[1:], baseline=baseline,
                              baseline_prediction_sha256=sha(ROOT / baseline / 'predictions.npz'),
                              baseline_run_sha256=sha(ROOT / baseline / 'run.json'),
                              query_sha256=sha(query_path), working_wh=e['working_wh'],
                              output=str((folder / 'run').resolve()), command=command, status='prepared'))
-    campaign = dict(schema='oracle-event-campaign-v1', oracle=True, pack_id=pack['pack_id'],
+    campaign = dict(schema='oracle-event-campaign-v1', oracle=True, horizon=horizon, pack_id=pack['pack_id'],
                     pack_path=str(pack_path.resolve()), pack_sha256=sha(pack_path),
                     review_path=str(review_path.resolve()), review_sha256=sha(review_path),
                     adapter_sha256=sha(ROOT / 'scripts/run_rgb_tracker.py'),
@@ -81,7 +83,8 @@ def prepare(pack_path, review_path, output):
                     scope='GT-requery diagnostic, not a deployable method or fair new-method ranking.',
                     confounders=['Later GT position is supplied', 'History/temporal context changes',
                                  'Single reviewed query replaces original joint human query set',
-                                 'Follow-up truncated at 16 frames; original baselines retain original context'], jobs=jobs)
+                                 ('Follow-up truncated at 16 frames; original baselines retain original context'
+                                  if horizon == 'reviewed' else 'Both conditions end at clip end, but start/history and query count differ')], jobs=jobs)
     write_json(output / 'campaign.json', campaign)
     return campaign
 
@@ -175,6 +178,7 @@ def main():
     parser.add_argument('--review', type=Path)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--campaign', type=Path)
+    parser.add_argument('--horizon', choices=['reviewed', 'clip_end'], default='reviewed')
     parser.add_argument('--execute', action='store_true')
     parser.add_argument('--score', action='store_true')
     args = parser.parse_args()
@@ -185,7 +189,7 @@ def main():
     else:
         if not all((args.pack, args.review, args.output)):
             parser.error('Provide --pack --review --output, or --campaign')
-        prepare(args.pack, args.review, args.output)
+        prepare(args.pack, args.review, args.output, horizon=args.horizon)
         path = args.output / 'campaign.json'
     if args.execute:
         execute(path)

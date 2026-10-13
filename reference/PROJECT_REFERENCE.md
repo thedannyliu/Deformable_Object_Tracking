@@ -67,6 +67,11 @@ oracle requery 工具。後續已收到三個人工確認事件並完成六次 G
 紙巾與擦桌子的兩模型在後續 16 幀 PCK@4 均由 0% 提升至 100%；
 摺衣服原本即為 100%。這是提供未來 GT 的短時間診斷，不是自動方法改善；
 歷史、時間窗與 query 數量也改變，尚未隔離失敗機制。
+後續已延長到片尾並加入靜止對照，見
+[後續移動結果](../docs/experiments/2026-10-12-identity-pilot/HORIZON_RESULTS_zh_TW.md)：
+原短區間的紙巾／衣服即使座標不動也可得 100%；後段 v0 稀疏標註下，
+擦桌兩模型 oracle 均只有 3/15 追準，紙巾均 0/15。不能將短暫定位恢復
+當作持續追蹤成功；後段材料身分／正反面定義尚待重新覆核。
 
 先做 query/material identity 與時間映射 audit，再補密集事件標註，最後做
 控制實驗。沿用 [既有整合提案](../docs/Deformable_Tracking_Top5_Integration_zh_TW.md)
