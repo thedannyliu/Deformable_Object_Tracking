@@ -3,6 +3,16 @@
 更新：2026-10-13。以下「完成」代表已有推論輸出與評分；「提案」尚未啟動。
 研究主題：移動、遮擋、翻面或自接觸後，能否找回並持續追蹤同一材料點。
 
+## 公開GT後續執行更新
+
+原始scale四baseline **288組完成**：DOT30motions、RoboTAP32trials、VR10assets；
+held-out為20／29／8獨立分組。初始化偏移／GT重啟188組、同VR資產的校正版本
+40baseline＋36controls，以及官方CNN verifier仍在序列GPU隊列。verifier已完成
+CPU strict checkpoint及native/efficient forward一致性驗證，沒有GPU分數尚不稱完成。
+詳見[公開GT洞見](PUBLIC_GT_RESEARCH_INSIGHTS_zh_TW.md)與[執行協定](../docs/experiments/2026-10-13-public-gt/PROTOCOL.md)。
+下方四階段表保留初始規劃；實際批次由source inventory與smoke時間決定，
+不把規劃数量或排程當作已有結果。DINOv3目前等待使用者的授權通知。
+
 ## 已完成實驗總表
 
 | 實驗 | 已完成範圍 | 結果／可支持的解讀 | 證據 |
@@ -90,4 +100,4 @@ DOT作真實低紋理主證據；[RoboTAP](https://github.com/google-deepmind/ta
 3. frozen candidate／event evaluator，輸出per-source CSV、run hash、summary table。
 4. 分批job runner：跳過已成功且hash相同的結果；失敗另記新attempt；不覆寫歷史；部分完成不能報成全部完成。
 
-以上是下一輪設計與工作清單，本次只整理既有結果、建立CSV及規劃，未提交新GPU工作。
+以上四階段表是當時的設計與工作清單；後續已執行公開GT批次，完成／待做範圍以本文件上方的更新與dated experiment evidence為準。

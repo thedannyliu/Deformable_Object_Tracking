@@ -113,3 +113,23 @@ def test_primary_source_merge_replaces_old_vr_without_counting_asset_twice(tmp_p
     specs=read_json(result['plan'])['clips']
     assert [s['source_group'] for s in specs].count('asset1')==1
     assert all(j['parent_campaign_sha256'] for j in result['jobs'])
+
+
+def test_reappearance_candidate_ceiling_counts_missing_and_hidden_separately(tmp_path,monkeypatch):
+    import public_gt_recovery_candidates as module
+    monkeypatch.setattr(module,'ROOT',tmp_path)
+    clip=tmp_path/'clip';clip.mkdir();visible=np.ones((9,2),bool);visible[1:4]=False
+    np.savez(clip/'gt.npz',tracks=np.zeros((9,2,2)),visible=visible,visibility_labeled=np.ones_like(visible),position_labeled=np.ones_like(visible),point_ids=np.array(['0','1']))
+    write_json(clip/'metadata.json',dict(working_wh=[256,256],dataset='synthetic',source_group='source1'))
+    plan=tmp_path/'plan.json';write_json(plan,dict(clips=[dict(path=str(clip),split='heldout')]))
+    models=['a','b','c','d'];jobs=[]
+    for m in models:
+        out=tmp_path/m;out.mkdir();pred=np.zeros((9,2,2));pred[:,1]=np.nan
+        np.savez(out/'predictions.npz',tracks=pred,visible=np.zeros_like(visible),point_ids=np.array(['0','1']),queries=np.zeros((2,3)))
+        jobs.append(dict(clip=clip.name,model=m,status='completed',output=str(out)))
+    campaign=tmp_path/'campaign.json';write_json(campaign,dict(plan=str(plan),jobs=jobs))
+    module.diagnostic(campaign,tmp_path/'report',models)
+    result=read_json(tmp_path/'report/recovery_candidate_ceiling.json');a,b=result['rows'][0]['events']
+    assert a['5']['candidate_union_pck4']==1 and a['5']['candidate_union_correct_visible4']==0
+    assert b['5']['all_candidates_fail_count']==5 and b['5']['candidate_union_pck4']==0
+    assert result['summary'][0]['candidate_union_pck4']['ci95'] is None

@@ -1,6 +1,6 @@
 # 材料點追蹤：公開資料與擴展方案
 
-查核：2026-10-13。這是資料選擇提案；本次未下載或跑新的大型資料集。
+查核：2026-10-13。初版為資料選擇提案；後續公開GT四baseline288組已完成，執行情形與限制見[洞見更新](PUBLIC_GT_RESEARCH_INSIGHTS_zh_TW.md)。
 「有 GT」須區分人工 2D 軌跡、模擬器材料對應、感測／重建參考，以及其他模型產生的 pseudo-label。
 
 ## 建議順序
@@ -25,7 +25,7 @@ VR-Folding 的規模來自[原論文](https://openaccess.thecvf.com/content/CVPR
 新 held-out 應按原始 motion／object／scene 分組；同一動作的多視角與相鄰切片不可跨 split。
 既有 loader 曾只接受有限 DOT scenes；擴展前逐場景重做資料品質門檻，不把未通過者默默消失。
 
-## 建議接入計畫（尚未執行）
+## 原始接入設計（實際範圍見後續更新）
 
 1. 建立版本化 manifest：source group、split、原始 URL/license/version/hash、相機／幀映射、units、point identity、visibility、GT 生成方式、缺失與排除理由。
 2. 先取 DOT 新 scenes、RoboTAP、VR-Folding 各少量樣本做 schema／投影／可見性驗收。VR-Folding 若欠 RGB 或相機，保留 3D geometry 路線，明確標記新渲染而非原生 benchmark。
@@ -41,3 +41,13 @@ VR-Folding 的規模來自[原論文](https://openaccess.thecvf.com/content/CVPR
 
 只有 segmentation mask、optical flow、semantic corner 或自動 tracker 產生的軌跡，不自動等於獨立材料 GT。
 [TrackDeform3D](https://github.com/roahmlab/trackDeform3D-core-tracking) 的方法產生軌跡可作訓練／診斷資料，但不能在未查明獨立 reference 的情況下當作驗證同類 tracker 的真值。
+
+## 接入後的修正
+
+DOT直接使用校準後固定mesh投影，保留未縮放TXT差異；30motions已接入，但
+2D大位移分層僅1個held-out source。RoboTAP目前僅split0的32new trial groups，
+frame0可見前8point IDs為customsubset，未完成官方全first-visible benchmark。
+VR欠缺原RGB相機，採明列的新fixed-camera cloth-only render；10Trousers assets
+的material-ray visibility reference取代pixel proxy，固定原query；同資產版本不能
+增加独立n。校正後完整時序推論仍在隊列。這些實際限制取代「資料名即代表覆蓋
+完整布料恢復任務」的假設；下一輪先補任務／GT覆蓋再增加數量。

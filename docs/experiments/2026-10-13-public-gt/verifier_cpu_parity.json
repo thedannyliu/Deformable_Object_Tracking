@@ -1,0 +1,15 @@
+{
+  "scope": "CPU-only implementation audit on first8development DOT C01 frames, same RGB/query/cached candidates; not full-clip tracking score or GPU throughput",
+  "native_forward_vs_efficient_rank_max_abs_diff": 0.0,
+  "selected_coordinate_max_abs_diff": 0.0,
+  "calls": 54,
+  "wall_seconds": 22.340445722918957,
+  "threads": 4,
+  "loading": {
+    "strict_all_keys": true,
+    "cnn_checkpoint_keys": 44,
+    "all_final_tensors_equal_checkpoint": true,
+    "construction": "pinned local CoTracker3 architecture; no pretrained download needed because complete verifier checkpoint replaces all tensors",
+    "config_sha256": "37ea669ef4783ccafc290915ecc16138b6c704fd679a06379561d15248e03ffc"
+  }
+}

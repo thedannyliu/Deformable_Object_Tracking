@@ -16,8 +16,10 @@ Originally developed as the μ₀ cloth tracking audit.
 ## Current evidence
 
 [Material identity pilot](docs/experiments/2026-10-12-identity-pilot/RESULTS.md):
-12 candidate event cards, 24 checked baseline runs, blind review interface and
-gated oracle requery tooling. Human adjudication and oracle inference are pending.
+Human event review, dense wiping follow-up labels and privileged requery controls
+are completed. The [late wiping restart](docs/experiments/2026-10-12-identity-pilot/LATE_REQUERY_RESULTS_zh_TW.md)
+tracks24/24 moving frames with both local trackers; this uses future GT and is not
+an automatic recovery result.
 
 Six development videos: three deformable and three rigid controls, 23 human queries.
 The [six-clip audit](docs/Six_Clip_Comparison_Results_zh.md) contains 42 scored settings
@@ -27,6 +29,11 @@ contains 72 valid inference runs. No downstream world-model gain is established.
 **Use corrected SpatialTracker results only:** [attention validity correction](docs/experiments/2026-09-17-l40s/SPATIAL_CORRECTION.md).
 The six clips are exploratory, single-annotator sparse 2D evidence; rigid/deformable
 conditions are not matched. Qualitative ratings are not accuracy measurements.
+
+[Public-GT scaling](reference/PUBLIC_GT_RESEARCH_INSIGHTS_zh_TW.md):288 four-baseline
+runs completed across DOT, RoboTAP and a new VR-Folding render. Matched controls,
+corrected material-ray VR reference inference and the released CNN verifier are
+queued on one H100. These are custom query subsets, not official full benchmarks.
 
 ## Workspace
 

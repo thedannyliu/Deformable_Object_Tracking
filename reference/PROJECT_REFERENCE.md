@@ -1,6 +1,6 @@
 # Deformable Object Tracking — 研究整合參考
 
-更新：2026-10-12。這是專案 canonical reference；工作紀錄由不進 Git 的
+更新：2026-10-13。這是專案 canonical reference；工作紀錄由不進 Git 的
 `runbook/` 管理。舊名稱 `μ₀ cloth tracking audit` / `mu_zero_tracking_audit`
 代表研究起點與歷史路徑，新研究範圍以 Deformable Object Tracking 為準。
 
@@ -118,7 +118,7 @@ Slurm6229613在L40S完成；283–306兩模型均24/24位置追準且可見，
 
 ## 實驗總表與擴展批次
 
-[實驗總表、待跑優先順序與scale計畫](EXPERIMENT_STATUS_AND_SCALE_zh_TW.md)：整合新舊六片PCK@4、oracle與自動消融，列出P0驗收／P1候選診斷及公開GT分批擴展。新批次尚未執行。
+[實驗總表、待跑優先順序與scale計畫](EXPERIMENT_STATUS_AND_SCALE_zh_TW.md)：整合新舊六片PCK@4、oracle與自動消融，列出P0驗收／P1候選診斷及公開GT分批擴展。公開GT四baseline的288組已完成；matched controls、校正VR與verifier仍在單卡隊列，見下方更新。
 
 ## 問題定義與來源
 
@@ -127,3 +127,17 @@ Slurm6229613在L40S完成；283–306兩模型均24/24位置追準且可見，
 ## Re-detection與verifier的文獻定位
 
 [TAPNext++／Track-On2／R與材料身分恢復](TAPNEXT_TRACKON_AND_MATERIAL_IDENTITY_zh_TW.md)：官方AJ_RD接入、已有benchmark機制、材料關係貢獻門檻，以及DINOv3授權待辦。
+
+## 公開GT擴展的当前證據
+
+[公開GT洞見與研究決策](PUBLIC_GT_RESEARCH_INSIGHTS_zh_TW.md)：原始四baseline
+288組完成；DOT30motions、RoboTAP32trials、VR10assets。Held-out單位分別為
+20／29／8；資料不混池、VR版本不重複計數。RoboTAP candidate union具互補性，
+但reappearance候選仍會全部失敗；DOT在目前2D位移門檻僅1個大位移source，
+不能把整體接近100%當大位移恢復證據。
+
+[VR參考校正](../docs/experiments/2026-10-13-public-gt/VR_REFERENCE_CORRECTION.md)
+固定原query與預測，單獨修正visibility reference；分數改變不是模型收益。
+Matched初始化／oracle controls、full material-ray-v2推論與官方CNN verifier尚在
+隊列，依[公開GT協定](../docs/experiments/2026-10-13-public-gt/PROTOCOL.md)執行。
+DINOv3帳號已登入，但exact ViT-S+尚待授權；使用者會通知。verifier本身無需DINOv3。
