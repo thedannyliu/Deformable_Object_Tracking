@@ -91,3 +91,10 @@ oracle requery 工具。後續已收到三個人工確認事件並完成六次 G
 和本地 artifact 路徑；未將新觀察冒充新的數值結果。
 Drive 是分享材料來源，versioned `docs/experiments/` 是既有執行證據，
 runbook 是當前作業狀態。改名不改歷史 job ID、hash、checkpoint 名稱或磁碟位置。
+
+## 擦桌密集後段覆核更新
+
+[138–198幀人工覆核結果](../docs/experiments/2026-10-12-identity-pilot/FOLLOWUP_REVIEW_V1_zh_TW.md)：
+37可見、15遮擋、9不確定；相同凍結oracle輸出，AllTracker22/37、CoTracker3 16/37追準，
+靜止對照0/37。193–198再可見的6幀兩者皆未追準，短期恢復不等於持續恢復。
+282–306仍未覆核；不可將新密集分母與先前v0稀疏20%視為模型改善。
