@@ -3,6 +3,10 @@
 2026-10-13；全為提案，除了已授權的紋理×重複更新批次。現有數字見
 [研究結果與洞見](RESEARCH_RESULTS_zh_TW.md)。本文件不啟動額外GPU工作。
 
+最新研究順序：依使用者指示先完成[Memory文獻survey](MEMORY_TRACKING_SURVEY_zh_TW.md)，
+再從下列選項選擇干預；原有優先標示是先前提案，不表示已啟動。
+具體memory方案見[暫定診斷設計](MEMORY_AND_OBJECT_TRACKING_zh_TW.md)。
+
 目前RoboTAP配對比較：Track-On-R PCK4 92.67%，相對DINOv3 Track-On2增加
 5.36pp；校正VR的Track-On-R大位移PCK4仍只有1.43%。原四候選的VR大位移
 聯集10.88%還沒有加入新完成的DINOv3-2/R，不能當六候選的上限。

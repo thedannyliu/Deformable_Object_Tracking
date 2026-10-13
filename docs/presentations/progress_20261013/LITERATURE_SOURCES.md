@@ -4,6 +4,10 @@ Slide 18 positions the proposal relative to existing work. These are literature
 mechanisms, not experiments executed in this project. The proposal on slide 19
 has not been implemented or shown to outperform them.
 
+Subsequent memory-focused review: [Memory tracking survey](../../../reference/MEMORY_TRACKING_SURVEY_zh_TW.md)
+and [source ledger](../../literature/2026-10-13-memory-survey/SOURCES.md).
+These extend the literature notes; they do not add new experiments to the deck.
+
 | Work | What the deck attributes to it | Scope / limitation |
 |---|---|---|
 | [TAPTRv3](https://arxiv.org/html/2411.18671) | Initial query content anchor and visibility-weighted historical information | Its scene-cut global matching should not be described as a general trigger for every tracking failure. An anchor is not a physical material-identity guarantee. |

@@ -1,7 +1,12 @@
 # Memory：從 point tracking 失追到 SAM 物體追蹤的對照
 
-2026-10-13。狀態：**程式介面與文獻已核對；以下 memory 專項尚未推論**。
+2026-10-13。狀態：**依使用者最新指示先做文獻survey；以下memory方案暫定，尚未推論**。
 這份文件區分人工觀察、已測量結果、程式事實與下一輪假設。
+
+先讀[Memory、遮擋恢復與材料點身分survey](MEMORY_TRACKING_SURVEY_zh_TW.md)。
+新增核對包括SPOT的visibility-guided初始特徵傳遞、DAM4SAM的可靠distractor
+anchors、SAM2Long的多memory路徑，以及Track-On2 v2已比較的固定容量分區
+更新。以下方案保留作診斷選項；實作前先對齊既有方法、干預與時間設定。
 
 ## 起點與已有證據
 
@@ -58,7 +63,7 @@ SAM3的concept-video模式把detector與memory tracker分開；原文說只保�
 獨立證據修正memory。SAM的物體身分與我們的物體內部材料身分分开驗證：
 同一件衣服的mask正確，不認證原腋下／角點仍被追到。
 
-## 第一優先：同一歷史的memory讀取反事實
+## 暫定診斷選項：同一歷史的memory讀取反事實
 
 先使用Track-On-R及配對DINOv3 Track-On2，從既有development來源建立實作
 parity；原六片是case study，公開GT sources按已存在split處理。
@@ -70,7 +75,7 @@ parity；原六片是case study，公開GT sources按已存在split處理。
 |---|---|---|
 | M0 原始 | 全部原始可用slot | 原系統參考 |
 | M1 無歷史 | mask掉全部過去slot，保留當前query slot | 歷史是否幫助／傷害當下定位？ |
-| M2 預測可見歷史 | 只讀在写入時被模型判visible的slot | 簡單GT-free admission能否改善？ |
+| M2 預測可見歷史 | 只讀在写入時被模型判visible的slot | GT-free visibility read filter能否改善當下輸出？ |
 | M3 GT品質歷史 | 只讀當時GT可見且baseline位置誤差<4的slot | 可靠歷史是否具有潛在價值？**privileged** |
 | M4 數量匹配隨機歷史 | 從同bank取與M3同樣數量的slot，seed預先固定 | 改善是否只因讀得更少？**oracle-count control** |
 
@@ -92,7 +97,8 @@ M4控制slot數，但沒有完整匹配slot年齡；若有差距，再加年齡�
 ## 第二優先：將有效策略放入完整追蹤
 
 若M1／M2／M3顯示有可重複收益，再比較逐幀實際累積的baseline、visibility
-admission、短期＋保護參考、多假設／verified admission。记录admission次數、
+admission、短期＋保護參考、多假設／verified admission；固定容量的分區更新
+需包含Track-On2 v2 TableVIII已有schedule作對照，不能將雙層更新本身當新方法。记录admission次數、
 slot數／年齡、空memory比例、GT錯誤寫入比例及後續失追；GT只作事後診斷，
 不能替部署策略決定接收。對拒收造成更少memory的情況加預先定義的稀疏化對照。
 

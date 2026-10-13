@@ -11,7 +11,8 @@
 2. [Drive 同步索引](DRIVE_SYNC.md)：既有簡報、文獻回顧與來源版本。
 3. [研究協定與下一步](RESEARCH_PROTOCOL.md)：從診斷到可反駁的實驗。
 4. [程式入口](../docs/CODEBASE.md)、[研究記憶系統](../docs/RESEARCH_MEMORY.md)、[skills](AGENT_SKILLS.md)。
-5. [Memory與SAM物體追蹤對照](MEMORY_AND_OBJECT_TRACKING_zh_TW.md)：immutable query、歷史admission、同state讀取對照，以及物體／材料身分分層；尚未新推論。
+5. [Memory文獻survey](MEMORY_TRACKING_SURVEY_zh_TW.md)：18篇核心工作＋QueST補充，memory機制、作者消融與材料身分差距；先survey再選實驗。
+6. [Memory與SAM物體追蹤對照](MEMORY_AND_OBJECT_TRACKING_zh_TW.md)：immutable query、歷史admission、同state讀取對照，以及物體／材料身分分層；方案暫定，尚未新推論。
 
 ## 研究問題與範圍
 
