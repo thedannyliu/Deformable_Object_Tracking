@@ -100,3 +100,14 @@ Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026).
 [Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents](https://doi.org/10.48550/arXiv.2609.00065).
 This acknowledges procedural guidance, not evidence that the present experiment
 or those skills have validated tracking performance.
+
+## Timing amendment before any fresh inference
+
+All12development invocations succeeded. First invocation per model is treated
+as reported cold-start/warmup; fit max cost across ALL five subsequent
+development invocations per model. This timing-only rule is fixed before fresh
+inference and does not depend on development accuracy. Fresh count uses2x
+forecast and min(requested4hour budget, remaining allocation minus20minutes
+overlay reserve). Cold-start measurements remain in runtime_decision.json.
+The waiting manager step6236383.1 was stopped (exit137) before fresh inference
+to apply this forecast; development predictions remain intact.

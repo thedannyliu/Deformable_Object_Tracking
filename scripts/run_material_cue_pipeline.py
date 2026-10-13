@@ -1,5 +1,6 @@
 """Development gates, timing-only fresh source decision and paired H200 campaign."""
 import argparse, os, shutil, time
+from datetime import datetime
 from pathlib import Path
 import numpy as np
 from event_diagnostics import ROOT, read_json, write_json, sha
@@ -48,14 +49,23 @@ def run(root, budget):
     while not completed(root/'development/campaign.json',12):time.sleep(5)
     dev=development_with_reuse(root)
     # Runtime fitting only. No fresh model score read before fixed sample count.
-    rates={}; devjobs=read_json(root/'development/campaign.json')['jobs']
+    rates={}; cold=[]; devjobs=read_json(root/'development/campaign.json')['jobs']
     for model in MODELS:
-        xs=[j for j in devjobs if j['model']==model]; records=[read_json(ROOT/j['output']/'run.json') for j in xs]
+        all_jobs=[j for j in devjobs if j['model']==model]
+        # Fixed timing-only warmup rule: first successful invocation per model is
+        # startup/warmup, all subsequent development invocations fit steady cost.
+        # Keep its measured cost; never exclude an invocation by its score.
+        assert len(all_jobs)>=3
+        cold.append(dict(model=model,process_seconds=all_jobs[0]['process_end_to_end_seconds'],run=all_jobs[0]['output']))
+        xs=all_jobs[1:]; records=[read_json(ROOT/j['output']/'run.json') for j in xs]
         # TAPNext++ older adapter reports model-wall including load, not an isolated
         # forward loop. Use that inclusive wall conservatively and name the scope.
         measured=[r.get('forward_seconds',r['wall_seconds']) for r in records]
         rates[model]=dict(overhead=max(max(0,j['process_end_to_end_seconds']-v) for j,v in zip(xs,measured)), per_frame=max(v/r['frames_run'] for v,r in zip(measured,records)), measured_scope='synchronized forward loop' if all('forward_seconds' in r for r in records) else 'inclusive model wall, including model load; conservative per-frame forecast')
     while not (root/'fresh_preparation_complete.json').exists():time.sleep(5)
+    allocation=read_json(root/'allocation.json')
+    seconds_left=datetime.fromisoformat(allocation['end_time_local']).timestamp()-time.time()
+    effective_budget=min(budget,max(0,seconds_left-1200))
     sources=read_json(root/'fresh_source_plan.json')['clips']; selected=[];cost=0
     # Category round-robin, deterministic prefix of reference-valid frozen list.
     queues={c:[s for s in sources if s['category']==c] for c in sorted({s['category'] for s in sources})}; ordered=[]
@@ -65,7 +75,7 @@ def run(root, budget):
     for s in ordered:
         frames=read_json(ROOT/s['reference']/'metadata.json')['frames']
         estimate=2*sum(4*r['overhead']+8*frames*r['per_frame'] for r in rates.values())
-        if cost+estimate>budget:break
+        if cost+estimate>effective_budget:break
         selected.append(s);cost+=estimate
     if not selected:raise RuntimeError('No complete paired source fits timing budget')
     clips=[]
@@ -73,7 +83,7 @@ def run(root, budget):
         for path in sorted((ROOT/'data/material_cue_controls_v1/fresh').glob('*_'+s['group']+'/metadata.json')):clips.append(specification(path.parent,'fresh_confirmation'))
     assert len(clips)==4*len(selected)
     plan=root/'fresh_gpu_plan.json';write_json(plan,dict(clips=clips,models=MODELS,protocol='material-cue-update-v1',frozen_source_plan_sha256=sha(root/'fresh_source_plan.json'),source_selection='development timing only, before any fresh inference',input_asset_count=len(selected)))
-    write_json(root/'runtime_decision.json',dict(rates=rates,budget_seconds=budget,forecast_with_2x_margin_seconds=cost,selected_assets=len(selected),available_assets=len(sources),excluded_for_time=[s['group'] for s in ordered[len(selected):]],job_id=os.environ.get('SLURM_JOB_ID'),host=os.uname().nodename,development_hardware='H200; cached uniform controls remain H100 provenance',scope='counts fixed from runtime and allocation budget, never fresh outcomes'))
+    write_json(root/'runtime_decision.json',dict(rates=rates,cold_start_warmup=cold,requested_budget_seconds=budget,effective_budget_seconds=effective_budget,remaining_allocation_seconds=seconds_left,overlay_reserve_seconds=1200,forecast_with_2x_margin_seconds=cost,selected_assets=len(selected),available_assets=len(sources),excluded_for_time=[s['group'] for s in ordered[len(selected):]],job_id=os.environ.get('SLURM_JOB_ID'),host=os.uname().nodename,development_hardware='H200; cached uniform controls remain H100 provenance',scope='counts fixed from runtime and allocation budget, never fresh outcomes; first invocation per model warmup reported separately, all subsequent invocations fit max cost'))
     print('FRESH PLAN FROZEN',len(selected),'assets',len(clips)*2,'jobs',round(cost),'seconds conservative',flush=True)
     # Development diagnostics may be inspected only after fresh count/config frozen.
     evaluate_campaign(dev,root/'development_review',overlays=True)
