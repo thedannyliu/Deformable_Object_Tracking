@@ -65,3 +65,51 @@ def test_candidate_union_never_excludes_hidden_positions_or_counts_missing_as_su
     gt=np.zeros((3,1,2));p=np.full((4,3,1,2),np.nan);v=np.ones((3,1),bool);pv=np.zeros((4,3,1),bool)
     p[1,1,0]=[0,0]
     c=coverage(gt,v,v,p,pv,[256,256]);assert c['oracle_candidate_pck4']==.5 and c['oracle_candidate_correct_visible4']==0 and c['all_candidates_fail_count']==1
+
+
+def test_recovery_censors_at_gt_disappearance_instead_of_inventing_failure():
+    from evaluate_public_gt import recovery_stats
+    error=np.array([99,99,0,0,99],float);pred_visible=np.ones(5,bool);gt_visible=np.array([1,1,1,1,0],bool);known=np.ones(5,bool)
+    r=recovery_stats(error,pred_visible,gt_visible,known,1)
+    assert r['delay_exported_frames']==1 and r['consecutive_correct_visible_frames']==2 and r['censored_at_gt_visibility_boundary']
+    gt_visible[-1]=True;r=recovery_stats(error,pred_visible,gt_visible,known,1);assert not r['censored_at_gt_visibility_boundary']
+    r=recovery_stats(np.ones(5)*99,pred_visible,gt_visible,known,1);assert r['delay_exported_frames'] is None
+
+
+def test_ray_visibility_distinguishes_thin_hidden_layer_and_coplanar_ambiguity():
+    from public_gt_ray_visibility import exact_visibility
+    front=np.array([[-.5,-.5,1],[.5,-.5,1],[0,.5,1]],float);back=front*1.0005;v=np.vstack([front,back]);f=np.array([[0,1,2],[3,4,5]]);k=np.array([[20,0,16],[0,20,16],[0,0,1.]])
+    visible,known,gap=exact_visibility(v,f,k,[0,3],[32,32]);assert visible[0] and known[0] and not visible[1] and known[1]
+    v[3:]=front;visible,known,_=exact_visibility(v,f,k,[0,3],[32,32]);assert not known.any() and not visible.any()
+
+
+def test_canonical_duplicate_vertices_are_not_false_material_occlusion():
+    from public_gt_ray_visibility import exact_visibility
+    front=np.array([[-.5,-.5,1],[.5,-.5,1],[0,.5,1]],float);v=np.vstack([front,front]);f=np.array([[0,1,2],[3,4,5]]);k=np.array([[20,0,16],[0,20,16],[0,0,1.]])
+    visible,known,_=exact_visibility(v,f,k,[0,3],[32,32],material_classes=np.array([0,1,2,0,1,2]));assert known.all() and visible.all()
+
+
+def test_one_source_bootstrap_does_not_claim_zero_uncertainty():
+    from evaluate_public_gt import bootstrap
+    b=bootstrap([.7],family=12);assert b['mean']==.7 and b['ci95'] is None and b['familywise_ci'] is None
+
+
+def test_reference_material_equivalence_does_not_merge_distinct_motions():
+    from public_gt_ray_visibility import material_equivalence
+    canonical=np.zeros((3,3));poses=np.zeros((2,3,3));poses[1,2,0]=1
+    classes,_=material_equivalence(canonical,poses);assert classes[0]==classes[1] and classes[0]!=classes[2]
+
+
+def test_primary_source_merge_replaces_old_vr_without_counting_asset_twice(tmp_path,monkeypatch):
+    import finalize_primary_public_gt as final
+    monkeypatch.setattr(final,'ROOT',tmp_path)
+    paths=[]
+    for label,specs in [('old',[dict(path='data/dot',dataset='DOT',source_group='C11'),dict(path='data/vr_old',dataset='VR-Folding-rendered',source_group='asset1')]),('new',[dict(path='data/vr_new',dataset='VR-Folding-rendered-material-ray-v2',source_group='asset1')])]:
+        folder=tmp_path/label;folder.mkdir();plan=folder/'plan.json'
+        write_json(plan,dict(models=['tapnextpp'],clips=specs))
+        path=folder/'campaign.json';write_json(path,dict(plan=str(plan),jobs=[dict(clip=Path(s['path']).name,model='tapnextpp',status='completed',output='results/'+label+'/'+Path(s['path']).name) for s in specs]));paths.append(path)
+    result=read_json(final.merge_campaigns(paths,tmp_path/'merged'))
+    assert {j['clip'] for j in result['jobs']}=={'dot','vr_new'}
+    specs=read_json(result['plan'])['clips']
+    assert [s['source_group'] for s in specs].count('asset1')==1
+    assert all(j['parent_campaign_sha256'] for j in result['jobs'])

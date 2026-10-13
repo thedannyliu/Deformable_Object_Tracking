@@ -140,3 +140,70 @@ sources contribute to initialization contrast but not oracle effect. VR short
 exported prefixes may contain no eligible event: report this as data coverage,
 not method failure. Minimum useful effect remains5percentagepoints. Do not select
 more samples until significance; subsequent samples require a new source plan.
+
+Per-event recovery diagnostics additionally record first correct+visible sample
+within the contiguous known-visible GT streak, then consecutive correct+visible
+samples. Ending at GT-hidden/unknown/clip end is right-censored, not tracker failure.
+No recovery has null delay and explicit failed-event count; do not average only
+successful delays without recovery fraction. This is exported-frame latency on
+known dense events, not capture-time latency or subframe precision. Short export
+intervals and assisted annotations limit interpretation.
+
+## VR reference correction and temporal coverage v2
+
+A continuous ray/triangle reference audit replaces pixel-depth visibility bands
+for the same10 garment assets. Mesh topology can duplicate the same material node:
+5initial raw mesh-ID ambiguity flags were representation duplicates, not observed
+annotation mistakes. Reference equivalence requires matching canonical and initial
+world coordinates plus consistent complete exported poses within1e-6. Equal NOCS
+alone is insufficient. This validation changes reference visibility only; original
+v1 query vertex IDs and same-frame coordinates remain frozen. No future vertex
+coordinates refine queries or enter inference. Genuine nonincident coplanar contact
+remains unknown. Two-sided thin-shell material identity cannot validate surface-side
+identity or real external-hand occlusion.
+
+Use all available exports (466frames total, same10assets) rather than32-frame
+prefixes (310frames) to increase temporal coverage. The camera is still firstframe
+only, RGB prefixes and query coordinates must be identical. Preserve old v1 data
+and results as supplementary reference diagnostics. Main dataset macros use only
+material-ray-v2, not both versions as additional independent sources. Re-score
+frozen v1 predictions against the corrected prefix to isolate visibility-reference
+effects; such score changes are not model gains. Full-v2 inference separately
+extends temporal input coverage. Native windowed/offline methods can alter earlier
+predictions under longer clips.
+
+Motion-control oracle effects are exploratory diagnostics; the maximum12 primary
+comparison family covers initialization and eligible reappearance contrasts only.
+Do not treat a motion reset as evidence of re-detection. Nonevents remain coverage
+limitations, not tracking failures.
+
+2026-10-13 DINOv3 access retry after user added token: authentication succeeded,
+but exact ViT-S+ config returned403: account not in model authorization list.
+No credentials recorded and no backbone substituted. Released R/verifier inference
+remains pending exact-model authorization.
+
+## Released verifier extension
+
+Source inspection corrects the earlier dependency assumption: verifier uses
+CoTracker3 CNN, not DINOv3. Complete verifier checkpoint includes212state tensors
+and44CNN tensors. Construction uses the pinned local CoTracker3 architecture
+without a redundant pretrained download, followed by strict complete checkpoint
+loading and equality validation of every final tensor. All attention is executed
+with audited MMCV PyTorch reference backend; no model operation skipped.
+
+Custom candidate pool is the same frozen four models: TAPNext++, DINOv2 Track-On2,
+CoTracker3 online and AllTracker. Native full-sequence verifier temporal attention
+is bidirectional. Coordinates use learned rankings; visibility is independent
+strict >.5 teacher majority. Do not claim this custom pool equals the official
+six-teacher benchmark or the single-model Track-On-R student. No future GT enters
+ranking. Native temporal context differs from causal teachers.
+
+First run one complete development source per dataset, validate actual finite
+outputs/checkpoint operations and measure process time. Freeze72potential sources
+before verifier scores. Select balanced deterministic source order from timing
+only, with7200seconds process budget and2xforecastmargin. If fewer than all sources
+fit, match teacher comparisons to the exact selected subset. New contrasts are
+exploratory95% paired source bootstrap, separate from original primary family.
+Teacher inference cost is added to verifier cost; cached candidates are not free
+at deployment. CNN extraction chunk16 changes memory batching, not the full
+sequence supplied to temporal attention. FP32 inference, no quantization/training.

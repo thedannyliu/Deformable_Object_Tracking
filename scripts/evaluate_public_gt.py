@@ -23,6 +23,18 @@ def official_ajrd(gt,pred,wh):
     return dict(status="official function on fully known subset; exported-frame units",point_count=int(keep.sum()),eligible_record_events=0 if raw is None else len(raw["durations"]),values={k:(float(v) if np.isfinite(v) else None) for k,v in result.items() if not k.startswith("raw_stats/")},source_sha256=sha(path))
 
 
+def recovery_stats(errors,pred_visible,gt_visible,known,anchor):
+    end=anchor
+    while end<len(errors) and gt_visible[end] and known[end]:end+=1
+    good=(np.asarray(errors)[anchor:end]<4)&np.asarray(pred_visible)[anchor:end]
+    success=np.flatnonzero(good)
+    if not len(success):return dict(delay_exported_frames=None,consecutive_correct_visible_frames=0,censored_at_gt_visibility_boundary=False,visible_streak_frames=len(good))
+    offset=int(success[0]);alive=0
+    for ok in good[offset:]:
+        if not ok:break
+        alive+=1
+    return dict(delay_exported_frames=offset,consecutive_correct_visible_frames=alive,censored_at_gt_visibility_boundary=offset+alive==len(good),visible_streak_frames=len(good))
+
 def score(clip,folder):
     meta=read_json(clip/'metadata.json');gt=np.load(clip/'gt.npz');pred=np.load(folder/'predictions.npz');q=pred['queries'];qs=read_json(clip/'queries.json')
     assert pred['tracks'].shape==gt['tracks'].shape and list(map(str,pred['point_ids']))==list(map(str,gt['point_ids']))
@@ -44,6 +56,7 @@ def score(clip,folder):
             for h in (5,15,30):
                 if anchor+h<=len(err):
                     mask=valid[anchor:anchor+h,j];row[str(h)]=dict(visible_count=int(mask.sum()),pck4=float((err[anchor:anchor+h,j][mask]<4).mean()) if mask.any() else None,correct_visible4=float(((err[anchor:anchor+h,j]<4)&pred['visible'][anchor:anchor+h,j])[mask].mean()) if mask.any() else None)
+            row['recovery']=recovery_stats(err[:,j],pred['visible'][:,j],gt['visible'][:,j],gt['visibility_labeled'][:,j],anchor)
             event_rows.append(row)
     if np.all(q[:,0]==0):m['AJ_RD']=official_ajrd(gt,pred,[W,H])
     return m,event_rows
@@ -73,6 +86,7 @@ def render(clip,folder,output):
 def bootstrap(values,seed=0,n=2000,family=None):
     x=np.array(values,float)
     if not len(x):return None
+    if len(x)==1:return dict(mean=float(x[0]),ci95=None,groups=1,scope='one independent source; uncertainty not estimable',seed=seed,resamples=0,family_size=family,familywise_ci=None)
     rng=np.random.default_rng(seed);means=x[rng.integers(0,len(x),(n,len(x)))].mean(1)
     result=dict(mean=float(x.mean()),ci95=np.quantile(means,[.025,.975]).tolist(),groups=len(x),scope='paired group bootstrap when differences supplied; small samples exploratory',seed=seed,resamples=n)
     if family is not None:result.update(family_size=family,familywise_confidence=1-.05/family,familywise_ci=np.quantile(means,[.025/family,1-.025/family]).tolist())
@@ -103,7 +117,7 @@ def report(campaign_paths,output,overlays=False):
             pert={x['source_group']:x for x in rows if x['dataset']==dataset and x['model']==model and x['control'].startswith('query x-offset') and x['split']=='heldout'}
             gs=sorted(set(exact)&set(pert))
             if gs:contrasts.append(dict(dataset=dataset,model=model,comparison='exact minus perturbed PCK4',effect=bootstrap([exact[g]['metrics']['pck']['4']-pert[g]['metrics']['pck']['4'] for g in gs],n=10000,family=12),group_ids=gs))
-    write_json(output/'report.json',dict(scope='custom frame0 GT queries; DOT visibility proxy; VR new render; scene/trial macro not frames as independent',rows=rows,summary=summary,paired_initialization=contrasts,source_campaign_hashes={str(x):sha(x) for x in campaign_paths}))
+    write_json(output/'report.json',dict(scorer_sha256=sha(__file__),scope='custom frame0 GT queries; DOT visibility proxy; VR new render; scene/trial macro not frames as independent',rows=rows,summary=summary,paired_initialization=contrasts,source_campaign_hashes={str(x):sha(x) for x in campaign_paths}))
     make_html(output,rows,summary,contrasts)
     print('SCORED',len(rows),'summaries',len(summary),flush=True)
 

@@ -1,0 +1,58 @@
+[
+  {
+    "clip": "dot_C01",
+    "model": "tapnextpp",
+    "max_position_diff_working_pixels": 0.0,
+    "visibility_equal": true,
+    "scope": "same H100, seed0, RGB/queries, fresh process; timing differs, not new independent source"
+  },
+  {
+    "clip": "dot_C01",
+    "model": "trackon2",
+    "max_position_diff_working_pixels": 0.0,
+    "visibility_equal": true,
+    "scope": "same H100, seed0, RGB/queries, fresh process; timing differs, not new independent source"
+  },
+  {
+    "clip": "dot_C01",
+    "model": "cotracker3_online",
+    "max_position_diff_working_pixels": 0.0,
+    "visibility_equal": true,
+    "scope": "same H100, seed0, RGB/queries, fresh process; timing differs, not new independent source"
+  },
+  {
+    "clip": "dot_C01",
+    "model": "alltracker",
+    "max_position_diff_working_pixels": 0.0,
+    "visibility_equal": true,
+    "scope": "same H100, seed0, RGB/queries, fresh process; timing differs, not new independent source"
+  },
+  {
+    "clip": "robotap_gearsblocks1-basket_back_left_rgb_img",
+    "model": "tapnextpp",
+    "max_position_diff_working_pixels": 0.0,
+    "visibility_equal": true,
+    "scope": "same H100, seed0, RGB/queries, fresh process; timing differs, not new independent source"
+  },
+  {
+    "clip": "robotap_gearsblocks1-basket_back_left_rgb_img",
+    "model": "trackon2",
+    "max_position_diff_working_pixels": 0.0,
+    "visibility_equal": true,
+    "scope": "same H100, seed0, RGB/queries, fresh process; timing differs, not new independent source"
+  },
+  {
+    "clip": "robotap_gearsblocks1-basket_back_left_rgb_img",
+    "model": "cotracker3_online",
+    "max_position_diff_working_pixels": 0.0,
+    "visibility_equal": true,
+    "scope": "same H100, seed0, RGB/queries, fresh process; timing differs, not new independent source"
+  },
+  {
+    "clip": "robotap_gearsblocks1-basket_back_left_rgb_img",
+    "model": "alltracker",
+    "max_position_diff_working_pixels": 0.0,
+    "visibility_equal": true,
+    "scope": "same H100, seed0, RGB/queries, fresh process; timing differs, not new independent source"
+  }
+]
