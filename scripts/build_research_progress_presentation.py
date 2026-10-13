@@ -367,6 +367,15 @@ def main():
     for s in CONTENT:
         if not s.get('backup'):
             s['notes'] = s['notes'].translate(traditional)
+    # Background additions are manuscript-only; slide numbering stays stable.
+    briefing_path = DOC/'TRACKER_DATASET_BRIEFINGS_zh_TW.md'
+    briefing_text = briefing_path.read_text()
+    briefings = re.findall(r'(?ms)^## Slide (\d+) — [^\n]+\n(.*?)(?=^## Slide |\Z)',briefing_text)
+    assert [int(n) for n,_ in briefings] == [3,7,10,11,12,13]
+    for number,body in briefings:
+        s=CONTENT[int(number)-1]
+        original=s['notes']
+        s['notes']=body.strip()+'\n\n### 原有實驗解讀（備查）\n\n'+original
     h.prs=Presentation();h.prs.slide_width=Inches(h.SW);h.prs.slide_height=Inches(h.SH)
     h.prs.core_properties.title='Deformable Object Tracking | Research Progress | 13 Oct 2026'
     h.prs.core_properties.author='Deformable Object Tracking Research'
@@ -391,6 +400,7 @@ def main():
     main_seconds=sum(s['seconds'] for s in CONTENT)
     manuscript=['# Deformable Object Tracking — 逐頁中文報告文稿',
                 '\n英文投影片／中文文稿；2026-10-13。主線19頁，建議約20分鐘，備用頁不計入主線。每節編號與PPTX及HTML一致。',
+                '\n本版補上tracker與公開dataset的高層次介紹。第3、7、10–13頁先給整合背景的「20分鐘口述版」；其後的背景補充與原有實驗解讀為備查，不需全部逐字念。',
                 '\n所有六片人工觀察為質性 review；計算、oracle與提案另行標示。fresh cue96 在製作期間完成，因此以已完成結果呈現。',
                 '\n影片示範以完整來源分數挑選 best case，不代表平均或困難事件；PPTX內嵌影片，PDF僅靜態版面預覽。']
     english=['# English slide text — exact deck correspondence']
@@ -418,7 +428,7 @@ def main():
 <nav><button onclick="go(-1)">← Previous</button><span id="counter"></span><button onclick="go(1)">Next →</button><button onclick="toggleNotes()">Chinese script</button><span>Arrow keys · click video to play · PDF is static</span></nav>'''+''.join(companions)+'''<article id="notes" hidden></article>
 <script>const slides=[...document.querySelectorAll('.slide')];let n=0;function show(){slides.forEach((s,i)=>{s.classList.toggle('active',i===n);if(i!==n)s.querySelectorAll('video').forEach(v=>v.pause())});document.querySelector('#counter').textContent=`${n+1} / ${slides.length}`;document.querySelector('#notes').textContent=slides[n].dataset.notes;history.replaceState(null,'',`#s${n+1}`)}function go(d){n=Math.max(0,Math.min(slides.length-1,n+d));show()}function toggleNotes(){let el=document.querySelector('#notes');el.hidden=!el.hidden}document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});let m=location.hash.match(/^#s(\d+)$/);if(m)n=Math.max(0,Math.min(slides.length-1,Number(m[1])-1));show()</script></html>'''
     (OUT/'review.html').write_text(page)
-    hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [DOC/'overlay_manifest.json',ROOT/'reference/SIX_VIDEO_INSIGHTS_zh_TW.md',ROOT/'reference/RESEARCH_RESULTS_zh_TW.md',cue_marker,ROOT/'docs/experiments/2026-10-13-material-cues/results.json']}
+    hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [DOC/'overlay_manifest.json',briefing_path,ROOT/'reference/SIX_VIDEO_INSIGHTS_zh_TW.md',ROOT/'reference/RESEARCH_RESULTS_zh_TW.md',cue_marker,ROOT/'docs/experiments/2026-10-13-material-cues/results.json']}
     with zipfile.ZipFile(pptx) as z:
         assert z.testzip() is None
         assert len([p for p in z.namelist() if re.match(r'ppt/notesSlides/notesSlide\d+.xml$',p)])==len(CONTENT)
@@ -452,7 +462,7 @@ def main():
         'HTML: open `review.html` alongside its assets and previews; arrow keys change slides, '
         'the Chinese script button shows the corresponding manuscript. PDF cannot play video. '
         'Native Office rendering/playback was not available for validation.\n\n'
-        '[Chinese manuscript](MANUSCRIPT_zh_TW.md) · [English text](SLIDE_TEXT_EN.md) · '
+        '[Chinese manuscript](MANUSCRIPT_zh_TW.md) · [Tracker / dataset background](TRACKER_DATASET_BRIEFINGS_zh_TW.md) · [English text](SLIDE_TEXT_EN.md) · '
         '[Media evidence](ASSETS_AND_EVIDENCE.md) · [Literature](LITERATURE_SOURCES.md).\n\n'
         'Public demonstrations are GT-selected best cases, not representative or inference-time selections. '
         'Scores describe full sources/datasets rather than the 12-second playback excerpts. '

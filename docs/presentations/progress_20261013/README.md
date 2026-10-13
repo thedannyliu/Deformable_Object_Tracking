@@ -6,6 +6,6 @@ Build: `.venv/bin/python scripts/build_research_progress_presentation.py`. Outpu
 
 Desktop PowerPoint: enter Slide Show and click the embedded video. HTML: open `review.html` alongside its assets and previews; arrow keys change slides, the Chinese script button shows the corresponding manuscript. PDF cannot play video. Native Office rendering/playback was not available for validation.
 
-[Chinese manuscript](MANUSCRIPT_zh_TW.md) · [English text](SLIDE_TEXT_EN.md) · [Media evidence](ASSETS_AND_EVIDENCE.md) · [Literature](LITERATURE_SOURCES.md).
+[Chinese manuscript](MANUSCRIPT_zh_TW.md) · [Tracker / dataset background](TRACKER_DATASET_BRIEFINGS_zh_TW.md) · [English text](SLIDE_TEXT_EN.md) · [Media evidence](ASSETS_AND_EVIDENCE.md) · [Literature](LITERATURE_SOURCES.md).
 
 Public demonstrations are GT-selected best cases, not representative or inference-time selections. Scores describe full sources/datasets rather than the 12-second playback excerpts. Custom4 verifier is offline and uses four teachers. Fresh cue96 completed during deck creation; the earlier asset-audit pending snapshot is superseded for this experiment by its sealed completion marker. Next experiments and potential method are explicitly proposals.
