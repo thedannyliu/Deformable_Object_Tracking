@@ -98,3 +98,7 @@ runbook 是當前作業狀態。改名不改歷史 job ID、hash、checkpoint �
 37可見、15遮擋、9不確定；相同凍結oracle輸出，AllTracker22/37、CoTracker3 16/37追準，
 靜止對照0/37。193–198再可見的6幀兩者皆未追準，短期恢復不等於持續恢復。
 282–306仍未覆核；不可將新密集分母與先前v0稀疏20%視為模型改善。
+
+[兩段覆核完成](../docs/experiments/2026-10-12-identity-pilot/FOLLOWUP_REVIEW_V2_zh_TW.md)：
+282–306新增25個可見GT；oracle AllTracker0/25、CoTracker3 4/25位置追準，
+但兩者25/25都判不可見。第一段標註和結果未改。沒有新增推論或再次reset。

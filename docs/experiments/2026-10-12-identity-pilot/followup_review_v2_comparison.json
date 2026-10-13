@@ -1,0 +1,645 @@
+{
+  "scope": "Human-reviewed later wiping windows, same point, through-thickness identity; one privileged reset at frame120, no additional reset.",
+  "pack_sha256": "32e0aedc92d3d58c93ef72e38ea7ed4e334942b169a6e64662abb2600dbbe416",
+  "review_sha256": "ebf089ba94057c4aae3c7cde2263bd43294bf7065f59769e917d077f244253b6",
+  "campaign_sha256": "5b2c189b0027738ebc7199f0521c71de885ab9ba65b7b7024329503be7e8b2be",
+  "prediction_fingerprints": [
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "alltracker",
+      "anchor_excluded": true,
+      "oracle_predictions_sha256": "a00068e032e3397531700723a6636020543f35a50bf50657b396f1cdbe9de51d",
+      "baseline": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 22.011648541581174,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.0
+        },
+        "delta_avg": 0.0,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 16,
+        "false_visible_count": 0
+      },
+      "oracle_requery": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 1.0962763233333672,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.375,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.875,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 1,
+        "false_visible_count": 0
+      }
+    },
+    {
+      "event_id": "aloha_high_ep000_5to10_e1",
+      "model": "cotracker3_online",
+      "anchor_excluded": true,
+      "oracle_predictions_sha256": "8b76ce39666a52c6bddf092110add77f8533210373fcbb3906b32f33ead0b90e",
+      "baseline": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 18.953848046157628,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.0
+        },
+        "delta_avg": 0.0,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 16,
+        "false_visible_count": 0
+      },
+      "oracle_requery": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.7683461240934077,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.75,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.95,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "alltracker",
+      "anchor_excluded": true,
+      "oracle_predictions_sha256": "7650967b7bc615fc97684ce1e86ea137d7c86373ff50e04690a8700dafe89f25",
+      "baseline": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.8956846293733556,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.4375,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.8875,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      },
+      "oracle_requery": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.9229432823191169,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.5,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.9,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      }
+    },
+    {
+      "event_id": "youtube_cloth_e1",
+      "model": "cotracker3_online",
+      "anchor_excluded": true,
+      "oracle_predictions_sha256": "7ae3d8bd0d37c826ea1eee93e56632e9e3ac72b381408f89de68fd4fecab3510",
+      "baseline": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.5556839222011387,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.9375,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.9875,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      },
+      "oracle_requery": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.5555687436121979,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.75,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.95,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "alltracker",
+      "anchor_excluded": true,
+      "oracle_predictions_sha256": "e8df1bb1cf41aa2e7679bffdf51fe1b82addaa50d001632130fbe362b3d8fe61",
+      "baseline": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 35.9093657251243,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.0
+        },
+        "delta_avg": 0.0,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 16,
+        "false_visible_count": 0
+      },
+      "oracle_requery": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.8909589324888603,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.625,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.925,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      }
+    },
+    {
+      "event_id": "youtube_wipe_table_e1",
+      "model": "cotracker3_online",
+      "anchor_excluded": true,
+      "oracle_predictions_sha256": "3ff283fae56cbdac9ce7726df8c43868175cb5fa45735ab11d7adc737b89598a",
+      "baseline": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 29.41725919482512,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.0
+        },
+        "delta_avg": 0.0,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 16,
+        "false_visible_count": 0
+      },
+      "oracle_requery": {
+        "position_count": 16,
+        "finite_count": 16,
+        "finite_epe_256": 0.7536107034789687,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.875,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "16": 1.0
+        },
+        "delta_avg": 0.975,
+        "visibility_count": 16,
+        "visible_gt": 16,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0
+      }
+    }
+  ],
+  "confirmed_windows": [
+    "wipe_motion_138_198",
+    "wipe_reappearance_282_306"
+  ],
+  "pending_windows": [],
+  "limitations": [
+    "Single development clip/point/reviewer; not independent trials per frame.",
+    "Unreviewed windows and ambiguous frames excluded; no interpolation.",
+    "Baseline and oracle histories/query sets differ; this does not isolate a failure mechanism.",
+    "Reviewer received previous summaries; this is not an independent fully blinded replication."
+  ],
+  "results": [
+    {
+      "window": "wipe_motion_138_198",
+      "model": "alltracker",
+      "condition": "baseline",
+      "states": {
+        "visible": 37,
+        "ambiguous": 9,
+        "occluded": 15
+      },
+      "metrics": {
+        "position_count": 37,
+        "finite_count": 37,
+        "finite_epe_256": 20.81432661630368,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.2972972972972973
+        },
+        "delta_avg": 0.05945945945945946,
+        "visibility_count": 52,
+        "visible_gt": 37,
+        "hidden_gt": 15,
+        "false_hidden_count": 37,
+        "false_visible_count": 0,
+        "correct_at4_count": 0,
+        "correct_and_visible_at4_count": 0
+      }
+    },
+    {
+      "window": "wipe_motion_138_198",
+      "model": "alltracker",
+      "condition": "oracle_clip_end",
+      "states": {
+        "visible": 37,
+        "ambiguous": 9,
+        "occluded": 15
+      },
+      "metrics": {
+        "position_count": 37,
+        "finite_count": 37,
+        "finite_epe_256": 6.4498410610366275,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.08108108108108109,
+          "2": 0.32432432432432434,
+          "4": 0.5945945945945946,
+          "8": 0.7027027027027027,
+          "16": 0.8648648648648649
+        },
+        "delta_avg": 0.5135135135135135,
+        "visibility_count": 52,
+        "visible_gt": 37,
+        "hidden_gt": 15,
+        "false_hidden_count": 9,
+        "false_visible_count": 0,
+        "correct_at4_count": 22,
+        "correct_and_visible_at4_count": 22
+      }
+    },
+    {
+      "window": "wipe_motion_138_198",
+      "model": "alltracker",
+      "condition": "anchor_hold",
+      "states": {
+        "visible": 37,
+        "ambiguous": 9,
+        "occluded": 15
+      },
+      "metrics": {
+        "position_count": 37,
+        "finite_count": 37,
+        "finite_epe_256": 80.14890178648187,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.08108108108108109
+        },
+        "delta_avg": 0.016216216216216217,
+        "visibility_count": 52,
+        "visible_gt": 37,
+        "hidden_gt": 15,
+        "false_hidden_count": 0,
+        "false_visible_count": 15,
+        "correct_at4_count": 0,
+        "correct_and_visible_at4_count": 0
+      }
+    },
+    {
+      "window": "wipe_reappearance_282_306",
+      "model": "alltracker",
+      "condition": "baseline",
+      "states": {
+        "visible": 25
+      },
+      "metrics": {
+        "position_count": 25,
+        "finite_count": 25,
+        "finite_epe_256": 10.18819401768562,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.2,
+          "16": 1.0
+        },
+        "delta_avg": 0.24,
+        "visibility_count": 25,
+        "visible_gt": 25,
+        "hidden_gt": 0,
+        "false_hidden_count": 25,
+        "false_visible_count": 0,
+        "correct_at4_count": 0,
+        "correct_and_visible_at4_count": 0
+      }
+    },
+    {
+      "window": "wipe_reappearance_282_306",
+      "model": "alltracker",
+      "condition": "oracle_clip_end",
+      "states": {
+        "visible": 25
+      },
+      "metrics": {
+        "position_count": 25,
+        "finite_count": 25,
+        "finite_epe_256": 20.045573752730153,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.0
+        },
+        "delta_avg": 0.0,
+        "visibility_count": 25,
+        "visible_gt": 25,
+        "hidden_gt": 0,
+        "false_hidden_count": 25,
+        "false_visible_count": 0,
+        "correct_at4_count": 0,
+        "correct_and_visible_at4_count": 0
+      }
+    },
+    {
+      "window": "wipe_reappearance_282_306",
+      "model": "alltracker",
+      "condition": "anchor_hold",
+      "states": {
+        "visible": 25
+      },
+      "metrics": {
+        "position_count": 25,
+        "finite_count": 25,
+        "finite_epe_256": 75.53595421615505,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.0
+        },
+        "delta_avg": 0.0,
+        "visibility_count": 25,
+        "visible_gt": 25,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0,
+        "correct_at4_count": 0,
+        "correct_and_visible_at4_count": 0
+      }
+    },
+    {
+      "window": "wipe_motion_138_198",
+      "model": "cotracker3_online",
+      "condition": "baseline",
+      "states": {
+        "visible": 37,
+        "ambiguous": 9,
+        "occluded": 15
+      },
+      "metrics": {
+        "position_count": 37,
+        "finite_count": 37,
+        "finite_epe_256": 25.263270025626806,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.10810810810810811,
+          "16": 0.4594594594594595
+        },
+        "delta_avg": 0.1135135135135135,
+        "visibility_count": 52,
+        "visible_gt": 37,
+        "hidden_gt": 15,
+        "false_hidden_count": 37,
+        "false_visible_count": 0,
+        "correct_at4_count": 0,
+        "correct_and_visible_at4_count": 0
+      }
+    },
+    {
+      "window": "wipe_motion_138_198",
+      "model": "cotracker3_online",
+      "condition": "oracle_clip_end",
+      "states": {
+        "visible": 37,
+        "ambiguous": 9,
+        "occluded": 15
+      },
+      "metrics": {
+        "position_count": 37,
+        "finite_count": 37,
+        "finite_epe_256": 10.714258821297914,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.3783783783783784,
+          "2": 0.43243243243243246,
+          "4": 0.43243243243243246,
+          "8": 0.5135135135135135,
+          "16": 0.6486486486486487
+        },
+        "delta_avg": 0.48108108108108116,
+        "visibility_count": 52,
+        "visible_gt": 37,
+        "hidden_gt": 15,
+        "false_hidden_count": 13,
+        "false_visible_count": 0,
+        "correct_at4_count": 16,
+        "correct_and_visible_at4_count": 16
+      }
+    },
+    {
+      "window": "wipe_motion_138_198",
+      "model": "cotracker3_online",
+      "condition": "anchor_hold",
+      "states": {
+        "visible": 37,
+        "ambiguous": 9,
+        "occluded": 15
+      },
+      "metrics": {
+        "position_count": 37,
+        "finite_count": 37,
+        "finite_epe_256": 80.14890178648187,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.08108108108108109
+        },
+        "delta_avg": 0.016216216216216217,
+        "visibility_count": 52,
+        "visible_gt": 37,
+        "hidden_gt": 15,
+        "false_hidden_count": 0,
+        "false_visible_count": 15,
+        "correct_at4_count": 0,
+        "correct_and_visible_at4_count": 0
+      }
+    },
+    {
+      "window": "wipe_reappearance_282_306",
+      "model": "cotracker3_online",
+      "condition": "baseline",
+      "states": {
+        "visible": 25
+      },
+      "metrics": {
+        "position_count": 25,
+        "finite_count": 25,
+        "finite_epe_256": 23.550724321616723,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.04,
+          "16": 0.4
+        },
+        "delta_avg": 0.088,
+        "visibility_count": 25,
+        "visible_gt": 25,
+        "hidden_gt": 0,
+        "false_hidden_count": 25,
+        "false_visible_count": 0,
+        "correct_at4_count": 0,
+        "correct_and_visible_at4_count": 0
+      }
+    },
+    {
+      "window": "wipe_reappearance_282_306",
+      "model": "cotracker3_online",
+      "condition": "oracle_clip_end",
+      "states": {
+        "visible": 25
+      },
+      "metrics": {
+        "position_count": 25,
+        "finite_count": 25,
+        "finite_epe_256": 20.981407884141067,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.16,
+          "8": 0.32,
+          "16": 0.52
+        },
+        "delta_avg": 0.2,
+        "visibility_count": 25,
+        "visible_gt": 25,
+        "hidden_gt": 0,
+        "false_hidden_count": 25,
+        "false_visible_count": 0,
+        "correct_at4_count": 4,
+        "correct_and_visible_at4_count": 0
+      }
+    },
+    {
+      "window": "wipe_reappearance_282_306",
+      "model": "cotracker3_online",
+      "condition": "anchor_hold",
+      "states": {
+        "visible": 25
+      },
+      "metrics": {
+        "position_count": 25,
+        "finite_count": 25,
+        "finite_epe_256": 75.53595421615505,
+        "missing_rate": 0.0,
+        "pck": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "8": 0.0,
+          "16": 0.0
+        },
+        "delta_avg": 0.0,
+        "visibility_count": 25,
+        "visible_gt": 25,
+        "hidden_gt": 0,
+        "false_hidden_count": 0,
+        "false_visible_count": 0,
+        "correct_at4_count": 0,
+        "correct_and_visible_at4_count": 0
+      }
+    }
+  ]
+}
