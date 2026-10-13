@@ -1,0 +1,85 @@
+{
+  "smoke_campaign": "smoke_v2",
+  "warm_estimator": {
+    "tapnextpp": {
+      "overhead_seconds": 12.961019540733494,
+      "seconds_per_frame": 0.019330491692577504,
+      "observations": [
+        {
+          "clip": "vr_00068",
+          "frames": 35,
+          "process_seconds": 13.637586749973707
+        },
+        {
+          "clip": "robotap_gearsblocks1-basket_back_left_rgb_img",
+          "frames": 194,
+          "process_seconds": 16.711134929093532
+        }
+      ]
+    },
+    "trackon2": {
+      "overhead_seconds": 13.733270038152108,
+      "seconds_per_frame": 0.03930819150991737,
+      "observations": [
+        {
+          "clip": "vr_00068",
+          "frames": 35,
+          "process_seconds": 15.109056740999222
+        },
+        {
+          "clip": "robotap_gearsblocks1-basket_back_left_rgb_img",
+          "frames": 194,
+          "process_seconds": 21.359059191076085
+        }
+      ]
+    },
+    "cotracker3_online": {
+      "overhead_seconds": 7.6922206848419465,
+      "seconds_per_frame": 0.017508133200937373,
+      "observations": [
+        {
+          "clip": "dot_C01",
+          "frames": 599,
+          "process_seconds": 18.343197732931003
+        },
+        {
+          "clip": "vr_00068",
+          "frames": 35,
+          "process_seconds": 8.721735727973282
+        },
+        {
+          "clip": "robotap_gearsblocks1-basket_back_left_rgb_img",
+          "frames": 194,
+          "process_seconds": 10.508462883997709
+        }
+      ]
+    },
+    "alltracker": {
+      "overhead_seconds": 14.616859522327818,
+      "seconds_per_frame": 0.018120160089348906,
+      "observations": [
+        {
+          "clip": "dot_C01",
+          "frames": 599,
+          "process_seconds": 24.851193621056154
+        },
+        {
+          "clip": "vr_00068",
+          "frames": 35,
+          "process_seconds": 13.67273225192912
+        },
+        {
+          "clip": "robotap_gearsblocks1-basket_back_left_rgb_img",
+          "frames": 194,
+          "process_seconds": 20.33014524797909
+        }
+      ]
+    }
+  },
+  "source_groups": 72,
+  "planned_runs": 288,
+  "estimated_seconds": 6103.710689355261,
+  "margin2x_seconds": 12207.421378710522,
+  "budget_decision": "predicted <=2h serialized inference; 2x safety margin fits allocation. Start288 prespecified runs, retain per-run timing and failures.",
+  "scope": "linear warm process time model; first DOT TAPNext++/Track-On2 cold loads excluded but separately recorded; no scored data used to choose batch"
+}

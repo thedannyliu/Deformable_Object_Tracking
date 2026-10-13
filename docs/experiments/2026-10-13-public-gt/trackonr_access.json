@@ -1,0 +1,13 @@
+{
+  "source_commit": "04efe8a137bd76e45e07382f02748794c9b61a96",
+  "checkpoint_revision": "9401fe5c9ec6e21fb4f6070f05ac9ce75e3c9845",
+  "trackonr_checkpoint": "checkpoints/track_on_r.pt",
+  "verifier_checkpoint": "checkpoints/verifier.pt",
+  "backbone": "facebook/dinov3-vits16plus-pretrain-lvd1689m",
+  "status": "gated401; user requests later reminder, no backbone substitution",
+  "track_on_r.pt_sha256": "a77165e6e84b8c4ffe735a6da5fb8554bcd616bb522a3a911fae22abe9f2e214",
+  "verifier.pt_sha256": "96de11d84f62bd6b874469b1d5fe51a154f1bb73af3550d86dcba3760ede11b3",
+  "matched_dinov3_trackon2_checkpoint_revision": "672a47c4614f6d661edc36b7999a5bb5c3a5d2c9",
+  "matched_comparison": "DINOv3 Track-On2 vs DINOv3 Track-On-R needed to isolate real-world training; earlier DINOv2 Track-On2 is a system comparison",
+  "adapter_status": "prepared, inference unvalidated until licensed DINOv3 access"
+}

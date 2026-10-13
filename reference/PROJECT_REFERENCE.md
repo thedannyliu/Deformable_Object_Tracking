@@ -119,3 +119,11 @@ Slurm6229613在L40S完成；283–306兩模型均24/24位置追準且可見，
 ## 實驗總表與擴展批次
 
 [實驗總表、待跑優先順序與scale計畫](EXPERIMENT_STATUS_AND_SCALE_zh_TW.md)：整合新舊六片PCK@4、oracle與自動消融，列出P0驗收／P1候選診斷及公開GT分批擴展。新批次尚未執行。
+
+## 問題定義與來源
+
+[材料身分恢復 problem statement](PROBLEM_STATEMENT_zh_TW.md)：從六片人工觀察、密集GT、oracle与自動搜尋負結果，定義初始化／候選找回／身分驗證／持續恢復。公開GT跨source驗證正在執行。
+
+## Re-detection與verifier的文獻定位
+
+[TAPNext++／Track-On2／R與材料身分恢復](TAPNEXT_TRACKON_AND_MATERIAL_IDENTITY_zh_TW.md)：官方AJ_RD接入、已有benchmark機制、材料關係貢獻門檻，以及DINOv3授權待辦。

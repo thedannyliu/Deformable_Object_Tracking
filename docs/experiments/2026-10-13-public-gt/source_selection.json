@@ -1,0 +1,460 @@
+{
+  "seed": 0,
+  "selection": "SHA256 public-gt-v1: group sort; one lexical camera per conservative trial group; no scores",
+  "development_groups": [
+    "plush5",
+    "gear_v2_9"
+  ],
+  "smoke": [
+    {
+      "name": "gearsblocks1-basket_back_left_rgb_img",
+      "frames": 194,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 54,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear_v2_1-wrist_back_rgb_img-2",
+      "frames": 228,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 31,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear_v2_6-basket_front_left_rgb_img-0",
+      "frames": 225,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 49,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    }
+  ],
+  "heldout_candidates": [
+    {
+      "name": "shoe_black2-sawyer_camera0_rgb_img",
+      "frames": 251,
+      "hw": [
+        480,
+        640
+      ],
+      "points": 41,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear_v2_3-basket_front_right_rgb_img-0",
+      "frames": 143,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 50,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "shoe_gray-sawyer_camera0_rgb_img",
+      "frames": 251,
+      "hw": [
+        480,
+        640
+      ],
+      "points": 46,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "sketchy3-pixels_usbcam0",
+      "frames": 201,
+      "hw": [
+        768,
+        1024
+      ],
+      "points": 38,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear_v2_4-basket_back_left_rgb_img-0",
+      "frames": 203,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 37,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "7331553429615017985",
+      "frames": 74,
+      "hw": [
+        480,
+        640
+      ],
+      "points": 35,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear_v2_8-basket_front_right_rgb_img-1",
+      "frames": 286,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 35,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear_v2_11-basket_front_left_rgb_img-1",
+      "frames": 224,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 44,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gearsblocks4-basket_front_left_rgb_img",
+      "frames": 1021,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 25,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gearsblocks2-basket_back_left_rgb_img",
+      "frames": 1101,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 35,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear_v2_7-wrist_back_rgb_img-0",
+      "frames": 53,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 25,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "plush3-robot0_camera2_rgb_img",
+      "frames": 251,
+      "hw": [
+        480,
+        640
+      ],
+      "points": 54,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear1-basket_front_right_rgb_img",
+      "frames": 134,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 56,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "nist_nuts_bolts1-robot0_camera1_rgb_img",
+      "frames": 251,
+      "hw": [
+        480,
+        640
+      ],
+      "points": 49,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear_v2_15-basket_front_left_rgb_img-0",
+      "frames": 90,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 43,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "sketchy1-pixels_usbcam0",
+      "frames": 201,
+      "hw": [
+        768,
+        1024
+      ],
+      "points": 34,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear_v2_14-basket_front_left_rgb_img-0",
+      "frames": 220,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 46,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "nist_nuts_bolts2-robot0_camera0_rgb_img",
+      "frames": 251,
+      "hw": [
+        480,
+        640
+      ],
+      "points": 41,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear_v2_10-basket_front_right_rgb_img-0",
+      "frames": 166,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 44,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "nist_cables2-robot0_camera3_rgb_img",
+      "frames": 251,
+      "hw": [
+        480,
+        640
+      ],
+      "points": 54,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gearsblocks3-basket_back_left_rgb_img",
+      "frames": 824,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 47,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "plush2-robot0_camera0_rgb_img",
+      "frames": 251,
+      "hw": [
+        480,
+        640
+      ],
+      "points": 55,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "plush1-robot0_camera3_rgb_img",
+      "frames": 251,
+      "hw": [
+        480,
+        640
+      ],
+      "points": 50,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "sketchy2-pixels_usbcam0",
+      "frames": 101,
+      "hw": [
+        768,
+        1024
+      ],
+      "points": 44,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear_v2_2-wrist_front_rgb_img-0",
+      "frames": 273,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 40,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "rgb2-obs_basket_back_left_pixels",
+      "frames": 266,
+      "hw": [
+        128,
+        128
+      ],
+      "points": 38,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "shoe_tall-sawyer_camera3_rgb_img",
+      "frames": 251,
+      "hw": [
+        480,
+        640
+      ],
+      "points": 47,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear_v2_17-basket_front_left_rgb_img-1",
+      "frames": 265,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 49,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    },
+    {
+      "name": "gear2-basket_front_left_rgb_img",
+      "frames": 249,
+      "hw": [
+        222,
+        296
+      ],
+      "points": 51,
+      "fields": [
+        "points",
+        "occluded",
+        "video"
+      ]
+    }
+  ]
+}
