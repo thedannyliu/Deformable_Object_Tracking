@@ -1,0 +1,57 @@
+{
+  "status": "provisional_not_final_audit",
+  "as_of": "2026-10-27 09:36 America/New_York",
+  "independent_sources": 100,
+  "model_training_seeds": 3,
+  "length": 18,
+  "window": "masked",
+  "condition": "occlusion",
+  "metric": "Object-scale normalized clipped3D EPE; lower is better",
+  "mean": {
+    "action_only": 0.051733042801830116,
+    "last_seen_estimated": 0.018487206927348048,
+    "velocity_estimated": 0.05795774932927651,
+    "oracle_last_seen_GT": 0.0065852758705384675,
+    "generated_current_trained_probe": 0.10334439434678709,
+    "generated_bank_trained_probe": 0.2167051205875081,
+    "generated_shuffled_trained_probe": 0.15798988023271007,
+    "action_matched64": 0.0516079717907991
+  },
+  "validation_selected_control": {
+    "0": "last_seen_estimated",
+    "1": "last_seen_estimated",
+    "2": "last_seen_estimated"
+  },
+  "paired_bank_minus_control": {
+    "independent_sources": 100,
+    "mean_difference": 0.1982179136601601,
+    "ci95_low": 0.19535545241954372,
+    "ci95_high": 0.20117851334437215,
+    "permutation_p": 9.999000099990002e-05
+  },
+  "family_adjustment": "Not yet applied across both object kinds; rigid scoring incomplete",
+  "source_reports": [
+    {
+      "seed": 0,
+      "validation_report": "results/world_memory/formal_pipeline_v1/e4/validation/rope/seed0/report.json",
+      "validation_sha256": "dfa96154c2a72635d770fd138e0fa8a054dd1f3a9dbd3b7ed0e0c0ad27653f2a",
+      "test_report": "results/world_memory/formal_pipeline_v1/e4/test/rope/seed0/report.json",
+      "test_sha256": "332870225b99d6e0fdac31ba67256732b1930e1a7c4134af223bb01e07d798b4"
+    },
+    {
+      "seed": 1,
+      "validation_report": "results/world_memory/formal_pipeline_v1/e4/validation/rope/seed1/report.json",
+      "validation_sha256": "6f0a51da1468477c982ff8538f8ff3bfb20a9fe951ad94744fc8ea6769fcf5df",
+      "test_report": "results/world_memory/formal_pipeline_v1/e4/test/rope/seed1/report.json",
+      "test_sha256": "898b1ea4c34117f783b6bde1599477b6c1d34df87705a4c6fc68fa04dd3367cd"
+    },
+    {
+      "seed": 2,
+      "validation_report": "results/world_memory/formal_pipeline_v1/e4/validation/rope/seed2/report.json",
+      "validation_sha256": "886b8ab87d9d44bbfe629d2c33b5cbc6f0b7b26cf365950d74bbef550d9e5cb2",
+      "test_report": "results/world_memory/formal_pipeline_v1/e4/test/rope/seed2/report.json",
+      "test_sha256": "2eb2e0136be3662a69100b9fb4ae487d51e47073d7057226915884790becccbc"
+    }
+  ],
+  "interpretation": "Current readouts do not beat last-seen; not proof that all physical information is absent"
+}

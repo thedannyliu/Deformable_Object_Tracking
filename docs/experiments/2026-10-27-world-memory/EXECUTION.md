@@ -9,10 +9,24 @@ records actual status; job submission never means scientific completion.
 | E0 | Audited replay of PushT/Rope, parity, causality, operation/timing evidence | Completed; see E0_RESULTS.md |
 | E1a/E1b | History lengths and matched fixed-slot read interventions | Completed120+36; independently audited; E1_RESULTS.md |
 | E2 | Observation injection, object/background controls, output-only invariant | Completed84; full240-branch audit and protocol checks passed; E2_RESULTS.md |
-| E3 | Paired physics GT, stable material IDs, clean/occlusion-trained baselines | 1600-source generation and shared-AE calibration in progress; released AE transfer failed |
-| E4 | Frozen probes, action-only/current-image/last-seen/velocity/shuffle controls | Waiting for E3 |
-| E5 | Counterfactual histories, swaps, round-trip, anchor rescue | Waiting for E3/readout calibration |
-| E6 | Matched rigid/deformable, memory methods and compute/supervision controls | Waiting for E3–E5 |
+| E3 | Paired physics GT, stable material IDs, clean/occlusion-trained baselines | Primary data/audits and12/12models trained; ropeV1/planar-rigidV3; old rigidV1/V2 rejected; clean-dynamics interpretation gate remains explicit |
+| E4 | Frozen probes, action-only/current-image/last-seen/velocity/shuffle controls | Rope3/3test cohorts scored; rigid3cohorts testing/scoring; final independent audit pending |
+| E5 | Counterfactual histories, swaps, round-trip, anchor rescue | Rope seeds0/2 completed40pair interventions; seed1 running; rigid follows E4 |
+| E6 | Matched rigid/deformable, memory methods and compute/supervision controls | 4/18formal memory models trained2000steps; validation/test running; no established improvement yet |
+
+Status checked2026-10-27 09:36 America/New_York. These counts are a dated
+snapshot; authoritative progress is in `results/world_memory/formal_pipeline_v1/stages/`
+and scheduler states. Primary jobs are registered in
+`results/world_memory/primary_jobs_v2.json`; monitor6625682 and collection6625683.
+The collection job promotes results only after completeness and independent
+artifact/identity/position checks. [Frozen statistics](STATISTICAL_PROTOCOL.md)
+were committed before main held-out scoring. [Rope interim readouts](E4_ROPE_INTERIM.json)
+are provisional: last-seen is strong and current probes have not established H1.
+
+Secondary ratio/tracker/transfer/cloth jobs6625846–6625860 were cancelled before
+execution after reaching the50-job submission cap. They are **not running or
+completed**. Downloaded secondary artifacts remain valid; deferred submission is
+being prepared so these arms follow primary completion without filling the queue.
 
 ## Original idea coverage
 
