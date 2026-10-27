@@ -221,8 +221,13 @@ PSNR／MSE實作在[evaluate.py：`observation_metrics`](../../../scripts/world_
 - `all32_95`：整個64步forecast平均。不同L的masked窗長度不同，所以另保留固定時間窗，避免把時間變長本身當成記憶效應。
 - H2遮擋代價：同一source、同一方法的`E(L)−E(0)`，再比較rigid與rope；不是直接比較兩類的絕對誤差。
 
-原規劃的first-unmasked15與「連續5步準確」控制正在補齊。P1可分析重新注入觀測後的恢復；native P2只有occluder-bit移除後的forecast，不能稱為sensor recovery latency。
+原規劃的first-unmasked15與「連續5步準確」評分已實作，待完整cohort的readback驗收。P1可分析重新注入觀測後的恢復；native P2只有occluder-bit移除後的forecast，不能稱為sensor recovery latency。
 任何延遲分析都需明列可見GT區間、閾值、未恢復的censoring及時間資訊；不能只平均恢復成功的case。
+
+具體定義：從取消遮擋的frame32+L起，材料點須有連續15幀known／clean-visible GT才符合這個額外事件分析的eligibility。於start offset0–10搜尋最早連續5幀PCK@0.05正確的位置；未恢復者保留並right-censor在10幀，同報eligible比例與成功比例。10幀=1秒，但這個restricted statistic不是未截斷平均恢復時間。材料點主要EPE不因這個eligibility而刪除。L0只是從32開始的對照窗，沒有實際取消遮擋事件。
+
+在P1中，frame50先預測、才寫入當前未遮擋觀測，所以frame50的預測尚未利用該觀測，它最早影響51。Tracker的補充統計固定對齊frame50，用PCK@4、相同15幀eligibility／5幀連續準確規則；offline或online-window最終輸出可用的future context仍不變，因此不能把這個最終軌跡閾值時間當成實時系統何時恢復。
+程式：[physical_metrics.py：`recovery_after_unmask`／`trajectory_values`](../../../scripts/world_memory/physical_metrics.py)、[secondary.py](../../../scripts/world_memory/secondary.py)。
 
 #### 2.5.5 E5 latent差距與因果效果
 
@@ -240,7 +245,7 @@ PSNR／MSE實作在[evaluate.py：`observation_metrics`](../../../scripts/world_
 CoTracker3 online使用window資訊，BootsTAPIR offline可看整段影片；最終軌跡的準確度不能直接當成兩者相同資訊預算下的即時恢復能力。
 程式：[secondary.py：`tracker_pipeline`](../../../scripts/world_memory/secondary.py)、[run_rgb_tracker.py](../../../scripts/run_rgb_tracker.py)。這個延伸尚未產生正式結果。
 
-Timing須分開model loading、burn-in、dynamics、decoder、CPU readout及檔案I/O。MAC／參數量相近不保證latency或VRAM相近；目前memory的參數／主要矩陣MAC已量測，matched-device inference成本正在補驗收。
+Timing須分開model loading、burn-in、dynamics、decoder、CPU readout及檔案I/O。MAC／參數量相近不保證latency或VRAM相近；目前memory的參數／主要矩陣MAC已量測。Matched-device成本已提交H200作業6628192／6628193：每類固定最小numeric validation moving source、seed0／L18，Native-bank／FF／GRU／slots各1次完整warmup＋3次相同sampling0測量，逐次驗證prediction hash、完整attention及memory update counts。分別報core forecast（含burn-in）、render、CPU readout、總推論時間與resident／peak VRAM；load／input／write／GT評分不列入總推論時間。這是工程成本重複量測，不能把3次timings當3個獨立場景。程式：[cost_profile.py：`profile`](../../../scripts/world_memory/cost_profile.py)。
 
 #### 2.5.7 如何讀平均值、CI和「有改善」？
 
@@ -531,7 +536,8 @@ Rigid目前的bank readout也未優於簡單運動控制。Bank優於shuffled-la
 
 `_resume`先複製frame49之後的bank，再從50往後生成；recipient與donor的actions和sampling noise配對。
 Right/wrong anchor都放到同一個最舊slot，所以是額外保留舊影像的策略，而不是證明原生IWS原本就保有這份記憶。
-新增的「只換最新latent」及「相同舊slot擾動量的非語意擾動」補充控制尚未執行；它們用來進一步區分current-state改變、較舊歷史作用與一般representation perturbation。
+隨機符號控制保留donor差值的element magnitude與support，只打亂方向；不能聲稱已排除所有可能的donor資訊。
+新增的「只換最新latent」及「相同舊slot擾動量、獨立隨機符號的matched擾動」補充控制尚未執行；它們用來進一步區分current-state改變、較舊歷史作用與一般representation perturbation。
 
 **已完成的Rope局部結果：**3training seeds皆完成40pairs；同一40pairs重用，不能當120個獨立pairs。
 Sham逐值重現recipient，完整交換逐值重現donor。Frame50的真實A/B材料點平均差約4.85cm。
@@ -623,17 +629,20 @@ Rigid平面限制、不同幾何與接觸路徑仍存在，不能把物體類別
 
 ## 10. 原始想法的延伸實驗
 
+執行前補充協定、控制與資訊預算見[EXTENSION_PROTOCOL_v2](EXTENSION_PROTOCOL_v2.md)；它是在主E4／E5結果已知後制定，與最初凍結的primary統計協定分開。
+
 這些正式工作排在主cohort獨立驗收後。先前因50-job上限取消的jobs沒有執行結果。
 先前CPU dispatcher也在quota中斷後失敗，未提交延伸實驗。恢復前須重新檢查儲存budget與依賴；每次提交都保存Slurm IDs，主驗收通過才啟動延伸。
 
 | 延伸 | 設計與設定 | 驗證內容與目前證據 |
 |---|---|---|
 | 遮擋比例 | 每類20預先選定test sources；clean/occlusion模型seed0；workspace fractions25/50/75/100%，L5/10/20/40；先預測再注入觀測 | 分開比例與長度效應。名義workspace比例不等於真實物體遮擋率，必須另報GT object-pixel coverage；正式結果尚無 |
-| WM→tracker | 每類20sources；CoTracker3 online-window與BootsTAPIR offline；相同frame31初始2D queries，比較actual RGB、output mask、native WM與FF/GRU/slots生成影片 | 測生成錯誤如何傳到2D追蹤；實際RGB control有真實future access，WM arms只有生成future，不能混為相同資訊；正式結果尚無 |
+| WM→tracker | 每類20sources、8conditions×2trackers=320cases；CoTracker3 online-window與BootsTAPIR offline；相同frame31初始2D queries，比較actual RGB、actual-RGB output mask、WM_L0、WM_L0 output mask、WM_L18與FF/GRU/slots生成影片 | 測生成錯誤如何傳到2D追蹤；實際RGB control有真實future access，WM arms只有生成future，不能混為相同資訊；正式結果尚無 |
 | Released task/camera sensitivity | Rope cam1、Single Grasp cam0、Bimanual Sweep cam0；5sources×3sampling seeds×4conditions/model | 比較native H1/H9與clean/masked observation injection；下載完成、正式測量尚無。Rope兩camera共用source身分，不能倍增n |
-| Cloth/self-occlusion | 同renderer的不可伸長三角sheet；128train/40val/40test；固定8個非角點vertices（邊緣＋內部）；獨立AE、native models與matched memories | 第二版backend3pilot通過，fold cases開發點集合約17–18%時間self-occluded；正式資料尚未生成。零bending模型不代表已校準真實布料 |
+| Cloth/self-occlusion | 同renderer的不可伸長三角sheet；128train/40val/40test；固定8個非角點vertices（5邊緣＋3內部）；獨立AE、native models與matched memories | 第二版backend3pilot通過，fold cases開發點集合約17–18%時間self-occluded；正式資料尚未生成。零bending模型不代表已校準真實布料 |
 
 Cloth第一版在fold時出現solver instability，已保存失敗。第二版改為constraint-based sheet並通過pilot。
+Cloth query metadata的舊interior描述已在正式生成前更正，物理程式AST（除文字）、點ID與208個sources全部不變；舊manifest保留，新manifest獨立命名。對照hash與AST驗證見[CLOTH_QUERY_METADATA_CORRECTION](CLOTH_QUERY_METADATA_CORRECTION.json)。
 Query集合在開發pilot後、正式test生成前全域固定；實際IDs為18/22/26/36/40/54/58/62，包含邊緣與內部點，並非全部嚴格位於網格內部；不按每個test未來可見性挑點。
 Cloth是獨立延伸cohort，不把不同codec／資料設定混成H2主效應。Released-task sensitivity使用各任務自己的模型與mini-val，不能稱為未訓練任務的zero-shot transfer成功。
 

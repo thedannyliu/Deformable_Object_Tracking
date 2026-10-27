@@ -1,5 +1,6 @@
 """Matched hidden worlds and causal interventions on the complete native IWS bank."""
 from pathlib import Path
+import hashlib
 import numpy as np
 import torch
 
@@ -48,6 +49,19 @@ def audit_counterfactual(manifest_path,output):
 def _resume(adapter,bank,inputs,seed,intervention,anchor,donor):
     bank=bank.clone();before=bank.clone();extra={}
     if intervention=='swap_old8':bank[:,:-1]=donor[:,:-1]
+    elif intervention=='swap_latest1':bank[:,-1]=donor[:,-1]
+    elif intervention=='normmatched_old8':
+        delta=donor[:,:-1].double()-before[:,:-1].double()
+        direction_seed=int.from_bytes(hashlib.sha256(inputs.rgb_prefix.tobytes()+f'{seed}/frame50/old8control'.encode()).digest()[:8],'little')%(2**63-1)
+        generator=torch.Generator(device='cpu').manual_seed(direction_seed)
+        signs=(torch.randint(0,2,delta.shape,generator=generator,dtype=torch.int8)*2-1).to(bank.device)
+        norms=torch.linalg.vector_norm(delta.flatten(2),dim=-1)
+        bank[:,:-1]=(before[:,:-1].double()+signs*delta).to(bank.dtype)
+        actual=torch.linalg.vector_norm((bank[:,:-1].double()-before[:,:-1].double()).flatten(2),dim=-1)
+        relative=(actual-norms).abs()/norms.clamp_min(1e-12)
+        assert float(relative.max())<.005,'Applied generic perturbation does not match donor old-slot norms'
+        extra.update(perturbation_rng_seed=direction_seed,perturbation_method='Independent Rademacher signs on donor delta, preserving support and per-slot L2',target_slot_l2_norms=norms.cpu().tolist(),
+                     applied_slot_l2_norms=actual.cpu().tolist(),max_relative_norm_error=float(relative.max()))
     elif intervention=='swap_all9':bank=donor.clone()
     elif intervention in ['right_anchor31','wrong_anchor31']:bank[:,0]=anchor
     elif intervention=='roundtrip_all9':
@@ -57,7 +71,8 @@ def _resume(adapter,bank,inputs,seed,intervention,anchor,donor):
             values.append(adapter.encode(np.clip(image*255,0,255).astype(np.uint8)))
         bank=torch.stack(values,dim=1)
     elif intervention!='sham':raise ValueError(intervention)
-    if intervention=='swap_old8':assert torch.equal(bank[:,-1],before[:,-1])
+    if intervention in ['swap_old8','normmatched_old8']:assert torch.equal(bank[:,-1],before[:,-1])
+    if intervention=='swap_latest1':assert torch.equal(bank[:,:-1],before[:,:-1])
     extra['intervention_bank_max_delta']=float((bank-before).abs().max())
     values=[]
     for frame in range(50,96):
@@ -66,7 +81,7 @@ def _resume(adapter,bank,inputs,seed,intervention,anchor,donor):
     return np.asarray(values),bank.cpu().numpy(),extra
 
 
-def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,training_seed,length=40,generated_probe=None,sampling_seed=0):
+def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,training_seed,length=40,generated_probe=None,sampling_seed=0,extra_controls=False):
     if length not in [0,18,40]:raise ValueError('Registered counterfactual lengths are0/18/40')
     manifest=read_json(manifest_path);pairs=[p for p in manifest['pairs'] if p['kind']==kind]
     assert len(pairs)==manifest['config']['pairs_per_kind']
@@ -86,6 +101,7 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
     inputs_signature=specification_hash(dict(model_sha256=model_hash,config_sha256=adapter.metadata['config_sha256'],
             manifest_sha256=sha256(manifest_path),probe_sha256=sha256(probe_file),generated_probe_sha256=sha256(generated_probe) if generated_probe else None,
             kind=kind,condition=condition,training_seed=training_seed,sampling_seed=sampling_seed,length=length,
+            extra_controls=extra_controls,
             source_sha256=source_hashes,code=code_version()['package_sha256']))
     rows=[]
     for pair in pairs:
@@ -117,6 +133,7 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
             base=baselines[member];other=1-member
             interventions=(['native','sham','swap_old8','swap_all9','roundtrip_all9','right_anchor31','wrong_anchor31']
                            if length else ['native','sham','roundtrip_all9'])
+            if extra_controls and length:interventions+=['swap_latest1','normmatched_old8']
             for intervention in interventions:
                 if intervention=='native':
                     values=base[18:];final=banks[member][71];extra={}
@@ -139,6 +156,7 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
                          epe50_71=float(np.minimum(error[:22],1).mean()),epe72_95=float(np.minimum(error[22:],1).mean()),
                          donor_epe50_71=float(np.minimum(donor_error[:22],1).mean()),
                          post_intervention5_epe=float(np.minimum(error[:5],1).mean()),
+                         one_step50_epe=float(np.minimum(error[0],1).mean()),
                          first_unmasked5_epe=float(np.minimum(error[32+length-50:32+length-45],1).mean()) if 32+length>=50 else None,
                          reference_domain_epe50_71=float(np.minimum(np.linalg.norm(reference_prediction[:22]-truth[member][18:40],axis=-1)/probe.scale,1).mean()),
                          latent_difference_from_native=float(np.abs(values-base[18:]).mean()),**extra)
@@ -154,14 +172,14 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
                    operation_counts={k:adapter.counts[k]-before.get(k,0) for k in adapter.counts},
                    primary_readout_domain='generated native states' if generated else 'observed/reference images',
                    access=f'Visible RGB0..31 then native forecasting; external masked observations[32,{32+length}) audited but never injected; L0 is codec control',
-                   intervention_scope='swap_old8 fixes latest latent/actions/slots/noise; swap_all9 and roundtrip change latest too; anchors are observed frame31 RGB only'))
+                   intervention_scope='swap_old8/normmatched_old8 fix latest/actions/slots/noise; swap_latest1 fixes older8/actions/noise; swap_all9 and roundtrip change latest too; anchors are observed frame31 RGB only'))
         artifacts.append('scores.json')
         write_json(target/'completion.json',dict(status='completed',model_sha256=model_hash,inputs_signature=inputs_signature,artifacts={n:sha256(target/n) for n in artifacts}))
         rows.extend(pair_rows)
         write_json(output/'worker.json',dict(status='running',completed_pairs=pair['pair']+1,planned_pairs=len(pairs)))
         print(f'COUNTERFACTUAL {kind} {condition} seed{training_seed} pair{pair["pair"]}',flush=True)
     write_json(output/'report.json',dict(status='completed',kind=kind,condition=condition,training_seed=training_seed,
-               pairs=len(pairs),length=length,sampling_seed=sampling_seed,rows=rows,manifest_sha256=sha256(manifest_path),model_sha256=model_hash,
+               pairs=len(pairs),length=length,sampling_seed=sampling_seed,extra_controls=extra_controls,rows=rows,manifest_sha256=sha256(manifest_path),model_sha256=model_hash,
                probe_sha256=sha256(probe_file),generated_probe_sha256=sha256(generated_probe) if generated_probe else None,source_sha256=source_hashes,code=code_version(),
                independent_unit='Disjoint physical source pair; two members, interventions, model seeds and sampling seeds are repeated measures'))
     write_json(output/'worker.json',dict(status='completed',completed_pairs=len(pairs),planned_pairs=len(pairs)))

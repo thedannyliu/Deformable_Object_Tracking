@@ -28,7 +28,7 @@ def supplement(config_path,output,kind,training_seed):
                     completed.append(dict(condition=condition,sampling_seed=0,length=length,reused_report=str(old),sha256=sha256(old)))
                     continue
                 run_counterfactual(ROOT/config['counterfactual_manifest'],root/condition/'attempt01/final.ckpt',
-                       ROOT/setting['probe_file'],output,kind,condition,training_seed,length,generated,sampling_seed)
+                       ROOT/setting['probe_file'],output,kind,condition,training_seed,length,generated,sampling_seed,extra_controls=True)
                 gc.collect();torch.cuda.empty_cache()
                 completed.append(dict(condition=condition,sampling_seed=sampling_seed,length=length,reused_report=None))
     write_json(Path(output)/f'{kind}_trainseed{training_seed}_supplement.json',dict(status='completed',cells=completed,
@@ -71,9 +71,10 @@ def collect_supplement(config_path,supplement_root,output):
                                 source_root=Path(source['output']);metadata=read_json(source_root/'metadata.json')
                                 assert sha256(source_root/'episode.npz')==metadata['episode_sha256']
                                 with np.load(source_root/'episode.npz') as data:truth=data['material_positions_3d'][50:96]
+                                with np.load(Path(pair['members'][1-member]['output'])/'episode.npz') as data:donor_truth=data['material_positions_3d'][50:96]
                                 predictions={};metrics={}
                                 rows=[r for r in details['rows'] if r['member']==member]
-                                expected=3 if length==0 else 7;assert len(rows)==expected
+                                expected=3 if length==0 else (7 if noise==0 and length==40 else 9);assert len(rows)==expected
                                 for row in rows:
                                     name=row['intervention']
                                     with np.load(target/f'member{member}_{name}.npz') as data:
@@ -83,8 +84,12 @@ def collect_supplement(config_path,supplement_root,output):
                                     xyz=probe.predict('current',pooled(z))[:,:24].reshape(46,8,3)
                                     error=np.linalg.norm(xyz-truth,axis=-1)/scale
                                     error=np.where(np.isfinite(error),np.minimum(error,1),1)
+                                    donor_error=np.linalg.norm(xyz-donor_truth,axis=-1)/scale
+                                    donor_error=np.where(np.isfinite(donor_error),np.minimum(donor_error,1),1)
                                     assert np.isclose(error[:22].mean(),row['epe50_71'],atol=1e-6)
-                                    metrics[name]={'post_intervention5':float(error[:5].mean()),'late72_95':float(error[22:].mean())}
+                                    metrics[name]={'one_step50':float(error[0].mean()),'post_intervention5':float(error[:5].mean()),'late72_95':float(error[22:].mean())}
+                                    metrics[name].update(donor_margin_one_step50=float((donor_error[0]-error[0]).mean()),
+                                                         donor_margin_first5=float((donor_error[:5]-error[:5]).mean()))
                                     if length:metrics[name]['first_unmasked5']=float(error[32+length-50:32+length-45].mean())
                                 np.testing.assert_array_equal(predictions['native'],predictions['sham'])
                                 by_member[member]=predictions
@@ -95,14 +100,22 @@ def collect_supplement(config_path,supplement_root,output):
                                     for window in metrics['right_anchor31']:
                                         grouped[(kind,condition,length,'right_minus_wrong_anchor',window)][pair['pair']].append(
                                             metrics['right_anchor31'][window]-metrics['wrong_anchor31'][window])
+                                if 'normmatched_old8' in metrics:
+                                    control=next(r for r in rows if r['intervention']=='normmatched_old8')
+                                    assert control['max_relative_norm_error']<.005
+                                    for window in metrics['normmatched_old8']:
+                                        grouped[(kind,condition,length,'old8_swap_minus_generic',window)][pair['pair']].append(
+                                            metrics['swap_old8'][window]-metrics['normmatched_old8'][window])
                             if length:
                                 for member in range(2):np.testing.assert_array_equal(by_member[member]['swap_all9'],by_member[1-member]['native'])
                             audit.append(dict(path=str(target),completion_sha256=sha256(target/'completion.json'),
                                               kind=kind,condition=condition,training_seed=seed,sampling_seed=noise,length=length))
     rows=[];primary_rows=[]
     for key,pairs_group in sorted(grouped.items()):
-        assert len(pairs_group)==40 and all(len(values)==18 for values in pairs_group.values())
+        expected_repeats=12 if key[2]==40 and key[3] in ['swap_latest1','normmatched_old8','old8_swap_minus_generic'] else 18
+        assert len(pairs_group)==40 and all(len(values)==expected_repeats for values in pairs_group.values())
         row=dict(kind=key[0],condition=key[1],length=key[2],intervention=key[3],window=key[4],
+                 measurements_per_pair=expected_repeats,sampling_seed_count=expected_repeats//6,
                  **_effect([sum(values)/len(values) for values in pairs_group.values()]))
         rows.append(row)
         if key[2:]==(18,'swap_old8','first_unmasked5'):primary_rows.append(dict(row))

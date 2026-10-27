@@ -110,7 +110,7 @@ def evaluate_trajectories(config_path,output):
             audits[case['input_audit']['path']]=dict(case['input_audit'],probe_sha256=case['probe_sha256'],
                                                      reference_metadata_sha256=case['reference']['metadata_sha256']);cases+=1
             events.append(dict(source_id=source_id,training_seed=case['training_seed'],condition=case['condition'],
-                               method=case['method'],length=case['length'],eligible=recovery['eligible'].tolist(),
+                               method=case['method'],length=case['length'],unmask_event=bool(case['length']),evaluation_start_source_frame=32+case['length'],eligible=recovery['eligible'].tolist(),
                                recovered=recovery['recovered'].tolist(),restricted_delay_frames=[float(v) if np.isfinite(v) else None for v in recovery['restricted_delay_frames']]))
     rows=[]
     for key,sources in sorted(grouped.items()):

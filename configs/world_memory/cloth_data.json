@@ -1,5 +1,5 @@
 {
-  "protocol": "mujoco-inextensible-triangular-sheet-v3-interior-queries",
+  "protocol": "mujoco-inextensible-triangular-sheet-v3-noncorner-queries",
   "kind": "cloth",
   "regimes": ["fold_left", "fold_right", "lift"],
   "splits": {
@@ -8,7 +8,7 @@
     "test": {"seed_start": 32000,"sources": 40}
   },
   "material_vertex_ids": [18,22,26,36,40,54,58,62],
-  "query_design": "Canonical interior vertices fixed after development pilot0, before test generation; no per-source future-GT selection",
+  "query_design": "Canonical non-corner vertices (five edge, three interior) fixed after development pilot0, before test generation; no per-source future-GT selection",
   "precision": "MuJoCo3.3.0 float64 physics,128RGB,10Hz,0.001s timestep100substeps",
   "visibility": "Exact mesh-triangle ray intersections plus native geometric rays; self-occlusion recorded separately",
   "constitutive_scope": "Inextensible triangular sheet with zero bending stiffness; not calibrated textile dynamics",

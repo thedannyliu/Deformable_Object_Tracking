@@ -36,7 +36,9 @@ class JobSubmitter:
     def submit(self,name,args,*,gpu=None,hours=4,dependencies=(),cpu=False,tracker=False,dependency_type='afterok',cpu_cores=8,memory_gb=32):
         wrapper='run_cpu.sbatch' if cpu else 'run_tracker.sbatch' if tracker else 'run.sbatch'
         wrapper_path=ROOT/'scripts/world_memory'/wrapper
+        partition=None if cpu else ('ice-gpu' if gpu in ['h100','h200'] else 'coc-gpu')
         request=dict(name=name,args=[str(x) for x in args],gpu=gpu,hours=hours,cpu=cpu,tracker=tracker,
+                     partition=partition,
                      dependencies=[str(x) for x in dependencies],
                      dependency_type=dependency_type,cpu_cores=cpu_cores,memory_gb=memory_gb,wrapper_sha256=sha256(wrapper_path),
                      frozen_code=str(self.code),code=self.version)
@@ -49,6 +51,7 @@ class JobSubmitter:
         while True:
             deps=self.pending_dependencies(list(dependencies)) if dependency_type=='afterok' else list(dependencies)
             command=['sbatch','--parsable',f'--job-name={name}',f'--time={hours:02d}:00:00']
+            if partition:command.append(f'--partition={partition}')
             if deps:command.append('--dependency='+dependency_type+':'+':'.join(deps))
             command.extend([f'--cpus-per-task={cpu_cores}',f'--mem={memory_gb}G'] if cpu else [f'--gres=gpu:{gpu}:1'])
             command.extend([str(ROOT/'scripts/world_memory'/wrapper),str(self.code),*request['args']])
@@ -83,15 +86,18 @@ def _submit_secondary(primary_config,output):
     output=Path(output);code=Path(__file__).resolve().parents[2]
     primary=read_json(ROOT/'results/world_memory/primary_report_v3/COMPLETION.json')
     if primary['status']!='passed':raise RuntimeError('Primary independent audit is not complete')
+    for kind in ['rigid','rope']:
+        if read_json(ROOT/'results/world_memory/cost_diagnostics_v1'/kind/'report.json')['status']!='passed':
+            raise RuntimeError('Primary E6 matched-device cost profiling is incomplete')
     acquisition=read_json(ROOT/'results/world_memory/secondary/transfer_acquisition/acquisition.json')
     if acquisition['status']!='completed':raise RuntimeError('Secondary artifact acquisition is incomplete')
     for record in acquisition['records']:
         if sha256(ROOT/record['destination'])!=record['sha256']:raise ValueError('Acquired artifact changed')
-    cloth_manifest=ROOT/'data/world_memory/cloth_v3/manifest.json'
+    config=code/'cloth_pipeline.json'
+    cloth_manifest=ROOT/read_json(config)['cohorts']['cloth']['dataset_manifest']
     if read_json(cloth_manifest)['generator_sha256']!=sha256(code/'scripts/world_memory/cloth.py'):
         raise ValueError('Cloth manifest and frozen generator differ')
     submitter=JobSubmitter(code,output)
-    config=code/'cloth_pipeline.json'
     try:
         for kind in ['rigid','rope']:
             for seed in range(3):
@@ -102,6 +108,8 @@ def _submit_secondary(primary_config,output):
                          '--output',ROOT/'results/world_memory/rigid_pose_v1'],cpu=True,hours=4)
         submitter.submit('wm-visual-review',['visual-review','--config',primary_config,
                          '--output',ROOT/'results/world_memory/visual_review_v1'],cpu=True,hours=2)
+        submitter.submit('wm-trajectory-metrics',['trajectory-metrics','--config',primary_config,
+                         '--output',ROOT/'results/world_memory/trajectory_diagnostics_v1'],cpu=True,hours=4)
         for kind in ['rigid','rope']:
             submitter.submit(f'wm-ratios-{kind}-r2',['ratio-experiment','--config',primary_config,'--output',ROOT/'results/world_memory/secondary/ratios','--kind',kind],gpu='l40s')
             submitter.submit(f'wm-tracker-{kind}-r2',['tracker-pipeline','--config',primary_config,'--output',ROOT/'results/world_memory/secondary/tracker','--kind',kind],gpu='a40',tracker=True)

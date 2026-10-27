@@ -48,3 +48,15 @@ def test_failed_parent_prevents_child_submission(tmp_path,monkeypatch):
     monkeypatch.setattr('scripts.world_memory.submission.subprocess.run',run)
     with pytest.raises(RuntimeError,match='Upstream'):
         submitter.submit('child',['command'],gpu='a40',dependencies=['20'])
+
+
+@pytest.mark.parametrize('gpu,partition',[('h100','ice-gpu'),('h200','ice-gpu'),('l40s','coc-gpu'),('a40','coc-gpu')])
+def test_requested_gpu_uses_a_partition_that_contains_it(tmp_path,monkeypatch,gpu,partition):
+    submitter=_submitter(tmp_path);calls=[]
+    def run(command,**kwargs):
+        calls.append(command)
+        return SimpleNamespace(stdout='31\n',stderr='',returncode=0)
+    monkeypatch.setattr('scripts.world_memory.submission.subprocess.run',run)
+    submitter.submit('case',['command'],gpu=gpu)
+    assert f'--partition={partition}' in calls[0]
+    assert read_json(submitter.registry)[0]['request']['partition']==partition

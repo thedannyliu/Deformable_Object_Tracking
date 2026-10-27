@@ -10,17 +10,19 @@ from .cloth_campaign import collect_cloth
 from .secondary_audit import audit_ratio,audit_tracker,audit_transfer
 
 
-def _summary(rows,keys,metric,expected_sources):
+def _summary(rows,keys,metric,expected_sources,allow_missing=False):
     grouped=defaultdict(lambda:defaultdict(list))
     for row in rows:
         source=row.get('source_id',row.get('source_group'))
-        grouped[tuple(row[key] for key in keys)][source].append(row[metric])
+        group=grouped[tuple(row[key] for key in keys)]
+        if row[metric] is not None:group[source].append(row[metric])
     result=[]
     for key,sources in sorted(grouped.items()):
-        assert len(sources)==expected_sources,'Incomplete independent-source set'
+        assert len(sources)<=expected_sources
+        if not allow_missing:assert len(sources)==expected_sources,'Incomplete independent-source set'
         values=[sum(v)/len(v) for v in sources.values()]
-        effect=_effect(values)
-        result.append(dict(zip(keys,key),metric=metric,sources=expected_sources,mean=effect['mean_difference'],
+        effect=_effect(values) if values else dict(mean_difference=None,ci95_low=None,ci95_high=None)
+        result.append(dict(zip(keys,key),metric=metric,sources=len(sources),total_physical_sources=expected_sources,mean=effect['mean_difference'],
                            ci95_low=effect['ci95_low'],ci95_high=effect['ci95_high']))
     return result
 
@@ -58,8 +60,8 @@ def collect_secondary(primary_config,cloth_config,output,promote=False):
             audits[f'ratio_{kind}']=_audit_artifacts(root,680,report['rows']);ratio.extend(report['rows'])
             audits[f'ratio_{kind}']['independent_readback']=audit_ratio(root,primary_config,kind)
             root=ROOT/f'results/world_memory/secondary/tracker/{kind}'
-            report=read_json(root/'report.json');assert report['status']=='completed' and report['cases']==280
-            audits[f'tracker_{kind}']=_audit_artifacts(root,280,report['rows']);tracker.extend(report['rows'])
+            report=read_json(root/'report.json');assert report['status']=='completed' and report['cases']==320
+            audits[f'tracker_{kind}']=_audit_artifacts(root,320,report['rows']);tracker.extend(report['rows'])
             audits[f'tracker_{kind}']['independent_readback']=audit_tracker(root,primary_config,kind)
         for model in ['bimanual_rope_cam1','single_grasp_cam0','bimanual_sweep_cam0']:
             root=ROOT/f'results/world_memory/secondary/transfer/{model}'
@@ -69,6 +71,29 @@ def collect_secondary(primary_config,cloth_config,output,promote=False):
         _csv(output/'RATIO_SOURCE_SUMMARY.csv',_summary(ratio,['kind','condition','workspace_fraction','length'],'epe_all',20))
         _csv(output/'TRACKER_SOURCE_SUMMARY.csv',_summary(tracker,['kind','model','condition'],'pck4_clean_visible',20))
         _csv(output/'TRANSFER_SOURCE_SUMMARY.csv',_summary(transfer,['model','condition'],'rgb_mse',5))
+        extra=[]
+        for metric in ['first_unmasked5_epe','first_unmasked15_epe','recovery_eligible_point_fraction','sustained_accurate_fraction','restricted_delay10_frames']:
+            extra.extend(_summary(ratio,['kind','condition','workspace_fraction','length'],metric,20,allow_missing=True))
+        _csv(output/'RATIO_REAPPEARANCE_SUMMARY.csv',extra)
+        extra=[]
+        for metric in ['first_unmasked5_pck4','first_unmasked15_pck4','covered_pck4','visibility_accuracy','coverage','recovery_eligible_point_fraction','sustained_accurate_fraction','restricted_delay10_frames']:
+            extra.extend(_summary(tracker,['kind','model','condition'],metric,20,allow_missing=True))
+        _csv(output/'TRACKER_REAPPEARANCE_SUMMARY.csv',extra)
+        _csv(output/'TRANSFER_REAPPEARANCE_SUMMARY.csv',_summary(transfer,['model','condition'],'first_reveal50_64_mse',5))
+        trajectory_root=ROOT/'results/world_memory/trajectory_diagnostics_v1'
+        trajectory=read_json(trajectory_root/'report.json');assert trajectory['status']=='completed' and trajectory['config_sha256']==sha256(primary_config)
+        shutil.copyfile(trajectory_root/'TRAJECTORY_DIAGNOSTICS.csv',output/'TRAJECTORY_DIAGNOSTICS.csv')
+        audits['trajectories']=dict(report_sha256=sha256(trajectory_root/'report.json'),events_sha256=sha256(trajectory_root/'events.json'))
+        cost_rows=[]
+        for kind in ['rigid','rope']:
+            path=ROOT/'results/world_memory/cost_diagnostics_v1'/kind/'report.json';cost=read_json(path)
+            assert cost['status']=='passed' and cost['rows'] and len(cost['rows'])==12
+            assert len({model['adapter']['gpu'] for model in cost['models']})==1
+            assert sha256(Path(cost['validation_source']['output'])/'episode.npz')==cost['source_sha256']
+            for model in cost['models']:assert sha256(model['readout_path'])==model['readout_sha256']
+            for row in cost['rows']:cost_rows.append(dict(row,gpu=cost['models'][0]['adapter']['gpu']))
+            audits['cost_'+kind]=dict(report_sha256=sha256(path),gpu=cost['models'][0]['adapter']['gpu'])
+        _csv(output/'E6_COST_REPEATS.csv',cost_rows)
         collect_cloth(cloth_config,output/'cloth')
         audits['cloth']=audit_cohort(cloth_config,output/'cloth_independent_audit')
         write_json(output/'COMPLETION.json',dict(status='passed',audits=audits,primary_config_sha256=sha256(primary_config),
@@ -78,6 +103,7 @@ def collect_secondary(primary_config,cloth_config,output,promote=False):
                'Ratio、WM→tracker、released-task sensitivity與cloth cohort已完成，通過case數量與artifact hash驗收；cloth位置另做獨立重算。',
                '', '各表先在physical source內平均重複量測；ratio/tracker每類20sources，released task每個5sources，cloth40test sources、3training seeds。',
                '', 'Workspace比例不等於物體遮擋率；tracker結果只驗證2D下游誤差。Published mini-val sensitivity不是未見任務zero-shot泛化。Cloth為無彎曲剛度的不可伸長三角sheet，不代表已校準真實紡織材料。',
+               '', '結果表另含first-unmasked15、連續5步準確／10步censoring、eligibility、各材料點與geometry-only誤差，以及同GPU的E6_COST_REPEATS.csv。Final-track threshold delay不代表online availability；native forecast沒有重新注入感測RGB。',
                '', '結果表：RATIO_SOURCE_SUMMARY.csv、TRACKER_SOURCE_SUMMARY.csv、TRANSFER_SOURCE_SUMMARY.csv、CLOTH_PRIMARY_EFFECTS.csv、RIGID_POSE_SUMMARY.csv與E5_L18_NOISE_CONTROLS.csv。',
                '', '完整來源、方法與claim限制見EXPERIMENTS_zh_TW.md；這些延伸不改寫已凍結的主test假說。']
         (output/'SECONDARY_RESULTS_zh_TW.md').write_text('\n'.join(lines)+'\n')

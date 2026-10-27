@@ -99,7 +99,8 @@ def evaluate_rigid_pose(config_path,output):
 
 
 def _append(groups,metrics,source,seed,condition,method,length):
-    windows={'all32_95':np.ones(64,bool),'first_unmasked5':(np.arange(64)>=length)&(np.arange(64)<length+5)}
+    windows={'all32_95':np.ones(64,bool),'first_unmasked5':(np.arange(64)>=length)&(np.arange(64)<length+5),
+             'first_unmasked15':(np.arange(64)>=length)&(np.arange(64)<length+15)}
     if length:windows['masked']=np.arange(64)<length
     for window,selected in windows.items():
         for metric,values in metrics.items():groups[(condition,method,length,window,metric)][source['seed']].append(float(values[selected].mean()))

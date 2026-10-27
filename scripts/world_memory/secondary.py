@@ -1,12 +1,21 @@
 """Registered observation-ratio and WM-to-tracker controls, separate from primary claims."""
 from collections import Counter
 from pathlib import Path
-import gc,sys,time
+import gc,sys,time,hashlib
 import numpy as np
 import torch
 from .core import ROOT,read_json,write_json,sha256,code_version,specification_hash
 from .iws import IWSAdapter,model_identity
 from .probes import FrozenProbe
+from .physical_metrics import recovery_after_unmask
+
+
+def _recovery_fields(error,finite,visible,known,length,threshold):
+    result=recovery_after_unmask(error,finite,visible,known,length,threshold)
+    eligible=result['eligible']
+    return dict(recovery_eligible_point_fraction=float(eligible.mean()),
+                sustained_accurate_fraction=float(result['recovered'][eligible].mean()) if eligible.any() else None,
+                restricted_delay10_frames=float(result['restricted_delay_frames'][eligible].mean()) if eligible.any() else None)
 
 
 def online_prediction(adapter,rgb,controls,length,ratio):
@@ -52,6 +61,7 @@ def ratio_experiment(config_path,output,kind):
                 prediction=probe.image(z)[:,:24].reshape(64,8,3)
                 with np.load(Path(source['output'])/'episode.npz') as data:
                     gt=data['material_positions_3d'][32:96];masks=data['object_mask'][32:96];uv=data['projected_points_2d'][32:96]
+                    visible=data['point_visible_clean'][32:96];known=data['visibility_known'][32:96]
                 width=round(112*ratio);active=np.arange(64)<length
                 coverage=np.zeros_like(masks);coverage[active,8:120,8:8+width]=True
                 visible_pixels=(masks&coverage).sum((1,2));object_pixels=masks.sum((1,2))
@@ -62,6 +72,9 @@ def ratio_experiment(config_path,output,kind):
                          training_seed=0,sampling_seed=0,workspace_fraction=ratio,length=length,epe_all=float(error.mean()),
                          epe_masked=float(error[active].mean()) if length else None,
                          first_unmasked5_epe=float(error[length:length+5].mean()),coverage=float(finite.mean()),
+                         first_unmasked15_epe=float(error[length:length+15].mean()),
+                         unmask_event=bool(length),
+                         **_recovery_fields(error,finite,visible,known,length,.05),
                          actual_object_pixel_occlusion=float(fractions[active].mean()) if length else 0.)
                 rows.append(row);write_json(target/'run.json',dict(score=row,source=source,model=adapter.metadata,code=code_version(),
                      operation_counts={k:adapter.counts[k]-counts.get(k,0) for k in adapter.counts},
@@ -98,6 +111,9 @@ def tracker_pipeline(config_path,output,kind):
             path=root/'e4/test_forecasts'/kind/'occlusion/trainseed0/sampling0/test'/source['regime']/f'seed{source["seed"]}'/f'L{length}/predictions.npz'
             with np.load(path) as data:videos[f'WM_L{length}']=np.concatenate([prefix,data['rgb']])
             dependencies[f'WM_L{length}']=dict(path=str(path),sha256=sha256(path))
+        videos['WM_L0_outputmask18']=videos['WM_L0'].copy()
+        videos['WM_L0_outputmask18'][1:19,8:120,8:120]=127
+        dependencies['WM_L0_outputmask18']=dependencies['WM_L0']
         for method in ['ff','gru','slots']:
             path=root/'e6/forecasts'/kind/f'seed0/{method}/test'/source['regime']/f'seed{source["seed"]}'/'L18/predictions.npz'
             with np.load(path) as data:videos[f'WM_{method}_L18']=np.concatenate([prefix,data['rgb']])
@@ -106,7 +122,9 @@ def tracker_pipeline(config_path,output,kind):
             checkpoint_hash=sha256(checkpoint)
             for condition,video in videos.items():
                 target=output/model/source['regime']/f'seed{source["seed"]}'/condition
+                video_hash=hashlib.sha256(np.ascontiguousarray(video).tobytes()).hexdigest()
                 signature=specification_hash(dict(source_sha256=source_hash,dependency=dependencies.get(condition),
+                            input_video_sha256=video_hash,
                             checkpoint_sha256=checkpoint_hash,adapter_sha256=adapter_hash,code=version,condition=condition,
                             config_sha256=sha256(config_path),torch_version=torch.__version__,query_indices=chosen.tolist()))
                 if (target/'completion.json').exists():
@@ -124,24 +142,38 @@ def tracker_pipeline(config_path,output,kind):
                     tracks,pred_visible,confidence,details,extra=function(video,queries,checkpoint)
                 finally:torch.nn.Module._call_impl=original
                 torch.cuda.synchronize();elapsed=time.perf_counter()-started
+                assert hashlib.sha256(np.ascontiguousarray(video).tobytes()).hexdigest()==video_hash,'Tracker mutated its input video'
                 assert tracks.shape==(65,len(chosen),2) and counts['Linear']>0
                 gt=uv[1:,chosen];estimate=tracks[1:];valid=np.isfinite(estimate).all(-1)
                 error=np.linalg.norm(estimate-gt,axis=-1);mask=visible[1:,chosen]&known[1:,chosen]
                 assert mask.any()
                 pck=(error<=4)&valid
+                covered=(uv[1:,chosen,0]>=8)&(uv[1:,chosen,0]<120)&(uv[1:,chosen,1]>=8)&(uv[1:,chosen,1]<120)&(np.arange(64)<18)[:,None]
+                artificial_occlusion=condition not in ['actual_RGB_future_control','WM_L0']
+                expected_visible=visible[1:,chosen]&~(covered&artificial_occlusion)
+                visibility_valid=known[1:,chosen]
+                def window_pck(start,stop):
+                    selected=mask[start:stop]
+                    return float(pck[start:stop][selected].mean()) if selected.any() else None
                 row=dict(kind=kind,model=model,condition=condition,source_id=f'{kind}/{source["regime"]}/{source["seed"]}',physical_seed=source['seed'],
                          queries=len(chosen),pck4_clean_visible=float(pck[mask].mean()),pck4_all_physical=float(pck.mean()),
                          epe_pixels_capped=float(np.where(valid,np.minimum(error,np.sqrt(2)*128),np.sqrt(2)*128)[mask].mean()),
-                         coverage=float(valid[mask].mean()),elapsed_seconds=elapsed)
+                         coverage=float(valid[mask].mean()),elapsed_seconds=elapsed,
+                         first_unmasked5_pck4=window_pck(18,23),first_unmasked15_pck4=window_pck(18,33),
+                         covered_pck4=float(pck[covered&mask].mean()) if (covered&mask).any() else None,
+                         visibility_accuracy=float((np.isfinite(pred_visible[1:])&(pred_visible[1:]==expected_visible))[visibility_valid].mean()) if visibility_valid.any() else None,
+                         artificial_occlusion=artificial_occlusion,evaluation_event_source_frame=50,
+                         **_recovery_fields(error,valid,visible[1:,chosen],known[1:,chosen],18,4.))
                 np.savez_compressed(target/'predictions.npz',tracks=tracks,visible=pred_visible,confidence=confidence,point_indices=chosen,queries=queries,source_frame_ids=np.arange(31,96))
                 write_json(target/'run.json',dict(score=row,source=source,details=details,module_forward_counts=dict(counts),
-                     checkpoint_sha256=sha256(checkpoint),adapter_sha256=sha256(ROOT/'scripts/run_rgb_tracker.py'),dependencies=dependencies.get(condition),code=code_version(),
+                     checkpoint_sha256=sha256(checkpoint),adapter_sha256=sha256(ROOT/'scripts/run_rgb_tracker.py'),dependencies=dependencies.get(condition),code=code_version(),input_video_sha256=video_hash,
                      precision='FP32;TF32disabled',sampling_seed=0,torch_version=torch.__version__,gpu=torch.cuda.get_device_name(),
                      query_protocol='Fixed physical IDs, initial frame31 visible/known 2D queries only; no future reference refinement',
                      access='Actual-RGB control sees real future observations; WM arms see generated futures only. Tracker online-window/offline access kept explicit; no causal-WM equivalence',
                      position_protocol='GT clean-visible points scored even during artificial occlusion; predicted visibility never gates position',
+                     recovery_protocol='Frame50-aligned final-track threshold statistic, five consecutive PCK4-correct frames; eligibility15known clean-visible GT frames, restricted delay censored at10startframes. Does not measure online availability or real-time recovery; offline/window future access is retained.',
                      scope='2D downstream error,20predetermined sources/kind,base training seed0 only; not independent3D or manipulation validation'))
                 write_json(target/'completion.json',dict(status='completed',inputs_signature=signature,artifacts={n:sha256(target/n) for n in ['predictions.npz','run.json']}))
                 rows.append(row);gc.collect();torch.cuda.empty_cache()
         print('TRACKER PIPELINE',kind,source['seed'],flush=True)
-    write_json(output/'report.json',dict(status='completed',kind=kind,independent_sources=20,cases=280,rows=rows,code=code_version()))
+    write_json(output/'report.json',dict(status='completed',kind=kind,independent_sources=20,cases=320,rows=rows,code=code_version()))

@@ -87,7 +87,8 @@ def run_transfer(model,output):
                 predictions=np.asarray(predictions);np.savez_compressed(target/'predictions.npz',rgb=predictions,source_frame_ids=np.arange(32,96))
                 error=((predictions.astype(float)-rgb[32:96])/255)**2
                 row=dict(model=model,source_group=source['source_group'],episode=episode,seed=seed,condition=condition,
-                         rgb_mse=float(error.mean()),first_reveal50_54_mse=float(error[18:23].mean()))
+                         rgb_mse=float(error.mean()),first_reveal50_54_mse=float(error[18:23].mean()),
+                         first_reveal50_64_mse=float(error[18:33].mean()))
                 rows.append(row)
                 write_json(target/'run.json',dict(score=row,source=source,model=adapter.metadata,code=code_version(),
                            operation_counts={k:adapter.counts[k]-counts.get(k,0) for k in adapter.counts},

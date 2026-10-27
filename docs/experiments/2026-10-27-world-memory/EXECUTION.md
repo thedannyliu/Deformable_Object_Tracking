@@ -32,10 +32,10 @@ execution after reaching the50-job submission cap. They are **not running or
 completed**. Downloaded secondary artifacts passed15source/camera/action checks.
 Deferred dispatcher6627269 failed after the quota incident and submitted no
 new experiments. Before resubmission the primary independent audit must pass,
-and storage reservations must fit. The planned graph contains39supplement/extension experiments plus a
+and storage reservations must fit. The planned graph contains40supplement/extension experiments plus a
 watcher/collector, retaining each accepted job and exact request before proceeding.
-These include original-plan L18/multi-noise controls, rigid pose, declared-source
-GT/prediction videos, ratio, tracker, released-task sensitivity and cloth.
+These include the added primary trajectory readback plus original-plan L18/multi-noise controls, rigid pose, declared-source
+GT/prediction videos, ratio, tracker, released-task sensitivity and cloth. WM→tracker has8conditions×2trackers×20sources=320cases/kind, including output-maskedWM_L0. H100/H200 submissions explicitly useice-gpu. The cloth query metadata was corrected before any formal generation; oldmanifest and allqueryIDs are retained.
 Secondary evaluation independently reads saved predictions and recomputes scores;
 tracker position never uses predicted visibility as an exclusion mask.
 

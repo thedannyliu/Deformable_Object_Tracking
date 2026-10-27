@@ -9,7 +9,7 @@
   "test_lengths": [0,4,5,9,10,18,20,36,40],
   "cohorts": {
     "cloth": {
-      "dataset_manifest": "data/world_memory/cloth_v3/manifest.json",
+      "dataset_manifest": "data/world_memory/cloth_v3/manifest_query_metadata_corrected.json",
       "physical_audit": "results/world_memory/cloth_formal_v3/data_audit/audit.json",
       "training_manifest": "results/world_memory/cloth_formal_v3/dynamics/manifest.json",
       "reference_features": "results/world_memory/cloth_formal_v3/features",
