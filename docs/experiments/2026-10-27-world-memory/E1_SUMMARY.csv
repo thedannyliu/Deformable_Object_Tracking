@@ -1,0 +1,15 @@
+stage,task,condition,source_macro_mse,independent_sources,runs
+E1a,bimanual_rope,history1,0.009887450842228696,5,15
+E1a,bimanual_rope,history2,0.007988102169364646,5,15
+E1a,bimanual_rope,history5,0.005172309499409883,5,15
+E1a,bimanual_rope,history9,0.0031976459333638526,5,15
+E1a,pusht,history1,0.011455396687248893,5,15
+E1a,pusht,history2,0.005862369647603008,5,15
+E1a,pusht,history5,0.003758554406613779,5,15
+E1a,pusht,history9,0.00247938502139035,5,15
+E1b,bimanual_rope,older_noise,0.00297228558301853,2,6
+E1b,bimanual_rope,older_repeat,0.0028312876299111623,2,6
+E1b,bimanual_rope,sham,0.0029475827714153255,2,6
+E1b,pusht,older_noise,0.001180340887574934,2,6
+E1b,pusht,older_repeat,0.00141517386557885,2,6
+E1b,pusht,sham,0.0011871204358352883,2,6

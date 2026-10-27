@@ -136,7 +136,9 @@ def train(manifest_path,output,*,stage,kind,condition,seed,steps,batch_size,sour
                            sources=sources,source_hashes={s['output']:read_json(Path(s['output'])/'metadata.json')['episode_sha256'] for s in sources},
                            initialization=initialization,code=code_version(),manifest_sha256=sha256(manifest_path),
                            training_protocol='upstream IWS CTM loss; scalar occluder command; shared AE; FP32 math SDPA',
-                           effective_algorithm=OmegaConf.to_container(cfg.algorithm,resolve=False))
+                           effective_algorithm=OmegaConf.to_container(cfg.algorithm,resolve=False),
+                           gpu=torch.cuda.get_device_name(),torch_version=torch.__version__,
+                           cuda_version=torch.version.cuda,cudnn_version=torch.backends.cudnn.version())
         write_json(output/'specification.json',specification)
         OmegaConf.save(cfg,output/'config.yaml')
         callback=ModelCheckpoint(dirpath=output/'checkpoints',every_n_train_steps=min(500,steps),save_top_k=0,save_last=True)
