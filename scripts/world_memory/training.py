@@ -147,7 +147,7 @@ def train(manifest_path,output,*,stage,kind,condition,seed,steps,batch_size,sour
                 self.rows=[];self.counts=Counter();self.handles=[]
             def on_fit_start(self,trainer,module):
                 for name,part in module.named_modules():
-                    label=name if name in ['encoder','decoder','dynamics'] else 'attention' if part.__class__.__name__ in ['Attention','LinearAttention'] else None
+                    label=name if name in ['encoder','decoder','dynamics'] else 'attention' if part.__class__.__name__ in ['Attention','LinearAttention','QKVAttention','QKVAttentionLegacy'] else None
                     if label:
                         def count(part,inputs,result,key=label):self.counts[key]+=1
                         self.handles.append(part.register_forward_hook(count))
