@@ -1,0 +1,14 @@
+# Weekly Progress — English Deck
+
+- [Editable PPTX](../../../results/weekly_progress_20261027_v1/Weekly_Progress_EN.pptx)
+- [Static PDF preview](../../../results/weekly_progress_20261027_v1/Weekly_Progress_Static_Preview.pdf)
+- [Video presentation](../../../results/weekly_progress_20261027_v1/review.html)
+- [Contact sheet](../../../results/weekly_progress_20261027_v1/contact_sheet.jpg)
+- [English speaker notes](SPEAKER_NOTES_EN.md)
+
+28slides:20main,6technicalappendix,2blankpersonalweb-demo pages last. Plain numeric tables.19H264movies are embedded in PPTX; click to play in desktop PowerPoint. HTML keeps the same movies and notes. PDF is a static layout preview, not an Office-rendered export. Native PowerPoint playback cannot be tested on PACE; package integrity, movie hashes, full frame decoding, bounds and notes are checked.
+
+Evidence is frozen to completed reports; no ongoing pretrained adaptation/natural-development results are presented. Re-rendered GT overlays use immutable saved predictions and only actual labelled frames, with no GT or prediction interpolation. All input/output provenance is in validation.json and media_manifest.json. Build: `.venv/bin/python scripts/build_weekly_progress.py`. Historical decks are unchanged.
+
+- [Portable package with HTML videos and frozen evidence](../../../results/weekly_progress_20261027_v1/Weekly_Progress_Package.zip)
+- [Version history](CHANGELOG.md)

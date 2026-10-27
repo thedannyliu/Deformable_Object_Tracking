@@ -1,6 +1,6 @@
 # Weekly progress deck：設計與證據凍結
 
-2026-10-27。使用者要求先說明設計，同時繼續實驗。本文件是可執行storyboard，尚未製作／發布完整投影片。預設15–20分鐘主報告，英文投影片與逐頁英文講稿；方法細節、資料限制及完整數表放附錄與講稿。
+2026-10-27。使用者已同意開始製作，並要求總表用純數值table取代heatmap；其餘設計保留。本文件是可執行storyboard，尚未製作／發布完整投影片。預設15–20分鐘主報告，英文投影片與逐頁英文講稿；方法細節、資料限制及完整數表放附錄與講稿。
 
 ## 敘事
 
@@ -21,7 +21,7 @@
 | 頁 | 英文標題 | 視覺與內容 |
 |---|---|---|
 | 1 | Tracking Under Occlusion: Weekly Progress | 標題、日期、一條從tracking到world-state的細線圖 |
-| 2 | Six Videos, Twelve Primary Tracking Settings | 12主要設定×6片＋macro PCK@4熱度矩陣；表頭六張縮圖，3deform／3rigid分色細線；不跨時間資訊宣稱公平排名 |
+| 2 | Six Videos, Twelve Primary Tracking Settings | 12主要設定×6片＋macro PCK@4純數值表格；表頭六張縮圖，3deform／3rigid分色細線；不跨時間資訊宣稱公平排名 |
 | 3 | Sampling, Support, and Incomplete Settings | 6個完整對照設定另表；partial與checkpoint unavailable明確N/A，覆蓋所有已有設定 |
 | 4 | Chat UI GPT 6 high | 單模型2–3影片、各clip數字與macro66.13%；標示稀疏6張／批與batch lookahead，模型名稱按原紀錄 |
 | 5 | TAPTRv3 R18 | 單模型相同來源影片，macro70.06%；native causal與chat-sparse對照分清楚 |
