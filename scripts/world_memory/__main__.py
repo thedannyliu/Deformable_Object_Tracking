@@ -238,6 +238,13 @@ def main():
     explanatory.add_argument('--config',required=True)
     explanatory.add_argument('--output',required=True)
     explanatory.add_argument('--ffmpeg',required=True)
+    costs=commands.add_parser('profile-cost')
+    costs.add_argument('--config',required=True)
+    costs.add_argument('--output',required=True)
+    costs.add_argument('--kind',choices=['rigid','rope'],required=True)
+    trajectories=commands.add_parser('trajectory-metrics')
+    trajectories.add_argument('--config',required=True)
+    trajectories.add_argument('--output',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -396,6 +403,12 @@ def main():
     elif args.command=='explanatory-videos':
         from .visual_review import make_explanatory_videos
         make_explanatory_videos(args.config,args.output,args.ffmpeg)
+    elif args.command=='profile-cost':
+        from .cost_profile import profile
+        profile(args.config,args.output,args.kind)
+    elif args.command=='trajectory-metrics':
+        from .physical_metrics import evaluate_trajectories
+        evaluate_trajectories(args.config,args.output)
 
 
 if __name__ == '__main__':
