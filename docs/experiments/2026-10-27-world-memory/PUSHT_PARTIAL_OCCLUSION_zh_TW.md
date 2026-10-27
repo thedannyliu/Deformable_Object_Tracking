@@ -8,11 +8,11 @@
 
 先看設計預覽（**只有原始影像和預定輸入，沒有模型結果**）：
 
-- [Episode 4：無遮擋與三種橫條](../../../results/world_memory/pusht_partial_v1/input_previews/episode4_inputs.mp4)
-- [Episode 2：無遮擋與三種橫條](../../../results/world_memory/pusht_partial_v1/input_previews/episode2_inputs.mp4)
+- [Episode 4：無遮擋與三種橫條](pusht_partial_v1/input_previews/episode4_inputs.mp4)
+- [Episode 2：無遮擋與三種橫條](pusht_partial_v1/input_previews/episode2_inputs.mp4)
 - [兩個場景與另一候選場景的原始關鍵幀](../../../results/world_memory/partial_bridge_design/moving_sources.png)
 
-正式推論結果與逐條件影片會在 GPU 工作實際完成、核對陣列與影片後加到本文件。提交工作並不代表已有結果。
+**正式推論與獨立核對皆已完成，影片與結果見下方「實際完成結果」。**
 
 ## 直觀設計
 
@@ -90,3 +90,54 @@ P1 是我們加的測試介面，不能稱為官方原始 rollout。正式比較
 - [時序測試：更改當前真實影像不能改變已保存的當前預測](../../../tests/world_memory/test_partial_occlusion.py)
 
 所有模型輸出、latent、實際輸入、source frame IDs、timestamps、actions、操作次數、模型／資料／程式 hash 與 Slurm 記錄分開保存，不修改舊 E0–E6 artifact。
+
+
+## 實際完成結果（2026-10-27）
+
+**10/10 條件已完成；不是待跑計畫。** H100 `6626698.15` 完成 4 分 7 秒，H200 `6626706.27` 完成 4 分 4 秒，exit code 都是 0。這個時間包含 Python／模型載入，不能當成穩態推論速度。兩個場景共 1,480 個保存影格，其中每條件第 0 幀為 AE reconstruction；共有 1,470 幀是 dynamics prediction。實際呼叫與來源時序均已核對。
+
+先看五欄總覽：**真實參考 → P1 clean → P1 narrow → P1 medium → P1 wide**。
+
+- [Episode 4：主要的由下往上推動，五欄預測總覽](pusht_partial_v1/episode4_all_predictions.mp4)
+- [Episode 2：第二個場景，五欄預測總覽](pusht_partial_v1/episode2_all_predictions.mp4)
+- [影片總入口：含輸入預覽與每個條件](pusht_partial_v1/index.html)
+
+逐條件三欄影片如下。P1 中欄是 **同幀預測完成後才注入** 的影像；Native 中欄固定顯示模型唯一讀取的第 0 幀，避免誤以為 native 持續看到攝影機。
+
+| 來源 | Native clean | P1 clean | P1 narrow | P1 medium | P1 wide |
+|---|---|---|---|---|---|
+| Episode 4 | [native_clean](pusht_partial_v1/episode4_native_clean.mp4) | [p1_clean](pusht_partial_v1/episode4_p1_clean.mp4) | [p1_narrow](pusht_partial_v1/episode4_p1_narrow.mp4) | [p1_medium](pusht_partial_v1/episode4_p1_medium.mp4) | [p1_wide](pusht_partial_v1/episode4_p1_wide.mp4) |
+| Episode 2 | [native_clean](pusht_partial_v1/episode2_native_clean.mp4) | [p1_clean](pusht_partial_v1/episode2_p1_clean.mp4) | [p1_narrow](pusht_partial_v1/episode2_p1_narrow.mp4) | [p1_medium](pusht_partial_v1/episode2_p1_medium.mp4) | [p1_wide](pusht_partial_v1/episode2_p1_wide.mp4) |
+
+### 數值：黑條以外也出現誤差增加
+
+以下每一列都用 **相同的黑條外區域** 比較 P1 黑條預測與 P1 clean 預測；兩者的評估像素完全相同。排除第 0 幀。MSE 數值乘以 1,000 方便閱讀，越低越好。這不是材料點精度，也沒有使用 hidden physical-state GT。
+
+| 來源／條件 | 近似最大覆蓋 | 黑條外 MSE ×1,000 | P1 clean 同區域 ×1,000 | 比率 |
+|---|---:|---:|---:|---:|
+| Episode 4 / narrow | 30.4% | 1.485 | 0.288 | 5.15× |
+| Episode 4 / medium | 53.8% | 1.782 | 0.270 | 6.59× |
+| Episode 4 / wide | 71.4% | 2.105 | 0.236 | 8.93× |
+| Episode 2 / narrow | 21.7% | 0.930 | 0.278 | 3.34× |
+| Episode 2 / medium | 38.3% | 3.115 | 0.275 | 11.34× |
+| Episode 2 / wide | 64.3% | 1.777 | 0.263 | 6.75× |
+
+這六個黑條條件在各自匹配的區域都比 P1 clean 的 RGB 誤差大。Episode 2 的 medium 誤差高於 wide，**並非遮得越多、黑條外誤差就一定單調上升**。全畫面的乾淨參考 MSE 另列於 CSV；黑條本來就刪除了參考中的像素，所以只看全畫面 MSE 容易把預期的影像差異也算成模型錯誤。
+
+### 看影片時的觀察與解讀
+
+**人工觀察：**官方權重的 Native clean 與 P1 clean 都能產生可辨識的實拍桌面、機器手臂與粉紅色 T。黑條條件中，部分影格出現 T 的輪廓扭曲／不完整，以及條帶附近不合理的長條或手臂樣結構。模型未必把黑條當成固定前景遮擋物；第 0 幀只做 AE reconstruction 時，條帶本身也已不一定保持純黑。這些是可在影片檢查的影像現象，沒有轉換成人為「成功率」。
+
+**計算結果：**六個黑條條件都沒有達到 99% 的粉紅像素 proxy 覆蓋，故本輪全部是部分遮擋。Episode 4 窄／中／寬的最後 proxy 接觸幀是 96／122／173，最後皆完全離開橫條；但寬條在第 0 幀就有少量接觸。Episode 2 的窄／中條在片段內曾完全離開又接觸，寬條從第 0 幀到第 95 幀一直有部分接觸，不能說它已完整通過並重新出現。
+
+**目前能主張：**在這兩個官方實拍開發來源、seed=0、固定權重與 P1 流程下，固定黑條的輸入干預伴隨黑條外 RGB 預測誤差增加，也可見生成結構失真。
+
+**目前不能主張：**不能說已測出 world memory 的容量或全遮擋恢復能力；不能排除 OOD、AE／decoder 對遮罩的重建誤差或 dynamics 對新輸入分布的不適應；這不是官方模擬環境中有接觸幾何的橋。黑條仍可能遮住機器手臂等內容，所以不是「只刪 T、不改其他視覺線索」的介入。兩個開發來源與單一 seed 也不能支持普遍性因果結論。
+
+### 檢查與下一步
+
+已完成 137 個測試、2 個略過；功能測試驗證 RGB(t) 不能影響先保存的預測(t)，會影響預測(t+1)。獨立 CPU readback 核對 7,480 個數值／陣列項目，最大差異 0；核對 source frames、timestamps、actions、原始輸入與未遮擋像素、checkpoint/config/artifact hashes、實際 Slurm 完成狀態，並完整解碼 12 支結果影片。資料／程式與操作次數均保留。另有一個 CPU 覆蓋 helper 的軸序錯誤與第一版 auditor 的區域變數錯誤，皆在正式報告前修正，失敗紀錄保存在本地 runbook；沒有更改已完成的 GPU 輸出。
+
+下一輪若要問「遮擋前記憶有沒有幫助」，應先加入 masked-image AE reconstruction 對照，確認失真有多少在 dynamics 前已發生，再固定有乾淨前史與乾淨離開橫條的片段，配對改變可用歷史。真正的橋則需另外做官方 MuJoCo scene 的被動遮擋幾何，並先通過 released checkpoint 的 camera/domain 適配檢查。本輪沒有訓練新模型。
+
+[完整數值 CSV](pusht_partial_v1/summary.csv)・[主要報告](pusht_partial_v1/report.json)・[獨立核對](pusht_partial_v1/audit.json)・[固定設定與來源 hash](pusht_partial_v1/manifest.json)・[Slurm 指令與狀態](pusht_partial_v1/slurm_steps.json)・[可重現核對程式](pusht_partial_v1/audit_operator.py)

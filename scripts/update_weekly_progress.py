@@ -49,8 +49,42 @@ def append_natural_update(path):
  w.notes('Both panels use the same saved physics. A passive board is present from the beginning; no extra occluder action bit switches it. Blue is rope, orange is pusher geometry, gray is the board. The tools withdraw after pushing and the rope becomes visibly measurable again. Ten-frame-per-second playback matches the recorded action intervals. All three fixed sources are shown; none was selected for visual appeal. This scene validity is a prerequisite: current-RGB reconstruction and clean native dynamics still need acceptance before history interventions. Rigid scene construction and matched cloth folds remain unfinished. These movies contain no IWS predictions.',path)
 
 
+def append_pusht_update(path):
+ audit=w.read(path);assert audit['status']=='passed_partial_pusht_numeric_media_audit'
+ report_path=ROOT/audit['report_path'];assert w.sha(report_path)==audit['report_sha256']
+ report=w.read(report_path);assert report['status']=='completed' and len(report['rows'])==10
+ folder=report_path.parent
+ for video in audit['videos']:assert w.sha(ROOT/video['path'])==video['sha256']
+ w.new('Partial occlusion with released PushT weights','Two official real-data clips  |  Frozen checkpoint, original actions, seed 0',section='PUSHT INPUT OCCLUSION')
+ for i,ep in enumerate([4,2]):
+  x=.65+6.1*i;w.text(f'Episode {ep}: clean / narrow / medium / wide inputs',x,2.3,5.95,.4,size=17,bold=True)
+  w.movie(w.video_asset(folder/'input_previews'/f'episode{ep}_inputs.mp4',f'pusht_partial_ep{ep}_inputs','Input-only preview; no model predictions'),x,2.9,5.95,1.704427)
+ for i,label in enumerate(['History (9)','Predict RGB(t)','Observe RGB(t)','Update history']):
+  x=.65+3.15*i;w.node(label,x,5.15,w=2.55,hgt=.8)
+  if i<3:w.arrow(x+2.55,5.55,x+3.15,5.55)
+ w.small('P1 is an added observation-update protocol. Native IWS only sees real frame 0. Synthetic 2D bars, not a physical bridge.',6.5)
+ w.notes('This is a new pilot using unchanged released pusht_cam1 weights and original real-robot recordings, not the scratch-trained simulator from earlier slides. The pink T moves upward and rotates. Fixed horizontal black strips of three heights change actual encoder inputs. Both sources were selected for upward motion before model outputs, and are development data. All actions, source timestamps and seed-zero per-frame noise are paired. Native clean only observes frame zero; the P1 clean and three masked conditions predict and save frame t before encoding the real observation at t. The current observation is available only for t plus one onward. History contains at most nine prior observation latents and is replaced by the interface. Wide strips already touch the T at frame zero, and episode two wide never fully clears. These are synthetic partial-occlusion/OOD probes, not a physical bridge or a test of memory capacity. Input movies contain no model results.',path,report_path)
+ w.new('Black-bar inputs affect pixels outside the bar','Matched P1 comparison  |  RGB MSE on identical outside-bar pixels; lower is better',section='PUSHT INPUT OCCLUSION')
+ table=[]
+ for row in report['rows']:
+  if row['condition'] in ['native_clean','p1_clean']:continue
+  checked=next(r for r in audit['rows'] if r['id']==row['id'])
+  table.append([f"E{row['episode']} / {row['condition'][3:]}",f"{100*row['proxy_coverage_max']:.1f}%",f"{1000*row['mse_outside_bar']:.3f}",f"{1000*checked['matched_p1_clean_outside_bar_mse']:.3f}",f"{checked['outside_bar_ratio']:.2f}x"])
+ w.table(['Source / bar','Max cover','MSE x1000','Clean same ROI','Ratio'],table,[2.7,2.0,2.3,2.8,2.3],y=2.45,row_h=.48,size=16)
+ w.text('All six exceed the matched clean control; the effect is not monotonic in bar height.',.65,6.1,12,.55,size=19,bold=True,color=w.ACCENT)
+ w.small('Cover = magenta-color proxy erased, not physical visibility. 2 development sources, 1 sampling seed; no material GT.',6.72)
+ w.notes('The table excludes reconstruction frame zero and evaluates every following prediction. For each strip condition the clean control is recomputed on exactly the same outside-strip pixels, so the comparison does not merely penalize a deliberately black region against a clean photograph. RGB is scaled to zero through one, squared differences are averaged over pixels, channels and frames, and values are multiplied by one thousand for readability. Ratio is masked-condition outside-bar MSE divided by the matched P1-clean outside-bar MSE. All six cases have larger error; episode two medium is worse than wide, so monotonicity is not supported. Maximum cover is a fixed magenta-color heuristic in the original recording, not 3D visibility or material-point GT. No condition reaches ninety-nine percent proxy coverage; all are partial, not full, occlusions. Two development clips and one sampling seed cannot establish a population effect, statistical significance or a memory mechanism. Independent readback checked 7480 numeric/array entries with zero difference, full video decoding, exact inputs/actions/source times, artifact hashes, and completed Slurm steps.',path,report_path,folder/'summary.csv')
+ for ep in [4,2]:
+  video=next(v for v in report['overview_videos'] if v['episode']==ep)
+  w.new(f'PushT episode {ep}: clean vs partial inputs','Real reference / P1 clean / narrow / medium / wide  |  Same actions and noise',section='PUSHT INPUT OCCLUSION')
+  w.movie(w.video_asset(folder/video['video'],f'pusht_partial_ep{ep}_predictions','Frozen released weights; P1 predicts before observing current RGB'),.65,2.65,12.0,2.75)
+  w.text('Clean predictions retain the scene; masked inputs can distort the T and the strip region.',.65,5.9,12,.6,size=20,bold=True,color=w.ACCENT)
+  w.small('Raw model predictions, no output mask. Frame 0 = AE reconstruction. OOD / codec / dynamics remain possible causes.',6.65)
+  w.notes('Read the five columns from left to right as the original real photograph, P1 clean, narrow strip, medium strip and wide strip predictions. Only the reference is ground truth; the other four are model outputs. No black bar has been pasted onto the generated outputs. Inputs and full three-column per-condition movies are in the experiment report. Human inspection finds recognizable real-domain appearance in clean predictions, but some masked frames have distorted or incomplete T shapes and implausible strip-associated structures. Even frame-zero autoencoder reconstruction need not preserve a pure black strip, so the artifacts cannot all be attributed to memory. Episode four ultimately clears all three strips; episode two wide remains partly intersecting throughout this clip. There is no fully hidden phase or hidden physical-state GT here. This pilot establishes an input-robustness issue under this specific P1 interface and suggests masked-image codec controls before any history-ablation claim. The complete 200 or 96 source frames are shown at ten FPS for inspection, with source timestamps printed. Playback FPS is not the acquisition rate.',path,report_path)
+
+
 def main():
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',required=True);parser.add_argument('--adaptation-results',required=True);parser.add_argument('--natural-results');parser.add_argument('--base-version',default='v1');parser.add_argument('--natural-audit');args=parser.parse_args()
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',required=True);parser.add_argument('--adaptation-results',required=True);parser.add_argument('--natural-results');parser.add_argument('--base-version',default='v1');parser.add_argument('--natural-audit');parser.add_argument('--pusht-partial-audit');args=parser.parse_args()
  assert re.fullmatch(r'v[2-9][0-9]*',args.version), 'Use a fresh version v2 or later'
  assert re.fullmatch(r'v[1-9][0-9]*',args.base_version)
  catalog=ROOT/'docs/presentations/weekly_20261027';base=ROOT/f'results/weekly_progress_20261027_{args.base_version}';base_doc=catalog if args.base_version=='v1' else catalog/args.base_version;out=ROOT/f'results/weekly_progress_20261027_{args.version}';doc=catalog/args.version
@@ -121,6 +155,10 @@ def main():
   shutil.copyfile(audit_path,out/'evidence'/'natural_v5_report.json')
   shutil.copyfile(audit_path.parent/'summary.csv',out/'evidence'/'natural_v5_summary.csv')
   shutil.copyfile(ROOT/'docs/experiments/2026-10-27-world-memory/NATURAL_DEVELOPMENT_V4.json',out/'evidence'/'natural_v4_report.json')
+ if args.pusht_partial_audit:
+  pusht_path=Path(args.pusht_partial_audit).resolve();append_pusht_update(pusht_path)
+  shutil.copyfile(pusht_path,out/'evidence'/'pusht_partial_audit.json')
+  shutil.copyfile(ROOT/w.read(pusht_path)['report_path'],out/'evidence'/'pusht_partial_report.json')
  for title in ['IWS Web Demo — PushT Failure Cases','IWS Web Demo — Rope Routing Failure Cases']:
   w.new(title,blank=True);w.notes('Reserved for the presenter’s own web-demo recordings and observations. No failure mechanism, screenshot or measurement has been fabricated for this page.')
  # Exact original slide XML for first26pages, including their native numeric tables.
@@ -156,7 +194,7 @@ def main():
  with zipfile.ZipFile(pptx) as archive:
   assert archive.testzip() is None;embedded=[p for p in archive.namelist() if p.startswith('ppt/media/') and p.endswith('.mp4')]
   assert {hashlib.sha256(archive.read(p)).hexdigest() for p in embedded}=={w.sha(out/m['file']) for m in w.MOVIES}
- assert len(embedded)==len(w.MOVIES)==old_movie_count+(6 if args.base_version=='v1' else 0)+(4 if args.natural_audit else 0)
+ assert len(embedded)==len(w.MOVIES)==old_movie_count+(6 if args.base_version=='v1' else 0)+(4 if args.natural_audit else 0)+(4 if args.pusht_partial_audit else 0)
  validation=dict(status='passed_versioned_update_checks',version=args.version,slides=n,embedded_videos=len(embedded),original_first26_slide_XML_exact=True,preserved_prefix_slides=keep,base_pptx_sha256=w.sha(base/'Weekly_Progress_EN.pptx'),new_result_sha256=w.sha(evidence_path),natural_result_sha256=w.sha(natural_path) if natural_path else None,natural_audit_sha256=w.sha(args.natural_audit) if args.natural_audit else None,all_media_fully_decoded=True,all_embedded_media_hashes_match=True,blank_pages_last=True,numeric_table='Read directly from independently audited per-source CSV; base visible-slide prefix unchanged',native_Office_playback='Unavailable on cluster; HTML alternative included',pdf='Static Pillow layout preview, not native Office rendering',builder_sha256=w.sha(__file__),source_hashes=w.SOURCES)
  w.write(out/'validation.json',validation);w.write(doc/'validation.json',validation)
  files={}

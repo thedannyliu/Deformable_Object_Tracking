@@ -1,0 +1,315 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "id": "episode4_native_clean",
+      "episode": 4,
+      "frames": 200,
+      "condition": "native_clean",
+      "bounds_y": null,
+      "frames_scored": 199,
+      "source_timestamp_delta_median": 0.10004210472106934,
+      "video_fps": 10,
+      "video": "episode4_native_clean.mp4",
+      "video_sha256": "fdaf65e3b908cb29813049515e77ac3086c1afea178825bca311cd6818406e70",
+      "decoded_frames": 200,
+      "mse_clean": 0.001622864940233048,
+      "mse_observed_target": 0.001622864940233048,
+      "mse_outside_bar": 0.0016228649402330474,
+      "proxy_coverage_max": 0.0,
+      "proxy_coverage_mean": 0.0,
+      "proxy_partial_frames": 0,
+      "proxy_full_frames": 0,
+      "proxy_unknown_frames": 0,
+      "operation_counts": {
+        "encoder": 1,
+        "decoder": 600,
+        "attention": 2189,
+        "dynamics": 199
+      }
+    },
+    {
+      "id": "episode4_p1_clean",
+      "episode": 4,
+      "frames": 200,
+      "condition": "p1_clean",
+      "bounds_y": null,
+      "frames_scored": 199,
+      "source_timestamp_delta_median": 0.10004210472106934,
+      "video_fps": 10,
+      "video": "episode4_p1_clean.mp4",
+      "video_sha256": "a775f22aff0433622a1789294d550d15bcf8f8e3ef69d71526c77a03f8d9e8fe",
+      "decoded_frames": 200,
+      "mse_clean": 0.00030053114944725794,
+      "mse_observed_target": 0.00030053114944725794,
+      "mse_outside_bar": 0.0003005311494472584,
+      "proxy_coverage_max": 0.0,
+      "proxy_coverage_mean": 0.0,
+      "proxy_partial_frames": 0,
+      "proxy_full_frames": 0,
+      "proxy_unknown_frames": 0,
+      "operation_counts": {
+        "encoder": 200,
+        "decoder": 600,
+        "attention": 2189,
+        "dynamics": 199
+      }
+    },
+    {
+      "id": "episode4_p1_narrow",
+      "episode": 4,
+      "frames": 200,
+      "condition": "p1_narrow",
+      "bounds_y": [
+        57,
+        63
+      ],
+      "frames_scored": 199,
+      "source_timestamp_delta_median": 0.10004210472106934,
+      "video_fps": 10,
+      "video": "episode4_p1_narrow.mp4",
+      "video_sha256": "c213bf1a607b41b96809a20e8858e395e3fa74a5638c26e7c42ff20c6ff1c061",
+      "decoded_frames": 200,
+      "mse_clean": 0.0033981009291158756,
+      "mse_observed_target": 0.007758395854642521,
+      "mse_outside_bar": 0.001484587342337619,
+      "proxy_coverage_max": 0.30434782608695654,
+      "proxy_coverage_mean": 0.028888726410557286,
+      "proxy_partial_frames": 60,
+      "proxy_full_frames": 0,
+      "proxy_unknown_frames": 0,
+      "operation_counts": {
+        "encoder": 200,
+        "decoder": 600,
+        "attention": 2189,
+        "dynamics": 199
+      }
+    },
+    {
+      "id": "episode4_p1_medium",
+      "episode": 4,
+      "frames": 200,
+      "condition": "p1_medium",
+      "bounds_y": [
+        53,
+        67
+      ],
+      "frames_scored": 199,
+      "source_timestamp_delta_median": 0.10004210472106934,
+      "video_fps": 10,
+      "video": "episode4_p1_medium.mp4",
+      "video_sha256": "2a74835c17c433c32b1d7842e4702ab2dc764f446742e4a2e48e4aa4d9f37f7c",
+      "decoded_frames": 200,
+      "mse_clean": 0.013700685066965475,
+      "mse_observed_target": 0.007644672720036382,
+      "mse_outside_bar": 0.0017816810604798462,
+      "proxy_coverage_max": 0.5384615384615384,
+      "proxy_coverage_mean": 0.07310784485058501,
+      "proxy_partial_frames": 91,
+      "proxy_full_frames": 0,
+      "proxy_unknown_frames": 0,
+      "operation_counts": {
+        "encoder": 200,
+        "decoder": 600,
+        "attention": 2189,
+        "dynamics": 199
+      }
+    },
+    {
+      "id": "episode4_p1_wide",
+      "episode": 4,
+      "frames": 200,
+      "condition": "p1_wide",
+      "bounds_y": [
+        47,
+        73
+      ],
+      "frames_scored": 199,
+      "source_timestamp_delta_median": 0.10004210472106934,
+      "video_fps": 10,
+      "video": "episode4_p1_wide.mp4",
+      "video_sha256": "a58f738cbb5b15af05639c836eae2cd87919857d3aa4b32761b1467a825a9a29",
+      "decoded_frames": 200,
+      "mse_clean": 0.022774555918783627,
+      "mse_observed_target": 0.014749884754280641,
+      "mse_outside_bar": 0.002105038551988151,
+      "proxy_coverage_max": 0.7142857142857143,
+      "proxy_coverage_mean": 0.18621082891353585,
+      "proxy_partial_frames": 165,
+      "proxy_full_frames": 0,
+      "proxy_unknown_frames": 0,
+      "operation_counts": {
+        "encoder": 200,
+        "decoder": 600,
+        "attention": 2189,
+        "dynamics": 199
+      }
+    },
+    {
+      "id": "episode2_native_clean",
+      "episode": 2,
+      "frames": 96,
+      "condition": "native_clean",
+      "bounds_y": null,
+      "frames_scored": 95,
+      "source_timestamp_delta_median": 0.10004305839538574,
+      "video_fps": 10,
+      "video": "episode2_native_clean.mp4",
+      "video_sha256": "2e134926e38c0d3b66effac7d7997c8793c3b771db582e2cec57b4880130d497",
+      "decoded_frames": 96,
+      "mse_clean": 0.002218504178269462,
+      "mse_observed_target": 0.002218504178269462,
+      "mse_outside_bar": 0.002218504178269464,
+      "proxy_coverage_max": 0.0,
+      "proxy_coverage_mean": 0.0,
+      "proxy_partial_frames": 0,
+      "proxy_full_frames": 0,
+      "proxy_unknown_frames": 0,
+      "operation_counts": {
+        "encoder": 1,
+        "decoder": 288,
+        "attention": 1045,
+        "dynamics": 95
+      }
+    },
+    {
+      "id": "episode2_p1_clean",
+      "episode": 2,
+      "frames": 96,
+      "condition": "p1_clean",
+      "bounds_y": null,
+      "frames_scored": 95,
+      "source_timestamp_delta_median": 0.10004305839538574,
+      "video_fps": 10,
+      "video": "episode2_p1_clean.mp4",
+      "video_sha256": "073dd4f4c66677793fc5feddf6139bd376057a3863387f01bd3f41d2fd243b90",
+      "decoded_frames": 96,
+      "mse_clean": 0.00028121640855970314,
+      "mse_observed_target": 0.00028121640855970314,
+      "mse_outside_bar": 0.00028121640855970336,
+      "proxy_coverage_max": 0.0,
+      "proxy_coverage_mean": 0.0,
+      "proxy_partial_frames": 0,
+      "proxy_full_frames": 0,
+      "proxy_unknown_frames": 0,
+      "operation_counts": {
+        "encoder": 96,
+        "decoder": 288,
+        "attention": 1045,
+        "dynamics": 95
+      }
+    },
+    {
+      "id": "episode2_p1_narrow",
+      "episode": 2,
+      "frames": 96,
+      "condition": "p1_narrow",
+      "bounds_y": [
+        42,
+        46
+      ],
+      "frames_scored": 95,
+      "source_timestamp_delta_median": 0.10004305839538574,
+      "video_fps": 10,
+      "video": "episode2_p1_narrow.mp4",
+      "video_sha256": "ab51725b0abde968a12891d0921eba99c154ce4eda26557a1bb84343f984ee96",
+      "decoded_frames": 96,
+      "mse_clean": 0.0021310958574948186,
+      "mse_observed_target": 0.00589604491019369,
+      "mse_outside_bar": 0.0009297621523480435,
+      "proxy_coverage_max": 0.2169811320754717,
+      "proxy_coverage_mean": 0.08844748532561388,
+      "proxy_partial_frames": 82,
+      "proxy_full_frames": 0,
+      "proxy_unknown_frames": 0,
+      "operation_counts": {
+        "encoder": 96,
+        "decoder": 288,
+        "attention": 1045,
+        "dynamics": 95
+      }
+    },
+    {
+      "id": "episode2_p1_medium",
+      "episode": 2,
+      "frames": 96,
+      "condition": "p1_medium",
+      "bounds_y": [
+        40,
+        48
+      ],
+      "frames_scored": 95,
+      "source_timestamp_delta_median": 0.10004305839538574,
+      "video_fps": 10,
+      "video": "episode2_p1_medium.mp4",
+      "video_sha256": "fb0ee933cb3ba6e56a2ce533d2ff5576cb00f0db21995c32919eff20002c7307",
+      "decoded_frames": 96,
+      "mse_clean": 0.011190547263971623,
+      "mse_observed_target": 0.0070238290724147015,
+      "mse_outside_bar": 0.003115193022199613,
+      "proxy_coverage_max": 0.3825503355704698,
+      "proxy_coverage_mean": 0.16978234383893165,
+      "proxy_partial_frames": 90,
+      "proxy_full_frames": 0,
+      "proxy_unknown_frames": 0,
+      "operation_counts": {
+        "encoder": 96,
+        "decoder": 288,
+        "attention": 1045,
+        "dynamics": 95
+      }
+    },
+    {
+      "id": "episode2_p1_wide",
+      "episode": 2,
+      "frames": 96,
+      "condition": "p1_wide",
+      "bounds_y": [
+        36,
+        52
+      ],
+      "frames_scored": 95,
+      "source_timestamp_delta_median": 0.10004305839538574,
+      "video_fps": 10,
+      "video": "episode2_p1_wide.mp4",
+      "video_sha256": "7981cafe5d579b2e8c554cf121460f623b1955f2aa5102d3a077e6dee2da62fb",
+      "decoded_frames": 96,
+      "mse_clean": 0.02122623663079907,
+      "mse_observed_target": 0.00745299429988237,
+      "mse_outside_bar": 0.0017774613649217974,
+      "proxy_coverage_max": 0.6426512968299711,
+      "proxy_coverage_mean": 0.3646361443488148,
+      "proxy_partial_frames": 96,
+      "proxy_full_frames": 0,
+      "proxy_unknown_frames": 0,
+      "operation_counts": {
+        "encoder": 96,
+        "decoder": 288,
+        "attention": 1045,
+        "dynamics": 95
+      }
+    }
+  ],
+  "overview_videos": [
+    {
+      "episode": 4,
+      "video": "episode4_all_predictions.mp4",
+      "decoded_frames": 200,
+      "sha256": "b843abdd0e9ae6fd85dc492beab722dc3e76c76486fd99a5076281efde122dce"
+    },
+    {
+      "episode": 2,
+      "video": "episode2_all_predictions.mp4",
+      "decoded_frames": 96,
+      "sha256": "04c443f098fff10fef76af427f218f8605d81d32d28bb8d185ec6e36d1435ca4"
+    }
+  ],
+  "independent_development_sources": 2,
+  "sampling_seeds": [
+    0
+  ],
+  "manifest_sha256": "110af22f4e405a517f9ec32a8b5ad756544a67ea7f8bfc637dd259f6203c7537",
+  "audit_code_sha256": "8cbc61c48fd4c937187c968b67d10bbb2d4ef1f5040c1735587d3e1d6e62e2e0",
+  "limitations": "Synthetic camera occlusion/OOD pilot. P1 predicts t before real observation t is encoded. No physical bridge, no material GT, no memory-capacity inference.",
+  "coverage_metric": "Fraction of visible magenta-color proxy pixels erased by fixed bar; not physical visibility or material GT. Zero proxy denominator is unknown."
+}
