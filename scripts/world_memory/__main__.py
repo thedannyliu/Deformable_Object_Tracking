@@ -46,6 +46,17 @@ def main():
     simdata.add_argument('--kind',choices=['rigid','rope'],required=True)
     simdata.add_argument('--shard',type=int,default=0)
     simdata.add_argument('--shards',type=int,default=1)
+    training=commands.add_parser('train')
+    training.add_argument('--manifest',required=True)
+    training.add_argument('--output',required=True)
+    training.add_argument('--stage',type=int,choices=[1,2],required=True)
+    training.add_argument('--kind',choices=['rigid','rope','both'],required=True)
+    training.add_argument('--condition',choices=['clean','occlusion'],required=True)
+    training.add_argument('--seed',type=int,default=0)
+    training.add_argument('--steps',type=int,required=True)
+    training.add_argument('--batch-size',type=int,default=8)
+    training.add_argument('--source-limit',type=int)
+    training.add_argument('--ae-checkpoint')
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -78,6 +89,11 @@ def main():
     elif args.command=='sim-generate':
         from .sim import dataset_generate
         dataset_generate(args.manifest,args.kind,args.shard,args.shards)
+    elif args.command=='train':
+        from .training import train
+        train(args.manifest,args.output,stage=args.stage,kind=args.kind,condition=args.condition,
+              seed=args.seed,steps=args.steps,batch_size=args.batch_size,source_limit=args.source_limit,
+              ae_checkpoint=args.ae_checkpoint)
 
 
 if __name__ == '__main__':
