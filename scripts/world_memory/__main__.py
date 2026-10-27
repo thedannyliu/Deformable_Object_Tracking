@@ -267,6 +267,9 @@ def main():
     natural_render.add_argument('--input',required=True)
     natural_render.add_argument('--output',required=True)
     natural_render.add_argument('--ffmpeg',required=True)
+    matched_cloth=commands.add_parser('matched-cloth-pilot')
+    matched_cloth.add_argument('--config',required=True)
+    matched_cloth.add_argument('--output',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -447,6 +450,9 @@ def main():
     elif args.command=='natural-render':
         from .natural_render import render_pilot
         render_pilot(args.input,args.output,args.ffmpeg)
+    elif args.command=='matched-cloth-pilot':
+        from .cloth_counterfactual import pilot
+        pilot(args.config,args.output)
 
 
 if __name__ == '__main__':
