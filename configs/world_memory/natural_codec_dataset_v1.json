@@ -1,0 +1,12 @@
+{
+  "protocol": "natural-codec-disjoint-cohort-v1",
+  "cohort_manifests": {
+    "train": ["results/world_memory/natural_codec_data_v1/train_rgb/manifest.json"],
+    "val": ["results/world_memory/natural_codec_data_v1/val_rgb/manifest.json"]
+  },
+  "splits": {
+    "train": {"sources": 64, "seed_start": 42000},
+    "val": {"sources": 16, "seed_start": 43000}
+  },
+  "rule": "All prespecified sources; independent physical seeds and RGB-only plus RGB/action fingerprints. No material GT or board-off inputs in model archives."
+}

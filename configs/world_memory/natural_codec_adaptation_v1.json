@@ -1,0 +1,11 @@
+{
+  "protocol": "natural-rope-decoder-only-adaptation-v1",
+  "dataset_manifest": "results/world_memory/natural_codec_data_v1/dataset/manifest.json",
+  "training_output": "results/world_memory/natural_codec_data_v1/decoder_only/attempt01",
+  "baseline_checkpoint": "results/world_memory/pretrained_adaptation_v1/models/rope/seed0/clean/attempt02/final.ckpt",
+  "baseline_checkpoint_sha256": "3041d2d5ac68bdadff670952f6cc4caf4d5110b39296bfde6ca656c715b51964",
+  "training": {"stage": 1, "kind": "rope", "condition": "clean", "decoder_only": true, "steps": 3000, "batch_size": 8, "seed": 0, "precision": "bf16-mixed", "attention_backend": "math"},
+  "evaluation": {"split": "val", "sources": 16, "seed_start": 43000, "sampling_seed": 0, "minimum_target_pixels": 20, "minimum_per_source_iou": 0.6, "minimum_macro_iou": 0.7},
+  "scope": "Only the pretrained-derived AE decoder is adapted. Encoder state including buffers must remain exact. Stage1 checkpoint dynamics is not trained and must never be called a competent world-model baseline. Validation uses all16 prespecified sources and true geometry segmentation; no filtering by occlusion/model outcome. This is not a memory result.",
+  "storage_reservation_bytes": 805306368
+}

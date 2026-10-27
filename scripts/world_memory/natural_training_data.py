@@ -3,7 +3,7 @@ from pathlib import Path
 import os
 import hashlib
 import numpy as np
-from .core import read_json,write_json,sha256,code_version,runtime
+from .core import ROOT,read_json,write_json,sha256,code_version,runtime
 
 
 def export(physics_path,output,split):
@@ -66,6 +66,7 @@ def combine(config_path,output):
     sources=[];inputs={}
     for split,paths in config['cohort_manifests'].items():
         for path in paths:
+            path=str((ROOT/path).resolve())
             d=read_json(path);assert d['status']=='completed_observation_export'
             assert len(d['sources'])==d['planned_sources']
             assert all(s['split']==split for s in d['sources'])
@@ -80,5 +81,17 @@ def combine(config_path,output):
         assert sorted(s['seed'] for s in selected)==list(range(expected['seed_start'],expected['seed_start']+expected['sources']))
     for source in sources:
         folder=Path(source['output']);meta=read_json(folder/'metadata.json');assert sha256(folder/'episode.npz')==meta['episode_sha256']
+        with np.load(folder/'episode.npz') as data:
+            assert set(data.files)=={'rgb_observed','robot_actions','source_frame_ids','timestamps'}, 'Unexpected training fields'
+            rgb=data['rgb_observed'];actions=data['robot_actions']
+            assert rgb.shape==(160,128,128,3) and rgb.dtype==np.uint8 and actions.shape==(160,6) and np.isfinite(actions).all()
+            np.testing.assert_array_equal(data['source_frame_ids'],np.arange(160))
+            np.testing.assert_allclose(data['timestamps'],(np.arange(160)+1)*.1,rtol=0,atol=1e-12)
+            rgb_hash=hashlib.sha256(rgb.tobytes()).hexdigest()
+            joint_hash=hashlib.sha256(rgb.tobytes()+actions.astype(np.float32).tobytes()).hexdigest()
+        assert rgb_hash==source['rgb_sequence_sha256']==meta['rgb_sequence_sha256']
+        assert joint_hash==source['input_float32_fingerprint']==meta['input_float32_fingerprint']
+        assert source['source_group']==meta['source_group'] and source['seed']==meta['physical_seed']
+        assert source['kind']==meta['kind'] and source['split']==meta['split']
     write_json(output/'manifest.json',dict(status='completed_codec_dataset',config=config,sources=sources,
                                          input_manifests=inputs,code=code_version(),**runtime()))
