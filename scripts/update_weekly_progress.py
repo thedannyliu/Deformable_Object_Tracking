@@ -110,11 +110,16 @@ def append_codec_update(path):
 def append_cloth_update(path):
  audit=w.read(path);assert audit['status']=='passed_independent_matched_cloth_GT_audit';folder=path.parent
  assert w.sha(folder/'primary_report.json')==audit['source_report_sha256']
- w.new('Matched cloth states behind identical observations','GT scene validation only  |  No learned world-model prediction on this page',section='COUNTERFACTUAL GT UPDATE')
+ w.new('Cloth folds behind identical observations','GT scene validation only  |  No learned world-model prediction on this page',section='COUNTERFACTUAL GT UPDATE')
  table=[[str(c['seed']),f"{1000*c['hidden_material_contrast_m']:.1f}",f"{1000*c['reveal_material_contrast_m']:.1f}"] for c in audit['cases']]
  w.table(['Seed','Hidden mm','Reveal mm'],table,[1.35,1.65,1.65],y=2.45,row_h=.52,size=16)
  case=audit['cases'][0];video=folder/f"seed{case['seed']}.mp4";assert w.sha(video)==case['video_sha256']
- w.movie(w.video_asset(video,'matched_cloth_GT_seed41000','Four GT panels: A off / B off / A on / B on. No learned forecasts.'),5.55,2.65,7.1,2.1078125)
+ asset=w.video_asset(video,'matched_cloth_GT_seed41000','Four GT panels: A off / B off / A on / B on. No learned forecasts.')
+ with av.open(str(video)) as recording:
+  frame=next(frame for i,frame in enumerate(recording.decode(video=0)) if i==139)
+  Image.fromarray(frame.to_ndarray(format='rgb24')).save(asset[1],quality=94)
+ w.MEDIA['matched_cloth_GT_seed41000']['poster_source_frame']=139
+ w.movie(asset,5.55,2.65,7.1,2.1078125)
  w.text('25 frames: entire current RGB identical\n45 frames: valid reappearance',.65,5.15,12,1.05,size=24,bold=True,color=w.ACCENT)
  w.small('Same scene / initial state / post-release actions. Opposite material-layer order persists. Three development pairs.',6.62)
  w.notes('All four video columns are MuJoCo physical GT: A board-off reference, B board-off reference, A board-on observation and B board-on observation. The board-off reference is privileged and must never enter a normal model input. The scene, 81-vertex mesh and initial state are identical. Pre-release folding actions differ to create left-over-right versus right-over-left material configurations. Four corner grasps release at frame seventy-five, while the implicit cloth edge equality remains active; all actions match exactly from frame seventy-five onward. All three fixed development seeds have 25 full frames127 through151 with exact entire board-on RGB equality, followed by45valid return frames185 through229. The table measures mean 3D distance of the same eight material IDs across the two GT worlds, not prediction error; left-minus-right material height remains positive in A and negative in B. Independent CPU replay recomputed all six worlds, 22080 visibility labels,11040 self-occlusion labels and111780board-vertex labels, with zero vertex/projection/strain differences. Saved segmentation masks were read back, not independently rerendered. Earlier disabled-mesh and excessive-strain failures remain preserved. These results validate stimuli for Experiment B, but learned cloth codec/clean dynamics, counterfactual forecasts, memory swaps and held-out tests remain unfinished. Generated latent history can preserve information not visible in the current RGB; identical images do not imply identical native latent state.',path,folder/'primary_report.json',folder/'summary.csv')
