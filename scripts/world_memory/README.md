@@ -60,16 +60,24 @@ Original snapshots/commits reproduce historical attempts without renaming paths.
 | Campaign and review | `readiness`, `pipeline`, `final_report`, `cohort_audit` | CPU prerequisite gates, E4→E5→E6 order, source-level statistics and independent output checks |
 | Original-plan completion | `counterfactual_supplement`, `rigid_pose`, `visual_review`, `validation_competence` | L18 and sampling-noise controls, fixed-ID planar pose, declared-source overlays and validation-only competence checks |
 | Separate extensions | `secondary`, `transfer`, `cloth`, `cloth_campaign` | Ratio, downstream 2D tracking, released-task sensitivity and self-occluding sheet cohort |
-| Scheduling and collection | `submission`, `job_watch`, `secondary_report` | Quota-aware exact-request resumption, immutable registries and audited extension reports |
+| Scheduling and collection | `submission`, `job_watch`, `secondary_audit`, `secondary_report` | Quota-aware exact-request resumption, immutable registries, independent prediction/identity/operation readback and audited reports |
 
 All interfaces are subcommands of `python -m scripts.world_memory`; use `--help`
 or `<command> --help`. GPU work uses `run.sbatch`, CPU preparation/reporting uses
 `run_cpu.sbatch`. Working logs, code snapshots and bulk artifacts remain ignored.
 Shareable protocols/results stay under one dated documentation directory.
 
-Running primary workers use `results/world_memory/formal_pipeline_code_v4` and
-its frozen config copy. Their authoritative status is
+The primary configuration is frozen at
+`results/world_memory/formal_pipeline_code_v4/formal_pipeline.json`.
+Retained rope seed2 uses that code snapshot; other workers use
+`results/world_memory/phased_pipeline_code_v1`, which changes phase control while
+retaining the same numerical algorithms. Exact job commands are registered in
+`results/world_memory/primary_jobs_v2.json`. Their authoritative stage status is
 `results/world_memory/formal_pipeline_v1/workers/`; individual stage records are
 under `stages/`. The CPU collection job promotes result tables only after all
 workers and independent hash/identity/position checks pass. Secondary cloth,
 ratio, transfer and downstream tracker arms keep separate completion records.
+The deferred extension graph uses `secondary_dispatch_code_v3` (commit7bfa3bc),
+dispatcher6627269 after primary collector6625683, and incrementally records
+submissions in `results/world_memory/secondary_submission_v4/`. Its registration
+is not an experiment result; prerequisite/audit failures stop collection.
