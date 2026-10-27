@@ -50,7 +50,7 @@ def development_scene(kind, seed, tool='cylinder', bend=2e5, baffle=True, settin
     settings = settings or {}
     rng = np.random.default_rng(seed)
     center = np.array([rng.uniform(-.02, .02), settings.get('initial_y', -.25)+rng.uniform(-.01, .01)])
-    xml = ET.fromstring(scene_xml(kind, center, rng.uniform(-.12, .12)))
+    xml = ET.fromstring(scene_xml(kind, center, rng.uniform(-.12, .12)+settings.get('yaw_offset', {}).get(kind, 0)))
     if kind == 'rope':
         xml.find(".//config[@key='bend']").set('value', str(bend))
         xml.find(".//config[@key='twist']").set('value', str(bend/2))

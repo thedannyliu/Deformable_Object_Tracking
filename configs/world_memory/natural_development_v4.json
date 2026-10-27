@@ -1,0 +1,16 @@
+{
+  "protocol": "natural-static-baffle-development-v4",
+  "role": "Development revision after v3 insufficient rope shape change and one rigid non-reappearance; not held-out evidence",
+  "initial_y": -0.32,
+  "travel_y": 0.8,
+  "tool_x": {"rope": 0.14, "rigid": 0.10},
+  "tool_lag": 0.14,
+  "yaw_offset": {"rigid": 1.5707963267948966},
+  "paddle_half": [0.16, 0.025, 0.06],
+  "baffle_center": [0.0, -0.03, 0.16],
+  "baffle_half": [0.4, 0.16, 0.01],
+  "candidates": [["paddle_legacy_bend", "box", 200000], ["paddle_bend20k", "box", 20000], ["paddle_bend2k", "box", 2000]],
+  "rigid_candidates": [["paddle_legacy_bend", "box", 200000]],
+  "reason": "Increase action-only left/right phase offset to induce measurable rope shape change. Rotate initial rigid T by90degrees to reduce its depth along the occlusion path and allow complete reappearance. Preserve gates, all three development seeds, every failed candidate and mechanics without the board.",
+  "limits": "Synthetic uncalibrated physics, different kind geometries; not a causal rigid/deformable contrast. Query-ray visibility still requires renderer/depth verification."
+}
