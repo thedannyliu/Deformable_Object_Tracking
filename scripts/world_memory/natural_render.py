@@ -8,6 +8,14 @@ from .sim import _project
 from .visual_review import _h264,_tile
 
 
+def pixel_occlusion_fraction(clean_mask, occluded_mask):
+    """No visible clean-reference pixels gives unknown, never full occlusion."""
+    assert clean_mask.shape == occluded_mask.shape
+    assert not (occluded_mask & ~clean_mask).any(), 'Board cannot add target pixels'
+    denominator = int(clean_mask.sum())
+    return 1-float(occluded_mask.sum()/denominator) if denominator else float('nan')
+
+
 def render_pilot(input_path, output, ffmpeg):
     os.environ.setdefault('MUJOCO_GL', 'egl')
     import mujoco
@@ -62,9 +70,7 @@ def render_pilot(input_path, output, ffmpeg):
                     difference=np.abs(depth_image[pixel[:,1],pixel[:,0]]-depth)
                     visible.append(inside&(difference<.006))
                     certainty.append((~inside)|(difference<.003)|(difference>.012))
-                assert segments[0].any(), (kind,candidate,seed,frame,'object absent from clean render')
-                assert not (segments[1]&~segments[0]).any(), 'Board cannot add target pixels'
-                fractions.append(1-float(segments[1].sum()/segments[0].sum()))
+                fractions.append(pixel_occlusion_fraction(segments[0],segments[1]))
                 rgb.append(images);masks.append(segments);vis.append(visible);known.append(certainty)
         renderer.close()
         rgb=np.asarray(rgb);masks=np.asarray(masks);fractions=np.asarray(fractions)
@@ -79,15 +85,17 @@ def render_pilot(input_path, output, ffmpeg):
                             occluded_object_pixel_fraction=fractions,source_frame_ids=np.arange(160))
         def frames():
             for t in range(160):
-                label='full' if full[t] else 'clear' if clear[t] else 'partial'
+                label='unknown: clean target absent' if not np.isfinite(fractions[t]) else 'full' if full[t] else 'clear' if clear[t] else 'partial'
+                caption=label if not np.isfinite(fractions[t]) else f'{label}: {100*fractions[t]:.1f}% object pixels hidden'
                 yield np.concatenate([_tile(rgb[t,0],f'GT clean / f{t}',f'{kind}, fixed physics state'),
-                                      _tile(rgb[t,1],f'GT natural / f{t}',f'{label}: {100*fractions[t]:.1f}% object pixels hidden')],axis=1)
+                                      _tile(rgb[t,1],f'GT natural / f{t}',caption)],axis=1)
         video=_h264(destination/'comparison.mp4',frames(),Path(ffmpeg))
         item=dict(kind=kind,candidate=candidate,seed=seed,physics_query_gate_passed=row['passed'],
                   render_gate_passed=passed,prefix32_pixel_clear=prefix,
                   consecutive_full_pixel_interval=[first,stop],consecutive_clear_reappearance_interval=[reveal_start,reveal_stop],
                   maximum_material_replay_delta=maximum_delta,
-                  full_pixel_frames=int(full.sum()),partial_pixel_frames=int((~(full|clear)).sum()),
+                  full_pixel_frames=int(full.sum()),partial_pixel_frames=int((np.isfinite(fractions)&~(full|clear)).sum()),
+                  undefined_pixel_frames=int((~np.isfinite(fractions)).sum()),
                   clear_pixel_frames=int(clear.sum()),point_ids=row['point_ids'],
                   source_trajectory_sha256=row['trajectory_sha256'],scene_sha256=row['scene_sha256'],
                   output=str(destination),renders_sha256=sha256(destination/'renders.npz'),video=video)
