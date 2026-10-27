@@ -26,8 +26,14 @@ def formal_pair(config_path,kind,seed):
         status=read_json(modelroot/condition/'attempt01/status.json')
         assert status['status']=='completed' and status['steps']==3000
         assert status['checkpoint_sha256']==sha256(modelroot/condition/'attempt01/final.ckpt')
-    for audit in [setting['physical_audit'],config['counterfactual_physical_audit']]:
-        assert read_json(resolve(audit))['status']=='passed'
+    physical=read_json(resolve(setting['physical_audit']))
+    audited_manifest=resolve(setting.get('physical_audit_manifest',setting['dataset_manifest']))
+    assert physical['status']=='passed' and physical['manifest_sha256']==sha256(audited_manifest)
+    actual_sources={s['output'] for s in read_json(dataset)['sources'] if s['kind']==kind}
+    assert actual_sources=={s['output'] for s in read_json(audited_manifest)['sources'] if s['kind']==kind}
+    counterfactual_audit=read_json(resolve(config['counterfactual_physical_audit']))
+    assert counterfactual_audit['status']=='passed'
+    assert {r['source']['output'] for r in counterfactual_audit['rows']}=={s['output'] for s in read_json(resolve(config['counterfactual_manifest']))['sources']}
     probe_fit=read_json(probes.parent/'fit.json')
     selected=probe_fit['selected_image']
     calibration=(probe_fit['mlp_validation_source_macro_epe_normalized'] if selected=='mlp' else

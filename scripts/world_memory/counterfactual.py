@@ -24,6 +24,26 @@ def plan_counterfactual(config_path,output):
     write_json(output/'manifest.json',dict(config=config,sources=sources,pairs=pairs,generator_sha256=sha256(sim.__file__)))
 
 
+def audit_counterfactual(manifest_path,output):
+    manifest=read_json(manifest_path);rows=[]
+    for pair in manifest['pairs']:
+        observations=[];actions=[];positions=[]
+        for source in pair['members']:
+            root=Path(source['output']);meta=read_json(root/'metadata.json')
+            assert sha256(root/'episode.npz')==meta['episode_sha256']
+            with np.load(root/'episode.npz') as data:
+                rgb=data['rgb_clean'][32:72].copy();rgb[:,8:120,8:120]=127
+                observations.append(rgb);actions.append(data['robot_actions'][:96].copy())
+                positions.append(data['material_positions_3d'][50].copy())
+        row=dict(kind=pair['kind'],pair=pair['pair'],observations_identical=np.array_equal(*observations),
+                 actions_identical=np.array_equal(*actions),physical_contrast50_m=float(np.linalg.norm(positions[0]-positions[1],axis=-1).mean()))
+        rows.append(row)
+    passed=all(r['observations_identical'] and r['actions_identical'] for r in rows)
+    write_json(Path(output)/'audit.json',dict(status='passed' if passed else 'failed',pairs=len(rows),rows=rows,
+               manifest_sha256=sha256(manifest_path),scope='Data protocol only; no model predictions, no pair selection/resampling',code=code_version()))
+    assert passed,'Counterfactual observation/action equality failed'
+
+
 def _resume(adapter,bank,inputs,seed,intervention,anchor,donor):
     bank=bank.clone();before=bank.clone();extra={}
     if intervention=='swap_old8':bank[:,:-1]=donor[:,:-1]

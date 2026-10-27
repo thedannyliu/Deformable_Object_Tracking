@@ -165,6 +165,9 @@ def main():
     pipeline.add_argument('--config',required=True)
     pipeline.add_argument('--kind',choices=['rigid','rope'],required=True)
     pipeline.add_argument('--seed',type=int,choices=[0,1,2],required=True)
+    ready=commands.add_parser('await-ready')
+    ready.add_argument('--config',required=True)
+    ready.add_argument('--output',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -263,6 +266,9 @@ def main():
     elif args.command=='formal-pair':
         from .pipeline import formal_pair
         formal_pair(args.config,args.kind,args.seed)
+    elif args.command=='await-ready':
+        from .readiness import await_ready
+        await_ready(args.config,args.output)
 
 
 if __name__ == '__main__':

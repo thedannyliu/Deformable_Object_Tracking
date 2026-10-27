@@ -1,5 +1,6 @@
 """Closed-loop memory interventions with native dynamics and fixed physical identities."""
 from pathlib import Path
+from collections import Counter
 import time
 import numpy as np
 import torch
@@ -35,6 +36,9 @@ def evaluate_memory(manifest_path,checkpoint,memory_checkpoint,output,kind,seed,
     sources=[s for s in manifest['sources'] if s['kind']==kind and s['split']==split]
     if source_limit:sources=sources[:source_limit]
     memory,payload=load_memory(memory_checkpoint)
+    memory_counts=Counter()
+    def count_memory(module,args,result):memory_counts['forward']+=1
+    memory.register_forward_hook(count_memory)
     assert payload['kind']==kind and payload['seed']==seed
     method=payload['method'];scale=payload['scale']
     adapter=IWSAdapter(f'sim_{kind}_occlusion',checkpoint=checkpoint)
@@ -50,14 +54,16 @@ def evaluate_memory(manifest_path,checkpoint,memory_checkpoint,output,kind,seed,
                 assert all(sha256(target/n)==v for n,v in record['artifacts'].items())
                 rows.extend(read_json(target/'scores.json')['rows']);continue
             target.mkdir(parents=True,exist_ok=False)
-            inputs=read_forecast_inputs(source['output'],length);before=dict(adapter.counts)
+            inputs=read_forecast_inputs(source['output'],length);before=dict(adapter.counts);memory_before=memory_counts['forward']
             torch.cuda.synchronize();started=time.perf_counter()
             z,heads=memory_forecast(adapter,memory,inputs)
             rgb=np.stack([np.clip(adapter.decode(torch.from_numpy(value)[None].to(adapter.device),0,frame)*255,0,255).astype(np.uint8)
                           for value,frame in zip(z,range(32,96))])
             torch.cuda.synchronize();elapsed=time.perf_counter()-started
             xyz=heads[:,:24].reshape(64,8,3)*scale;prob=1/(1+np.exp(-np.clip(heads[:,24:],-80,80)))
-            np.savez_compressed(target/'predictions.npz',latents=z,rgb=rgb,xyz=xyz,visible_probability=prob,source_frame_ids=np.arange(32,96))
+            point_ids=read_json(Path(source['output'])/'metadata.json')['point_ids']
+            np.savez_compressed(target/'predictions.npz',latents=z,rgb=rgb,xyz=xyz,visible_probability=prob,
+                                source_frame_ids=np.arange(32,96),point_ids=np.asarray(point_ids))
             # Open physical targets only after saving predictions.
             with np.load(Path(source['output'])/'episode.npz') as data:
                 gt=data['material_positions_3d'][32:96];visible=data['point_visible_clean'][32:96]
@@ -87,10 +93,13 @@ def evaluate_memory(manifest_path,checkpoint,memory_checkpoint,output,kind,seed,
                          visibility_accuracy=float(((prob>=.5)==observed_visible)[selection&known].mean()) if (selection&known).any() else None,
                          rgb_mse=float((((rgb.astype(float)-actual)/255)**2)[frames].mean()),object_iou=float(iou[frames].mean()))
                 rows.append(row);case_rows.append(row)
+            actual_counts={k:adapter.counts[k]-before.get(k,0) for k in adapter.counts}
+            assert actual_counts['encoder']==32 and actual_counts['dynamics']==64 and actual_counts['attention']==704 and actual_counts['decoder']==192
+            assert memory_counts['forward']-memory_before==96
             write_json(target/'scores.json',dict(rows=case_rows,source=source,length=length,model=adapter.metadata,
                        memory_checkpoint=str(memory_checkpoint),precision='FP32;TF32disabled',elapsed_seconds=elapsed,
-                       native_operation_counts={k:adapter.counts[k]-before.get(k,0) for k in adapter.counts},
-                       memory_updates=96,memory_burn_in_visible_frames=list(range(32)),code=code_version(),**runtime(),
+                       native_operation_counts=actual_counts,
+                       memory_updates=memory_counts['forward']-memory_before,memory_burn_in_visible_frames=list(range(32)),code=code_version(),**runtime(),
                        supervision='All three methods share train-only XYZ/visibility/latent targets; no GT state initialization',
                        access='Visible0..31 then native64-step closed-loop, corrected latents enter subsequent IWS bank; future RGB/GT excluded'))
             write_json(target/'completion.json',dict(status='completed',model_sha256=model_hash,memory_sha256=memory_hash,

@@ -97,7 +97,7 @@ def evaluate_states(campaign,reference,probes,output,kind,split,seeds):
         prediction_path.parent.mkdir(parents=True,exist_ok=True)
         np.savez_compressed(prediction_path,xyz=methods['generated_current_latent'][:,:points*3].reshape(64,points,3),
                             visible_probability=methods['generated_current_latent'][:,points*3:],source_frame_ids=np.arange(32,96),
-                            point_ids=np.arange(points))
+                            point_ids=np.asarray(read_json(Path(source['output'])/'metadata.json')['point_ids']))
         audits.append(dict(forecast=str(folder),completion_sha256=sha256(folder/'completion.json'),points_sha256=sha256(prediction_path)))
     write_json(output/'report.json',dict(status='completed',kind=kind,split=split,training_seeds=seeds,cases=len(selected),
                independent_sources=len({r['source_id'] for r in rows}),rows=rows,image_rows=image_rows,audits=audits,

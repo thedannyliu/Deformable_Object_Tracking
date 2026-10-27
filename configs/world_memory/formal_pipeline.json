@@ -13,6 +13,7 @@
     "rope": {
       "dataset_manifest": "data/world_memory/sim_v1/manifest.json",
       "physical_audit": "results/world_memory/e3/rope_physical_audit/audit.json",
+      "physical_audit_manifest": "results/world_memory/e3/rope_v1_subset_manifest.json",
       "training_manifest": "results/world_memory/e3/formal_dynamics_v1/manifest.json",
       "reference_features": "results/world_memory/e4/reference_features_v1",
       "probe_file": "results/world_memory/e4/probes_v2/rope/probes.pt",
