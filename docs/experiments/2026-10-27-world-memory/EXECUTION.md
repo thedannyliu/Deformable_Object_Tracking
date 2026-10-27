@@ -12,7 +12,7 @@ records actual status; job submission never means scientific completion.
 | E3 | Paired physics GT, stable material IDs, clean/occlusion-trained baselines | Primary data/audits and12/12models trained; ropeV1/planar-rigidV3; old rigidV1/V2 rejected; clean-dynamics interpretation gate remains explicit |
 | E4 | Frozen probes, action-only/current-image/last-seen/velocity/shuffle controls | Rope3/3 and rigid3/3test cohorts scored; final independent audit pending; both interim tables in EXPERIMENTS_zh_TW.md |
 | E5 | Counterfactual histories, swaps, round-trip, anchor rescue |6/6primary model cohorts complete,40pairs/kind with3training seeds; original-plan L18/multi-sampling supplement registered separately; independent final audit pending |
-| E6 | Matched rigid/deformable, memory methods and compute/supervision controls | Quota-interrupted;7/18complete test shards,15/18trained modules verified. Recovery6627977 completed;6628109/6628110 restoring rigid0FF/rope2GRU; no complete-cohort improvement claim |
+| E6 | Matched rigid/deformable, memory methods and compute/supervision controls | 18/18trained modules verified,10/18complete test outputs; rigid0FF/GRU all1100cases/group independently recomputed. Other recoveries/CPUaudits live; no complete-cohort improvement claim |
 
 Status checked2026-10-27 13:29 America/New_York. At11:35 scratch reached its300GiB user quota; incomplete E6, monitor6625682, collector6625683 and deferred dispatcher6627269 failed. E4/E5primary outputs remain available. After authorized cache cleanup,10,458cases passed declared artifact hashes; the completed6627977 recovery added98verified cases (10,556/19,800val+test;9,244remaining at that snapshot). Read [storage recovery](STORAGE_RECOVERY_zh_TW.md) for quota measurements, exact cleanup scope and preservation rules. Current bounded recoveries are6628109/6628110/6628181/6628182/6628326/6628327, acrossH200/L40S/H100; they use original frozen numerical code/config/checkpoints. Their planned remaining output reservations leave8.90GiB; emergencyquota guard6628361 watchesonlytheseownrecoverybatches. The original monitor/collector IDs are terminal failures, not live monitors.
 
@@ -104,3 +104,11 @@ stage passes. Current scientific claims and remaining checks are listed in EXPER
 Matched-device E6 profiles completed on H200 allocation6626706, steps4and5, exit0:0. Pending batches6628192/93 were cancelled beforeexecution, preserving their registration. Samepredeterminedvalidationmovingseed10001/kind, one warmup and3timed fixed-noise repeats/method; allprediction hashes andnative/memoryoperationcounts verified. Results: E6_COST_SUMMARY.csv, E6_COST_PROFILES.json andE6_COST.png. This is one-source engineering evidence, not anaccuracy comparison ormethodspeed significance claim.
 
 Extension code/tests frozen assecondary_dispatch_code_v4 (commit1f8b4be), notsubmitted. Primaryaudit andstorageheadroom remainrequired. Full105passed2skipped. Newcomplete source-level numericalaudits stillpending allprimaryworkers.
+
+## 2026-10-27 training and numeric readback update
+
+All18memoryfits complete2000steps; model/stage/input-recordSHA and64train sources verified. Missingrigid2GRU/slots rantraining-onlysteps6626706.7/.8; rope2slots ran6628821COMPLETED0:0. Training-only phases write noforecasts, preserve2000steps andorderedinputdata; controller/integrationtests passed112with2skipped.
+
+Rigid0FF/GRU recoveryjobs6628109/6628181 complete; separateCPUaudits6628901/6628902 recomputedall1100cases/group/all saved position/visibility/RGBwindows, maximumdelta<3e-17. Rope2GRU6628110COMPLETED0:0; audit6628977running.10/18testoutputgroups complete, notallnumericcohortcertified.
+
+E4/E5kindreadbackjobs6628592/6628593 runfromfrozenfa417dd; collector6628594requiresafterokboth. Theseaudit6600E4val/testcases+480E5paircases perkind; originalH1two-testfamily collectedonlyafterpassed. No E6/H2/H3 completionimplied.

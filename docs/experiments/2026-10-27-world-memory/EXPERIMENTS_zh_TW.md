@@ -1,16 +1,96 @@
 # IWS 遮擋記憶研究：從模型、程式與影片理解 E0–E6
 
-更新：2026-10-27。這是一份持續更新的研究紀錄，**E0–E6 尚未全部驗收完成**。
-最新狀態：Rigid與Rope的E4、E5主批次皆已完成；2026-10-27 11:35 EDT左右，scratch達到300GiB個人配額，剩餘E6及監控／彙整工作中斷。
-清理快取後正進行恢復；截至13:29 EDT的已驗證快照，E6有15/18個模組完成訓練，7/18個完整test shards完成；10,556/19,800個validation＋test cases通過完成檔與artifact hash核對，其餘9,244個尚待完成。這個快照不包含後續恢復作業正在新增的cases。
-這是cache完整性檢查，**不等於最終位置重算、統計及整體驗收已完成**。E4／E5的數字仍明列為暫定；E5補充控制及原始想法的延伸也尚未全部執行。
-中斷、已回收空間與恢復驗收見[儲存恢復紀錄](STORAGE_RECOVERY_zh_TW.md)；Rope seed1 slots恢復作業6627977已成功完成，全部1,100個val＋test cases重新核對artifact hashes；目前依原凍結設定分批恢復rigid seed0 FF／GRU／slots（6628109／6628181／6628182，H200）、rope seed2 GRU（6628110，L40S）及rigid seed1 FF／GRU（6628326／6628327，H100）；提交與完成仍分開計。
+更新：2026-10-27。**E0–E6尚未全部驗收完成。**本文件先解釋研究，再列實驗與證據；排程、配額與各時間點的完成數放在第14節。
+
+**研究有效性修正：**使用者指出GT互動過弱與L0生成崩壞；目前Rope結果不能歸因於memory failure。灰幕／已知occluder-bit診斷也不等於自然遮擋。自然partial/full對照、cloth左右fold matched counterfactual及完整p/v/f/c memory尚未完成。現有數字保留為診斷證據，主研究路徑須先補足資料與clean-dynamics gate；見[研究有效性檢討與缺項](RESEARCH_VALIDITY_REVIEW_zh_TW.md)。
+
+## 0. 用同一條繩子，一步步理解整個研究
+
+### 第一步：先分清楚「答案」與「預測」
+
+想像機器人正在推動桌上的繩子，畫面中央接著被灰幕遮住1.8秒。我們想知道：模型是否仍保留繩子的位置與形狀，足以預測原來那8個材料點之後在哪裡？
+
+這裡有兩個名稱都像simulator的系統，角色卻不同：
+
+| 角色 | 在這套實驗中做什麼？ |
+|---|---|
+| MuJoCo物理模擬器 | 產生物理軌跡、影像與8個固定材料點的3D答案，稱為GT |
+| IWS world model | 看過前段影像與機器人動作後，預測後續；這是接受考試的模型 |
+| 評估器 | 比較模型的預測與MuJoCo答案 |
+
+這一段是E3以後的主物理實驗；E0–E2另用官方真實機器人資料檢查原始IWS，沒有同樣的材料點3D答案。GT是模擬器中的reference，並不表示已校準所有真實世界物理。
+
+「材料點」是繩上預先選定的同一批位置：繩子彎折後仍追同一個位置，不換成附近另一個點。輸入RGB裡沒有把這8個答案點畫出來。
+
+### 第二步：IWS保留的是內部表示，不是一份3D座標表
+
+影像經encoder轉成一組數值，稱為latent，先理解為「影像的內部表示」。Dynamics根據最近9格表示與actions產生下一格，再把新表示放回history bank。Decoder把表示轉成讓我們看的畫面。
+
+```text
+前段真實影像 → encoder → 內部表示
+                           ↓
+                最近9格表示＋機器人actions
+                           ↓
+                     下一步內部表示 ──→ decoder → 生成畫面
+                           │
+                           └── 放回最近9格，繼續預測
+```
+
+可以把9格想成9頁筆記：舊頁退出前，重要內容可能已抄進新頁。因此9格window不自動代表只能記9幀；也不能只看影片裡有沒有物體，就判定內部是否保存正確物理資訊。
+
+### 第三步：最關鍵的時間線——frame50沒有重新收到答案影像
+
+以主實驗P2的L18為例：
+
+| 時間 | 模型的資訊來源 |
+|---|---|
+| 0–31 | 提供已觀測的simulator影像prefix；原生IWS直接encode最後9張23–31，E6三方法都處理0–31 |
+| 32–49 | 已知actions與「遮擋開啟」條件；之後的表示與畫面自行預測 |
+| 50–95 | 「遮擋關閉」條件；仍繼續自行預測 |
+
+**Frame50沒有注入真實繩子影像。**所以「取消遮擋條件後生成得對不對」，與「重新看到相機影像後能否校正」是兩種不同問題。後者屬P1 observation injection。
+
+同一個受過遮擋訓練的模型，可分別測L0／L18／L40。訓練有沒有遮擋，與這次測試遮擋多久，是兩個不同欄位。第1.3節會再精確定義P0／P1／P2。
+
+先看[同一條繩子的GT／L0／L18／L40影片](media/examples_v1/rope_native_comparison.mp4)：GT是參考答案，WM是模型生成；L18／L40不是把L0影片塗灰。再看第2.6節的標註與關鍵幀。
+
+### 第四步：用probe測量「內部是否讀得出狀態」——E4
+
+IWS原本沒有8個材料點的3D輸出，所以另訓練一個小讀出器probe：
+
+```text
+IWS內部表示 → probe → 8個預測3D位置 → 與GT比較誤差
+```
+
+訓練probe時固定IWS權重，只使用train資料的表示與位置標籤；最後在未見過的test場景評分。這是在測量某類讀出器能讀出什麼，不等於IWS原本就有一個定位head。
+
+還要比較簡單猜測：last-seen先從最後可見影像估計位置，之後假設物體不動。它沒有使用frame31的GT座標。繩子若真的幾乎沒動，這個控制就會很強。
+
+目前Rope暫定L18結果：last-seen EPE0.01849、generated-bank probe0.21671，越低越好。這表示目前probe尚未勝過簡單控制；不表示任何讀出器都無法讀出資訊，也不能單獨認定失敗原因是memory capacity。完整表與限制在第7節。
+
+### 第五步：把「讀得出」「真正使用」「加入新記憶」分開
+
+| 層次 | 要回答什麼？ |
+|---|---|
+| E4：讀資訊 | 能否從內部表示讀出有用的物理狀態？ |
+| E5：做介入 | 換掉歷史後，預測是否朝對應的正確物理狀態改變？只是影片不同還不夠 |
+| E6：比較方法 | 加入持續狀態的GRU／slots，是否勝過容量與監督相近的FF控制？ |
+
+E6的FF仍有原IWS的9格history；它沒有的是額外的跨步state。只勝過原IWS也可能來自額外3D標籤，因此真正重要的比較是GRU／slots對FF。
+
+E0先排除工程錯誤；E1／E2確認改歷史與遮擋各在改什麼；E3建立可靠物理答案。它們是讓E4–E6的數字能被解釋的前提。
+
+### 第六步：先認識三個分數，再讀結果
+
+EPE量同一材料點的預測位置離GT多遠，越低越好；PCK量落在容許誤差內的比例，越高越好；coverage只量有多少有限座標，不保證座標正確。Rope的PCK@0.05容許3cm，因固定尺度是0.6m。
+
+模型把點判成hidden，位置仍須評分；missing位置算失敗。完整公式、clipping／missing與visibility分母的例子在第2.5節。程式閱讀可以從[forecast.py：`native_forecast`](../../../scripts/world_memory/forecast.py)的表示傳遞，再到[state_evaluate.py：`evaluate_states`](../../../scripts/world_memory/state_evaluate.py)的probe與評分開始。
 
 本文回答四件事：每個實驗如何比較、驗證什麼假說、實際量到什麼，以及目前可以提出什麼主張。
 原始執行前規劃見[PLAN](PLAN_zh_TW.md)，目前工作清單見[EXECUTION](EXECUTION.md)，
 主test評分前凍結的統計規則見[STATISTICAL_PROTOCOL](STATISTICAL_PROTOCOL.md)。
 
-第一次閱讀建議依序看：**第1節的模型／protocol → 第2.5節的metrics → 第2.6節的實際影片 → E0–E6結果**。
+第一次閱讀建議依序看：**第0節導讀 → 第2.6節影片 → 第7節E4小表 → 再讀第1節與E0–E6細節**。
 這樣可以先知道每個畫面和數字代表什麼，再判斷它能否支持「物理記憶」。
 
 ## 1. 研究問題與基本定義
@@ -256,6 +336,24 @@ Timing須分開model loading、burn-in、dynamics、decoder、CPU readout及檔�
 
 ### 2.6 先看實際影片：同一場景，遮擋與未遮擋各生成什麼？
 
+先辨認場景：**藍色是rope；橘色的兩個球是受XYZ指令控制的球形推具**，用來簡化機器人與繩子的接觸操作，沒有模擬完整手臂。8個材料點在繩子上；灰色矩形才是影像遮擋。
+
+`rope_native_comparison.mp4`的畫面配置與標籤：
+
+| 位置 | 標籤 | 代表什麼？ |
+|---|---|---|
+| 左上 | GT clean | MuJoCo的未遮擋參考影像 |
+| 上中 | WM native L0 | 相同IWS模型，在沒有遮擋條件時自行預測 |
+| 右上 | WM native L18 | 相同模型，遮擋條件在32–49開啟時自行預測 |
+| 左下 | GT expected mask L18 | 直接在GT影像32–49加灰幕的參考畫面；不送回模型 |
+| 下中 | WM native L40 | 相同模型，遮擋條件在32–71開啟時自行預測 |
+| 右下 | 設定說明 | Source、seed、已觀測／生成區間 |
+
+`f95`是source frame95，10Hz下約9.5秒，並非95FPS。這時L18／L40的遮擋皆已結束，所以GT clean與GT expected mask L18的影像內容應相同；L18描述整次實驗的時程，不表示每一幀都在遮擋。
+
+三個WM panels共用同一個occlusion-trained checkpoint；L0不表示換成clean-trained模型。Native指沒有E6額外memory模組、沒有逐步真實RGB injection。0–31顯示共同觀測prefix（native實際encode23–31）；32起才是生成。Frame50／72關閉的是已知遮擋條件，並沒有把真實影像送回IWS。
+
+
 以下全部從已保存的正式forecast製作，沒有重新訓練或挑選最好的生成噪聲。
 選例規則是每類**最小numeric test contact seed=20002**、occlusion-trained模型、training seed0、sampling seed0。
 這裡的`contact`是場景設計類別，實際在32–71的40步中，這個rigid例子有4步接觸、rope有2步；不能把名稱當成40步都持續接觸。
@@ -486,7 +584,14 @@ Ridge／MLP的選擇只看validation。Generated probe使用64個獨立train sou
 | Generated shuffled-label control | 0.61345 |
 
 Rigid目前的bank readout也未優於簡單運動控制。Bank優於shuffled-label probe，與「優於strong baseline」是不同檢驗，不能互相替代。
-證據：[E4_RIGID_INTERIM](E4_RIGID_INTERIM.json)。跨物體主假說的正式校正與獨立重算仍由完整cohort collector執行。
+證據：[E4_RIGID_INTERIM](E4_RIGID_INTERIM.json)。後續獨立重算已完成，正式H1結果見下表與[完整稽核結果](H1_AUDITED_RESULTS_zh_TW.md)。
+
+| H1：bank減validation選定控制，normalized clipped3D EPE | 平均差 | source-level 95% CI | Holm p |
+|---|---:|---|---:|
+| Rigid | +0.424192 | [+0.407310, +0.440533] | 0.000200 |
+| Rope | +0.198218 | [+0.195325, +0.201193] | 0.000200 |
+
+正值代表bank較差。各100個獨立test sources，3training seeds先在source內平均；10,000次bootstrap／sign-permutation，跨兩個主檢驗作Holm校正。這是固定readout與budget下不利於H1的證據，不證明latent完全沒有資訊，也不識別失敗原因。所有主E4／E5保存的分數已獨立重算，共8,310,048個scalar checks，最大差7.30e−12；[JSON與來源](H1_AUDITED_RESULTS.json)、[原始差值表](H1_AUDITED_EFFECTS.csv)、[發布檔轉換紀錄](H1_PROMOTION_PROVENANCE.json)。
 
 ### 7.1 乾淨動態能力的validation檢查
 
@@ -613,8 +718,8 @@ FF控制仍使用IWS原有的history bank；stateless指的是沒有**額外**�
 MAC不包含所有nonlinearity、memory traffic與kernel latency，實測時間另外報告。
 Base IWS訓練看過較長遮擋；memory module只訓練到L18，因此L40是module的duration extrapolation。
 
-**結果狀態：**三方法工程gradient與closed-loop smoke通過；15/18個正式模組完成2000steps。
-完整test目前完成Rope seed0的FF／GRU／slots、seed1的FF／GRU／slots、seed2的FF，各900cases；其餘在quota中斷後分批恢復。
+**結果狀態：**18/18個正式模組皆完成2000steps；checkpoint／stage與64train sources的輸入紀錄SHA核對通過。完整訓練驗收見[E6_TRAINING_COMPLETION](E6_TRAINING_COMPLETION.json)。
+截至三組增量稽核時，完整test完成10/18組：Rope seed0及seed1的FF／GRU／slots、seed2的FF／GRU，另有Rigid seed0的FF／GRU，各900cases。Rigid seed0 FF／GRU與Rope seed2 GRU的全部val＋test各1100cases已獨立重算所有保存的position／coverage／PCK／visibility／RGB／IoU視窗，最大scalar差<3e−17；增量證據見[E6_RECOVERY_AUDITS](E6_RECOVERY_AUDITS.json)。其餘仍分批恢復，不能把訓練完成當成評估完成。
 尚無18模型完整cohort的勝負結論，也尚未執行最終獨立位置重算與統計。
 
 尤其Rope的native clean-condition能力校準偏弱，E4/E5也未建立純memory bottleneck。
@@ -732,8 +837,22 @@ E4的legacy `points/`便利輸出只保存reference-domain的`generated_current_
 | 本文影片／圖怎麼重做？ | [visual_review.py：`make_explanatory_videos`](../../../scripts/world_memory/visual_review.py) |
 
 程式連結指向目前worktree，方便理解；**真正已執行的數值版本以每筆artifact的snapshot／SHA為準**。
-主config凍結在`results/world_memory/formal_pipeline_code_v4/formal_pipeline.json`；原monolithic Rope seed2使用該code，其他主工作使用`phased_pipeline_code_v1`，只拆分phase控制。
+主config凍結在`results/world_memory/formal_pipeline_code_v4/formal_pipeline.json`；原monolithic Rope seed2使用該code，既有forecast恢復使用`phased_pipeline_code_v1`。最後3個缺失memory fits使用`training_only_code_v1`，只執行訓練並寫正式stage，不啟動forecast。其memory source selector曾因cloth支援改為first64numeric seeds；AST核對除了selector外訓練算術相同，且主資料實際選出的128個檔案、順序與舊版本完全相同，見[E6_TRAINING_COMPLETION](E6_TRAINING_COMPLETION.json)。
 本次配額中斷後的恢復會保留既有完成cache與失敗紀錄，不把重新提交當成結果。
 
 本地`results/`、`data/`、checkpoint大檔不隨Git發布；本文、summary tables及這次選定的10支短影片／4張圖是可分享入口。
 影片來源和checksum列在[manifest](media/examples_v1/manifest.json)。這使讀者能從一個畫面追到source、模型／probe與程式版本，而不只看到沒有來源的截圖。
+
+## 14. 執行狀態與歷史快照
+
+截至本次更新：18/18個memory fits已完成並驗證，10/18組test輸出完成；Rigid0 FF／GRU與Rope2 GRU三組各1100case的完整數值重算已通過。先前已驗證快照加上這三組新增cases，累計12,462/19,800cases通過artifact核對；這三組另通過全部保存視窗的獨立數值重算。獨立E4／E5重算作業6628592／6628593與collector6628594均COMPLETED0:0，H1 family結果已發布；其餘E6／H2／H3仍待完成。Rigid seed1 FF亦已完成輸出，正在另行數值驗證，不先加入已驗證case總數。
+
+目前仍執行的forecast恢復為6628182（Rigid0 slots）、6628326（Rigid1 FF），6628327（Rigid1 GRU）尚待排程；quota guard6628361只監控固定允許清單中的本研究恢復作業。
+
+以下是先前發布的13:29快照，保留其時間與驗證範圍；不是把所有caches都宣稱已完成科學驗收。
+
+更新：2026-10-27。這是一份持續更新的研究紀錄，**E0–E6 尚未全部驗收完成**。
+最新狀態：Rigid與Rope的E4、E5主批次皆已完成；2026-10-27 11:35 EDT左右，scratch達到300GiB個人配額，剩餘E6及監控／彙整工作中斷。
+清理快取後正進行恢復；截至13:29 EDT的已驗證快照，E6有15/18個模組完成訓練，7/18個完整test shards完成；10,556/19,800個validation＋test cases通過完成檔與artifact hash核對，其餘9,244個尚待完成。這個快照不包含後續恢復作業正在新增的cases。
+這是cache完整性檢查，**不等於最終位置重算、統計及整體驗收已完成**。E4／E5的數字仍明列為暫定；E5補充控制及原始想法的延伸也尚未全部執行。
+中斷、已回收空間與恢復驗收見[儲存恢復紀錄](STORAGE_RECOVERY_zh_TW.md)；Rope seed1 slots恢復作業6627977已成功完成，全部1,100個val＋test cases重新核對artifact hashes；目前依原凍結設定分批恢復rigid seed0 FF／GRU／slots（6628109／6628181／6628182，H200）、rope seed2 GRU（6628110，L40S）及rigid seed1 FF／GRU（6628326／6628327，H100）；提交與完成仍分開計。

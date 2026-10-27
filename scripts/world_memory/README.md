@@ -59,6 +59,7 @@ Original snapshots/commits reproduce historical attempts without renaming paths.
 | Causal/method experiments | `counterfactual`, `memory`, `memory_evaluate` | Matched hidden worlds, swaps/anchors/roundtrip, FF/GRU/slots in actual closed loop |
 | Campaign and review | `readiness`, `pipeline`, `final_report`, `cohort_audit` | CPU prerequisite gates, E4→E5→E6 order, source-level statistics and independent output checks |
 | Original-plan completion | `counterfactual_supplement`, `rigid_pose`, `visual_review`, `validation_competence` | L18 and sampling-noise controls, fixed-ID planar pose, declared-source overlays and validation-only competence checks |
+| Independent saved readouts | `readout_audit` | All E4 val/test scalar/image windows, primary E5 recipient/donor/sham readback, frozen H1 validation-only selection and source-unit statistics |
 | Trajectory/cost diagnostics | `physical_metrics`, `cost_profile` | Fixed-ID per-point/geometry/reappearance readback, matched-device core/render/readout latency and VRAM |
 | Separate extensions | `secondary`, `transfer`, `cloth`, `cloth_campaign` | Ratio, downstream 2D tracking, released-task sensitivity and self-occluding sheet cohort |
 | Scheduling and collection | `submission`, `job_watch`, `secondary_audit`, `secondary_report` | Quota-aware exact-request resumption, immutable registries, independent prediction/identity/operation readback and audited reports |
@@ -94,3 +95,11 @@ and physics, while accurately describing5edge/3interior vertices.
 failures, and reports fixed-ID vs geometry-only errors separately. Sustained
 accuracy uses15known clean-visible GT steps,5consecutive correct predictions and
 10-frame restricted censoring; native forecasts receive no newRGB after31.
+
+`formal-pair --phase E6-train-{ff,gru,slots}` executes only the registered
+2000-step fit and completed training stage; validation/test remain separate.
+All18primary memory fits have now passed checkpoint/stage/source-record hashes.
+Threeintegration tests assert these phases never invoke evaluation or altersteps.
+`audit-readouts` runs onCPU and recomputes E4/E5 saved scores without changing
+models. `collect-readout-audits` requires both kinds passed before collecting the
+frozenH1family; E6/H2/H3 andextensions retain separate completion requirements.

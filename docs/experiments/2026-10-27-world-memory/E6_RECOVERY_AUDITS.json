@@ -1,0 +1,58 @@
+{
+  "status": "incremental_group_audits_not_complete_H3",
+  "groups": [
+    {
+      "kind": "rope",
+      "seed": 2,
+      "method": "gru",
+      "cases": 1100,
+      "split_counts": {
+        "val": 200,
+        "test": 900
+      },
+      "scalar_checks": 55700,
+      "maximum_scalar_delta": 9.540979117872439e-18,
+      "recovery_job": "6628110",
+      "memory_sha256": "60b5efa15d7036fa2e9ccdc9f64259fc9fbb43a7a08a5e847b6ea2f2d43011f4",
+      "report_path": "results/world_memory/storage_recovery_20261027/verified_groups/rope_seed2_gru/report.json",
+      "report_sha256": "a3a03b936e97b392c8c35b5692cf62b55d1ba3f8b06b55e1f4c18841fe0ae812"
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "method": "gru",
+      "cases": 1100,
+      "split_counts": {
+        "val": 200,
+        "test": 900
+      },
+      "scalar_checks": 60200,
+      "maximum_scalar_delta": 2.42861286636753e-17,
+      "recovery_job": "6628181",
+      "memory_sha256": "0ff7fa86db2a60360106da60a7c8fdfdfdb3611f1b7470d4d53d57813b26e50a",
+      "report_path": "results/world_memory/storage_recovery_20261027/verified_groups/rigid_seed0_gru/report.json",
+      "report_sha256": "6501ec8edb302a3e3a9b3b5db72e850417fbe425c863800d45a12d1e6fb0aa70"
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "method": "ff",
+      "cases": 1100,
+      "split_counts": {
+        "val": 200,
+        "test": 900
+      },
+      "scalar_checks": 60200,
+      "maximum_scalar_delta": 2.7755575615628914e-17,
+      "recovery_job": "6628109",
+      "memory_sha256": "af1e7692c71ef1fadb92dbf58eef3cb6863de94254d7fe25b9410fbe93b3a627",
+      "report_path": "results/world_memory/storage_recovery_20261027/verified_groups/rigid_seed0_ff/report.json",
+      "report_sha256": "915c9c024e427a00dca57e17e1f578f32ef4b64b59f3e610bb737cec6eefcc0e"
+    }
+  ],
+  "previous_verified_snapshot_cases": 10556,
+  "currently_verified_cases": 12462,
+  "expected_cases": 19800,
+  "notes": "Newlycompletedrigid0FF/GRU andrope2GRU had604/474/316alreadyverifiedcases respectively inearliersnapshot. Added496/626/784cases only; all1100cases/group independentlyrecomputed onallposition/visibility/RGBwindows. H3familyrequiresall3seeds/allmethods.",
+  "unix": 1793127178.2701256
+}
