@@ -8,7 +8,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from .core import ROOT, sha256, specification_hash, write_json
+from .core import ROOT, read_json, sha256, specification_hash, write_json
 
 
 def scene_xml(kind, center, yaw):
@@ -187,3 +187,42 @@ def pilot(output):
             for seed in [0,1]:
                 results.append(generate(kind,regime,seed,output/kind/regime/f'seed{seed}',save_video=True))
     write_json(output/'pilot.json',dict(status='generated_not_yet_audited',sources=results))
+
+
+def dataset_plan(config_path,output):
+    output=Path(output).resolve();output.mkdir(parents=True,exist_ok=False)
+    config=read_json(config_path)
+    sources=[]
+    for split,setting in config['splits'].items():
+        for kind in config['kinds']:
+            for index in range(setting['sources_per_kind']):
+                regime=config['regimes'][index%len(config['regimes'])]
+                seed=setting['seed_start']+index
+                sources.append(dict(split=split,kind=kind,regime=regime,seed=seed,
+                                    output=str(output/split/kind/regime/f'seed{seed}')))
+    manifest=dict(config=config,sources=sources,generator_sha256=sha256(__file__))
+    write_json(output/'manifest.json',manifest)
+    print(f'PLANNED {len(sources)} physical sources',flush=True)
+
+
+def dataset_generate(manifest_path,kind,shard=0,shards=1):
+    manifest=read_json(manifest_path)
+    if manifest['generator_sha256']!=sha256(__file__):raise ValueError('Generator changed')
+    sources=[s for s in manifest['sources'] if s['kind']==kind and s['seed']%shards==shard]
+    sources.sort(key=lambda s:(0 if s['split']=='val' and s['seed']<10012 else
+                              1 if s['split']=='train' and s['seed']<64 else 2,
+                              ['train','val','test'].index(s['split']),s['seed']))
+    completed=[]
+    for source in sources:
+        output=Path(source['output'])
+        if (output/'metadata.json').exists():
+            old=read_json(output/'metadata.json')
+            if old['generator_sha256']!=manifest['generator_sha256'] or old['episode_sha256']!=sha256(output/'episode.npz'):
+                raise ValueError('Cached physics source changed')
+        else:
+            generate(kind,source['regime'],source['seed'],output,frames=manifest['config']['frames'])
+        completed.append(source['output'])
+        write_json(Path(manifest_path).parent/f'worker_{kind}_{shard}of{shards}.json',
+                   dict(status='running',planned=len(sources),completed=completed))
+    write_json(Path(manifest_path).parent/f'worker_{kind}_{shard}of{shards}.json',
+               dict(status='completed',planned=len(sources),completed=completed))

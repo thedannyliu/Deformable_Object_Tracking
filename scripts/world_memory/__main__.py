@@ -38,6 +38,14 @@ def main():
     reporting.add_argument('--campaign',required=True)
     reporting.add_argument('--output',required=True)
     reporting.add_argument('--stages',nargs='+',choices=['E1a','E1b','E2'])
+    simplan=commands.add_parser('sim-plan')
+    simplan.add_argument('--config',required=True)
+    simplan.add_argument('--output',required=True)
+    simdata=commands.add_parser('sim-generate')
+    simdata.add_argument('--manifest',required=True)
+    simdata.add_argument('--kind',choices=['rigid','rope'],required=True)
+    simdata.add_argument('--shard',type=int,default=0)
+    simdata.add_argument('--shards',type=int,default=1)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -64,6 +72,12 @@ def main():
     elif args.command=='report':
         from .report import report
         report(args.campaign,args.output,args.stages)
+    elif args.command=='sim-plan':
+        from .sim import dataset_plan
+        dataset_plan(args.config,args.output)
+    elif args.command=='sim-generate':
+        from .sim import dataset_generate
+        dataset_generate(args.manifest,args.kind,args.shard,args.shards)
 
 
 if __name__ == '__main__':
