@@ -1,0 +1,1002 @@
+{
+  "status": "partial_validation_diagnostic",
+  "rows": [
+    {
+      "kind": "rigid",
+      "condition": "clean",
+      "regime": "contact",
+      "method": "generated_bank_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": -0.11550588310576226,
+      "ci95_low": -0.1517374320814673,
+      "ci95_high": -0.080443522680293,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": true
+    },
+    {
+      "kind": "rigid",
+      "condition": "clean",
+      "regime": "contact",
+      "method": "generated_current_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": -0.03053521283002544,
+      "ci95_low": -0.06466997280697862,
+      "ci95_high": 0.00383900603470436,
+      "permutation_p": 0.09379062093790622,
+      "mean_advantage_exceeds_001": true
+    },
+    {
+      "kind": "rigid",
+      "condition": "clean",
+      "regime": "moving",
+      "method": "generated_bank_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": -0.20326219127774942,
+      "ci95_low": -0.23900980843987016,
+      "ci95_high": -0.1673036631244815,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": true
+    },
+    {
+      "kind": "rigid",
+      "condition": "clean",
+      "regime": "moving",
+      "method": "generated_current_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": -0.08853416655500343,
+      "ci95_low": -0.12355200801958154,
+      "ci95_high": -0.05426377475307118,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": true
+    },
+    {
+      "kind": "rigid",
+      "condition": "clean",
+      "regime": "static",
+      "method": "generated_bank_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 34,
+      "mean_difference": 0.1397327606439814,
+      "ci95_low": 0.1215207579381052,
+      "ci95_high": 0.15898287189523763,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rigid",
+      "condition": "clean",
+      "regime": "static",
+      "method": "generated_current_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 34,
+      "mean_difference": 0.36513363513458036,
+      "ci95_low": 0.34199229110511137,
+      "ci95_high": 0.3890649323845018,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rigid",
+      "condition": "occlusion",
+      "regime": "contact",
+      "method": "generated_bank_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": -0.07929116574526679,
+      "ci95_low": -0.11567632344364272,
+      "ci95_high": -0.04524057627848219,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": true
+    },
+    {
+      "kind": "rigid",
+      "condition": "occlusion",
+      "regime": "contact",
+      "method": "generated_current_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": -0.11193657563729578,
+      "ci95_low": -0.14931778401506784,
+      "ci95_high": -0.07758265165601784,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": true
+    },
+    {
+      "kind": "rigid",
+      "condition": "occlusion",
+      "regime": "moving",
+      "method": "generated_bank_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": -0.1614433548983795,
+      "ci95_low": -0.18653050601456997,
+      "ci95_high": -0.13567267263017116,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": true
+    },
+    {
+      "kind": "rigid",
+      "condition": "occlusion",
+      "regime": "moving",
+      "method": "generated_current_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": -0.21468860011474694,
+      "ci95_low": -0.24477831500129593,
+      "ci95_high": -0.1853939992206093,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": true
+    },
+    {
+      "kind": "rigid",
+      "condition": "occlusion",
+      "regime": "static",
+      "method": "generated_bank_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 34,
+      "mean_difference": 0.22491992128800756,
+      "ci95_low": 0.22025845333334343,
+      "ci95_high": 0.23036451560933208,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rigid",
+      "condition": "occlusion",
+      "regime": "static",
+      "method": "generated_current_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 34,
+      "mean_difference": 0.1166164100621274,
+      "ci95_low": 0.10988530318409905,
+      "ci95_high": 0.12396997873773986,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "clean",
+      "regime": "contact",
+      "method": "generated_bank_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": 0.19657854799512905,
+      "ci95_low": 0.19269416021154878,
+      "ci95_high": 0.2005281074554421,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "clean",
+      "regime": "contact",
+      "method": "generated_current_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": 0.19497062210888155,
+      "ci95_low": 0.19167550057812963,
+      "ci95_high": 0.19830015982050717,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "clean",
+      "regime": "moving",
+      "method": "generated_bank_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": 0.18198387238092487,
+      "ci95_low": 0.17179091567891078,
+      "ci95_high": 0.19131241114888645,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "clean",
+      "regime": "moving",
+      "method": "generated_current_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": 0.18142021572395645,
+      "ci95_low": 0.17406341361357053,
+      "ci95_high": 0.1881769542256661,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "clean",
+      "regime": "static",
+      "method": "generated_bank_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 34,
+      "mean_difference": 0.21031665344023004,
+      "ci95_low": 0.2080612940165453,
+      "ci95_high": 0.21251163097957254,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "clean",
+      "regime": "static",
+      "method": "generated_current_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 34,
+      "mean_difference": 0.20903997536332597,
+      "ci95_low": 0.20734207343855718,
+      "ci95_high": 0.21073876040274966,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "contact",
+      "method": "ff",
+      "comparison": "privileged_GT_last_seen",
+      "independent_sources": 33,
+      "mean_difference": 0.04846484637838276,
+      "ci95_low": 0.04518037056806847,
+      "ci95_high": 0.051864865323832825,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "contact",
+      "method": "ff",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": 0.04076211798185081,
+      "ci95_low": 0.034575714162992724,
+      "ci95_high": 0.04704960504318587,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "contact",
+      "method": "generated_bank_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": 0.06633901372489594,
+      "ci95_low": 0.06294729146427631,
+      "ci95_high": 0.06957049268377351,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "contact",
+      "method": "generated_current_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": 0.051027031777771514,
+      "ci95_low": 0.04758416694784639,
+      "ci95_high": 0.05444978617560657,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "contact",
+      "method": "gru",
+      "comparison": "privileged_GT_last_seen",
+      "independent_sources": 33,
+      "mean_difference": 0.06238712199159053,
+      "ci95_low": 0.0601698505371449,
+      "ci95_high": 0.06471559565316684,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "contact",
+      "method": "gru",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": 0.05468439359505859,
+      "ci95_low": 0.05032313684042225,
+      "ci95_high": 0.05891491561439654,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "moving",
+      "method": "ff",
+      "comparison": "privileged_GT_last_seen",
+      "independent_sources": 33,
+      "mean_difference": 0.03230354294441759,
+      "ci95_low": 0.02689430960651864,
+      "ci95_high": 0.03889501974216456,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "moving",
+      "method": "ff",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": 0.02415060228950473,
+      "ci95_low": 0.018405039048020735,
+      "ci95_high": 0.030383234393918435,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "moving",
+      "method": "generated_bank_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": 0.06564285208039965,
+      "ci95_low": 0.06142517103752957,
+      "ci95_high": 0.0699512367608988,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "moving",
+      "method": "generated_current_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": 0.05405398952602271,
+      "ci95_low": 0.04997669237594512,
+      "ci95_high": 0.05805498981880922,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "moving",
+      "method": "gru",
+      "comparison": "privileged_GT_last_seen",
+      "independent_sources": 33,
+      "mean_difference": 0.05184399086279973,
+      "ci95_low": 0.0464963151002958,
+      "ci95_high": 0.05703700193710767,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "moving",
+      "method": "gru",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 33,
+      "mean_difference": 0.04369105020788687,
+      "ci95_low": 0.03855710180538775,
+      "ci95_high": 0.04864782038056777,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "static",
+      "method": "ff",
+      "comparison": "privileged_GT_last_seen",
+      "independent_sources": 34,
+      "mean_difference": 0.04927732912170291,
+      "ci95_low": 0.047070823957052185,
+      "ci95_high": 0.051742307832938116,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "static",
+      "method": "ff",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 34,
+      "mean_difference": 0.03692126365250693,
+      "ci95_low": 0.03445026368375854,
+      "ci95_high": 0.039474971281387584,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "static",
+      "method": "generated_bank_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 34,
+      "mean_difference": 0.08235513105531321,
+      "ci95_low": 0.08003148465271234,
+      "ci95_high": 0.08463516874780463,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "static",
+      "method": "generated_current_trained_probe",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 34,
+      "mean_difference": 0.0717435640726974,
+      "ci95_low": 0.06940263347925583,
+      "ci95_high": 0.07414142217612865,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "static",
+      "method": "gru",
+      "comparison": "privileged_GT_last_seen",
+      "independent_sources": 34,
+      "mean_difference": 0.07465399634514218,
+      "ci95_low": 0.07313107865574837,
+      "ci95_high": 0.0763045788803886,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    },
+    {
+      "kind": "rope",
+      "condition": "occlusion",
+      "regime": "static",
+      "method": "gru",
+      "comparison": "validation_selected_last_seen_or_velocity",
+      "independent_sources": 34,
+      "mean_difference": 0.062297930875946206,
+      "ci95_low": 0.059944387745889324,
+      "ci95_high": 0.06453244507455368,
+      "permutation_p": 9.999000099990002e-05,
+      "mean_advantage_exceeds_001": false
+    }
+  ],
+  "control_selection": [
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "condition": "clean",
+      "regime": "contact",
+      "selected_control": "velocity_estimated",
+      "scores": {
+        "last_seen_estimated": 0.5209339114325904,
+        "velocity_estimated": 0.43017630936510626
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "condition": "clean",
+      "regime": "moving",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.5176798166458023,
+        "velocity_estimated": 0.6038610702597595
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "condition": "clean",
+      "regime": "static",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.024035732728727655,
+        "velocity_estimated": 0.024035732728727655
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "condition": "occlusion",
+      "regime": "contact",
+      "selected_control": "velocity_estimated",
+      "scores": {
+        "last_seen_estimated": 0.5209339114325904,
+        "velocity_estimated": 0.43017630936510626
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "condition": "occlusion",
+      "regime": "moving",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.5176798166458023,
+        "velocity_estimated": 0.6038610702597595
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "condition": "occlusion",
+      "regime": "static",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.024035732728727655,
+        "velocity_estimated": 0.024035732728727655
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 1,
+      "condition": "clean",
+      "regime": "contact",
+      "selected_control": "velocity_estimated",
+      "scores": {
+        "last_seen_estimated": 0.5209339114325904,
+        "velocity_estimated": 0.43017630936510626
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 1,
+      "condition": "clean",
+      "regime": "moving",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.5176798166458023,
+        "velocity_estimated": 0.6038610702597595
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 1,
+      "condition": "clean",
+      "regime": "static",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.024035732728727655,
+        "velocity_estimated": 0.024035732728727655
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 1,
+      "condition": "occlusion",
+      "regime": "contact",
+      "selected_control": "velocity_estimated",
+      "scores": {
+        "last_seen_estimated": 0.5209339114325904,
+        "velocity_estimated": 0.43017630936510626
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 1,
+      "condition": "occlusion",
+      "regime": "moving",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.5176798166458023,
+        "velocity_estimated": 0.6038610702597595
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 1,
+      "condition": "occlusion",
+      "regime": "static",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.024035732728727655,
+        "velocity_estimated": 0.024035732728727655
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 2,
+      "condition": "clean",
+      "regime": "contact",
+      "selected_control": "velocity_estimated",
+      "scores": {
+        "last_seen_estimated": 0.5209339114325904,
+        "velocity_estimated": 0.43017630936510626
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 2,
+      "condition": "clean",
+      "regime": "moving",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.5176798166458023,
+        "velocity_estimated": 0.6038610702597595
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 2,
+      "condition": "clean",
+      "regime": "static",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.024035732728727655,
+        "velocity_estimated": 0.024035732728727655
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 2,
+      "condition": "occlusion",
+      "regime": "contact",
+      "selected_control": "velocity_estimated",
+      "scores": {
+        "last_seen_estimated": 0.5209339114325904,
+        "velocity_estimated": 0.43017630936510626
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 2,
+      "condition": "occlusion",
+      "regime": "moving",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.5176798166458023,
+        "velocity_estimated": 0.6038610702597595
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 2,
+      "condition": "occlusion",
+      "regime": "static",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.024035732728727655,
+        "velocity_estimated": 0.024035732728727655
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 0,
+      "condition": "clean",
+      "regime": "contact",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.026468800347742995,
+        "velocity_estimated": 0.1953889262927499
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 0,
+      "condition": "clean",
+      "regime": "moving",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.05760930048864888,
+        "velocity_estimated": 0.2589414427966591
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 0,
+      "condition": "clean",
+      "regime": "static",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.012356065469255622,
+        "velocity_estimated": 0.012356065469255622
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 0,
+      "condition": "occlusion",
+      "regime": "contact",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.026468800347742995,
+        "velocity_estimated": 0.1953889262927499
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 0,
+      "condition": "occlusion",
+      "regime": "moving",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.05760930048864888,
+        "velocity_estimated": 0.2589414427966591
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 0,
+      "condition": "occlusion",
+      "regime": "static",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.012356065469255622,
+        "velocity_estimated": 0.012356065469255622
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 1,
+      "condition": "clean",
+      "regime": "contact",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.026468800347742995,
+        "velocity_estimated": 0.1953889262927499
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 1,
+      "condition": "clean",
+      "regime": "moving",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.05760930048864888,
+        "velocity_estimated": 0.2589414427966591
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 1,
+      "condition": "clean",
+      "regime": "static",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.012356065469255622,
+        "velocity_estimated": 0.012356065469255622
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 1,
+      "condition": "occlusion",
+      "regime": "contact",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.026468800347742995,
+        "velocity_estimated": 0.1953889262927499
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 1,
+      "condition": "occlusion",
+      "regime": "moving",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.05760930048864888,
+        "velocity_estimated": 0.2589414427966591
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 1,
+      "condition": "occlusion",
+      "regime": "static",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.012356065469255622,
+        "velocity_estimated": 0.012356065469255622
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 2,
+      "condition": "clean",
+      "regime": "contact",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.026468800347742995,
+        "velocity_estimated": 0.1953889262927499
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 2,
+      "condition": "clean",
+      "regime": "moving",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.05760930048864888,
+        "velocity_estimated": 0.2589414427966591
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 2,
+      "condition": "clean",
+      "regime": "static",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.012356065469255622,
+        "velocity_estimated": 0.012356065469255622
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 2,
+      "condition": "occlusion",
+      "regime": "contact",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.026468800347742995,
+        "velocity_estimated": 0.1953889262927499
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 2,
+      "condition": "occlusion",
+      "regime": "moving",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.05760930048864888,
+        "velocity_estimated": 0.2589414427966591
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 2,
+      "condition": "occlusion",
+      "regime": "static",
+      "selected_control": "last_seen_estimated",
+      "scores": {
+        "last_seen_estimated": 0.012356065469255622,
+        "velocity_estimated": 0.012356065469255622
+      }
+    }
+  ],
+  "incomplete_memory_groups": [
+    {
+      "kind": "rigid",
+      "method": "ff",
+      "missing_seeds": [
+        2
+      ]
+    },
+    {
+      "kind": "rigid",
+      "method": "gru",
+      "missing_seeds": [
+        2
+      ]
+    },
+    {
+      "kind": "rigid",
+      "method": "slots",
+      "missing_seeds": [
+        2
+      ]
+    },
+    {
+      "kind": "rope",
+      "method": "slots",
+      "missing_seeds": [
+        2
+      ]
+    }
+  ],
+  "input_hashes": [
+    {
+      "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/formal_pipeline_v1/e4/validation/rigid/seed0/report.json",
+      "sha256": "8c0a2723f877aeb5f2b6ce922bcd7c2377b53654cdf3c48480255ae8ededd33f"
+    },
+    {
+      "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/formal_pipeline_v1/e4/validation/rigid/seed1/report.json",
+      "sha256": "dd5a3056df6014a2fd7006688323771b59c99c27d37d00e8104ebd50177cd090"
+    },
+    {
+      "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/formal_pipeline_v1/e4/validation/rigid/seed2/report.json",
+      "sha256": "c92aafbce7436a537ab960355e81cd086ef347adcd0b6c6475c9c30b5996f33c"
+    },
+    {
+      "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/formal_pipeline_v1/e4/validation/rope/seed0/report.json",
+      "sha256": "dfa96154c2a72635d770fd138e0fa8a054dd1f3a9dbd3b7ed0e0c0ad27653f2a"
+    },
+    {
+      "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/formal_pipeline_v1/e4/validation/rope/seed1/report.json",
+      "sha256": "6f0a51da1468477c982ff8538f8ff3bfb20a9fe951ad94744fc8ea6769fcf5df"
+    },
+    {
+      "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/formal_pipeline_v1/e4/validation/rope/seed2/report.json",
+      "sha256": "886b8ab87d9d44bbfe629d2c33b5cbc6f0b7b26cf365950d74bbef550d9e5cb2"
+    },
+    {
+      "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/formal_pipeline_v1/e6/forecasts/rope/seed0/ff/val/report.json",
+      "sha256": "94c3fc52bb74413c4db125748701d8a7c8bda5edb895f8897dc048ccb4b286f9"
+    },
+    {
+      "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/formal_pipeline_v1/e6/forecasts/rope/seed1/ff/val/report.json",
+      "sha256": "d49aa363f4bf79f2516e64a48aa167f5ee9235f91327aa529043a58e54af5392"
+    },
+    {
+      "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/formal_pipeline_v1/e6/forecasts/rope/seed2/ff/val/report.json",
+      "sha256": "d44a977fe36a95e422facc5d0490e2b58ebed4e10dd68f010a344ef917c3bf73"
+    },
+    {
+      "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/formal_pipeline_v1/e6/forecasts/rope/seed0/gru/val/report.json",
+      "sha256": "49e09e6dc329093e1377eabc8accb140ee088b447f4405d411152ff08f11d066"
+    },
+    {
+      "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/formal_pipeline_v1/e6/forecasts/rope/seed1/gru/val/report.json",
+      "sha256": "2c9dfd6eb3a082b6e461843354b54b16cf58c58d6691f15630c580f4317eef97"
+    },
+    {
+      "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/formal_pipeline_v1/e6/forecasts/rope/seed2/gru/val/report.json",
+      "sha256": "30d649c8d322480101c4df8095d6c39870101902b63f76cf3da8db076edcafad"
+    }
+  ],
+  "code": {
+    "commit": "87c4222dd897cbacc1f4792e9c105f1f6adfac9e",
+    "package_sha256": {
+      "__init__.py": "558967a4cf2142fd77a68f9bc626fde9117ae1d78ab15ce4ea5df6efed9170aa",
+      "__main__.py": "3f9ed81ec26561da2d905a764f28350aeafee9b426233aa682d96f23f5c92b36",
+      "acquire.py": "e191b23b9cc052c9a6fb57ea6d26ac9d674da75fd8bc2ad0ef6816b82ded92c3",
+      "campaign.py": "1da57c3207bbf6c6e7b5a3165bc5d17dbfb06f1c903ba2823f8b7f1facf1c205",
+      "cloth.py": "76056418478957d79a04b8964aae151e313d7e2b771ae35003ab645077e75991",
+      "cloth_campaign.py": "6d5e02327ceac791ebf4663f572c4ace14bb3c6f80f337112059bf9b6ff04cd9",
+      "cohort_audit.py": "e83d42b9a76a3cc4ad2bead5f89a7bd48650f970eecaca7fe3e823ebeeeaa88d",
+      "core.py": "18a25ef4f57cac6fcfd8ed6f5184dbfc1b4a1af7bbb7d4e3fa5c2ffc0863b03b",
+      "cost_profile.py": "8ea4309a2b21a55aa52cd1e89c764ae31de207b6210d62e4f9ed04bc8589dd51",
+      "counterfactual.py": "3e233d75c9263f24a5bc6ffef895a6868e169fa0e0de0d8d4dc2b703360d9a32",
+      "counterfactual_supplement.py": "188a454b0a7b72896f3a6e4aaceb874cfeebfcc3eb78f02498381ca13bba0704",
+      "data.py": "2beb8b6f7f2100bb9c49885bd5bd8dfc31569738b6bafab5c68dd18935ff12b4",
+      "evaluate.py": "929cce7379f12a468a7a5b5040afd2b854908067d5dac666c4c2ea23b2cfcda0",
+      "features.py": "5115654f251bc1972c169904e67a0201344fe85ac8017916094c73cd610cf6db",
+      "final_report.py": "5c13e5ec8ed99a0abe17eb3ffd09d7d1094857ae8ae1040280d7ef6cfef24cbe",
+      "forecast.py": "04674e1309baf88ecf444b7f3d53c7fe28052989d05baf2ead8b771a009b3e43",
+      "generated_probes.py": "8acebe3671e411da6f66401fc9d88f0cd8131b4d8981ed1a3d980bbbe6a5522c",
+      "iws.py": "fe2a4a4d4d7fd2de6c445e0e8fdbab3abf1cce2a5559e7f8baab10eb122d0af1",
+      "job_watch.py": "a38f6a4e7931947643e8b86958a94e34958921f35cc068c7fea3d46cbe2f70d4",
+      "memory.py": "8d6ae9b205821356f04027514b1b39424e0c1166e8b81e33b99aca5ab8cf7f91",
+      "memory_evaluate.py": "76d7eeb0f899c1963aa6e619b18eee0e1ddcb261273431bf42899229a2fc0de0",
+      "physical_metrics.py": "4545aa9898aa43d70e44856b7e5e126c19a098e3775fcbbeca1975119834012f",
+      "physics_preflight.py": "b9596d4e9605f3d10cf37d63c6f6aa775bc5a242aa2d37045a10cc8f057c4f79",
+      "pipeline.py": "34d2850489a13e7d17ecda917f7a0331712b2eed0ec383928ebbda79299f2272",
+      "precision_audit.py": "d88a59066412ca2e330242982bce7d0743f69fcec8e72bab03d2b6575fab7452",
+      "probes.py": "9901eacb57c787f9a35ce50d44984f91d264e2d752c63857c824cd0ac793592b",
+      "protocol_audit.py": "2c44346f79c8cbce7af620b166f5d663bf88a993d24ccd293298a895174237e4",
+      "readiness.py": "ceb08d27e8edfbbdcd2ac27353c17a2fa94e0d6c974b0d9f1314c98f43c3a6ad",
+      "report.py": "0817fa430c75668901f3c1cbfe134bc83ec35375b7fe8fd85bdf87b07adeeb72",
+      "rigid_pose.py": "a71d073b3b4f5897f2c72b212fcbce9f6d0faf68a41d2518481ee4d75c2ced13",
+      "rollout.py": "7256afc0066a0de309324c780dcdb85b5a2820e147192d02a5bce7166464cc3c",
+      "secondary.py": "89e73583bc44e3aba1b3b5f2b3107a74f866df2907a682e087ae0b10f2186a88",
+      "secondary_audit.py": "0b2b30b463b3c4a1e8e19954bbdc2ae688ce5a054500bc304edc3fabbaf70c83",
+      "secondary_report.py": "01a89c2573cc61377537a754b35d8e64cdbfdd1b82f6e3e086691fc1da6adb82",
+      "sim.py": "862350108699fda76d319bc8bba67cd1a405103b8e3992ec521c04d3048f7ec9",
+      "sim_audit.py": "10b74386d53be6002476ac5b1d4a9a37e0c7d2bbcecfb05b471049ba30fa1773",
+      "sim_campaign.py": "c644785747253b817fce10845a3cf98fcf755ea6d0bbd786092c2c1a08a585e0",
+      "sim_evaluate.py": "3a040f65f4e858b2da939eec740f85f1f06c4f5ac0794625c174961fbe28bd8c",
+      "state_evaluate.py": "6a86fd74cbd79510849e9ddbc792572bf77f94d9bce5c42c13b76561354d5fae",
+      "submission.py": "df69468c98eca65f37f10aa6242f7b663666dd305be9e5bd378a249293dd2677",
+      "training.py": "16db1f8f7c32c108c4f12649af10f85f4e8e953850db2d87e46acaf1ae712acc",
+      "training_campaign.py": "e16fbb7980d9686b5e11cab8d470ac744491d1fea4287fb21174eeb62f35481b",
+      "transfer.py": "d90189a7afcb0b23fb8ce7d7e72f2e6df65eb8c66f9799b7112a8f4409151a94",
+      "validation_competence.py": "8b4f074dc01efb6123c3088ebc14b927151faf504a44b2101633ba462b6901df",
+      "visual_review.py": "6a144f9e85d2b23e7f44e7d0974061718bdf33f577ce0d3e590385c0aa90a6bc"
+    }
+  },
+  "interpretation": "Descriptive validation-only L0 dynamics/readout check; last-seen/CV selected on the same validation set, so intervals are diagnostic, not confirmatory. GT last-seen is a privileged evaluator-only control. Memory models have matched extra train-only state supervision, unlike native IWS. A poor moving clean baseline prevents attributing errors solely to memory capacity. No primary model/readout/test rule changed."
+}

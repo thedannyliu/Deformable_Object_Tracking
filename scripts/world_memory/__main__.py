@@ -234,6 +234,10 @@ def main():
     review=commands.add_parser('visual-review')
     review.add_argument('--config',required=True)
     review.add_argument('--output',required=True)
+    explanatory=commands.add_parser('explanatory-videos')
+    explanatory.add_argument('--config',required=True)
+    explanatory.add_argument('--output',required=True)
+    explanatory.add_argument('--ffmpeg',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -389,6 +393,9 @@ def main():
     elif args.command=='visual-review':
         from .visual_review import make_review
         make_review(args.config,args.output)
+    elif args.command=='explanatory-videos':
+        from .visual_review import make_explanatory_videos
+        make_explanatory_videos(args.config,args.output,args.ffmpeg)
 
 
 if __name__ == '__main__':

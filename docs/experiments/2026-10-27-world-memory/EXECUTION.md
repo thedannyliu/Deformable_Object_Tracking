@@ -12,12 +12,11 @@ records actual status; job submission never means scientific completion.
 | E3 | Paired physics GT, stable material IDs, clean/occlusion-trained baselines | Primary data/audits and12/12models trained; ropeV1/planar-rigidV3; old rigidV1/V2 rejected; clean-dynamics interpretation gate remains explicit |
 | E4 | Frozen probes, action-only/current-image/last-seen/velocity/shuffle controls | Rope3/3 and rigid3/3test cohorts scored; final independent audit pending; both interim tables in EXPERIMENTS_zh_TW.md |
 | E5 | Counterfactual histories, swaps, round-trip, anchor rescue |6/6primary model cohorts complete,40pairs/kind with3training seeds; original-plan L18/multi-sampling supplement registered separately; independent final audit pending |
-| E6 | Matched rigid/deformable, memory methods and compute/supervision controls | Rope seed0 FF/GRU/slots tests complete900cases each; other seeds/kind running; no complete-cohort improvement claim |
+| E6 | Matched rigid/deformable, memory methods and compute/supervision controls | Quota-interrupted;7/18complete test shards,15/18trained modules verified. Recovery6627977 completed;6628109/6628110 restoring rigid0FF/rope2GRU; no complete-cohort improvement claim |
 
-Status checked2026-10-27 11:06 America/New_York. These counts are a dated
-snapshot; authoritative progress is in `results/world_memory/formal_pipeline_v1/stages/`
-and scheduler states. Primary jobs are registered in
-`results/world_memory/primary_jobs_v2.json`; monitor6625682 and collection6625683.
+Status checked2026-10-27 13:29 America/New_York. At11:35 scratch reached its300GiB user quota; incomplete E6, monitor6625682, collector6625683 and deferred dispatcher6627269 failed. E4/E5primary outputs remain available. After authorized cache cleanup,10,458cases passed declared artifact hashes; the completed6627977 recovery added98verified cases (10,556/19,800val+test;9,244remaining at that snapshot). Read [storage recovery](STORAGE_RECOVERY_zh_TW.md) for quota measurements, exact cleanup scope and preservation rules. Current bounded recoveries are6628109/6628110; they use original frozen numerical code/config/checkpoints. The original monitor/collector IDs are terminal failures, not live monitors.
+
+Primary jobs remain historically registered in `results/world_memory/primary_jobs_v2.json`; recovery requests are separately preserved in `results/world_memory/storage_recovery_20261027/resumed_jobs.json`.
 The collection job promotes results only after completeness and independent
 artifact/identity/position checks. [Frozen statistics](STATISTICAL_PROTOCOL.md)
 were committed before main held-out scoring. [Rope interim readouts](E4_ROPE_INTERIM.json)
@@ -31,8 +30,9 @@ whether all formal jobs complete.
 Secondary ratio/tracker/transfer/cloth jobs6625846–6625860 were cancelled before
 execution after reaching the50-job submission cap. They are **not running or
 completed**. Downloaded secondary artifacts passed15source/camera/action checks.
-A deferred CPU dispatcher waits for collector6625683 and requires the primary
-independent audit to pass. It submits39supplement/extension experiments plus a
+Deferred dispatcher6627269 failed after the quota incident and submitted no
+new experiments. Before resubmission the primary independent audit must pass,
+and storage reservations must fit. The planned graph contains39supplement/extension experiments plus a
 watcher/collector, retaining each accepted job and exact request before proceeding.
 These include original-plan L18/multi-noise controls, rigid pose, declared-source
 GT/prediction videos, ratio, tracker, released-task sensitivity and cloth.
@@ -97,4 +97,4 @@ registered600 train sources per kind; held-out test is not used for model choice
 
 Working commands, failures and job IDs: local `runbook/streams/world_memory_execution.md`.
 Durable result tables and source-level denominators will be added here as each
-stage passes. No completed experiments are claimed in this initial ledger.
+stage passes. Current scientific claims and remaining checks are listed in EXPERIMENTS_zh_TW.md; submitted jobs are never counted as completed experiments.
