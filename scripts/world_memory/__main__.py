@@ -168,6 +168,14 @@ def main():
     ready=commands.add_parser('await-ready')
     ready.add_argument('--config',required=True)
     ready.add_argument('--output',required=True)
+    generated=commands.add_parser('fit-generated-probes')
+    generated.add_argument('--campaign',required=True)
+    generated.add_argument('--reference',required=True)
+    generated.add_argument('--kind',choices=['rigid','rope'],required=True)
+    generated.add_argument('--seed',type=int,required=True)
+    generated.add_argument('--condition',choices=['clean','occlusion'],required=True)
+    generated.add_argument('--output',required=True)
+    generated.add_argument('--steps',type=int,default=2000)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -269,6 +277,9 @@ def main():
     elif args.command=='await-ready':
         from .readiness import await_ready
         await_ready(args.config,args.output)
+    elif args.command=='fit-generated-probes':
+        from .generated_probes import fit_generated_probes
+        fit_generated_probes(args.campaign,args.reference,args.kind,args.seed,args.condition,args.output,args.steps)
 
 
 if __name__ == '__main__':

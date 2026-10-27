@@ -1,10 +1,13 @@
 """Evaluate frozen physical readouts without changing the forecast or point identity."""
 from pathlib import Path
 import numpy as np
+import torch
 
 from .core import code_version,read_json,sha256,write_json
 from .probes import FrozenProbe,action_features,reference_sources,resolve_probe
 from .sim_evaluate import color_mask
+from .generated_probes import GeneratedProbe
+from .probes import pooled,bank_features
 
 
 def _mean(values,mask):
@@ -17,9 +20,11 @@ def position_errors(prediction,target,scale):
     return error,finite,np.where(finite,np.minimum(error,1),1.)
 
 
-def evaluate_states(campaign,reference,probes,output,kind,split,seeds):
+def evaluate_states(campaign,reference,probes,output,kind,split,seeds,generated_probes=None):
+    torch.set_num_threads(4)
     probe_file=resolve_probe(probes,kind)
     probe=FrozenProbe(probe_file);rows=[];image_rows=[];audits=[]
+    generated_models={c:GeneratedProbe(Path(generated_probes)/c/'probes.pt') for c in ['clean','occlusion']} if generated_probes else {}
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     selected=[]
     for completion in Path(campaign).glob(f'{kind}/*/trainseed*/sampling0/{split}/*/seed*/L*/completion.json'):
@@ -65,6 +70,14 @@ def evaluate_states(campaign,reference,probes,output,kind,split,seeds):
                  'current_observation':probe.image(current),'action_only':probe.action(action_features(controls,length)[32:96]),
                  'shuffled_source_labels':probe.shuffled(z),'last_seen_estimated':lastseen,'velocity_estimated':velocity,
                  'oracle_last_seen_GT':np.concatenate([np.broadcast_to(oracle,(64,points,3)).reshape(64,-1),np.ones((64,points))],axis=1)}
+        if generated_probes:
+            condition=run['model']['task'].removeprefix(f'sim_{kind}_')
+            generated=generated_models[condition]
+            bank=bank_features(np.concatenate([clean_z[23:32],z]))[9:]
+            methods.update(generated_current_trained_probe=generated.predict('current',pooled(z)),
+                           generated_bank_trained_probe=generated.predict('bank',bank),
+                           generated_shuffled_trained_probe=generated.predict('shuffled',bank),
+                           action_matched64=generated.predict('action',action_features(controls,length)[32:96]))
         windows={'all32_95':np.ones(64,bool),'early32_35':np.arange(64)<4,
                  'boundary36_40':(np.arange(64)>=4)&(np.arange(64)<9),
                  'late41_49':(np.arange(64)>=9)&(np.arange(64)<18),
@@ -101,7 +114,7 @@ def evaluate_states(campaign,reference,probes,output,kind,split,seeds):
         audits.append(dict(forecast=str(folder),completion_sha256=sha256(folder/'completion.json'),points_sha256=sha256(prediction_path)))
     write_json(output/'report.json',dict(status='completed',kind=kind,split=split,training_seeds=seeds,cases=len(selected),
                independent_sources=len({r['source_id'] for r in rows}),rows=rows,image_rows=image_rows,audits=audits,
-               probe_sha256=sha256(probe_file),code=code_version(),
+               probe_sha256=sha256(probe_file),generated_probe_sha256={c:sha256(Path(generated_probes)/c/'probes.pt') for c in generated_models},code=code_version(),
                position_scope='Fixed material IDs; all physical points scored including observation-hidden; missing/nonfinite count as clipped error1',
                visibility_scope='Learned readout probability separately compared with known observed visibility; never gates position',
                uncertainty_unit='Physical source; training seeds/durations/frames are repeated measures, not independent n'))

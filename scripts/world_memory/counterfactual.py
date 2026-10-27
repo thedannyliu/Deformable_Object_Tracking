@@ -7,6 +7,7 @@ from .core import code_version,read_json,sha256,write_json
 from .forecast import read_forecast_inputs,native_forecast
 from .iws import IWSAdapter
 from .probes import FrozenProbe,resolve_probe
+from .generated_probes import GeneratedProbe
 
 
 def plan_counterfactual(config_path,output):
@@ -65,11 +66,12 @@ def _resume(adapter,bank,inputs,seed,intervention,anchor,donor):
     return np.asarray(values),bank.cpu().numpy(),extra
 
 
-def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,training_seed,length=40):
+def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,training_seed,length=40,generated_probe=None):
     manifest=read_json(manifest_path);pairs=[p for p in manifest['pairs'] if p['kind']==kind]
     assert len(pairs)==manifest['config']['pairs_per_kind']
     probe_file=resolve_probe(probes,kind)
     probe=FrozenProbe(probe_file)
+    generated=GeneratedProbe(generated_probe) if generated_probe else None
     output=Path(output)/kind/condition/f'trainseed{training_seed}'/f'L{length}';output.mkdir(parents=True,exist_ok=True)
     adapter=IWSAdapter(f'sim_{kind}_{condition}',checkpoint=checkpoint);model_hash=sha256(checkpoint)
     rows=[]
@@ -110,7 +112,11 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
                             torch.from_numpy(banks[other][49]).to(adapter.device))
                 if intervention=='sham':assert np.array_equal(values,base[18:]),'Sham replay differs'
                 if intervention=='swap_all9':assert np.array_equal(values,baselines[other][18:]),'Complete state swap does not reproduce donor'
-                prediction=probe.image(values)[:,:probe.points*3].reshape(46,probe.points,3)
+                reference_prediction=probe.image(values)[:,:probe.points*3].reshape(46,probe.points,3)
+                if generated:
+                    from .probes import pooled
+                    prediction=generated.predict('current',pooled(values))[:,:24].reshape(46,8,3)
+                else:prediction=reference_prediction
                 error=np.linalg.norm(prediction-truth[member][18:],axis=-1)/probe.scale
                 donor_error=np.linalg.norm(prediction-truth[other][18:],axis=-1)/probe.scale
                 # Physical reference is exclusively a scoring target, never an intervention value.
@@ -118,6 +124,7 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
                          intervention=intervention,condition=condition,training_seed=training_seed,length=length,
                          epe50_71=float(np.minimum(error[:22],1).mean()),epe72_95=float(np.minimum(error[22:],1).mean()),
                          donor_epe50_71=float(np.minimum(donor_error[:22],1).mean()),
+                         reference_domain_epe50_71=float(np.minimum(np.linalg.norm(reference_prediction[:22]-truth[member][18:40],axis=-1)/probe.scale,1).mean()),
                          latent_difference_from_native=float(np.abs(values-base[18:]).mean()),**extra)
                 pair_rows.append(row)
                 path=target/f'member{member}_{intervention}.npz'
@@ -129,6 +136,7 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
                    physical_state_contrast50_m=float(np.linalg.norm(truth[0][18]-truth[1][18],axis=-1).mean()),
                    intervention_frame=50,sham_exact=True,model=adapter.metadata,code=code_version(),
                    operation_counts={k:adapter.counts[k]-before.get(k,0) for k in adapter.counts},
+                   primary_readout_domain='generated native states' if generated else 'observed/reference images',
                    access='Visible RGB0..31 then native forecasting; external observations32..71 are never injected; L40 equality audited, L0 is unmasked codec control',
                    intervention_scope='swap_old8 fixes latest latent/actions/slots/noise; swap_all9 and roundtrip change latest too; anchors are observed frame31 RGB only'))
         artifacts.append('scores.json')
@@ -138,6 +146,6 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
         print(f'COUNTERFACTUAL {kind} {condition} seed{training_seed} pair{pair["pair"]}',flush=True)
     write_json(output/'report.json',dict(status='completed',kind=kind,condition=condition,training_seed=training_seed,
                pairs=len(pairs),length=length,rows=rows,manifest_sha256=sha256(manifest_path),model_sha256=model_hash,
-               probe_sha256=sha256(probe_file),code=code_version(),
+               probe_sha256=sha256(probe_file),generated_probe_sha256=sha256(generated_probe) if generated_probe else None,code=code_version(),
                independent_unit='Disjoint physical source pair; two members, interventions and training seeds are repeated measures'))
     write_json(output/'worker.json',dict(status='completed',completed_pairs=len(pairs),planned_pairs=len(pairs)))

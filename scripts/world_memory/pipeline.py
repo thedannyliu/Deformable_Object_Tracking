@@ -10,6 +10,7 @@ from .state_evaluate import evaluate_states
 from .counterfactual import run_counterfactual
 from .memory import fit_memory
 from .memory_evaluate import evaluate_memory
+from .generated_probes import fit_generated_probes
 
 
 def formal_pair(config_path,kind,seed):
@@ -53,14 +54,17 @@ def formal_pair(config_path,kind,seed):
         completed.append(name)
     try:
         stage('E4_development_forecasts',lambda:forecast_pair(training,dataset,development,kind,seed,'development'))
-        stage('E4_validation',lambda:evaluate_states(development,reference,probes,output/'e4/validation'/kind/f'seed{seed}',kind,'val',[seed]))
+        generated=output/'e4/generated_probes'/kind/f'seed{seed}'
+        for condition in ['clean','occlusion']:
+            stage(f'E4_fit_generated_probe_{condition}',lambda c=condition:fit_generated_probes(development,reference,kind,seed,c,generated/c))
+        stage('E4_validation',lambda:evaluate_states(development,reference,probes,output/'e4/validation'/kind/f'seed{seed}',kind,'val',[seed],generated))
         stage('E4_test_forecasts',lambda:forecast_pair(training,dataset,output/'e4/test_forecasts',kind,seed,'test'))
-        stage('E4_test',lambda:evaluate_states(output/'e4/test_forecasts',reference,probes,output/'e4/test'/kind/f'seed{seed}',kind,'test',[seed]))
+        stage('E4_test',lambda:evaluate_states(output/'e4/test_forecasts',reference,probes,output/'e4/test'/kind/f'seed{seed}',kind,'test',[seed],generated))
         for condition in ['clean','occlusion']:
             checkpoint=modelroot/condition/'attempt01/final.ckpt'
             for length in [40,0]:
                 stage(f'E5_{condition}_L{length}',lambda c=condition,l=length,p=checkpoint:run_counterfactual(
-                      resolve(config['counterfactual_manifest']),p,probes,output/'e5',kind,c,seed,l))
+                      resolve(config['counterfactual_manifest']),p,probes,output/'e5',kind,c,seed,l,generated/c/'probes.pt'))
         checkpoint=modelroot/'occlusion/attempt01/final.ckpt'
         for method in config['memory_methods']:
             memory=output/'e6/models'/kind/f'seed{seed}'/method
