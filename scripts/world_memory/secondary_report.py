@@ -1,0 +1,78 @@
+"""Audited summaries of the registered ratio, tracker, task and cloth extensions."""
+from collections import defaultdict
+from pathlib import Path
+import shutil,subprocess
+
+from .core import ROOT,read_json,write_json,sha256,code_version
+from .final_report import _effect,_csv
+from .cohort_audit import audit_cohort
+from .cloth_campaign import collect_cloth
+
+
+def _summary(rows,keys,metric,expected_sources):
+    grouped=defaultdict(lambda:defaultdict(list))
+    for row in rows:
+        source=row.get('source_id',row.get('source_group'))
+        grouped[tuple(row[key] for key in keys)][source].append(row[metric])
+    result=[]
+    for key,sources in sorted(grouped.items()):
+        assert len(sources)==expected_sources,'Incomplete independent-source set'
+        values=[sum(v)/len(v) for v in sources.values()]
+        effect=_effect(values)
+        result.append(dict(zip(keys,key),metric=metric,sources=expected_sources,mean=effect['mean_difference'],
+                           ci95_low=effect['ci95_low'],ci95_high=effect['ci95_high']))
+    return result
+
+
+def _audit_artifacts(root,expected_cases):
+    paths=list(Path(root).glob('**/completion.json'))
+    assert len(paths)==expected_cases,f'Incomplete secondary case set: {len(paths)}/{expected_cases}'
+    for path in paths:
+        record=read_json(path)
+        assert record['status']=='completed'
+        assert all(sha256(path.parent/name)==digest for name,digest in record['artifacts'].items())
+    return dict(cases=len(paths),all_artifact_hashes_passed=True)
+
+
+def collect_secondary(primary_config,cloth_config,output,promote=False):
+    output=Path(output);output.mkdir(parents=True,exist_ok=False);audits={};ratio=[];tracker=[];transfer=[]
+    try:
+        assert read_json(ROOT/'results/world_memory/primary_report_v3/COMPLETION.json')['status']=='passed'
+        for kind in ['rigid','rope']:
+            root=ROOT/f'results/world_memory/secondary/ratios/{kind}'
+            report=read_json(root/'report.json');assert report['status']=='completed' and report['cases']==680
+            audits[f'ratio_{kind}']=_audit_artifacts(root,680);ratio.extend(report['rows'])
+            root=ROOT/f'results/world_memory/secondary/tracker/{kind}'
+            report=read_json(root/'report.json');assert report['status']=='completed' and report['cases']==280
+            audits[f'tracker_{kind}']=_audit_artifacts(root,280);tracker.extend(report['rows'])
+        for model in ['bimanual_rope_cam1','single_grasp_cam0','bimanual_sweep_cam0']:
+            root=ROOT/f'results/world_memory/secondary/transfer/{model}'
+            report=read_json(root/'report.json');assert report['status']=='completed' and report['cases']==60
+            audits[model]=_audit_artifacts(root,60);transfer.extend(report['rows'])
+        _csv(output/'RATIO_SOURCE_SUMMARY.csv',_summary(ratio,['kind','condition','workspace_fraction','length'],'epe_all',20))
+        _csv(output/'TRACKER_SOURCE_SUMMARY.csv',_summary(tracker,['kind','model','condition'],'pck4_clean_visible',20))
+        _csv(output/'TRANSFER_SOURCE_SUMMARY.csv',_summary(transfer,['model','condition'],'rgb_mse',5))
+        collect_cloth(cloth_config,output/'cloth')
+        audits['cloth']=audit_cohort(cloth_config,output/'cloth_independent_audit')
+        write_json(output/'COMPLETION.json',dict(status='passed',audits=audits,primary_config_sha256=sha256(primary_config),
+                   cloth_config_sha256=sha256(cloth_config),code=code_version(),
+                   scope='Registered ratio/tracker/released-task/cloth extensions; no manipulation or uncalibrated real-textile claim'))
+        lines=['# 原始想法延伸實驗結果','',
+               'Ratio、WM→tracker、released-task sensitivity與cloth cohort已完成，通過case數量與artifact hash驗收；cloth位置另做獨立重算。',
+               '', '各表先在physical source內平均重複量測；ratio/tracker每類20sources，released task每個5sources，cloth40test sources、3training seeds。',
+               '', 'Workspace比例不等於物體遮擋率；tracker結果只驗證2D下游誤差。Published mini-val sensitivity不是未見任務zero-shot泛化。Cloth為無彎曲剛度的不可伸長三角sheet，不代表已校準真實紡織材料。',
+               '', '結果表：RATIO_SOURCE_SUMMARY.csv、TRACKER_SOURCE_SUMMARY.csv、TRANSFER_SOURCE_SUMMARY.csv與cloth/CLOTH_PRIMARY_EFFECTS.csv。',
+               '', '完整來源、方法與claim限制見EXPERIMENTS_zh_TW.md；這些延伸不改寫已凍結的主test假說。']
+        (output/'SECONDARY_RESULTS_zh_TW.md').write_text('\n'.join(lines)+'\n')
+        if promote:
+            destination=ROOT/'docs/experiments/2026-10-27-world-memory';files=[]
+            for path in list(output.glob('*.csv'))+[output/'SECONDARY_RESULTS_zh_TW.md',output/'COMPLETION.json']+list((output/'cloth').glob('*.csv')):
+                name='SECONDARY_COMPLETION.json' if path.name=='COMPLETION.json' else path.name
+                shutil.copyfile(path,destination/name);files.append(str((destination/name).relative_to(ROOT)))
+            branch=subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip()
+            if branch=='research/world-memory-20261027' and subprocess.run(['git','diff','--cached','--quiet'],cwd=ROOT).returncode==0:
+                subprocess.run(['git','add','--',*files],cwd=ROOT,check=True)
+                subprocess.run(['git','commit','-m','Record audited world-memory extension results'],cwd=ROOT,check=True)
+        print('SECONDARY COLLECTION PASSED',output,flush=True)
+    except Exception as error:
+        write_json(output/'FAILED.json',dict(status='failed',error=str(error),code=code_version()));raise

@@ -214,6 +214,14 @@ def main():
     clothcollect=commands.add_parser('collect-cloth')
     clothcollect.add_argument('--config',required=True)
     clothcollect.add_argument('--output',required=True)
+    secondarysubmit=commands.add_parser('submit-secondary')
+    secondarysubmit.add_argument('--primary-config',required=True)
+    secondarysubmit.add_argument('--output',required=True)
+    secondarycollect=commands.add_parser('collect-secondary')
+    secondarycollect.add_argument('--primary-config',required=True)
+    secondarycollect.add_argument('--cloth-config',required=True)
+    secondarycollect.add_argument('--output',required=True)
+    secondarycollect.add_argument('--promote',action='store_true')
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -354,6 +362,12 @@ def main():
     elif args.command=='collect-cloth':
         from .cloth_campaign import collect_cloth
         collect_cloth(args.config,args.output)
+    elif args.command=='submit-secondary':
+        from .submission import submit_secondary
+        submit_secondary(args.primary_config,args.output)
+    elif args.command=='collect-secondary':
+        from .secondary_report import collect_secondary
+        collect_secondary(args.primary_config,args.cloth_config,args.output,args.promote)
 
 
 if __name__ == '__main__':

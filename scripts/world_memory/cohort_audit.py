@@ -14,10 +14,12 @@ def audit_cohort(config_path,output):
             with np.load(path/'episode.npz') as data:xyz=data['material_positions_3d'][32:96].copy()
             source_cache[str(path)]=(xyz,metadata['point_ids'])
         return source_cache[str(path)]
-    for kind in ['rigid','rope']:
+    expected_sources=config.get('test_sources_per_kind',100)
+    lengths=len(config.get('test_lengths',[0,4,5,9,10,18,20,36,40]))
+    for kind in config['cohorts']:
         scale=.36 if kind=='rigid' else .6
         cases=list((root/'e4/test_forecasts'/kind).glob('*/trainseed*/sampling0/test/*/seed*/L*/completion.json'))
-        assert len(cases)==5400
+        assert len(cases)==2*3*expected_sources*lengths
         for path in cases:
             record=read_json(path);folder=path.parent
             assert record['status']=='completed' and all(sha256(folder/name)==digest for name,digest in record['artifacts'].items())
@@ -28,7 +30,7 @@ def audit_cohort(config_path,output):
                 assert np.array_equal(data['source_frame_ids'],np.arange(32,96)) and np.array_equal(data['xyz'],xyz)
         counts[f'{kind}_baseline_test_cases']=len(cases)
         memory=list((root/'e6/forecasts'/kind).glob('seed*/*/test/*/seed*/L*/completion.json'))
-        assert len(memory)==8100
+        assert len(memory)==len(config.get('memory_methods',['ff','gru','slots']))*3*expected_sources*lengths
         for index,path in enumerate(memory):
             folder=path.parent;completion=read_json(path)
             assert all(sha256(folder/name)==digest for name,digest in completion['artifacts'].items())
@@ -49,6 +51,7 @@ def audit_cohort(config_path,output):
                 assert abs(float(valid[frames].mean())-row['coverage'])<1e-7
             if (index+1)%500==0:print(f'AUDIT {kind} memory {index+1}/{len(memory)}',flush=True)
         counts[f'{kind}_memory_test_cases']=len(memory)
+        if not config.get('counterfactual_manifest'):continue
         pairs=list((root/'e5'/kind).glob('*/trainseed*/L*/pair*/completion.json'));assert len(pairs)==480
         for path in pairs:
             record=read_json(path);folder=path.parent
@@ -57,7 +60,8 @@ def audit_cohort(config_path,output):
             if detail['length']==40:assert detail['masked_observations_identical'] and detail['controls_identical']
         counts[f'{kind}_counterfactual_pair_cases']=len(pairs)
     write_json(Path(output)/'audit.json',dict(status='passed',counts=counts,unique_physical_test_sources=len(source_cache),code=code_version(),
-               scope='All test artifact hashes, native operation counts, source-frame/point IDs and independently recomputed memory EPE/coverage; E4 reference/cache integrity; E5 exact-sham/equality records'))
+               counterfactual_audited=bool(config.get('counterfactual_manifest')),
+               scope='All registered test artifact hashes, native operation counts, source-frame/point IDs and independently recomputed memory EPE/coverage; E4 reference/cache integrity; E5 exact-sham/equality records when registered'))
     return counts
 
 

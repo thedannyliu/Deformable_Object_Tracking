@@ -68,6 +68,9 @@ def ratio_experiment(config_path,output,kind):
 
 
 def tracker_pipeline(config_path,output,kind):
+    torch.set_num_threads(4)
+    torch.backends.cuda.matmul.allow_tf32=False
+    torch.backends.cudnn.allow_tf32=False
     sys.path.insert(0,str(ROOT/'scripts'))
     from run_rgb_tracker import cotracker,bootstapir
     config=read_json(config_path);setting=config['cohorts'][kind];root=ROOT/config['output']
@@ -118,6 +121,7 @@ def tracker_pipeline(config_path,output,kind):
                 np.savez_compressed(target/'predictions.npz',tracks=tracks,visible=pred_visible,confidence=confidence,point_indices=chosen,queries=queries,source_frame_ids=np.arange(31,96))
                 write_json(target/'run.json',dict(score=row,source=source,details=details,module_forward_counts=dict(counts),
                      checkpoint_sha256=sha256(checkpoint),adapter_sha256=sha256(ROOT/'scripts/run_rgb_tracker.py'),dependencies=dependencies.get(condition),code=code_version(),
+                     precision='FP32;TF32disabled',torch_version=torch.__version__,gpu=torch.cuda.get_device_name(),
                      query_protocol='Fixed physical IDs, initial frame31 visible/known 2D queries only; no future reference refinement',
                      access='Actual-RGB control sees real future observations; WM arms see generated futures only. Tracker online-window/offline access kept explicit; no causal-WM equivalence',
                      position_protocol='GT clean-visible points scored even during artificial occlusion; predicted visibility never gates position',
