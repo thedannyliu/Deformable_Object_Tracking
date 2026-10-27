@@ -54,3 +54,10 @@ def test_mask_is_copy_and_preserves_all_uncovered_pixels():
     assert np.array_equal(masked[:47],original[:47])
     assert np.array_equal(masked[73:],original[73:])
     assert not masked[47:73].any()
+
+
+def test_color_proxy_keeps_time_axis_and_rejects_black_or_orange():
+    rgb=np.array([[[[200,60,180],[0,0,0],[255,120,0]]]],np.uint8)
+    proxy=pilot.object_proxy(rgb)
+    assert proxy.shape==(1,1,3)
+    assert proxy.tolist()==[[[True,False,False]]]

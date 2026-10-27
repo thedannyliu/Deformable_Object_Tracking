@@ -24,7 +24,7 @@ def mask_image(image, bounds):
 
 def object_proxy(rgb):
     """Magenta pixel heuristic for input-coverage illustration, NOT material GT."""
-    r, g, b = rgb.astype(float).transpose(0, 3, 1, 2) / 255
+    r, g, b = rgb.astype(float).transpose(3, 0, 1, 2) / 255
     return (r-g > .10) & (b-g > .08) & (r > .35)
 
 

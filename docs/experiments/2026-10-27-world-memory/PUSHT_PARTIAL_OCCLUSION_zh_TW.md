@@ -8,9 +8,9 @@
 
 先看設計預覽（**只有原始影像和預定輸入，沒有模型結果**）：
 
-- [Episode 4：無遮擋與三種橫條](../../../../results/world_memory/pusht_partial_v1/input_previews/episode4_inputs.mp4)
-- [Episode 2：無遮擋與三種橫條](../../../../results/world_memory/pusht_partial_v1/input_previews/episode2_inputs.mp4)
-- [兩個場景與另一候選場景的原始關鍵幀](../../../../results/world_memory/partial_bridge_design/moving_sources.png)
+- [Episode 4：無遮擋與三種橫條](../../../results/world_memory/pusht_partial_v1/input_previews/episode4_inputs.mp4)
+- [Episode 2：無遮擋與三種橫條](../../../results/world_memory/pusht_partial_v1/input_previews/episode2_inputs.mp4)
+- [兩個場景與另一候選場景的原始關鍵幀](../../../results/world_memory/partial_bridge_design/moving_sources.png)
 
 正式推論結果與逐條件影片會在 GPU 工作實際完成、核對陣列與影片後加到本文件。提交工作並不代表已有結果。
 
@@ -83,10 +83,10 @@ P1 是我們加的測試介面，不能稱為官方原始 rollout。正式比較
 
 ## 可重現入口
 
-- [固定設定](../../../..//configs/world_memory/pusht_partial_v1.json)
-- [隔離實驗程式：mask、plan、predict-then-observe、影片與驗證](../../../../scripts/world_memory/partial_occlusion.py)
-- [官方模型 adapter 與實際執行的 encoder/dynamics/decoder](../../../../scripts/world_memory/iws.py)
-- [官方片段與 action 對齊](../../../../scripts/world_memory/data.py)
-- [時序測試：更改當前真實影像不能改變已保存的當前預測](../../../../tests/world_memory/test_partial_occlusion.py)
+- [固定設定](../../../configs/world_memory/pusht_partial_v1.json)
+- [隔離實驗程式：mask、plan、predict-then-observe、影片與驗證](../../../scripts/world_memory/partial_occlusion.py)
+- [官方模型 adapter 與實際執行的 encoder/dynamics/decoder](../../../scripts/world_memory/iws.py)
+- [官方片段與 action 對齊](../../../scripts/world_memory/data.py)
+- [時序測試：更改當前真實影像不能改變已保存的當前預測](../../../tests/world_memory/test_partial_occlusion.py)
 
 所有模型輸出、latent、實際輸入、source frame IDs、timestamps、actions、操作次數、模型／資料／程式 hash 與 Slurm 記錄分開保存，不修改舊 E0–E6 artifact。
