@@ -1,0 +1,14 @@
+{
+  "protocol": "released-pusht-partial-input-development-v1",
+  "seed": 0,
+  "history": 9,
+  "sources": [
+    {"episode": 4, "frames": 200, "center_y": 60, "heights": [6, 14, 26]},
+    {"episode": 2, "frames": 96, "center_y": 44, "heights": [4, 8, 16]}
+  ],
+  "selection": "Development sources selected by upward T motion in real RGB, before model outputs; not held-out test.",
+  "conditions": ["native_clean", "p1_clean", "p1_narrow", "p1_medium", "p1_wide"],
+  "mask_rgb": [0, 0, 0],
+  "fps": 10,
+  "interpretation": "Synthetic camera occlusion/OOD pilot. P1 predicts t before real observation t is encoded. No physical bridge, no material GT, no memory-capacity inference."
+}
