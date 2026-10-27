@@ -23,6 +23,17 @@ def validation_sources(manifest, kind):
                 key=lambda s: s['seed']) for regime in ['static', 'moving', 'contact']]
 
 
+def diagnostic_options(config):
+    options = config.get('foundation_check', {})
+    conditions = options.get('conditions', ['clean', 'occlusion'])
+    lengths = options.get('lengths', [0, 18])
+    if not conditions or len(set(conditions)) != len(conditions) or not set(conditions) <= {'clean', 'occlusion'}:
+        raise ValueError('Invalid or duplicate foundation conditions')
+    if not lengths or len(set(lengths)) != len(lengths) or any(type(n) is not int or not 0 <= n <= 64 for n in lengths):
+        raise ValueError('Invalid or duplicate foundation lengths')
+    return conditions, lengths, options.get('checkpoints', {})
+
+
 def observed_sequence(clean, length):
     assert clean.shape == (96, 128, 128, 3) and clean.dtype == np.uint8
     result = clean.copy()
@@ -91,20 +102,26 @@ def physical_metrics(source):
 def diagnose(config_path, output, kind, ffmpeg):
     config = read_json(config_path)
     setting = config['cohorts'][kind]
+    conditions, lengths, checkpoints = diagnostic_options(config)
     manifest_path = ROOT/setting['dataset_manifest']
     sources = validation_sources(read_json(manifest_path), kind)
     output = Path(output)/kind
     output.mkdir(parents=True, exist_ok=False)
     ffmpeg = Path(ffmpeg).resolve()
     report = dict(status='running', kind=kind, selection=sources, training_seed=0,
-                  sampling_seed=0, target_frames=list(range(32, 96)), cases=[],
+                  sampling_seed=0, target_frames=list(range(32, 96)), conditions=conditions, lengths=lengths,
+                  expected_cases=len(sources)*len(conditions)*len(lengths), cases=[],
                   manifest_sha256=sha256(manifest_path), config_sha256=sha256(config_path),
                   ffmpeg_sha256=sha256(ffmpeg), code=code_version(), **runtime(),
                   protocol='Validation-only foundation diagnosis; no fitting/test access. AE sees current actual RGB. Teacher-forcing sees previous actual RGB including post-prefix frames. Both privileged controls, not memory methods. Native sees only23..31. Same actions and per-frame random streams; fixed mask18 uses announced bit. Quantitative arrays precede lossy previews. No memory-capacity claim.')
     write_json(output/'report.json', report)
     try:
-        for condition in ['clean', 'occlusion']:
+        for condition in conditions:
+            replacement = checkpoints.get(kind, {}).get(condition)
             checkpoint = ROOT/Path(setting['training_manifest']).parent/kind/f'seed0/{condition}/attempt01/final.ckpt'
+            if replacement:
+                checkpoint = ROOT/replacement['path']
+                assert sha256(checkpoint) == replacement['sha256'], 'Explicit checkpoint changed'
             adapter = IWSAdapter(f'sim_{kind}_{condition}', checkpoint=checkpoint)
             for source in sources:
                 folder = Path(source['output'])
@@ -112,7 +129,7 @@ def diagnose(config_path, output, kind, ffmpeg):
                 assert sha256(folder/'episode.npz') == meta['episode_sha256']
                 with np.load(folder/'episode.npz') as data:
                     clean = data['rgb_clean'][:96].copy()
-                for length in [0, 18]:
+                for length in lengths:
                     target = output/condition/f'seed{source["seed"]}'/f'L{length}'
                     target.mkdir(parents=True, exist_ok=False)
                     observed = observed_sequence(clean, length)
@@ -166,7 +183,7 @@ def diagnose(config_path, output, kind, ffmpeg):
             del adapter
             gc.collect()
             torch.cuda.empty_cache()
-        assert len(report['cases']) == 12
+        assert len(report['cases']) == report['expected_cases']
         report['status'] = 'completed'
         write_json(output/'report.json', report)
     except Exception as error:

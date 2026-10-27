@@ -4,9 +4,10 @@ import sys
 
 import numpy as np
 import torch
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from scripts.world_memory.foundation import image_metrics, observed_sequence, teacher_forced, validation_sources
+from scripts.world_memory.foundation import image_metrics, observed_sequence, teacher_forced, validation_sources, diagnostic_options
 
 
 class RecordingAdapter:
@@ -55,3 +56,10 @@ def test_mask_copy_and_absent_prediction_is_not_success():
     assert result['object_iou'] == [0.0]*64
     assert all(x > 0 for x in result['object_mse'])
     assert result['tool_color_mse'] == [None]*64  # undefined denominator, not zero error
+
+
+def test_explicit_checkpoint_diagnosis_keeps_default_protocol():
+    assert diagnostic_options({}) == (['clean', 'occlusion'], [0, 18], {})
+    assert diagnostic_options({'foundation_check': {'conditions': ['clean'], 'lengths': [0]}}) == (['clean'], [0], {})
+    for options in [{'conditions': ['test']}, {'conditions': ['clean', 'clean']}, {'lengths': [1.5]}, {'lengths': [65]}]:
+        with pytest.raises(ValueError): diagnostic_options({'foundation_check': options})

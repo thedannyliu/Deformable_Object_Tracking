@@ -1,0 +1,12 @@
+{
+  "protocol": "natural-static-baffle-development-v2",
+  "role": "Development revision after v1 failed; not a held-out experiment",
+  "initial_y": -0.32,
+  "travel_y": 0.8,
+  "tool_x": {"rope": 0.27, "rigid": 0.10},
+  "baffle_center": [0.0, -0.03, 0.16],
+  "baffle_half": [0.4, 0.16, 0.01],
+  "reason": "V1 baffle was too narrow to fully hide elongated shapes; middle pushers left rope endpoints behind. Broaden geometry, begin farther forward, push near rope ends. Preserve all old failures and movement/deformation/contiguous-reappearance gates. Add uncovered32-frame prefix requirement.",
+  "parameter_units_source": "https://github.com/google-deepmind/mujoco/blob/3.3.0/plugin/elasticity/README.md",
+  "limits": "Synthetic uncalibrated mechanics;8-query geometric coverage, renderer visibility still pending"
+}

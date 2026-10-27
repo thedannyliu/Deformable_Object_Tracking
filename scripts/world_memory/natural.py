@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
-from .core import code_version, runtime, sha256, write_json
+from .core import code_version, runtime, sha256, write_json, read_json
 from .sim import scene_xml, _material_points, _project
 
 
@@ -46,9 +46,10 @@ def covered_by_box(camera, points, center=BAFFLE_CENTER, half=BAFFLE_HALF):
     return valid & (near <= far) & (far > 0) & (near < 1)
 
 
-def development_scene(kind, seed, tool='cylinder', bend=2e5, baffle=True):
+def development_scene(kind, seed, tool='cylinder', bend=2e5, baffle=True, settings=None):
+    settings = settings or {}
     rng = np.random.default_rng(seed)
-    center = np.array([rng.uniform(-.02, .02), -.25+rng.uniform(-.01, .01)])
+    center = np.array([rng.uniform(-.02, .02), settings.get('initial_y', -.25)+rng.uniform(-.01, .01)])
     xml = ET.fromstring(scene_xml(kind, center, rng.uniform(-.12, .12)))
     if kind == 'rope':
         xml.find(".//config[@key='bend']").set('value', str(bend))
@@ -58,24 +59,30 @@ def development_scene(kind, seed, tool='cylinder', bend=2e5, baffle=True):
         geom.set('type', tool)
         geom.set('size', '.028 .06' if tool == 'cylinder' else '.028')
     if baffle:
+        location = settings.get('baffle_center', BAFFLE_CENTER)
+        half = settings.get('baffle_half', BAFFLE_HALF)
+        if np.asarray(location).shape != (3,) or np.asarray(half).shape != (3,) or np.any(np.asarray(half) <= 0):
+            raise ValueError('Invalid baffle dimensions')
         ET.SubElement(xml.find('worldbody'), 'geom', dict(name='visual_baffle', type='box',
-            pos='0 0 .16', size='.4 .09 .01', rgba='.30 .36 .42 1',
+            pos=' '.join(map(str, location)), size=' '.join(map(str, half)), rgba='.30 .36 .42 1',
             contype='0', conaffinity='0', group='5'))
     return ET.tostring(xml, encoding='unicode'), center
 
 
-def development_action(kind, tool, center, frame):
+def development_action(kind, tool, center, frame, settings=None):
+    settings = settings or {}
     phase = np.clip((frame-20)/100, 0, 1)
-    y = center[1]-.08+.65*phase
+    y = center[1]-.08+settings.get('travel_y', .65)*phase
     lag = .07*np.sin(np.pi*phase) if kind == 'rope' else 0.
     z = .06 if tool == 'cylinder' else .035
-    x = .12 if kind == 'rope' else .10
+    x = settings.get('tool_x', {}).get(kind, .12 if kind == 'rope' else .10)
     return np.array([[center[0]-x, y+lag, z], [center[0]+x, y, z]])
 
 
-def _trajectory(kind, seed, tool, bend, baffle):
+def _trajectory(kind, seed, tool, bend, baffle, settings=None):
     import mujoco
-    xml, center = development_scene(kind, seed, tool, bend, baffle)
+    settings = settings or {}
+    xml, center = development_scene(kind, seed, tool, bend, baffle, settings)
     model = mujoco.MjModel.from_xml_string(xml)
     data = mujoco.MjData(model)
     for _ in range(100):
@@ -88,7 +95,7 @@ def _trajectory(kind, seed, tool, bend, baffle):
     ids, offsets = _material_points(model, data, kind, geoms)
     positions, projections, states, velocities, actions, contacts = [], [], [], [], [], []
     for frame in range(160):
-        action = development_action(kind, tool, center, frame)
+        action = development_action(kind, tool, center, frame, settings)
         data.mocap_pos[:] = action
         contact = 0
         for _ in range(20):
@@ -107,18 +114,23 @@ def _trajectory(kind, seed, tool, bend, baffle):
     return dict(xml=xml, xyz=np.asarray(positions), uv=np.asarray(projections),
                 qpos=np.asarray(states), qvel=np.asarray(velocities), actions=np.asarray(actions),
                 contacts=np.asarray(contacts), camera=data.cam_xpos[0].copy(),
+                material_geom_ids=ids.copy(), material_local_offsets=offsets.copy(),
                 point_ids=[f'{kind}/{mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, g)}/surface{i}' for i, g in enumerate(ids)],
+                baffle_center=np.asarray(settings.get('baffle_center', BAFFLE_CENTER)),
+                baffle_half=np.asarray(settings.get('baffle_half', BAFFLE_HALF)),
                 warnings=[int(w.number) for w in data.warning])
 
 
-def pilot(output):
+def pilot(output, config_path=None):
     """All prespecified candidates and failures retained; no held-out selection."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
+    settings = read_json(config_path) if config_path else {}
     candidates = [('sphere_legacy_bend', 'sphere', 2e5), ('cylinder_legacy_bend', 'cylinder', 2e5),
                   ('cylinder_bend20k', 'cylinder', 2e4), ('cylinder_bend2k', 'cylinder', 2e3)]
     report = dict(status='running', role='development_only_no_models', rows=[],
-                  candidate_order=candidates, seeds=[40000, 40001, 40002], code=code_version(), **runtime(),
+                  candidate_order=candidates, seeds=[40000, 40001, 40002], settings=settings,
+                  config_sha256=sha256(config_path) if config_path else None, code=code_version(), **runtime(),
                   gate=dict(min_consecutive_full_query_frames=10, min_consecutive_reappeared_frames=10,
                             min_full_interval_displacement_m=.03, min_rope_pair_change_m=.01,
                             max_clean_occluded_physics_delta=1e-12),
@@ -130,9 +142,9 @@ def pilot(output):
                 case = output/kind/name/f'seed{seed}'
                 case.mkdir(parents=True)
                 try:
-                    actual = _trajectory(kind, seed, tool, bend, True)
-                    clean = _trajectory(kind, seed, tool, bend, False)
-                    covered = covered_by_box(actual['camera'], actual['xyz'])
+                    actual = _trajectory(kind, seed, tool, bend, True, settings)
+                    clean = _trajectory(kind, seed, tool, bend, False, settings)
+                    covered = covered_by_box(actual['camera'], actual['xyz'], actual['baffle_center'], actual['baffle_half'])
                     in_frame = ((actual['uv'] >= 0) & (actual['uv'] < 128)).all((1, 2))
                     full = covered.all(1) & in_frame
                     first, stop = longest_run(full)
@@ -146,18 +158,23 @@ def pilot(output):
                     delta = max(float(np.max(np.abs(actual[key]-clean[key]))) for key in ['qpos', 'qvel', 'xyz'])
                     finite = all(np.isfinite(actual[key]).all() for key in ['qpos', 'qvel', 'xyz'])
                     bounds = bool(np.abs(actual['xyz'][:, :, :2]).max() < .8 and actual['xyz'][:, :, 2].min() > -.03 and actual['xyz'][:, :, 2].max() < .4)
-                    below_board = bool(actual['xyz'][:, :, 2].max() < .14)
+                    below_board = bool(actual['xyz'][:, :, 2].max() < actual['baffle_center'][2]-actual['baffle_half'][2]-.01)
+                    uncovered_prefix32 = bool(((~covered.any(1)) & in_frame)[:32].all())
                     passed = bool(finite and bounds and below_board and not any(actual['warnings']) and delta <= 1e-12
+                                  and uncovered_prefix32
                                   and first >= 32 and stop-first >= 10 and clear_stop-clear_start >= 10
                                   and movement >= .03 and (kind == 'rigid' or shape.max() >= .01))
                     row = dict(kind=kind, candidate=name, seed=seed, passed=passed,
                                full_query_frames=int(full.sum()), partial_query_frames=int((covered.any(1) & ~full).sum()),
                                consecutive_full_interval=[first, stop], consecutive_reappeared_interval=[clear_start, clear_stop],
                                reappeared_query_frames=int(clear.sum()), below_board=below_board,
+                               uncovered_prefix32=uncovered_prefix32,
                                hidden_displacement_m=movement, maximum_mean_pair_distance_change_m=float(shape.max()),
                                maximum_clean_occluded_physics_delta=delta, finite=finite, bounds=bounds,
                                warnings=actual['warnings'], hidden_contact_frames=int(np.count_nonzero(actual['contacts'][full])))
                     np.savez_compressed(case/'trajectory.npz', **{k: actual[k] for k in ['xyz', 'uv', 'qpos', 'qvel', 'actions', 'contacts']},
+                                        camera=actual['camera'], baffle_center=actual['baffle_center'], baffle_half=actual['baffle_half'],
+                                        material_geom_ids=actual['material_geom_ids'], material_local_offsets=actual['material_local_offsets'],
                                         baffle_covered_queries=covered, source_frame_ids=np.arange(160), timestamps=(np.arange(160)+1)*.1)
                     (case/'scene.xml').write_text(actual['xml'])
                     row.update(trajectory_sha256=sha256(case/'trajectory.npz'), scene_sha256=sha256(case/'scene.xml'), point_ids=actual['point_ids'])

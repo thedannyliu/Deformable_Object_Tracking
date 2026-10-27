@@ -30,3 +30,12 @@ def test_disjoint_hidden_frames_do_not_count_as_long_memory_interval():
     start, stop = longest_run([True]*8+[False]+[True]*8)
     assert stop-start == 8
     assert longest_run([False]*10) == (0, 0)
+
+
+def test_development_geometry_is_explicit_and_default_reproducible():
+    original = development_scene('rope', 40000)[0]
+    assert original == development_scene('rope', 40000, settings={})[0]
+    configured, center = development_scene('rope', 40000, settings={'initial_y': -.32, 'baffle_center': [0, -.03, .16], 'baffle_half': [.4, .16, .01]})
+    assert center[1] < -.30
+    board = ET.fromstring(configured).find(".//geom[@name='visual_baffle']")
+    np.testing.assert_array_equal(np.fromstring(board.attrib['size'], sep=' '), [.4, .16, .01])

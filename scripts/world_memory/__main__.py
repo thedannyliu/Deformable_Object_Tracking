@@ -262,6 +262,7 @@ def main():
     foundation.add_argument('--ffmpeg',required=True)
     natural=commands.add_parser('natural-pilot')
     natural.add_argument('--output',required=True)
+    natural.add_argument('--config')
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -438,7 +439,7 @@ def main():
         diagnose(args.config,args.output,args.kind,args.ffmpeg)
     elif args.command=='natural-pilot':
         from .natural import pilot
-        pilot(args.output)
+        pilot(args.output,args.config)
 
 
 if __name__ == '__main__':
