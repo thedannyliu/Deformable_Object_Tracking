@@ -205,8 +205,10 @@ def render(manifest_path, output, ffmpeg):
         clean_error=(predicted.astype(float)-reference/255.)**2
         observed_error=(predicted.astype(float)-observed/255.)**2
         name=spec['id']+'.mp4'
-        movie(output/name,[reference,observed,np.clip(predicted*255,0,255).astype(np.uint8)],
-              ['Real reference (not model input at t)','Obs(t): injected AFTER prediction', 'IWS raw prediction(t) / f0=AE'],
+        displayed_input = np.repeat(observed[:1],n,axis=0) if native else observed
+        input_title = 'ONLY real input: frame0 (held here)' if native else 'Obs(t): injected AFTER prediction'
+        movie(output/name,[reference,displayed_input,np.clip(predicted*255,0,255).astype(np.uint8)],
+              ['Real reference (not model input at t)',input_title, 'IWS raw prediction(t) / f0=AE'],
               np.arange(n),ep.timestamps[:n],manifest['config']['fps'],ffmpeg,
               f"{spec['id']} / seed0 / {'frame0 only' if native else 'P1 history9'}")
         cap=cv2.VideoCapture(str(output/name)); decoded=0
@@ -231,7 +233,23 @@ def render(manifest_path, output, ffmpeg):
                             magenta_proxy_pixels=denominator,proxy_occluded_fraction=fraction,
                             per_frame_mse_clean=clean_error.mean((1,2,3)),per_frame_mse_observed=observed_error.mean((1,2,3)))
         rows.append(row)
-    write_json(output/'report.json',dict(status='completed',rows=rows,independent_development_sources=2,
+    overview_videos=[]
+    for source in manifest['config']['sources']:
+        ep=load_episode('pusht',source['episode']);n=source['frames']
+        conditions=['p1_clean','p1_narrow','p1_medium','p1_wide']
+        panels=[ep.rgb[:n]]+[np.clip(np.load(root/'runs'/f"episode{source['episode']}_{c}"/'predicted_rgb.npy')*255,0,255).astype(np.uint8) for c in conditions]
+        name=f"episode{source['episode']}_all_predictions.mp4"
+        movie(output/name,panels,['Real reference']+['P1 clean','P1 narrow','P1 medium','P1 wide'],
+              np.arange(n),ep.timestamps[:n],manifest['config']['fps'],ffmpeg,
+              'P1: predicted BEFORE current real RGB injected / frozen official weights / f0=AE')
+        cap=cv2.VideoCapture(str(output/name));decoded=0
+        while True:
+            ok,frame=cap.read()
+            if not ok:break
+            assert frame.shape[:2]==(440,1920);decoded+=1
+        cap.release();assert decoded==n
+        overview_videos.append(dict(episode=source['episode'],video=name,decoded_frames=decoded,sha256=sha256(output/name)))
+    write_json(output/'report.json',dict(status='completed',rows=rows,overview_videos=overview_videos,independent_development_sources=2,
                sampling_seeds=[0],manifest_sha256=sha256(manifest_path),audit_code_sha256=sha256(__file__),
                limitations=manifest['config']['interpretation'],
                coverage_metric='Fraction of visible magenta-color proxy pixels erased by fixed bar; not physical visibility or material GT. Zero proxy denominator is unknown.'))
