@@ -51,3 +51,12 @@ def test_broad_paddles_keep_sweeping_contact_plane_and_explicit_dimensions():
     action = development_action('rope', 'box', center, 70, settings)
     np.testing.assert_allclose(action[:, 2], .06)
     assert action[0, 1] > action[1, 1]
+
+
+def test_tools_withdraw_after_contact_without_state_feedback():
+    center=np.array([0.,-.35]);settings={'motion_start_frame':32,'motion_frames':88,'tool_z':.02,'withdraw_start':120}
+    early=development_action('rope','box',center,31,settings)
+    np.testing.assert_array_equal(early,development_action('rope','box',center,0,settings))
+    late=development_action('rope','box',center,150,settings)
+    np.testing.assert_allclose(late[:,2],.32)
+    np.testing.assert_allclose(late[:,0],[-.6,.6])

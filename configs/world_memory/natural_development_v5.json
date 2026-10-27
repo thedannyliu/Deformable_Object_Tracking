@@ -1,0 +1,29 @@
+{
+  "protocol": "natural-static-baffle-development-v5",
+  "role": "Development revision after V4 false reappearance from1–2pixels and0/8visible queries; no held-out tuning",
+  "initial_y": -0.35,
+  "travel_y": 0.8,
+  "motion_start_frame": 32,
+  "motion_frames": 88,
+  "tool_start_offset": {"rope": 0.08, "rigid": 0.20},
+  "tool_x": {"rope": 0.14, "rigid": 0.10},
+  "tool_z": 0.02,
+  "tool_lag": 0.14,
+  "withdraw_start": 120,
+  "front_wall_y": -0.70,
+  "paddle_half": [0.16, 0.025, 0.02],
+  "baffle_center": [0.0, -0.03, 0.16],
+  "baffle_half": [0.4, 0.16, 0.01],
+  "min_hidden_pair_change_m": 0.01,
+  "candidates": [["paddle_legacy_bend", "box", 200000], ["paddle_bend20k", "box", 20000], ["paddle_bend2k", "box", 2000]],
+  "rigid_candidates": [["paddle_legacy_bend", "box", 200000]],
+  "render_gate": {
+    "minimum_reference_pixels": 20,
+    "minimum_return_area_fraction": 0.5,
+    "minimum_visible_known_points": 4,
+    "minimum_hidden_motion_m": 0.03,
+    "minimum_hidden_pair_change_m": 0.01
+  },
+  "reason": "Keep initial32frames stationary and board-clear; start rigid paddles behind full target extent, extend front workspace accordingly. Lower paddle height maintains contact while reducing camera blockage; lift and spread tools after push so the object actually reappears. Require visible return area and fixed material points, not just zero board-relative occlusion. Save sampled depths for independent visibility readback.",
+  "limits": "Uncalibrated toy physics; kind-specific tool offsets/shape and geometry preclude a simple causal rigid/deformable claim."
+}

@@ -62,6 +62,8 @@ def development_scene(kind, seed, tool='cylinder', bend=2e5, baffle=True, settin
         if tool not in sizes:
             raise ValueError('Unknown development tool')
         geom.set('size', sizes[tool])
+    if 'front_wall_y' in settings:
+        xml.find(".//geom[@name='wall_front']").set('pos', f"0 {settings['front_wall_y']} .05")
     if baffle:
         location = settings.get('baffle_center', BAFFLE_CENTER)
         half = settings.get('baffle_half', BAFFLE_HALF)
@@ -75,11 +77,16 @@ def development_scene(kind, seed, tool='cylinder', bend=2e5, baffle=True, settin
 
 def development_action(kind, tool, center, frame, settings=None):
     settings = settings or {}
-    phase = np.clip((frame-20)/100, 0, 1)
-    y = center[1]-.08+settings.get('travel_y', .65)*phase
+    phase = np.clip((frame-settings.get('motion_start_frame', 20))/settings.get('motion_frames', 100), 0, 1)
+    y = center[1]-settings.get('tool_start_offset', {}).get(kind, .08)+settings.get('travel_y', .65)*phase
     lag = settings.get('tool_lag', .07)*np.sin(np.pi*phase) if kind == 'rope' else 0.
-    z = .06 if tool in {'cylinder', 'box'} else .035
+    z = settings.get('tool_z', .06 if tool in {'cylinder', 'box'} else .035)
     x = settings.get('tool_x', {}).get(kind, .12 if kind == 'rope' else .10)
+    if 'withdraw_start' in settings:
+        start = settings['withdraw_start']
+        z += .30*np.clip((frame-start)/6, 0, 1)
+        spread = np.clip((frame-start-6)/12, 0, 1)
+        x = x*(1-spread)+.60*spread
     return np.array([[center[0]-x, y+lag, z], [center[0]+x, y, z]])
 
 
@@ -161,6 +168,7 @@ def pilot(output, config_path=None):
                     upper = np.triu_indices(8, 1)
                     shape = np.abs(distances-distances[0])[:, upper[0], upper[1]].mean(1)
                     movement = float(np.linalg.norm(actual['xyz'][stop-1]-actual['xyz'][first], axis=-1).mean()) if stop > first else 0.
+                    hidden_shape = float(np.abs(distances[first:stop]-distances[first])[:, upper[0], upper[1]].mean(1).max()) if stop > first else 0.
                     delta = max(float(np.max(np.abs(actual[key]-clean[key]))) for key in ['qpos', 'qvel', 'xyz'])
                     finite = all(np.isfinite(actual[key]).all() for key in ['qpos', 'qvel', 'xyz'])
                     bounds = bool(np.abs(actual['xyz'][:, :, :2]).max() < .8 and actual['xyz'][:, :, 2].min() > -.03 and actual['xyz'][:, :, 2].max() < .4)
@@ -169,6 +177,7 @@ def pilot(output, config_path=None):
                     passed = bool(finite and bounds and below_board and not any(actual['warnings']) and delta <= 1e-12
                                   and uncovered_prefix32
                                   and first >= 32 and stop-first >= 10 and clear_stop-clear_start >= 10
+                                  and (kind != 'rope' or hidden_shape >= settings.get('min_hidden_pair_change_m', 0))
                                   and movement >= .03 and (kind == 'rigid' or shape.max() >= .01))
                     row = dict(kind=kind, candidate=name, seed=seed, passed=passed,
                                full_query_frames=int(full.sum()), partial_query_frames=int((covered.any(1) & ~full).sum()),
@@ -176,6 +185,7 @@ def pilot(output, config_path=None):
                                reappeared_query_frames=int(clear.sum()), below_board=below_board,
                                uncovered_prefix32=uncovered_prefix32,
                                hidden_displacement_m=movement, maximum_mean_pair_distance_change_m=float(shape.max()),
+                               hidden_interval_max_mean_pair_change_m=hidden_shape,
                                maximum_clean_occluded_physics_delta=delta, finite=finite, bounds=bounds,
                                warnings=actual['warnings'], hidden_contact_frames=int(np.count_nonzero(actual['contacts'][full])))
                     np.savez_compressed(case/'trajectory.npz', **{k: actual[k] for k in ['xyz', 'uv', 'qpos', 'qvel', 'actions', 'contacts']},
