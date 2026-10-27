@@ -42,6 +42,7 @@ def export(physics_path,output,split):
         np.savez_compressed(destination/'episode.npz',rgb_observed=images,robot_actions=controls,
                             source_frame_ids=trajectory['source_frame_ids'],timestamps=trajectory['timestamps'])
         digest=hashlib.sha256(images.tobytes()+controls.astype(np.float32).tobytes()).hexdigest()
+        rgb_digest=hashlib.sha256(images.tobytes()).hexdigest()
         metadata=dict(protocol='natural-codec-observed-input-v1',split=split,kind=kind,physical_seed=seed,frames=160,
                       source_group=f'natural_codec/{split}/{kind}/seed{seed}',observation_key='rgb_observed',
                       observation_protocol='Actual board-on RGB. No synthetic mask or occluder control. Seventh model channel is unused constant zero padding.',
@@ -50,10 +51,12 @@ def export(physics_path,output,split):
                       source_scene_sha256=row['scene_sha256'],source_physics_query_gate_passed=row['passed'],
                       physics_gate_scope='No source filtering for codec image reconstruction; physics stable/bounded/paired-invariant required, memory-event gate separate',
                       maximum_material_replay_delta=maximum_delta,input_float32_fingerprint=digest,
+                      rgb_sequence_sha256=rgb_digest,
                       episode_sha256=sha256(destination/'episode.npz'),code=code_version(),**runtime())
         write_json(destination/'metadata.json',metadata)
         report['sources'].append(dict(split=split,kind=kind,regime='natural',seed=seed,output=str(destination),observation_key='rgb_observed',
-                                      source_group=metadata['source_group'],input_float32_fingerprint=digest))
+                                      source_group=metadata['source_group'],input_float32_fingerprint=digest,
+                                      rgb_sequence_sha256=rgb_digest))
         write_json(output/'manifest.json',report);print('NATURAL TRAIN RGB',split,seed,flush=True)
     report['status']='completed_observation_export';write_json(output/'manifest.json',report)
 
@@ -68,7 +71,9 @@ def combine(config_path,output):
             assert all(s['split']==split for s in d['sources'])
             inputs[path]=sha256(path);sources.extend(d['sources'])
     assert len({s['source_group'] for s in sources})==len(sources)
+    assert len({(s['kind'],s['seed']) for s in sources})==len(sources), 'Physical source reused across splits'
     assert len({s['input_float32_fingerprint'] for s in sources})==len(sources), 'Duplicate model inputs within/across splits'
+    assert len({s['rgb_sequence_sha256'] for s in sources})==len(sources), 'Duplicate AE-only RGB sequences within/across splits'
     for split,expected in config['splits'].items():
         selected=[s for s in sources if s['split']==split]
         assert len(selected)==expected['sources']
