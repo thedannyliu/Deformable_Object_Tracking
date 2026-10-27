@@ -7,7 +7,7 @@ from .core import code_version,read_json,sha256,write_json
 from .probes import FrozenProbe,action_features,reference_sources,resolve_probe
 from .sim_evaluate import color_mask
 from .generated_probes import GeneratedProbe
-from .probes import pooled,bank_features
+from .probes import pooled,ordered_bank_features
 
 
 def _mean(values,mask):
@@ -73,7 +73,7 @@ def evaluate_states(campaign,reference,probes,output,kind,split,seeds,generated_
         if generated_probes:
             condition=run['model']['task'].removeprefix(f'sim_{kind}_')
             generated=generated_models[condition]
-            bank=bank_features(np.concatenate([clean_z[23:32],z]))[9:]
+            bank=ordered_bank_features(np.concatenate([clean_z[23:32],z]))[9:]
             methods.update(generated_current_trained_probe=generated.predict('current',pooled(z)),
                            generated_bank_trained_probe=generated.predict('bank',bank),
                            generated_shuffled_trained_probe=generated.predict('shuffled',bank),

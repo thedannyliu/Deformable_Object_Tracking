@@ -1,5 +1,5 @@
 import numpy as np
-from scripts.world_memory.probes import bank_features
+from scripts.world_memory.probes import bank_features,ordered_bank_features
 from scripts.world_memory.state_evaluate import position_errors
 
 
@@ -9,6 +9,8 @@ def test_bank_readout_has_no_future_feature_access():
     after=before.copy();after[20:]=100
     assert np.array_equal(bank_features(before)[:20],bank_features(after)[:20])
     assert not np.array_equal(bank_features(before)[20:],bank_features(after)[20:])
+    assert ordered_bank_features(before).shape==(40,2304)
+    assert np.array_equal(ordered_bank_features(before)[:20],ordered_bank_features(after)[:20])
 
 
 def test_missing_and_nonfinite_points_are_position_failures():

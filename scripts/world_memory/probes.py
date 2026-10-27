@@ -29,6 +29,15 @@ def bank_features(latents):
     return np.concatenate([x,np.stack([x[max(0,t-8):t+1].mean(0) for t in range(len(x))])],axis=1)
 
 
+def ordered_bank_features(latents):
+    x=pooled(latents);rows=[]
+    for frame in range(len(x)):
+        past=x[max(0,frame-8):frame+1]
+        if len(past)<9:past=np.concatenate([np.repeat(x[:1],9-len(past),axis=0),past])
+        rows.append(past.reshape(-1))
+    return np.asarray(rows)
+
+
 def reference_sources(root,kind,split):
     return sorted((Path(root)/kind/split).glob('*/seed*/L0.npz'))
 

@@ -4,7 +4,7 @@ import numpy as np
 import torch
 from torch import nn
 from .core import read_json,write_json,sha256,code_version
-from .probes import pooled,bank_features,action_features,fit_ridge,ridge_predict,source_error
+from .probes import pooled,ordered_bank_features,action_features,fit_ridge,ridge_predict,source_error
 
 
 def _rows(campaign,reference,kind,seed,condition,split):
@@ -25,7 +25,7 @@ def _rows(campaign,reference,kind,seed,condition,split):
         with np.load(ref/'L0.npz') as data:prefix=data['latents'][23:32]
         with np.load(folder/'predictions.npz') as data:z=data['latents']
         times=np.arange(0,64,4)
-        images.append(pooled(z)[times]);banks.append(bank_features(np.concatenate([prefix,z]))[9:][times])
+        images.append(pooled(z)[times]);banks.append(ordered_bank_features(np.concatenate([prefix,z]))[9:][times])
         actions.append(a[times]);labels.append(target[times]);groups.extend([source['output']]*len(times))
         records.append(dict(completion=str(completion),sha256=sha256(completion)))
     return [np.concatenate(v).astype(np.float32) for v in [images,banks,actions,labels]],np.asarray(groups),records
@@ -74,7 +74,7 @@ def fit_generated_probes(campaign,reference,kind,seed,condition,output,steps=200
     write_json(output/'fit.json',dict(status='completed',kind=kind,seed=seed,condition=condition,train_sources=64,validation_sources=100,
                training_lengths=[0,18],training_frame_stride=4,mlp_steps=steps,selection=scores,train_records=train_records,
                validation_records=val_records,model_sha256=sha256(output/'probes.pt'),code=code_version(),
-               scope='Frozen generated-state probe; train-only XYZ/visibility labels, validation-only readout selection; no test rows'))
+               scope='Frozen generated-state probe; bank includes9ordered spatially pooled slots; train-only XYZ/visibility labels, validation-only readout selection; no test rows'))
     print('GENERATED PROBE',kind,condition,seed,scores,flush=True)
 
 
