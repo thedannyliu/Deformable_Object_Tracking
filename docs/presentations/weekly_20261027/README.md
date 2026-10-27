@@ -1,5 +1,7 @@
 # Weekly Progress — English Deck
 
+**Latest: V3 —35slides,29embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v3/Weekly_Progress_EN.pptx) · [逐頁繁體中文講稿](v3/SPEAKER_NOTES_zh_TW.md) · [英文畫面＋中文講者備註](../../../results/weekly_progress_20261027_v3/Weekly_Progress_ZH_Notes.pptx) · [HTML playback](../../../results/weekly_progress_20261027_v3/review.html). Adds V4 false-reappearance diagnosis and independently verified V5 natural-rope GT. These are GT scenes, not learned-model memory results. V1/V2 retained.
+
 **Latest: V2 —32slides,25embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v2/Weekly_Progress_EN.pptx) · [詳細繁體中文講稿](v2/SPEAKER_NOTES_zh_TW.md) · [英文投影片＋中文講者備註](../../../results/weekly_progress_20261027_v2/Weekly_Progress_ZH_Notes.pptx) · [HTML playback](../../../results/weekly_progress_20261027_v2/review.html). V2 adds verified matched pretrained-adaptation results and the completed natural-development physics/query gate; renderer verification remains separate. Original V1 is preserved below.
 
 - [Editable PPTX](../../../results/weekly_progress_20261027_v1/Weekly_Progress_EN.pptx)

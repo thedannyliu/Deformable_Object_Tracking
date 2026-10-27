@@ -20,10 +20,40 @@ class Movies(HTMLParser):
    style=dict(p.split(':',1) for p in a['style'].split(';') if p)
    self.rows.append(dict(slide=self.slide,file=a['src'],poster=a['poster'],**{out:float(style[key].rstrip('%')) for out,key in [('x','left'),('y','top'),('w','width'),('hh','height')]}))
 
+def append_natural_update(path):
+ audit=w.read(path);assert audit['status']=='passed_independent_GT_readback'
+ assert w.sha(path.parent/'summary.csv')==audit['summary_sha256']
+ candidate=audit['selected_candidates']['rope'];cases=[c for c in audit['cases'] if c['kind']=='rope' and c['candidate']==candidate]
+ assert [c['seed'] for c in cases]==[40000,40001,40002] and all(c['passed'] for c in cases)
+ old_path=ROOT/'docs/experiments/2026-10-27-world-memory/NATURAL_DEVELOPMENT_V4.json';old=w.read(old_path)
+ failed=next(c for c in old['cases'] if c['kind']=='rope' and c['candidate']=='paddle_legacy_bend' and c['seed']==40000)
+ assert w.sha(ROOT/failed['public_video'])==failed['public_video_sha256']
+ w.new('A clear board view can still hide the object','V4 negative GT diagnostic  |  A percentage alone gave false reappearance',section='NATURAL OCCLUSION UPDATE')
+ w.movie(w.video_asset(ROOT/failed['public_video'],'natural_v4_false_return','Physical GT; tools continue hiding the rope'),.65,2.4,7.4,4.39375)
+ w.text('Only 1–2 rope\npixels remain.',8.45,2.65,4.15,1.0,size=25,bold=True,color=w.ORANGE)
+ w.text('0 / 8 material points visible\nin the late saved frames.',8.45,3.85,4.1,1.2,size=21)
+ w.text('Board-clear does not establish\nusable reappearance.',8.45,5.3,4.1,1.3,size=20,bold=True,color=w.ACCENT)
+ w.notes('This is a failed physical GT scene, not a learned-model forecast. The board-relative occlusion ratio reaches zero while only one or two rope pixels remain in the board-off reference: the tools still hide the rope. Saved point visibility is zero in late frames. Old depth samples were not stored, so that old visibility output was inspected but not independently reclassified. Pixel denominators and intervals were independently checked. We retain the historical weak-gate measurement but reject it as usable reappearance. V5 fixes the tool motion and requires sufficient object area, known-visible fixed queries, contiguous return, and motion and deformation during the actual full-pixel interval.',old_path)
+ w.new('Natural rope GT passes stronger development gates','V5  |  Three fixed development seeds; no learned-model inference',section='NATURAL OCCLUSION UPDATE')
+ rows=[[str(c['seed']),str(c['full_frames']),str(c['reveal_frames']),str(c['min_return_pixels']),f'{c["min_return_known_visible_points"]} / 8',f'{1000*c["hidden_max_mean_pair_change_m"]:.1f}'] for c in cases]
+ w.table(['Seed','Hidden frames','Return frames','Min pixels','Known points','Shape change (mm)'],rows,[1.1,2.0,2.0,1.7,2.0,3.3],y=2.45,row_h=.60,size=16)
+ w.bullets(['Return area ≥ half the initial median; ≥4 known-visible queries.','Hidden motion and shape change measured in the full-pixel interval.','Rigid and six other rope development cases still fail; all retained.'],y=5.0,size=19,gap=.56)
+ w.notes('The first prespecified rope candidate passes all three development seeds. Full board occlusion needs at least twenty reference pixels and ninety-nine percent occlusion. Return needs at least half the initial median area, no fewer than twenty pixels, four known-visible material points, and ten consecutive eligible frames. The source minima are ninety-three, eighty-nine and eighty-seven pixels, with five, seven and four known-visible points. Hidden motion is about one hundred forty-six, two hundred nineteen and two hundred eight millimeters. Shape change is maximum mean change across twenty-eight point-pair distances relative to the first full-pixel frame. Independent readback restores forty-six thousand eighty XYZ scalars and fifteen thousand three hundred sixty camera depths, plus thirty thousand seven hundred twenty visibility and knownness labels each from saved depth samples. This checks classification arithmetic, not an independent rasterizer. Six other rope cases and all three rigid cases fail stronger gates. All are retained. This is development GT acceptance, not a held-out model or memory result.',path,path.parent/'summary.csv')
+ w.new('Visible history → hidden motion → reappearance','V5 physical reference  |  Board-off / board-on; all three fixed development seeds',section='NATURAL OCCLUSION UPDATE')
+ for i,c in enumerate(cases):
+  video=ROOT/c['video'];assert w.sha(video)==c['video_sha256'];x=.65+4.18*i
+  w.text('Seed '+str(c['seed']),x,2.3,3.98,.4,size=23,bold=True)
+  w.movie(w.video_asset(video,f'natural_v5_seed{c["seed"]}','Physical GT;160frames at10Hz'),x,3.0,3.98,2.363125)
+  w.text(f'{c["reveal_frames"]} return frames  |  ≥{c["min_return_known_visible_points"]}/8 points',x,5.75,3.98,.7,size=19,color=w.ACCENT,bold=True)
+ w.small('Both panels are physical GT. Codec, clean dynamics, and causal memory tests are subsequent gates.',6.7)
+ w.notes('Both panels use the same saved physics. A passive board is present from the beginning; no extra occluder action bit switches it. Blue is rope, orange is pusher geometry, gray is the board. The tools withdraw after pushing and the rope becomes visibly measurable again. Ten-frame-per-second playback matches the recorded action intervals. All three fixed sources are shown; none was selected for visual appeal. This scene validity is a prerequisite: current-RGB reconstruction and clean native dynamics still need acceptance before history interventions. Rigid scene construction and matched cloth folds remain unfinished. These movies contain no IWS predictions.',path)
+
+
 def main():
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',required=True);parser.add_argument('--adaptation-results',required=True);parser.add_argument('--natural-results');args=parser.parse_args()
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',required=True);parser.add_argument('--adaptation-results',required=True);parser.add_argument('--natural-results');parser.add_argument('--base-version',default='v1');parser.add_argument('--natural-audit');args=parser.parse_args()
  assert re.fullmatch(r'v[2-9][0-9]*',args.version), 'Use a fresh version v2 or later'
- base=ROOT/'results/weekly_progress_20261027_v1';base_doc=ROOT/'docs/presentations/weekly_20261027';out=ROOT/f'results/weekly_progress_20261027_{args.version}';doc=base_doc/args.version
+ assert re.fullmatch(r'v[1-9][0-9]*',args.base_version)
+ catalog=ROOT/'docs/presentations/weekly_20261027';base=ROOT/f'results/weekly_progress_20261027_{args.base_version}';base_doc=catalog if args.base_version=='v1' else catalog/args.base_version;out=ROOT/f'results/weekly_progress_20261027_{args.version}';doc=catalog/args.version
  assert not out.exists() and not doc.exists(),'Versioned outputs are immutable'
  # Read and verify completed evidence before creating any slide.
  evidence_path=Path(args.adaptation_results).resolve();evidence=json.loads(evidence_path.read_text());assert evidence['status']=='passed_matched_numeric_media_audit' and len(evidence['cases'])==6
@@ -39,43 +69,45 @@ def main():
  assert w.sha(base/'Weekly_Progress_EN.pptx')==frozen['files']['Weekly_Progress_EN.pptx']['sha256']
  out.mkdir();doc.mkdir();shutil.copytree(base/'assets',out/'assets');shutil.copytree(base/'evidence',out/'evidence');(out/'previews').mkdir()
  for name in ['deck_content.json','media_manifest.json','validation.json','delivery_validation.json','SOURCES.json']:
-  src=base_doc/name;shutil.copyfile(src,out/'evidence'/('v1_'+name))
+  src=base_doc/name
+  if src.exists():shutil.copyfile(src,out/'evidence'/(args.base_version+'_'+name))
  shutil.copyfile(evidence_path,out/'evidence'/evidence_path.name);shutil.copyfile(summary,out/'evidence'/summary.name)
  if natural:shutil.copyfile(natural_path,out/'evidence'/'natural_development_report.json')
  for case in evidence['cases']:
   for key in ['new_completion','scratch_completion']:
    assert w.sha(case[key])==case[key+'_sha256']
  h=w.h;h.prs=Presentation(base/'Weekly_Progress_EN.pptx')
- original=[hashlib.sha256(s._element.xml.encode()).hexdigest() for s in h.prs.slides][:-2]
+ original=[hashlib.sha256(s._element.xml.encode()).hexdigest() for s in h.prs.slides][:-2];keep=len(original)
  for sid in list(h.prs.slides._sldIdLst)[-2:]:
   h.prs.part.drop_rel(sid.rId);h.prs.slides._sldIdLst.remove(sid)
- h.slides=[Image.open(base/'previews'/f'slide_{i:02d}.jpg').convert('RGB') for i in range(1,27)];h.all_text=[];h.media=[]
+ h.slides=[Image.open(base/'previews'/f'slide_{i:02d}.jpg').convert('RGB') for i in range(1,keep+1)];h.all_text=[];h.media=[]
  h.S=120;h.INK=w.INK;h.MUTED=w.MUTED;h.ASSETS=out/'assets'
  w.OUT=out;w.DOC=doc;w.ASSETS=out/'assets';w.PREV=out/'previews';w.SLIDES=json.loads((base_doc/'deck_content.json').read_text())[:-2];w.MEDIA=json.loads((base/'media_manifest.json').read_text());w.SOURCES={}
- oldmovies=Movies();oldmovies.feed((base/'review.html').read_text());w.MOVIES=oldmovies.rows;assert len(w.MOVIES)==19
- w.new('Pretrained initialization: a matched comparison','NEW VERIFIED RESULT  |  Clean L0, fixed development sources, same training budget',section='RESULT UPDATE')
- table=[]
- for kind in ['rope','rigid']:
-  for regime in ['static','moving','contact']:
-   pair=[next(r for r in rows if r['kind']==kind and r['regime']==regime and r['initialization']==label and r['arm']=='native') for label in ['scratch','pretrained_initialized']]
-   table.append([kind.title()+' / '+regime]+[f'{float(r[key]):.3f}' if r[key]!='' else 'N/A' for key in ['object_iou','tool_color_iou_GT_present'] for r in pair])
- w.table(['Source','Object: scratch','Object: init+FT','Tool: scratch','Tool: init+FT'],table,[3.1,2.25,2.25,2.25,2.25],y=2.35,row_h=.48,size=16)
- w.text('Rigid improves on these sources; rope object IoU declines in all three.',.65,5.95,12,.38,size=20,bold=True,color=w.ACCENT)
- w.small('Color IoU; higher is better. Tool: GT-present frames only; N/A = no orange GT. One source/regime, one seed.',6.6)
- w.notes('This update compares retained pretrained dynamics against scratch dynamics after exactly the same three thousand simulation training updates. Both use the same six hundred training sources per kind, batch size four, ten-frame training clips, mixed BF16 training, and frozen simulation encoder and decoder. The fit audit verifies all five hundred and sixty-six non-dynamics state tensors exactly equal, including normalization. Only dynamics initialization changes: two hundred and thirteen released tensors are retained unchanged at initialization and the action-input projection is remapped from eight to seven inputs. This is pretrained initialization plus fine-tuning, not the unchanged released checkpoint. Evaluation uses clean inputs with no gray mask, the same observed prefix and per-frame random streams, and FP32 math attention on H200. There is one fixed validation source for each static, moving and contact regime per kind. Every source is shown; frames are not independent experimental replicates. Object IoU averages all sixty-four target frames. Tool color IoU averages only frames containing orange GT pixels; missing predictions on those frames score zero. N/A means no orange GT appears in the entire interval. Original per-frame IoU assigns one when both masks are empty; those empty cases do not establish accurate tool tracking. Their false-positive counts and all metric denominators remain in the CSV. On these six development sources, rigid object IoU improves in each regime while rope object IoU declines in each regime. These are simple diagnostic color readouts, not material-point accuracy, perceptual realism or population-level significance. The comparison cannot by itself establish a memory limitation.',evidence_path,summary)
- for kind in ['rope','rigid']:
-  w.new(kind.title()+': scratch vs pretrained initialization','NEW VERIFIED RESULT  |  GT / scratch dynamics / pretrained init + fine-tune',section='RESULT UPDATE')
-  for i,regime in enumerate(['static','moving','contact']):
-   item=next(m for m in evidence['media'] if m['kind']==kind and m['regime']==regime)
-   asset=w.video_asset(ROOT/item['path'],f'adaptation_{kind}_{regime}',kind+' '+regime+' cleanL0; source frames32..95,10fps inspection')
-   x=.65+4.18*i
-   w.text(regime.title(),x,2.35,3.98,.4,size=23,bold=True)
-   w.movie(asset,x,3.0,3.98,1.58)
-   pair=[next(r for r in rows if r['kind']==kind and r['regime']==regime and r['initialization']==label and r['arm']=='native') for label in ['scratch','pretrained_initialized']]
-   w.text('Object IoU',x,4.95,3.98,.35,size=17,color=w.MUTED)
-   w.text(f'{float(pair[0]["object_iou"]):.3f}  →  {float(pair[1]["object_iou"]):.3f}',x,5.42,3.98,.45,size=25,bold=True,color=w.ACCENT)
-  w.small('All prespecified development sources retained. Same codec; native forecasts use only actual RGB23..31.',6.65)
-  w.notes('These are the three prespecified '+kind+' development sources, arranged as static, moving and contact. Each video shows ground truth, scratch dynamics and pretrained initialization followed by the same fine-tuning budget. The ground-truth stream is an evaluation reference and never enters future prediction. Both native forecasts receive actual RGB only for frames twenty-three through thirty-one, then generate frames thirty-two through ninety-five under the same recorded actions. The videos are ten-frame-per-second inspection previews rather than proof of a physical timing claim. Lossless prediction arrays were scored before preview compression. All original numeric diagnostics and all three source videos have been retained, including failures. One visually improved source cannot establish a general result, and color overlap alone cannot establish photorealism. Natural environmental occlusion and controlled memory interventions remain separate acceptance gates.',evidence_path)
+ oldmovies=Movies();oldmovies.feed((base/'review.html').read_text());w.MOVIES=oldmovies.rows;old_movie_count=len(w.MOVIES)
+ if args.base_version=='v1':
+  w.new('Pretrained initialization: a matched comparison','NEW VERIFIED RESULT  |  Clean L0, fixed development sources, same training budget',section='RESULT UPDATE')
+  table=[]
+  for kind in ['rope','rigid']:
+   for regime in ['static','moving','contact']:
+    pair=[next(r for r in rows if r['kind']==kind and r['regime']==regime and r['initialization']==label and r['arm']=='native') for label in ['scratch','pretrained_initialized']]
+    table.append([kind.title()+' / '+regime]+[f'{float(r[key]):.3f}' if r[key]!='' else 'N/A' for key in ['object_iou','tool_color_iou_GT_present'] for r in pair])
+  w.table(['Source','Object: scratch','Object: init+FT','Tool: scratch','Tool: init+FT'],table,[3.1,2.25,2.25,2.25,2.25],y=2.35,row_h=.48,size=16)
+  w.text('Rigid improves on these sources; rope object IoU declines in all three.',.65,5.95,12,.38,size=20,bold=True,color=w.ACCENT)
+  w.small('Color IoU; higher is better. Tool: GT-present frames only; N/A = no orange GT. One source/regime, one seed.',6.6)
+  w.notes('This update compares retained pretrained dynamics against scratch dynamics after exactly the same three thousand simulation training updates. Both use the same six hundred training sources per kind, batch size four, ten-frame training clips, mixed BF16 training, and frozen simulation encoder and decoder. The fit audit verifies all five hundred and sixty-six non-dynamics state tensors exactly equal, including normalization. Only dynamics initialization changes: two hundred and thirteen released tensors are retained unchanged at initialization and the action-input projection is remapped from eight to seven inputs. This is pretrained initialization plus fine-tuning, not the unchanged released checkpoint. Evaluation uses clean inputs with no gray mask, the same observed prefix and per-frame random streams, and FP32 math attention on H200. There is one fixed validation source for each static, moving and contact regime per kind. Every source is shown; frames are not independent experimental replicates. Object IoU averages all sixty-four target frames. Tool color IoU averages only frames containing orange GT pixels; missing predictions on those frames score zero. N/A means no orange GT appears in the entire interval. Original per-frame IoU assigns one when both masks are empty; those empty cases do not establish accurate tool tracking. Their false-positive counts and all metric denominators remain in the CSV. On these six development sources, rigid object IoU improves in each regime while rope object IoU declines in each regime. These are simple diagnostic color readouts, not material-point accuracy, perceptual realism or population-level significance. The comparison cannot by itself establish a memory limitation.',evidence_path,summary)
+  for kind in ['rope','rigid']:
+   w.new(kind.title()+': scratch vs pretrained initialization','NEW VERIFIED RESULT  |  GT / scratch dynamics / pretrained init + fine-tune',section='RESULT UPDATE')
+   for i,regime in enumerate(['static','moving','contact']):
+    item=next(m for m in evidence['media'] if m['kind']==kind and m['regime']==regime)
+    asset=w.video_asset(ROOT/item['path'],f'adaptation_{kind}_{regime}',kind+' '+regime+' cleanL0; source frames32..95,10fps inspection')
+    x=.65+4.18*i
+    w.text(regime.title(),x,2.35,3.98,.4,size=23,bold=True)
+    w.movie(asset,x,3.0,3.98,1.58)
+    pair=[next(r for r in rows if r['kind']==kind and r['regime']==regime and r['initialization']==label and r['arm']=='native') for label in ['scratch','pretrained_initialized']]
+    w.text('Object IoU',x,4.95,3.98,.35,size=17,color=w.MUTED)
+    w.text(f'{float(pair[0]["object_iou"]):.3f}  →  {float(pair[1]["object_iou"]):.3f}',x,5.42,3.98,.45,size=25,bold=True,color=w.ACCENT)
+   w.small('All prespecified development sources retained. Same codec; native forecasts use only actual RGB23..31.',6.65)
+   w.notes('These are the three prespecified '+kind+' development sources, arranged as static, moving and contact. Each video shows ground truth, scratch dynamics and pretrained initialization followed by the same fine-tuning budget. The ground-truth stream is an evaluation reference and never enters future prediction. Both native forecasts receive actual RGB only for frames twenty-three through thirty-one, then generate frames thirty-two through ninety-five under the same recorded actions. The videos are ten-frame-per-second inspection previews rather than proof of a physical timing claim. Lossless prediction arrays were scored before preview compression. All original numeric diagnostics and all three source videos have been retained, including failures. One visually improved source cannot establish a general result, and color overlap alone cannot establish photorealism. Natural environmental occlusion and controlled memory interventions remain separate acceptance gates.',evidence_path)
  if natural:
   w.new('Natural occlusion: development gate','NEW VERIFIED MEASUREMENT  |  Physics and geometry first; model experiments follow',section='RESULT UPDATE')
   data=[]
@@ -84,13 +116,18 @@ def main():
   w.table(['Object','Development cases','Passed all gates','Selected candidate'],data,[2.5,3.1,3.1,3.4],y=2.4,row_h=.65,size=19)
   w.bullets(['32-frame uncovered prefix; at least 10 fully covered query frames.','At least 10 uncovered reappearance frames; hidden motion and shape checks.','Query-ray coverage still requires pixel/depth rendering verification.'],y=4.25,size=20,gap=.65)
   w.notes('This is a development gate on physical ground truth and geometric occlusion, not a learned world-model result. Seeds forty thousand through forty thousand and two are development sources. All candidates and failed cases are retained, and the selected candidate is the first prespecified candidate that passes every gate on all three seeds. A noncolliding static three-dimensional board blocks camera rays without changing the physical trajectory. Replaying the scene with and without the board checks exact position and velocity invariance. The complete gate requires finite bounded states, no simulation warnings, an uncovered thirty-two-frame prefix, at least ten consecutive fully covered query frames, at least ten consecutive uncovered reappearance frames, at least three centimeters of hidden-interval motion, and at least one centimeter of rope pair-distance change. Coverage here refers only to eight fixed material-point camera rays. It does not establish full-object pixel occlusion or exclude self-occlusion; renderer segmentation and depth verification are required before formal memory experiments. Changing contact tools on development data is scene engineering, not a test result. No failed scene is silently removed from a formal evaluation.',natural_path)
+ if args.natural_audit:
+  audit_path=Path(args.natural_audit).resolve();append_natural_update(audit_path)
+  shutil.copyfile(audit_path,out/'evidence'/'natural_v5_report.json')
+  shutil.copyfile(audit_path.parent/'summary.csv',out/'evidence'/'natural_v5_summary.csv')
+  shutil.copyfile(ROOT/'docs/experiments/2026-10-27-world-memory/NATURAL_DEVELOPMENT_V4.json',out/'evidence'/'natural_v4_report.json')
  for title in ['IWS Web Demo — PushT Failure Cases','IWS Web Demo — Rope Routing Failure Cases']:
   w.new(title,blank=True);w.notes('Reserved for the presenter’s own web-demo recordings and observations. No failure mechanism, screenshot or measurement has been fabricated for this page.')
  # Exact original slide XML for first26pages, including their native numeric tables.
- assert [hashlib.sha256(s._element.xml.encode()).hexdigest() for s in list(h.prs.slides)[:26]]==original
+ assert [hashlib.sha256(s._element.xml.encode()).hexdigest() for s in list(h.prs.slides)[:keep]]==original
  n=len(w.SLIDES);pptx=out/'Weekly_Progress_EN.pptx';h.prs.save(pptx)
  for i,im in enumerate(h.slides,1):
-  if i<=26:shutil.copyfile(base/'previews'/f'slide_{i:02d}.jpg',out/'previews'/f'slide_{i:02d}.jpg')
+  if i<=keep:shutil.copyfile(base/'previews'/f'slide_{i:02d}.jpg',out/'previews'/f'slide_{i:02d}.jpg')
   else:im.save(out/'previews'/f'slide_{i:02d}.jpg',quality=92)
  h.slides[0].save(out/'Weekly_Progress_Static_Preview.pdf',save_all=True,append_images=h.slides[1:],resolution=h.S)
  sheet=Image.new('RGB',(1600,math.ceil(n/4)*250),'#E8ECEF');draw=ImageDraw.Draw(sheet)
@@ -108,6 +145,7 @@ def main():
   sections.append(f'<section class="slide" data-note="{html.escape(s["notes"],quote=True)}"><img src="previews/slide_{i:02d}.jpg" alt="{html.escape(s["title"])}">{overlays}</section>')
  (out/'review.html').write_text(prefix+''.join(sections)+suffix)
  reopened=Presentation(pptx);assert len(reopened.slides)==n
+ assert [hashlib.sha256(s._element.xml.encode()).hexdigest() for s in list(reopened.slides)[:keep]]==original
  for slide in reopened.slides:
   assert slide.notes_slide.notes_text_frame.text.strip()
   for shape in slide.shapes:assert shape.left>=0 and shape.top>=0 and shape.left+shape.width<=reopened.slide_width+Inches(.015) and shape.top+shape.height<=reopened.slide_height+Inches(.015)
@@ -118,21 +156,23 @@ def main():
  with zipfile.ZipFile(pptx) as archive:
   assert archive.testzip() is None;embedded=[p for p in archive.namelist() if p.startswith('ppt/media/') and p.endswith('.mp4')]
   assert {hashlib.sha256(archive.read(p)).hexdigest() for p in embedded}=={w.sha(out/m['file']) for m in w.MOVIES}
- assert len(embedded)==len(w.MOVIES)==25
- validation=dict(status='passed_versioned_update_checks',version=args.version,slides=n,embedded_videos=len(embedded),original_first26_slide_XML_exact=True,base_pptx_sha256=w.sha(base/'Weekly_Progress_EN.pptx'),new_result_sha256=w.sha(evidence_path),natural_result_sha256=w.sha(natural_path) if natural_path else None,all_media_fully_decoded=True,all_embedded_media_hashes_match=True,blank_pages_last=True,numeric_table='Read directly from independently audited per-source CSV; first26slide XML unchanged',native_Office_playback='Unavailable on cluster; HTML alternative included',pdf='Static Pillow layout preview, not native Office rendering',builder_sha256=w.sha(__file__),source_hashes=w.SOURCES)
+ assert len(embedded)==len(w.MOVIES)==old_movie_count+(6 if args.base_version=='v1' else 0)+(4 if args.natural_audit else 0)
+ validation=dict(status='passed_versioned_update_checks',version=args.version,slides=n,embedded_videos=len(embedded),original_first26_slide_XML_exact=True,preserved_prefix_slides=keep,base_pptx_sha256=w.sha(base/'Weekly_Progress_EN.pptx'),new_result_sha256=w.sha(evidence_path),natural_result_sha256=w.sha(natural_path) if natural_path else None,natural_audit_sha256=w.sha(args.natural_audit) if args.natural_audit else None,all_media_fully_decoded=True,all_embedded_media_hashes_match=True,blank_pages_last=True,numeric_table='Read directly from independently audited per-source CSV; base visible-slide prefix unchanged',native_Office_playback='Unavailable on cluster; HTML alternative included',pdf='Static Pillow layout preview, not native Office rendering',builder_sha256=w.sha(__file__),source_hashes=w.SOURCES)
  w.write(out/'validation.json',validation);w.write(doc/'validation.json',validation)
  files={}
+ code_copy=out/'evidence'/('update_'+args.version);code_copy.mkdir()
+ for source_file in [Path(__file__),Path(w.__file__),Path(h.__file__)]:shutil.copyfile(source_file,code_copy/source_file.name)
  for name in ['Weekly_Progress_EN.pptx','Weekly_Progress_Static_Preview.pdf','review.html','SPEAKER_NOTES_EN.md']:files[name]=dict(bytes=(out/name).stat().st_size,sha256=w.sha(out/name))
  with zipfile.ZipFile(out/'Weekly_Progress_Package.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=5) as archive:
   for p in sorted(out.rglob('*')):
    if p.is_file() and p.suffix!='.zip':archive.write(p,p.relative_to(out))
  with zipfile.ZipFile(out/'Weekly_Progress_Package.zip') as archive:assert archive.testzip() is None
  files['Weekly_Progress_Package.zip']=dict(bytes=(out/'Weekly_Progress_Package.zip').stat().st_size,sha256=w.sha(out/'Weekly_Progress_Package.zip'))
- delivery=dict(status='passed_versioned_delivery_checks',version=args.version,files=files,slides=n,movies=25,base_preserved=True,first26_slide_XML_exact=True)
+ delivery=dict(status='passed_versioned_delivery_checks',version=args.version,files=files,slides=n,movies=len(embedded),base_preserved=True,preserved_prefix_slides=keep,first26_slide_XML_exact=True)
  w.write(out/'delivery_validation.json',delivery);w.write(doc/'delivery_validation.json',delivery)
- latest=dict(version=args.version,updated_utc=datetime.now(timezone.utc).isoformat(),slides=n,embedded_videos=25,**{key:str((out/name).relative_to(ROOT)) for key,name in [('pptx','Weekly_Progress_EN.pptx'),('pdf_preview','Weekly_Progress_Static_Preview.pdf'),('video_presentation','review.html'),('package','Weekly_Progress_Package.zip')]},speaker_notes=str((doc/'SPEAKER_NOTES_EN.md').relative_to(ROOT)),update_policy='Only independently verified completed evidence; preserve prior deliveries and blank final two pages.')
- w.write(base_doc/'LATEST.json',latest)
- (doc/'README.md').write_text(f'# Weekly Progress {args.version}\n\n{n} slides,25embedded videos. Original V1 first26slides preserved; new matched pretrained-adaptation diagnosis follows. Final two pages remain reserved.\n\n[Editable PPTX](../../../../results/weekly_progress_20261027_{args.version}/Weekly_Progress_EN.pptx) · [Video presentation](../../../../results/weekly_progress_20261027_{args.version}/review.html) · [Package](../../../../results/weekly_progress_20261027_{args.version}/Weekly_Progress_Package.zip) · [Speaker notes](SPEAKER_NOTES_EN.md)\n\nPDF is a static layout preview. Native Office playback is not tested on this cluster.\n')
+ latest=dict(version=args.version,updated_utc=datetime.now(timezone.utc).isoformat(),slides=n,embedded_videos=len(embedded),**{key:str((out/name).relative_to(ROOT)) for key,name in [('pptx','Weekly_Progress_EN.pptx'),('pdf_preview','Weekly_Progress_Static_Preview.pdf'),('video_presentation','review.html'),('package','Weekly_Progress_Package.zip')]},speaker_notes=str((doc/'SPEAKER_NOTES_EN.md').relative_to(ROOT)),update_policy='Only independently verified completed evidence; preserve prior deliveries and blank final two pages.')
+ w.write(catalog/'LATEST.json',latest)
+ (doc/'README.md').write_text(f'# Weekly Progress {args.version}\n\n{n} slides,{len(embedded)}embedded videos. Original {args.base_version} first{keep}slides preserved; verified evidence follows. Final two pages remain reserved.\n\n[Editable PPTX](../../../../results/weekly_progress_20261027_{args.version}/Weekly_Progress_EN.pptx) · [Video presentation](../../../../results/weekly_progress_20261027_{args.version}/review.html) · [Package](../../../../results/weekly_progress_20261027_{args.version}/Weekly_Progress_Package.zip) · [Speaker notes](SPEAKER_NOTES_EN.md)\n\nPDF is a static layout preview. Native Office playback is not tested on this cluster.\n')
  print(json.dumps(latest,indent=2),flush=True)
 
 if __name__=='__main__':main()

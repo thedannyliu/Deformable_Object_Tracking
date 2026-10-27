@@ -26,3 +26,13 @@ See LATEST.json forcurrentdeliverypaths anddelivery_validation.json forevidencec
 -Added completed naturalV4development physics/query gates (rope9/9,rigid0/3); actualpixel/depthrenderer gate still separate/pending.
 -Finaltwo personaldemo blankpages now31/32.
 -Detailed32pageTraditionalChinese script(26,456characters) andseparateEnglishslideswithChinese presenter notes; everyvisible-slideXML/media byte unchanged fromEnglishV2.
+
+## v3 — 2026-10-27
+
+-35slides/29embeddedmovies; originalV2first30visible-slideXMLpreservedexactly.
+-New31V4false-reappearanceGTfailure,32V5strongGTgatequantification,33all3fixedropeGTvideos.
+-ExplicitphysicalGTlabels:nolearned-model/memoryclaim,allfailedrigidandotherrope casesretainedinreports.
+-FinalblankpersonalPushT/RopeRoutingpages34/35;35pageChinese script28,825charactersandseparateChinese-presenter-notesPPTX.
+-Allmediafullydecoded,embeddedhashes/bounds/ZIP/reopenchecks;nativeOfficeunavailable.
+-Twoearlyunpublishedtext-layoutassertionfailurespreservedlocally;finaltextfitsandnumericpageviewed.
+-V1/V2preserved. Subsequentcodecgatefailureisdocumentedseparatelypendingnextdeckupdate.

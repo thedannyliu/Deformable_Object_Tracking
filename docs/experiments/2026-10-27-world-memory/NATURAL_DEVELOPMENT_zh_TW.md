@@ -99,3 +99,5 @@ V5 實際完成所有 12 cases，並用 [natural_audit.py](../../../scripts/worl
 獨立核對 1,920 個 pixel fractions、30,720 個 visibility labels、30,720 個 knownness labels、46,080 個材料座標與 15,360 個 camera depths。XYZ 最大差 5.55×10⁻¹⁷ m、camera depth 最大差 2.22×10⁻¹⁶ m、UV 最大差 2.84×10⁻¹⁴ pixel；全部 12 支影片各 160 frames 解碼通過。Visibility 是由**同一個 renderer 已保存的 depth samples**獨立重算分類，不宣稱另寫了一個 renderer 來重現 depth rasterization。
 
 這使 rope development scene 可以進入下一階段的 codec／clean dynamics 驗收。它只證明這批 GT 場景有可觀測歷史、隱藏運動與形變、有效重現，**尚未證明任何 world model 能記住隱藏物體**。正式 sources／splits、rigid 對照與 cloth 成對渲染仍未完成。
+
+後續模型前置檢查：[自然場景舊 AE reconstruction 未通過 color-IoU gate](NATURAL_CODEC_RESULTS_zh_TW.md)。有色偏與 false-positive pixels；這限制視覺生成品質，不等於 encoder 已沒有物理 state 資訊。新的 dynamics 訓練與 memory 歸因仍待 codec／clean-baseline 驗收。

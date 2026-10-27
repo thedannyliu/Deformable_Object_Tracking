@@ -8,6 +8,12 @@
 
 這裡的「pretrained init + FT」仍經過 simulation fine-tuning，並不是原封不動的 released model，也不是 zero-shot transfer。官方原始資料上的 released-model 影片另見 [PRETRAINED_BASELINES_zh_TW.md](PRETRAINED_BASELINES_zh_TW.md)。
 
+### 論文資料量與這次短程適配的關係
+
+查核 [IWS 原論文 §IV-A、§IV-C](https://www.yixuanwang.me/interactive_world_sim/texts/main.pdf)：作者報告每個真實 task 收集約 600 episodes 的 play data、每條 200 steps；MuJoCo T-pushing 則用 scripted policy 產生 10,000 條隨機互動。後續 imitation-policy 的主要資料來源比較固定每個 task 100 條 expert demonstrations。**100 是 policy training 的比較規模，不是 world model 只用 100 條訓練。** 600 是論文報告的收集量，此處不把它當成已稽核的公開 checkpoint train/val 明細。
+
+同節報告單張 H200 的 Stage1 AE 通常約 6 小時、Stage2 dynamics 約 12 小時。本研究這次只有 3,000 updates、每個 fit 約十幾分鐘；它是有界的初始化診斷，並未匹配原論文完整訓練預算。即使都寫 600 sources，也不能視為資料覆蓋、互動豐富度與已學到的動力學能力相同。尤其舊 rope GT 的互動與形變偏弱，不能用相同 episode 數量來替代 clean competence 驗收。這也意味著當前失敗不能排除訓練不足，不能直接歸因於 memory。
+
 ## 哪些設定相同，實際改了什麼
 
 | 設定 | Scratch dynamics | Pretrained init + fine-tune |

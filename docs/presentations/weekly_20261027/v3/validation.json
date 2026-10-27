@@ -1,0 +1,28 @@
+{
+  "status": "passed_versioned_update_checks",
+  "version": "v3",
+  "slides": 35,
+  "embedded_videos": 29,
+  "original_first26_slide_XML_exact": true,
+  "preserved_prefix_slides": 30,
+  "base_pptx_sha256": "ea60eaf7214e34042e0aa92c445eaed58f8efadee613b9506b6d8d2e2eefae0e",
+  "new_result_sha256": "115455a0423e6e986977b85e6224187671f5403a9099564579b9bbff0db70a2b",
+  "natural_result_sha256": null,
+  "natural_audit_sha256": "57b31a8c9e1e8f15a345145c73447e79dbdcb72329209dc8311332c90ebabc79",
+  "all_media_fully_decoded": true,
+  "all_embedded_media_hashes_match": true,
+  "blank_pages_last": true,
+  "numeric_table": "Read directly from independently audited per-source CSV; base visible-slide prefix unchanged",
+  "native_Office_playback": "Unavailable on cluster; HTML alternative included",
+  "pdf": "Static Pillow layout preview, not native Office rendering",
+  "builder_sha256": "3bcfdcc33e8333ea236f6fc74f07310fb2112e61774ce4aa0633a706577f97b9",
+  "source_hashes": {
+    "docs/experiments/2026-10-27-world-memory/natural_v5/report.json": "57b31a8c9e1e8f15a345145c73447e79dbdcb72329209dc8311332c90ebabc79",
+    "docs/experiments/2026-10-27-world-memory/NATURAL_DEVELOPMENT_V4.json": "be7b10e05476c2a6c7e5bed24e6157b08c52629cf98727697b8317542c129c30",
+    "docs/experiments/2026-10-27-world-memory/media/natural_development_v4/rope_paddle_legacy_bend_seed40000.mp4": "2bd768e34ed9288947748656643aa99c7e65dc52fc1b4f43199f13cf6024a7aa",
+    "docs/experiments/2026-10-27-world-memory/natural_v5/summary.csv": "ddc9c938e6c2762d5a6ff0392a22b56d45e3a1b665585e1a12a83f50e2869019",
+    "docs/experiments/2026-10-27-world-memory/natural_v5/media/rope_paddle_legacy_bend_seed40000.mp4": "4ca22ecc4b588a26f87b5457374aa4b53b2c1896e8ba884f10eea1bec222dd07",
+    "docs/experiments/2026-10-27-world-memory/natural_v5/media/rope_paddle_legacy_bend_seed40001.mp4": "c2d5de1fd96b773941ffe5463f0746a5ed232720e7ea5b0520b93e51234c3b6b",
+    "docs/experiments/2026-10-27-world-memory/natural_v5/media/rope_paddle_legacy_bend_seed40002.mp4": "ae91d3c41ca088a53e0f2af07b2745b7c90d2c911cdb85bc834ae8279d425f77"
+  }
+}

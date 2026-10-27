@@ -277,6 +277,10 @@ def main():
     natural_codec.add_argument('--config',required=True)
     natural_codec.add_argument('--output',required=True)
     natural_codec.add_argument('--ffmpeg',required=True)
+    matched_render=commands.add_parser('matched-cloth-render')
+    matched_render.add_argument('--input',required=True)
+    matched_render.add_argument('--output',required=True)
+    matched_render.add_argument('--ffmpeg',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -466,6 +470,9 @@ def main():
     elif args.command=='natural-codec-check':
         from .natural_codec import check
         check(args.config,args.output,args.ffmpeg)
+    elif args.command=='matched-cloth-render':
+        from .cloth_counterfactual_render import render
+        render(args.input,args.output,args.ffmpeg)
 
 
 if __name__ == '__main__':

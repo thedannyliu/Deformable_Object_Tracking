@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "version": "v3",
+  "slides": 35,
+  "chinese_manuscript_characters": 28825,
+  "page_title_mapping_exact": true,
+  "all_visible_slide_XML_exact": true,
+  "all_media_bytes_exact": true,
+  "original_English_deck_unchanged": true,
+  "original_pptx_sha256": "657bbba5fca9cac6e0af30c01417d37b277271557838c22de3134e478955bd7f",
+  "chinese_notes_pptx_sha256": "01759bd19006e32e9515365db6fab47b808eec306debb91a2b2b6f08f3975a02",
+  "manuscript_sha256": "09220594f8e677b4f9ee0644b8cea307c4ac828f7f08e6c64a7f08b8a400217f",
+  "builder_sha256": "73f69f6a2054bf029c848a9d681edf07d3609a2ecf2260f91cb71615a21ed235",
+  "files": {
+    "pptx": "results/weekly_progress_20261027_v3/Weekly_Progress_ZH_Notes.pptx",
+    "manuscript": "docs/presentations/weekly_20261027/v3/SPEAKER_NOTES_zh_TW.md"
+  }
+}
