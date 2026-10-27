@@ -116,6 +116,26 @@ def main():
     simforecast.add_argument('--kind',choices=['rigid','rope'],required=True)
     simforecast.add_argument('--seed',type=int,choices=[0,1,2],required=True)
     simforecast.add_argument('--phase',choices=['development','test'],required=True)
+    stateeval=commands.add_parser('evaluate-states')
+    stateeval.add_argument('--campaign',required=True)
+    stateeval.add_argument('--reference',required=True)
+    stateeval.add_argument('--probes',required=True)
+    stateeval.add_argument('--output',required=True)
+    stateeval.add_argument('--kind',choices=['rigid','rope'],required=True)
+    stateeval.add_argument('--split',choices=['val','test'],required=True)
+    stateeval.add_argument('--seeds',nargs='+',type=int,required=True)
+    cfplan=commands.add_parser('counterfactual-plan')
+    cfplan.add_argument('--config',required=True)
+    cfplan.add_argument('--output',required=True)
+    cf=commands.add_parser('counterfactual')
+    cf.add_argument('--manifest',required=True)
+    cf.add_argument('--checkpoint',required=True)
+    cf.add_argument('--probes',required=True)
+    cf.add_argument('--output',required=True)
+    cf.add_argument('--kind',choices=['rigid','rope'],required=True)
+    cf.add_argument('--condition',choices=['clean','occlusion'],required=True)
+    cf.add_argument('--training-seed',type=int,required=True)
+    cf.add_argument('--length',type=int,choices=[0,40],default=40)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -190,6 +210,15 @@ def main():
     elif args.command=='forecast-pair':
         from .sim_campaign import forecast_pair
         forecast_pair(args.training_manifest,args.manifest,args.output,args.kind,args.seed,args.phase)
+    elif args.command=='evaluate-states':
+        from .state_evaluate import evaluate_states
+        evaluate_states(args.campaign,args.reference,args.probes,args.output,args.kind,args.split,args.seeds)
+    elif args.command=='counterfactual-plan':
+        from .counterfactual import plan_counterfactual
+        plan_counterfactual(args.config,args.output)
+    elif args.command=='counterfactual':
+        from .counterfactual import run_counterfactual
+        run_counterfactual(args.manifest,args.checkpoint,args.probes,args.output,args.kind,args.condition,args.training_seed,args.length)
 
 
 if __name__ == '__main__':
