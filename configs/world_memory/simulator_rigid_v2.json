@@ -48,5 +48,6 @@
     0.75,
     1.0
   ],
-  "visibility_rule": "report actual target pixel coverage; workspace mask fractions are not object coverage claims"
+  "visibility_rule": "report actual target pixel coverage; workspace mask fractions are not object coverage claims",
+  "retired_reason": "Cylindrical free-rigid preflight failed6of800; no rendering/training was launched"
 }

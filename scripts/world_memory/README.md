@@ -37,3 +37,36 @@ Real-task conditioning is reconstructed from measured robot joints using the
 official conversion function and independently checked URDF kinematics. It is
 labelled as measured-pose conditioning, not raw action-command deployment.
 RGB agreement is reported separately from physical-state accuracy.
+
+## Current entry points and cohorts
+
+The canonical primary worker configuration is
+`configs/world_memory/formal_pipeline.json`; numerical and statistical rules are
+in [STATISTICAL_PROTOCOL.md](../../docs/experiments/2026-10-27-world-memory/STATISTICAL_PROTOCOL.md).
+It maps valid raw data, frozen training checkpoints, readouts and output roots.
+Primary rigid uses **V3 planar XY/yaw**. Rope uses **V1 articulated geometry**.
+Rigid V1 and cylindrical V2 failed physical checks and are retained as negative
+evidence; historical configuration files are retired from new live-code plans.
+Original snapshots/commits reproduce historical attempts without renaming paths.
+
+| Layer | Modules | Responsibility |
+|---|---|---|
+| Provenance and acquisition | `core`, `acquire`, `data`, `iws` | Hashes, immutable snapshots, pinned artifacts, native model and input boundaries |
+| E0–E2 | `rollout`, `campaign`, `evaluate`, `protocol_audit`, `report` | Replay/parity, fixed-slot interventions, observation injection and image diagnostics |
+| Physical reference | `sim`, `physics_preflight`, `sim_audit` | Fixed material IDs, model-independent physical bounds/solver/source checks |
+| Native training | `training`, `training_campaign`, `precision_audit`, `sim_evaluate` | Shared codec, matched dynamics, executed attention/gradient evidence |
+| State readout | `features`, `forecast`, `probes`, `generated_probes`, `state_evaluate` | Native features, future-input isolation, separate reference/generated probes and controls |
+| Causal/method experiments | `counterfactual`, `memory`, `memory_evaluate` | Matched hidden worlds, swaps/anchors/roundtrip, FF/GRU/slots in actual closed loop |
+| Campaign and review | `readiness`, `pipeline`, `final_report`, `cohort_audit` | CPU prerequisite gates, E4→E5→E6 order, source-level statistics and independent output checks |
+
+All interfaces are subcommands of `python -m scripts.world_memory`; use `--help`
+or `<command> --help`. GPU work uses `run.sbatch`, CPU preparation/reporting uses
+`run_cpu.sbatch`. Working logs, code snapshots and bulk artifacts remain ignored.
+Shareable protocols/results stay under one dated documentation directory.
+
+Running primary workers use `results/world_memory/formal_pipeline_code_v4` and
+its frozen config copy. Their authoritative status is
+`results/world_memory/formal_pipeline_v1/workers/`; individual stage records are
+under `stages/`. The CPU collection job promotes result tables only after all
+workers and independent hash/identity/position checks pass. Secondary cloth,
+ratio, transfer and downstream tracker arms keep separate completion records.

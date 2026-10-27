@@ -27,5 +27,6 @@
   "forecast_initialization": "observed RGB history through31; native autoregression32 onward",
   "paired_sampling": "same source, image-window and control draws per training seed; only observation corruption differs",
   "test_policy": "no held-out model evaluation until protocol and readout choices frozen",
-  "dataset_audit": "results/world_memory/e3/rigid_v2_data_audit/audit.json"
+  "dataset_audit": "results/world_memory/e3/rigid_v2_data_audit/audit.json",
+  "retired_reason": "V2 physical preflight failed; training is forbidden"
 }

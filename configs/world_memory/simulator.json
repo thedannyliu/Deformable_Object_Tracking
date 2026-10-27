@@ -1,17 +1,54 @@
 {
   "protocol": "mujoco-material-memory-v1",
-  "kinds": ["rigid", "rope"],
-  "regimes": ["static", "moving", "contact"],
+  "kinds": [
+    "rigid",
+    "rope"
+  ],
+  "regimes": [
+    "static",
+    "moving",
+    "contact"
+  ],
   "frames": 200,
   "splits": {
-    "train": {"seed_start": 0, "sources_per_kind": 600},
-    "val": {"seed_start": 10000, "sources_per_kind": 100},
-    "test": {"seed_start": 20000, "sources_per_kind": 100}
+    "train": {
+      "seed_start": 0,
+      "sources_per_kind": 600
+    },
+    "val": {
+      "seed_start": 10000,
+      "sources_per_kind": 100
+    },
+    "test": {
+      "seed_start": 20000,
+      "sources_per_kind": 100
+    }
   },
   "independent_unit": "object kind, regime and physical seed; rendering variants remain grouped",
-  "occlusion_lengths": [0, 4, 5, 9, 10, 18, 20, 36, 40],
+  "occlusion_lengths": [
+    0,
+    4,
+    5,
+    9,
+    10,
+    18,
+    20,
+    36,
+    40
+  ],
   "occlusion_start": 32,
-  "workspace_mask_xyxy": [8, 8, 120, 120],
-  "occlusion_ratios": [0.25, 0.5, 0.75, 1.0],
-  "visibility_rule": "report actual target pixel coverage; workspace mask fractions are not object coverage claims"
+  "workspace_mask_xyxy": [
+    8,
+    8,
+    120,
+    120
+  ],
+  "occlusion_ratios": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "visibility_rule": "report actual target pixel coverage; workspace mask fractions are not object coverage claims",
+  "retired_reason": "Rigid V1 contains unbounded/unstable contact trajectories; primary rigid is V3, rope V1 retained"
 }

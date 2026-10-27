@@ -12,6 +12,7 @@ from .training import train
 def plan_training(config_path,output):
     output=Path(output).resolve();output.mkdir(parents=True,exist_ok=False)
     config=read_json(config_path)
+    if config.get('retired_reason'):raise ValueError(f'Historical configuration: {config["retired_reason"]}; use its original frozen manifest')
     ae=ROOT/config['autoencoder_checkpoint']
     if sha256(ae)!=config['autoencoder_sha256']:raise ValueError('AE checkpoint changed')
     dataset=ROOT/config['dataset_manifest']

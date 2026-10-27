@@ -211,6 +211,7 @@ def pilot(output):
 def dataset_plan(config_path,output):
     output=Path(output).resolve();output.mkdir(parents=True,exist_ok=False)
     config=read_json(config_path)
+    if config.get('retired_reason'):raise ValueError(f'Historical configuration: {config["retired_reason"]}; use its original frozen package')
     sources=[]
     for split,setting in config['splits'].items():
         for kind in config['kinds']:

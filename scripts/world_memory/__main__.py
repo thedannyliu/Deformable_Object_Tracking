@@ -176,6 +176,13 @@ def main():
     generated.add_argument('--condition',choices=['clean','occlusion'],required=True)
     generated.add_argument('--output',required=True)
     generated.add_argument('--steps',type=int,default=2000)
+    final=commands.add_parser('final-report')
+    final.add_argument('--config',required=True)
+    final.add_argument('--output',required=True)
+    collect=commands.add_parser('collect-primary')
+    collect.add_argument('--config',required=True)
+    collect.add_argument('--output',required=True)
+    collect.add_argument('--promote',action='store_true')
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -280,6 +287,12 @@ def main():
     elif args.command=='fit-generated-probes':
         from .generated_probes import fit_generated_probes
         fit_generated_probes(args.campaign,args.reference,args.kind,args.seed,args.condition,args.output,args.steps)
+    elif args.command=='final-report':
+        from .final_report import final_report
+        final_report(args.config,args.output)
+    elif args.command=='collect-primary':
+        from .cohort_audit import collect_primary
+        collect_primary(args.config,args.output,args.promote)
 
 
 if __name__ == '__main__':
