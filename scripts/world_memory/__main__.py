@@ -187,6 +187,19 @@ def main():
     watch=commands.add_parser('watch-jobs')
     watch.add_argument('--registry',required=True)
     watch.add_argument('--output',required=True)
+    transferacquire=commands.add_parser('acquire-transfer')
+    transferacquire.add_argument('--output',required=True)
+    transfer=commands.add_parser('transfer')
+    transfer.add_argument('--model',choices=['bimanual_rope_cam1','single_grasp_cam0','bimanual_sweep_cam0'],required=True)
+    transfer.add_argument('--output',required=True)
+    ratios=commands.add_parser('ratio-experiment')
+    ratios.add_argument('--config',required=True)
+    ratios.add_argument('--output',required=True)
+    ratios.add_argument('--kind',choices=['rigid','rope'],required=True)
+    tracking=commands.add_parser('tracker-pipeline')
+    tracking.add_argument('--config',required=True)
+    tracking.add_argument('--output',required=True)
+    tracking.add_argument('--kind',choices=['rigid','rope'],required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -300,6 +313,18 @@ def main():
     elif args.command=='watch-jobs':
         from .job_watch import watch_jobs
         watch_jobs(args.registry,args.output)
+    elif args.command=='acquire-transfer':
+        from .transfer import acquire_transfer
+        acquire_transfer(args.output)
+    elif args.command=='transfer':
+        from .transfer import run_transfer
+        run_transfer(args.model,args.output)
+    elif args.command=='ratio-experiment':
+        from .secondary import ratio_experiment
+        ratio_experiment(args.config,args.output,args.kind)
+    elif args.command=='tracker-pipeline':
+        from .secondary import tracker_pipeline
+        tracker_pipeline(args.config,args.output,args.kind)
 
 
 if __name__ == '__main__':

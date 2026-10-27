@@ -42,8 +42,8 @@ def fit_generated_probes(campaign,reference,kind,seed,condition,output,steps=200
     (x,b,a,y),groups,train_records=_rows(campaign,reference,kind,seed,condition,'train')
     (vx,vb,va,vy),vgroups,val_records=_rows(campaign,reference,kind,seed,condition,'val')
     shuffled=y.copy();rng=np.random.default_rng(0)
-    for regime in ['static','moving','contact']:
-        names=[g for g in np.unique(groups) if f'/{regime}/' in g]
+    for regime in sorted({Path(g).parent.name for g in np.unique(groups)}):
+        names=[g for g in np.unique(groups) if Path(g).parent.name==regime]
         for receiver,donor in zip(names,rng.permutation(names)):shuffled[groups==receiver]=y[groups==donor]
     scale=.36 if kind=='rigid' else .6;models={};scores={};device='cuda' if torch.cuda.is_available() else 'cpu'
     for name,inputs,validation,target in [('current',x,vx,y),('bank',b,vb,y),('shuffled',b,vb,shuffled),('action',a,va,y)]:

@@ -1,0 +1,32 @@
+{
+  "protocol": "original-idea-secondary-controls-v1",
+  "priority": "Execute after primary cohort independent collection passes",
+  "ratio": {
+    "sources_per_kind": 20,
+    "selection": "first20test sources in manifest order, fixed before scores",
+    "model_training_seed": 0,
+    "sampling_seed": 0,
+    "conditions": ["clean", "occlusion"],
+    "workspace_fractions": [0.25,0.5,0.75,1.0],
+    "lengths": [5,10,20,40],
+    "geometry": "fixed left strip of [8,8,120,120]; actual object-pixel overlap reported separately",
+    "access": "predict current frame, then inject current observation; no future GT mask placement",
+    "interpretation": "P1 clamping/partial-mask OOD stress, distinct from native memory forecasting"
+  },
+  "tracker": {
+    "sources_per_kind": 20,
+    "model_training_seed": 0,
+    "trackers": ["cotracker3_online", "bootstapir_offline"],
+    "conditions": ["actual_RGB_future_control", "output_mask18_actual_RGB", "WM_L0", "WM_L18", "WM_ff_L18", "WM_gru_L18", "WM_slots_L18"],
+    "queries": "only original material IDs visible/known at frame31; frame31 2D coordinates, no later GT",
+    "timeline": "frame31query, evaluate32..95; 2D PCK4 and capped error, visibility does not gate predictions",
+    "scope": "2D downstream diagnostic, not physical3D/manipulation validation; online-window/offline temporal access explicit"
+  },
+  "transfer": {
+    "models": ["bimanual_rope_cam1", "single_grasp_cam0", "bimanual_sweep_cam0"],
+    "episodes_per_task": 5,
+    "sampling_seeds": [0,1,2],
+    "conditions": ["native_h1", "native_h9", "online_clean_h9", "online_mask18_h9"],
+    "scope": "development-only image diagnostics; two rope cameras share physical source IDs; no3D GT"
+  }
+}

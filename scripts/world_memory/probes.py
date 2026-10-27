@@ -94,8 +94,8 @@ def fit_probes(root,kind,output,steps=2000):
     # Shuffle whole source trajectories within motion regime; never shuffle frames independently.
     shuffled=y.copy();rng=np.random.default_rng(0)
     unique=np.unique(groups)
-    for regime in ['static','moving','contact']:
-        names=[g for g in unique if f'/{regime}/' in g]
+    for regime in sorted({Path(g).parent.name for g in unique}):
+        names=[g for g in unique if Path(g).parent.name==regime]
         donor=rng.permutation(names)
         for receiver,source in zip(names,donor):shuffled[groups==receiver]=y[groups==source]
     for name,inputs,vinputs,labels in [('image',x,vx,y),('bank',b,vb,y),('action',a,va,y),('shuffled',x,vx,shuffled)]:
@@ -124,12 +124,17 @@ def fit_probes(root,kind,output,steps=2000):
         pred=network(torch.from_numpy((vx-mean)/std).to(device)).cpu().numpy();pred[:,:points*3]*=scale
     score=source_error(pred,vy,vgroups,points,scale)
     selected='mlp' if score<selection['image']['validation_source_macro_epe_normalized'] else 'ridge'
+    chosen=pred if selected=='mlp' else ridge_predict(models['image'],vx)
+    errors=np.linalg.norm((chosen[:,:points*3]-vy[:,:points*3]).reshape(-1,points,3),axis=-1)/scale
+    visible=vy[:,points*3:]>=.5
+    visible_errors=[errors[vgroups==g][visible[vgroups==g]].mean() for g in np.unique(vgroups) if visible[vgroups==g].any()]
     torch.save(dict(ridges=models,mlp={k:v.cpu() for k,v in network.state_dict().items()},mean=mean,std=std,
                     points=points,scale=scale,selected_image=selected,kind=kind),output/'probes.pt')
     write_json(output/'fit.json',dict(status='completed',kind=kind,points=points,scale_meters=scale,
                train_sources=len(np.unique(groups)),validation_sources=len(np.unique(vgroups)),
                frame_stride=4,lengths=[0,18],ridge_selection=selection,mlp_validation_source_macro_epe_normalized=score,
-               selected_image=selected,mlp_steps=steps,mlp_losses=losses,seed=0,device=device,
+               selected_image=selected,visible_calibration_source_macro_epe=float(np.mean(visible_errors)),visible_calibration_sources=len(visible_errors),
+               mlp_steps=steps,mlp_losses=losses,seed=0,device=device,
                supervision='Physical point IDs and visibility on train sources; validation selects readout only',
                train_files=train_files,validation_files=val_files,model_sha256=sha256(output/'probes.pt'),code=code_version()))
     print(kind,selection,'MLP',score,'selected',selected,flush=True)

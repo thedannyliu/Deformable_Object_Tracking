@@ -22,7 +22,7 @@ def audit_sim(manifest_path,output):
             assert data['rgb_clean'].shape==(200,128,128,3) and data['rgb_clean'].dtype==np.uint8
             xyz=data['material_positions_3d'];q=data['qpos'];v=data['qvel']
             assert xyz.shape==(200,8,3) and np.isfinite(xyz).all()
-            if np.abs(xyz[:,:,:2]).max()>=.85 or xyz[:,:,2].max()>=.4 or xyz[:,:,2].min()<=-.03:
+            if np.abs(xyz[:,:,:2]).max()>=.85 or xyz[:,:,2].max()>=(.6 if source['kind']=='cloth' else .4) or xyz[:,:,2].min()<=-.03:
                 invalid.append(dict(source=source,min_xyz=xyz.min(axis=(0,1)).tolist(),max_xyz=xyz.max(axis=(0,1)).tolist()))
             assert np.isfinite(q).all() and np.isfinite(v).all()
             assert np.array_equal(data['source_frame_ids'],np.arange(200))

@@ -58,7 +58,8 @@ def _load_training(campaign,reference,kind,seed,source_limit=64,condition='occlu
     records=[];input_z=[];target_z=[];xyz=[];visible=[];known=[];controls=[]
     root=Path(campaign)/kind/condition/f'trainseed{seed}'/'sampling0/train'
     folders=sorted(root.glob('*/seed*/L*/completion.json'))
-    folders=[p for p in folders if int(p.parent.parent.name.removeprefix('seed'))<source_limit]
+    selected_seeds=sorted({int(p.parent.parent.name.removeprefix('seed')) for p in folders})[:source_limit]
+    folders=[p for p in folders if int(p.parent.parent.name.removeprefix('seed')) in selected_seeds]
     if len(folders)!=source_limit*2:raise ValueError(f'Expected{source_limit}train sources×2lengths, found{len(folders)}')
     for completion in folders:
         folder=completion.parent;run=read_json(folder/'run.json');source=run['source'];length=run['length']

@@ -55,7 +55,7 @@ def generate_cloth(regime,seed,output,frames=200):
     (output/'scene.xml').write_text(xml)
     renderer=mujoco.Renderer(model,128,128);mujoco.mj_forward(model,data)
     for _ in range(100):mujoco.mj_step(model,data)
-    point_ids=np.array([0,4,8,36,40,44,72,80]);triangles=model.flex_elem.reshape(-1,3).copy()
+    point_ids=np.array([18,22,26,36,40,54,58,62]);triangles=model.flex_elem.reshape(-1,3).copy()
     arrays={name:[] for name in ['rgb_clean','material_positions_3d','projected_points_2d','point_visible_clean','point_self_occluded_clean','visibility_known','object_mask','qpos','qvel','robot_actions','contact_count']}
     for frame in range(frames):
         command=cloth_command(center,regime,frame,delay);data.mocap_pos[:]=command
