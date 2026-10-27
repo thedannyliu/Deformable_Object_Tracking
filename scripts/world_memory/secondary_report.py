@@ -21,7 +21,7 @@ def _summary(rows,keys,metric,expected_sources,allow_missing=False):
         assert len(sources)<=expected_sources
         if not allow_missing:assert len(sources)==expected_sources,'Incomplete independent-source set'
         values=[sum(v)/len(v) for v in sources.values()]
-        effect=_effect(values) if values else dict(mean_difference=None,ci95_low=None,ci95_high=None)
+        effect=_effect(values) if len(values)>=2 else dict(mean_difference=values[0] if values else None,ci95_low=None,ci95_high=None)
         result.append(dict(zip(keys,key),metric=metric,sources=len(sources),total_physical_sources=expected_sources,mean=effect['mean_difference'],
                            ci95_low=effect['ci95_low'],ci95_high=effect['ci95_high']))
     return result

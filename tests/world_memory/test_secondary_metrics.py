@@ -33,3 +33,10 @@ def test_no_eligible_sources_is_explicitly_missing_not_zero_error():
     result=_summary(rows,['method'],'score',3,allow_missing=True)[0]
     assert result['sources']==0 and result['total_physical_sources']==3
     assert result['mean'] is None and result['ci95_low'] is None
+
+
+def test_one_eligible_source_has_a_mean_without_invented_uncertainty():
+    rows=[dict(method='a',source_id=str(i),score=value) for i,value in enumerate([None,.25,None])]
+    result=_summary(rows,['method'],'score',3,allow_missing=True)[0]
+    assert result['sources']==1 and result['total_physical_sources']==3
+    assert result['mean']==.25 and result['ci95_low'] is None and result['ci95_high'] is None
