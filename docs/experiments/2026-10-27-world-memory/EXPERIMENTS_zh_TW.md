@@ -12,6 +12,8 @@
 
 另附：[完整官方pretrained在原場景的比較影片](PRETRAINED_BASELINES_zh_TW.md)。它們來自已稽核E1a caches，與自建MuJoCo模型的domain／初始化不同，不能直接排名。
 
+最新完成：[保留 pretrained dynamics 初始化後的 matched clean-generation 比較](PRETRAINED_ADAPTATION_RESULTS_zh_TW.md)。相同資料／codec／3,000 updates 下，三個 rigid 開發來源的 object IoU 都提高，三個 rope 來源都下降；六支 GT／scratch／pretrained-init+FT 影片全部保留。影片仍有破碎與工具消失，尚不能說 clean baseline 已合格，也不是 memory 改善結論。
+
 ## 0. 用同一條繩子，一步步理解整個研究
 
 ### 第一步：先分清楚「答案」與「預測」

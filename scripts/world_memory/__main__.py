@@ -263,6 +263,10 @@ def main():
     natural=commands.add_parser('natural-pilot')
     natural.add_argument('--output',required=True)
     natural.add_argument('--config')
+    natural_render=commands.add_parser('natural-render')
+    natural_render.add_argument('--input',required=True)
+    natural_render.add_argument('--output',required=True)
+    natural_render.add_argument('--ffmpeg',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -440,6 +444,9 @@ def main():
     elif args.command=='natural-pilot':
         from .natural import pilot
         pilot(args.output,args.config)
+    elif args.command=='natural-render':
+        from .natural_render import render_pilot
+        render_pilot(args.input,args.output,args.ffmpeg)
 
 
 if __name__ == '__main__':
