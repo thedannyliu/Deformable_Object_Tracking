@@ -83,6 +83,16 @@ def main():
     trainpair.add_argument('--manifest',required=True)
     trainpair.add_argument('--kind',choices=['rigid','rope'],required=True)
     trainpair.add_argument('--seed',type=int,choices=[0,1,2],required=True)
+    encparity=commands.add_parser('encoder-parity')
+    encparity.add_argument('--checkpoint',required=True)
+    encparity.add_argument('--output',required=True)
+    reference=commands.add_parser('encode-reference')
+    reference.add_argument('--manifest',required=True)
+    reference.add_argument('--checkpoint',required=True)
+    reference.add_argument('--output',required=True)
+    reference.add_argument('--kind',choices=['rigid','rope'],required=True)
+    reference.add_argument('--splits',nargs='+',choices=['train','val','test'],required=True)
+    reference.add_argument('--lengths',nargs='+',type=int,default=[0,18])
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -141,6 +151,12 @@ def main():
     elif args.command=='train-pair':
         from .training_campaign import train_pair
         train_pair(args.manifest,args.kind,args.seed)
+    elif args.command=='encoder-parity':
+        from .features import encoder_parity
+        encoder_parity(args.checkpoint,args.output)
+    elif args.command=='encode-reference':
+        from .features import encode_reference
+        encode_reference(args.manifest,args.checkpoint,args.output,args.kind,args.splits,args.lengths)
 
 
 if __name__ == '__main__':
