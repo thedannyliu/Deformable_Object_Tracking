@@ -30,6 +30,8 @@
 
 原始影像中心裁切並縮成 128×128，沿用既有官方資料 adapter。所有條件使用相同 source frames、actions、sampling seed=0；不是各自重新生成一條不同運動。每個來源是一個獨立開發場景，總共兩個，不能把數百幀當成數百個獨立實驗。
 
+這裡的 action conditioning 是既有 adapter 依錄影時間戳，從量測的 robot joint positions 以官方 FK／action conversion 計算的四維手臂座標，**不是直接使用 HDF5 的 raw action commands**。它提供機器人的運動條件，沒有把 T 的 GT 位置或形狀輸入模型。這是沿錄影條件重播的比較，沒有新跑機器人控制策略。
+
 | 條件 | 模型讀取哪些真實 RGB？ | 用途 |
 |---|---|---|
 | Native clean | 只讀第 0 幀；後面使用自己生成的 latent | 官方原始推論方式的無遮擋參考 |
@@ -74,6 +76,8 @@ P1 是我們加的測試介面，不能稱為官方原始 rollout。正式比較
 - **Partial / full proxy frames**：覆蓋比例在 `(0,0.99)`／`[0.99,1]` 的幀數，用來說明這些視覺條件實際蓋到多少物體；不能推出整個 3D T 的真實可見性。
 
 影片先用固定 10 FPS 方便比較，同時印出原始 timestamp 相對秒數；播放速度不等於實際資料採樣頻率，報告另列 timestamp 間隔。
+
+本次實際 timestamp 間隔中位數：episode 4 為 0.100042 秒，episode 2 為 0.100043 秒，約 10 Hz，因此 10 FPS 預覽在這兩段接近原始速度。
 
 ## 可以與不可以支持的說法
 
