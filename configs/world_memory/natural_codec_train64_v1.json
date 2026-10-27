@@ -1,0 +1,130 @@
+{
+  "protocol": "natural-observed-RGB-codec-disjoint-v1",
+  "role": "train_only_codec_inputs; not a memory test cohort",
+  "initial_y": -0.35,
+  "travel_y": 0.8,
+  "motion_start_frame": 32,
+  "motion_frames": 88,
+  "tool_start_offset": {
+    "rope": 0.08,
+    "rigid": 0.2
+  },
+  "tool_x": {
+    "rope": 0.14,
+    "rigid": 0.1
+  },
+  "tool_z": 0.02,
+  "tool_lag": 0.14,
+  "withdraw_start": 120,
+  "front_wall_y": -0.7,
+  "paddle_half": [
+    0.16,
+    0.025,
+    0.02
+  ],
+  "baffle_center": [
+    0.0,
+    -0.03,
+    0.16
+  ],
+  "baffle_half": [
+    0.4,
+    0.16,
+    0.01
+  ],
+  "min_hidden_pair_change_m": 0.01,
+  "candidates": [
+    [
+      "paddle_legacy_bend",
+      "box",
+      200000
+    ]
+  ],
+  "rigid_candidates": [
+    [
+      "paddle_legacy_bend",
+      "box",
+      200000
+    ]
+  ],
+  "render_gate": {
+    "minimum_reference_pixels": 20,
+    "minimum_return_area_fraction": 0.5,
+    "minimum_visible_known_points": 4,
+    "minimum_hidden_motion_m": 0.03,
+    "minimum_hidden_pair_change_m": 0.01
+  },
+  "reason": "Keep initial32frames stationary and board-clear; start rigid paddles behind full target extent, extend front workspace accordingly. Lower paddle height maintains contact while reducing camera blockage; lift and spread tools after push so the object actually reappears. Require visible return area and fixed material points, not just zero board-relative occlusion. Save sampled depths for independent visibility readback.",
+  "limits": "Uncalibrated toy physics; kind-specific tool offsets/shape and geometry preclude a simple causal rigid/deformable claim.",
+  "split": "train",
+  "kinds": [
+    "rope"
+  ],
+  "seeds": [
+    42000,
+    42001,
+    42002,
+    42003,
+    42004,
+    42005,
+    42006,
+    42007,
+    42008,
+    42009,
+    42010,
+    42011,
+    42012,
+    42013,
+    42014,
+    42015,
+    42016,
+    42017,
+    42018,
+    42019,
+    42020,
+    42021,
+    42022,
+    42023,
+    42024,
+    42025,
+    42026,
+    42027,
+    42028,
+    42029,
+    42030,
+    42031,
+    42032,
+    42033,
+    42034,
+    42035,
+    42036,
+    42037,
+    42038,
+    42039,
+    42040,
+    42041,
+    42042,
+    42043,
+    42044,
+    42045,
+    42046,
+    42047,
+    42048,
+    42049,
+    42050,
+    42051,
+    42052,
+    42053,
+    42054,
+    42055,
+    42056,
+    42057,
+    42058,
+    42059,
+    42060,
+    42061,
+    42062,
+    42063
+  ],
+  "selection": "All prespecified seeds exported if physical admissibility passes; no filtering by occlusion/model outcome. Disjoint from development seeds40000..2 and cloth41000..2."
+}

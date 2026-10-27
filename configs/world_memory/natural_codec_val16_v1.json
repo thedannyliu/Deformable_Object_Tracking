@@ -1,0 +1,82 @@
+{
+  "protocol": "natural-observed-RGB-codec-disjoint-v1",
+  "role": "val_only_codec_inputs; not a memory test cohort",
+  "initial_y": -0.35,
+  "travel_y": 0.8,
+  "motion_start_frame": 32,
+  "motion_frames": 88,
+  "tool_start_offset": {
+    "rope": 0.08,
+    "rigid": 0.2
+  },
+  "tool_x": {
+    "rope": 0.14,
+    "rigid": 0.1
+  },
+  "tool_z": 0.02,
+  "tool_lag": 0.14,
+  "withdraw_start": 120,
+  "front_wall_y": -0.7,
+  "paddle_half": [
+    0.16,
+    0.025,
+    0.02
+  ],
+  "baffle_center": [
+    0.0,
+    -0.03,
+    0.16
+  ],
+  "baffle_half": [
+    0.4,
+    0.16,
+    0.01
+  ],
+  "min_hidden_pair_change_m": 0.01,
+  "candidates": [
+    [
+      "paddle_legacy_bend",
+      "box",
+      200000
+    ]
+  ],
+  "rigid_candidates": [
+    [
+      "paddle_legacy_bend",
+      "box",
+      200000
+    ]
+  ],
+  "render_gate": {
+    "minimum_reference_pixels": 20,
+    "minimum_return_area_fraction": 0.5,
+    "minimum_visible_known_points": 4,
+    "minimum_hidden_motion_m": 0.03,
+    "minimum_hidden_pair_change_m": 0.01
+  },
+  "reason": "Keep initial32frames stationary and board-clear; start rigid paddles behind full target extent, extend front workspace accordingly. Lower paddle height maintains contact while reducing camera blockage; lift and spread tools after push so the object actually reappears. Require visible return area and fixed material points, not just zero board-relative occlusion. Save sampled depths for independent visibility readback.",
+  "limits": "Uncalibrated toy physics; kind-specific tool offsets/shape and geometry preclude a simple causal rigid/deformable claim.",
+  "split": "val",
+  "kinds": [
+    "rope"
+  ],
+  "seeds": [
+    43000,
+    43001,
+    43002,
+    43003,
+    43004,
+    43005,
+    43006,
+    43007,
+    43008,
+    43009,
+    43010,
+    43011,
+    43012,
+    43013,
+    43014,
+    43015
+  ],
+  "selection": "All prespecified seeds exported if physical admissibility passes; no filtering by occlusion/model outcome. Disjoint from development seeds40000..2 and cloth41000..2."
+}
