@@ -6,6 +6,8 @@
 
 **影片模型來源：**`WM native`指自建MuJoCo資料上重新訓練、未加E6 memory的IWS架構；不是官方發布的pretrained dynamics示範。Shared AE由官方rope權重warm-start後適配500updates，各類dynamics從隨機初始化訓練3000updates。影片目前屬失敗診斷；原標籤未充分表達這項區別。兩類皆正在做[AE／單步／連續預測前置診斷](FOUNDATION_PROTOCOL_zh_TW.md)。
 
+修正後的完整研究順序與逐項可保留結論，見[實驗重設與仍有效的結論](REDESIGN_AND_VALID_CLAIMS_zh_TW.md)。以下保留原實驗的實際設定與證據，不能視為修正後設計已執行。
+
 ## 0. 用同一條繩子，一步步理解整個研究
 
 ### 第一步：先分清楚「答案」與「預測」
