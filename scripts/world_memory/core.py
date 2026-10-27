@@ -33,7 +33,11 @@ def read_json(path: str | Path):
 
 
 def code_version() -> dict:
-    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    snapshot=Path(__file__).resolve().parents[2]/'snapshot.json'
+    if snapshot.exists() and snapshot.parent!=ROOT:
+        commit=read_json(snapshot)['commit']
+    else:
+        commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     files = sorted(Path(__file__).parent.glob('*.py'))
     return {'commit': commit, 'package_sha256': {p.name: sha256(p) for p in files}}
 
