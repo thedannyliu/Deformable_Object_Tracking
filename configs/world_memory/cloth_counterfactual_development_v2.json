@@ -1,0 +1,14 @@
+{
+  "protocol": "matched-fold-natural-occlusion-development-v2",
+  "seeds": [41000, 41001, 41002],
+  "frames": 230,
+  "role": "Development-only corrected attempt after V1 invalidated; no held-out or learned-model evidence",
+  "variants": ["left_over_right", "right_over_left"],
+  "shared": "Identical initial81vertex mesh/state/XML. Four NAMED grasp connect equalities release at75; implicit mesh inextensibility equality remains active at all frames. Controls exactly identical from75 onward.",
+  "intervention": "Only pre-release folding actions differ, then centered folded halves, common parked grasps and common paddle sweep after90; no state-dependent controls",
+  "gates": "Same V1 initial32uncovered,opposite2mmleft/rightmaterialheightorder,10commonfull/clearframes,2cmhidden/revealcontrast,no warnings/physicalbounds; additionally verify mesh equality alwaysactive and maximum relative material-edge error<=5%",
+  "failure_provenance": "V1 job6630248 cancelled after engine inspection showed neq5; old eq_active[:]=0 disabled mesh equality. CompletedA/partialB preserved and marked INVALIDATION.json; not a valid cloth result.",
+  "next_gate": "Independent state/edge/action audit and actual identical current RGB during occlusion; renderer segmentation/depth before any memory-swap claim",
+  "material_scope": "Inextensible zero-bending triangular sheet, not calibrated textile material",
+  "storage_reservation_bytes": 33554432
+}

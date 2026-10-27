@@ -19,7 +19,7 @@ def matched_scene(center):
     x,y=center
     corners=[(0,-1,-1),(8,-1,1),(72,1,-1),(80,1,1)]
     grips=''.join(f'<body name="grip{k}" mocap="true" pos="{x+sx*.15} {y+sy*.15} .03"><geom type="sphere" size=".012" rgba=".85 .35 .12 1" contype="0" conaffinity="0"/></body>' for k,(_,sx,sy) in enumerate(corners))
-    equality=''.join(f'<connect body1="cloth_{vertex}" body2="grip{k}" anchor="0 0 0" solref=".02 1"/>' for k,(vertex,_,_) in enumerate(corners))
+    equality=''.join(f'<connect name="grasp{k}" body1="cloth_{vertex}" body2="grip{k}" anchor="0 0 0" solref=".02 1"/>' for k,(vertex,_,_) in enumerate(corners))
     uv=' '.join(f'{i/8} {j/8}' for i in range(9) for j in range(9))
     return f'''<mujoco><compiler angle="radian"/><option timestep=".001" integrator="implicitfast" solver="Newton" iterations="80" jacobian="sparse"/>
     <visual><global offwidth="128" offheight="128"/></visual>
@@ -53,6 +53,11 @@ def command(center, variant, frame):
     return np.concatenate([grips,paddle[None]]),active
 
 
+def set_grasps_active(eq_active, grasp_ids, active):
+    """Only the four actuator grasps change; preserve mesh equalities."""
+    eq_active[grasp_ids]=int(active)
+
+
 def trajectory(seed, variant, frames=230, failure_path=None):
     import mujoco
     rng=np.random.default_rng(seed);center=np.array([rng.uniform(-.015,.015),-.45+rng.uniform(-.005,.005)])
@@ -60,27 +65,40 @@ def trajectory(seed, variant, frames=230, failure_path=None):
     if failure_path is not None:
         (Path(failure_path)/'scene.xml').write_text(xml)
     model=mujoco.MjModel.from_xml_string(xml);data=mujoco.MjData(model)
+    grasp_ids=np.array([mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_EQUALITY,f'grasp{k}') for k in range(4)])
+    assert len(set(grasp_ids))==4 and (grasp_ids>=0).all()
+    assert all(model.eq_type[i]==mujoco.mjtEq.mjEQ_CONNECT for i in grasp_ids)
+    mesh_equalities=np.flatnonzero(model.eq_type==mujoco.mjtEq.mjEQ_FLEX)
+    assert len(mesh_equalities)==1
+    edges=model.flex_edge.copy();rest=model.flexedge_length0.copy()
     for _ in range(100):mujoco.mj_step(model,data)
     initial_qpos=data.qpos.copy();initial_qvel=data.qvel.copy()
-    arrays={key:[] for key in ['vertices','xyz','uv','qpos','qvel','actions','eq_active','covered_vertices','contacts']}
+    arrays={key:[] for key in ['vertices','xyz','uv','qpos','qvel','actions','eq_active','covered_vertices','contacts','maximum_edge_relative_error']}
     for frame in range(frames):
-        action,active=command(center,variant,frame);data.mocap_pos[:]=action;data.eq_active[:]=int(active)
+        action,active=command(center,variant,frame);data.mocap_pos[:]=action
+        set_grasps_active(data.eq_active,grasp_ids,active)
+        assert data.eq_active[mesh_equalities].all(), 'Mesh inextensibility must remain active'
         contacts=0
         for _ in range(100):mujoco.mj_step(model,data);contacts+=data.ncon
         mujoco.mj_forward(model,data)
         vertices=data.flexvert_xpos.copy();points=vertices[POINT_IDS];uv,_=_project(model,data,points)
-        if not np.isfinite(vertices).all() or np.abs(vertices[:,:2]).max()>.9 or vertices[:,2].min()<-.02 or vertices[:,2].max()>.55:
+        strain=float(np.max(np.abs(np.linalg.norm(vertices[edges[:,0]]-vertices[edges[:,1]],axis=-1)/rest-1)))
+        if not np.isfinite(vertices).all() or np.abs(vertices[:,:2]).max()>.9 or vertices[:,2].min()<-.02 or vertices[:,2].max()>.55 or strain>.05:
             if failure_path is not None:
                 np.savez_compressed(Path(failure_path)/'failed_state.npz',qpos=data.qpos.copy(),qvel=data.qvel.copy(),vertices=vertices,actions=action,eq_active=data.eq_active.copy())
                 write_json(Path(failure_path)/'failure.json',dict(seed=seed,variant=variant,frame=frame,reason='physical admissibility'))
             raise RuntimeError(f'Invalid matched-cloth physics at frame{frame}')
+        if failure_path is not None and frame%10==0:
+            write_json(Path(failure_path)/'progress.json',dict(frame=frame,frames=frames,maximum_edge_relative_error=strain,**runtime()))
         values=dict(vertices=vertices,xyz=points,uv=uv,qpos=data.qpos.copy(),qvel=data.qvel.copy(),
                     actions=np.r_[action.reshape(-1),float(active)],eq_active=data.eq_active.copy(),
-                    covered_vertices=covered_by_box(data.cam_xpos[0],vertices,BOARD_CENTER,BOARD_HALF),contacts=contacts)
+                    covered_vertices=covered_by_box(data.cam_xpos[0],vertices,BOARD_CENTER,BOARD_HALF),contacts=contacts,
+                    maximum_edge_relative_error=strain)
         for key,value in values.items():arrays[key].append(value)
     arrays={key:np.asarray(value) for key,value in arrays.items()}
     arrays.update(initial_qpos=initial_qpos,initial_qvel=initial_qvel,camera=data.cam_xpos[0].copy(),
                   triangles=model.flex_elem.reshape(-1,3).copy(),material_vertex_ids=POINT_IDS,
+                  material_edges=edges,rest_edge_lengths=rest,grasp_equality_ids=grasp_ids,mesh_equality_ids=mesh_equalities,
                   source_frame_ids=np.arange(frames),timestamps=(np.arange(frames)+1)*.1,
                   board_center=BOARD_CENTER,board_half=BOARD_HALF)
     return xml,arrays,[int(w.number) for w in data.warning]
@@ -118,12 +136,14 @@ def pilot(config_path,output):
             hidden=float(contrast[s:e].mean()) if e>s else 0.
             reveal=float(contrast[rs:re].mean()) if re>rs else 0.
             prefix=bool(not a['covered_vertices'][:32].any() and not b['covered_vertices'][:32].any())
-            passed=bool(prefix and s>=75 and e-s>=10 and re-rs>=10 and hidden>=.02 and reveal>=.02 and order[0]>.002 and order[1]<-.002 and not any(w for v in pair['variants'] for w in v['warnings']))
+            maxstrain=max(float(v['maximum_edge_relative_error'].max()) for v in worlds)
+            passed=bool(prefix and s>=75 and e-s>=10 and re-rs>=10 and hidden>=.02 and reveal>=.02 and order[0]>.002 and order[1]<-.002 and maxstrain<=.05 and not any(w for v in pair['variants'] for w in v['warnings']))
             pair.update(status='completed_GT_measurements',passed=passed,initial_state_exact=True,scene_exact=True,
                         post_release_actions_exact=True,equality_schedule_exact=True,prefix32_all_vertices_uncovered=prefix,
                         common_full_vertex_interval=[s,e],common_clear_reappearance_interval=[rs,re],
                         hidden_mean_material_contrast_m=hidden,reappearance_mean_material_contrast_m=reveal,
                         pre_release_left_minus_right_mean_height_m=order,
+                        maximum_edge_relative_error=maxstrain,
                         visibility_scope='All81mesh-vertex camera rays; exact RGB matching/pixel/depth verification still required')
         except Exception as error:
             pair.update(status='failed',passed=False,error=repr(error))
