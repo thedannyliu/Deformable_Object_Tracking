@@ -46,6 +46,30 @@ per GPU; shared checkpoint/dataset downloads are serialized per artifact.
 New GPU architectures need their own numerical/operation smoke before pooling
 conditions. Paired conditions use the same hardware where practicable.
 
+## Physical-state protocol fixed before test evaluation
+
+The main simulator forecast is initialized from **observed visible RGB history
+through frame31**, then runs natively from frame32 without further real RGB
+injection. The baseline receives its effective last9 encoded observations;
+recurrent methods may process the same earlier observations during burn-in.
+This is declared history-conditioned forecasting, distinct from released
+single-frame-from-zero replay in E0. It lets the model observe pre-occlusion
+motion (including the moving-control impulse at20) instead of being asked to
+predict an unobserved random disturbance. Future physical state is never supplied.
+
+Clean/occluded conditions share physics, RGB history through31, robot commands
+and source IDs. The sole action difference is the explicitly provided external
+occluder schedule bit. Static, moving and contact strata remain separate; moving
+and contact are the principal nontrivial state-prediction strata. Physical surface
+identity may be unobservable in a short visible prefix; probe calibration and
+longer-history/texture controls determine the interpretation of negative results.
+
+Shared AE development checkpoint:500 steps, seed0,64 train sources per kind,
+batch8, original IWS CTM autoencoder loss, warm-started from released rope AE.
+Validation uses source-disjoint simulator val seeds only. This fixed shared AE
+is used across matched dynamics conditions/seeds. Dynamics training uses the
+registered600 train sources per kind; held-out test is not used for model choice.
+
 Working commands, failures and job IDs: local `runbook/streams/world_memory_execution.md`.
 Durable result tables and source-level denominators will be added here as each
 stage passes. No completed experiments are claimed in this initial ledger.

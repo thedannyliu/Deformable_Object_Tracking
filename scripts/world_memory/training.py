@@ -59,7 +59,7 @@ class SimulationInputs(IterableDataset):
                    'action':torch.from_numpy(action)}
 
 
-def build_model(stage,seed,train_sources,*,ae_checkpoint=None,warm_start=True):
+def build_model(stage,seed,train_sources,*,ae_checkpoint=None,warm_start=True,attention_backend='math'):
     import lightning.pytorch as pl
     from interactive_world_sim.algorithms.latent_dynamics.latent_world_model import LatentWorldModel
     from interactive_world_sim.utils.normalizer import LinearNormalizer,get_image_range_normalizer
@@ -106,13 +106,16 @@ def build_model(stage,seed,train_sources,*,ae_checkpoint=None,warm_start=True):
     model.set_normalizer(normalizer)
     from torch.nn.attention import SDPBackend
     for module in model.modules():
-        if hasattr(module,'cuda_backends'):module.cuda_backends=[SDPBackend.MATH]
+        if hasattr(module,'cuda_backends'):
+            module.cuda_backends=([SDPBackend.MATH] if attention_backend=='math' else
+                                  [SDPBackend.FLASH_ATTENTION,SDPBackend.EFFICIENT_ATTENTION,SDPBackend.MATH])
     if stage==2:
         model.encoder.requires_grad_(False);model.decoder.requires_grad_(False)
     return model,cfg,initialization
 
 
-def train(manifest_path,output,*,stage,kind,condition,seed,steps,batch_size,source_limit=None,ae_checkpoint=None):
+def train(manifest_path,output,*,stage,kind,condition,seed,steps,batch_size,source_limit=None,ae_checkpoint=None,
+          precision='32-true',attention_backend='math'):
     import lightning.pytorch as pl
     from lightning.pytorch.callbacks import ModelCheckpoint
     os.environ['WANDB_MODE']='disabled'
@@ -129,7 +132,7 @@ def train(manifest_path,output,*,stage,kind,condition,seed,steps,batch_size,sour
     output=Path(output).resolve();output.mkdir(parents=True,exist_ok=False)
     write_json(output/'status.json',dict(status='initializing',**runtime()))
     try:
-        model,cfg,initialization=build_model(stage,seed,sources,ae_checkpoint=ae_checkpoint)
+        model,cfg,initialization=build_model(stage,seed,sources,ae_checkpoint=ae_checkpoint,attention_backend=attention_backend)
         dataset=SimulationInputs(sources,seed=seed,stage=stage,condition=condition)
         loader=DataLoader(dataset,batch_size=batch_size,num_workers=0,pin_memory=True)
         specification=dict(stage=stage,kind=kind,condition=condition,seed=seed,optimizer_steps=steps,batch_size=batch_size,
@@ -139,19 +142,31 @@ def train(manifest_path,output,*,stage,kind,condition,seed,steps,batch_size,sour
                            effective_algorithm=OmegaConf.to_container(cfg.algorithm,resolve=False),
                            gpu=torch.cuda.get_device_name(),torch_version=torch.__version__,
                            cuda_version=torch.version.cuda,cudnn_version=torch.backends.cudnn.version())
+        specification['precision']=precision
+        specification['attention_backend']=attention_backend
         write_json(output/'specification.json',specification)
         OmegaConf.save(cfg,output/'config.yaml')
         callback=ModelCheckpoint(dirpath=output/'checkpoints',every_n_train_steps=min(500,steps),save_top_k=0,save_last=True)
         class Evidence(pl.Callback):
             def __init__(self):
-                self.rows=[];self.counts=Counter();self.handles=[]
+                self.rows=[];self.counts=Counter();self.handles=[];self.profile=None
             def on_fit_start(self,trainer,module):
                 for name,part in module.named_modules():
                     label=name if name in ['encoder','decoder','dynamics'] else 'attention' if part.__class__.__name__ in ['Attention','LinearAttention','QKVAttention','QKVAttentionLegacy'] else None
                     if label:
                         def count(part,inputs,result,key=label):self.counts[key]+=1
                         self.handles.append(part.register_forward_hook(count))
+            def on_train_batch_start(self,trainer,module,batch,batch_idx):
+                if batch_idx==0:
+                    self.profile=torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU])
+                    self.profile.start()
             def on_train_batch_end(self,trainer,module,outputs,batch,batch_idx):
+                if self.profile is not None:
+                    self.profile.stop()
+                    operations={event.key:event.count for event in self.profile.key_averages() if '_scaled_dot_product' in event.key}
+                    write_json(output/'attention_dispatch.json',dict(operations=operations,precision=precision,allowed_backend=attention_backend))
+                    if stage==2 and not operations:raise RuntimeError('No SDPA operation observed in dynamics training')
+                    self.profile=None
                 loss=float(outputs['loss'].detach())
                 if not np.isfinite(loss):raise RuntimeError('Non-finite training loss')
                 if trainer.global_step%50==0 or trainer.global_step==steps:
@@ -162,18 +177,20 @@ def train(manifest_path,output,*,stage,kind,condition,seed,steps,batch_size,sour
         trained_part=model.decoder if stage==1 else model.dynamics
         sample_parameter=next(trained_part.parameters())
         before=sample_parameter.detach().cpu().clone()
-        trainer=pl.Trainer(accelerator='gpu',devices=1,precision='32-true',max_steps=steps,
+        trainer=pl.Trainer(accelerator='gpu',devices=1,precision=precision,max_steps=steps,
                            logger=False,enable_progress_bar=False,enable_model_summary=False,
                            callbacks=[callback,evidence],num_sanity_val_steps=0,limit_val_batches=0,
                            gradient_clip_val=1.0,log_every_n_steps=50,default_root_dir=output)
         started=time.perf_counter()
+        torch.cuda.reset_peak_memory_stats()
         trainer.fit(model,train_dataloaders=loader)
         trainer.save_checkpoint(output/'final.ckpt')
         changed=float((sample_parameter.detach().cpu()-before).abs().max())
         if changed==0:raise RuntimeError('Training completed without changing a sampled optimized parameter')
         write_json(output/'status.json',dict(status='completed',steps=trainer.global_step,
                    elapsed_seconds=time.perf_counter()-started,checkpoint_sha256=sha256(output/'final.ckpt'),
-                   sampled_parameter_max_change=changed,operation_counts=dict(evidence.counts),**runtime()))
+                   sampled_parameter_max_change=changed,operation_counts=dict(evidence.counts),
+                   peak_allocated_bytes=torch.cuda.max_memory_allocated(),**runtime()))
     except Exception as error:
         write_json(output/'status.json',dict(status='failed',error=str(error),**runtime()))
         raise

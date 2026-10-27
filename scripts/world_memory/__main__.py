@@ -57,6 +57,8 @@ def main():
     training.add_argument('--batch-size',type=int,default=8)
     training.add_argument('--source-limit',type=int)
     training.add_argument('--ae-checkpoint')
+    training.add_argument('--precision',choices=['32-true','bf16-mixed'],default='32-true')
+    training.add_argument('--attention-backend',choices=['math','auto'],default='math')
     protocols=commands.add_parser('protocol-audit')
     protocols.add_argument('--task',choices=['pusht','bimanual_rope'],required=True)
     protocols.add_argument('--output',required=True)
@@ -67,6 +69,13 @@ def main():
     aecheck.add_argument('--source-limit',type=int,default=4)
     plotting=commands.add_parser('plot-diagnostics')
     plotting.add_argument('--evidence',required=True)
+    simaudit=commands.add_parser('sim-audit')
+    simaudit.add_argument('--manifest',required=True)
+    simaudit.add_argument('--output',required=True)
+    precisionaudit=commands.add_parser('precision-audit')
+    precisionaudit.add_argument('--manifest',required=True)
+    precisionaudit.add_argument('--checkpoint',required=True)
+    precisionaudit.add_argument('--output',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -103,7 +112,7 @@ def main():
         from .training import train
         train(args.manifest,args.output,stage=args.stage,kind=args.kind,condition=args.condition,
               seed=args.seed,steps=args.steps,batch_size=args.batch_size,source_limit=args.source_limit,
-              ae_checkpoint=args.ae_checkpoint)
+              ae_checkpoint=args.ae_checkpoint,precision=args.precision,attention_backend=args.attention_backend)
     elif args.command=='protocol-audit':
         from .protocol_audit import protocol_audit
         protocol_audit(args.task,args.output)
@@ -113,6 +122,12 @@ def main():
     elif args.command=='plot-diagnostics':
         from .report import plot_diagnostics
         plot_diagnostics(args.evidence)
+    elif args.command=='sim-audit':
+        from .sim_audit import audit_sim
+        audit_sim(args.manifest,args.output)
+    elif args.command=='precision-audit':
+        from .precision_audit import precision_audit
+        precision_audit(args.manifest,args.checkpoint,args.output)
 
 
 if __name__ == '__main__':
