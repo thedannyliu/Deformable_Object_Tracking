@@ -8,6 +8,7 @@ import json
 import sys
 import subprocess
 import time
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -36,7 +37,7 @@ def random_stream(seed: int, frame: int, channel: str):
 
 
 class IWSAdapter:
-    def __init__(self, task: str):
+    def __init__(self, task: str, checkpoint=None, config=None):
         if not torch.cuda.is_available():
             raise RuntimeError('IWS GPU operations require a Slurm GPU allocation')
         torch.set_num_threads(4)
@@ -51,8 +52,9 @@ class IWSAdapter:
         from interactive_world_sim.algorithms.latent_dynamics.latent_world_model import LatentWorldModel
         from interactive_world_sim.algorithms.common.diffusion_helper import render_img_cm
         self.render_img_cm = render_img_cm
-        checkpoint = ROOT/f'checkpoints/iws/{TASKS[task]}/checkpoints/best.ckpt'
-        config = checkpoint.parent.parent/'.hydra/config.yaml'
+        released=checkpoint is None
+        checkpoint = (ROOT/f'checkpoints/iws/{TASKS[task]}/checkpoints/best.ckpt' if released else Path(checkpoint)).resolve()
+        config = Path(config) if config else (checkpoint.parent.parent/'.hydra/config.yaml' if released else checkpoint.parent/'config.yaml')
         cfg = OmegaConf.load(config)
         cfg.n_frames = 10
         cfg.algorithm.n_frames = 10

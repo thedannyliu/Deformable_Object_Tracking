@@ -93,6 +93,17 @@ def main():
     reference.add_argument('--kind',choices=['rigid','rope'],required=True)
     reference.add_argument('--splits',nargs='+',choices=['train','val','test'],required=True)
     reference.add_argument('--lengths',nargs='+',type=int,default=[0,18])
+    forecasts=commands.add_parser('cache-forecasts')
+    forecasts.add_argument('--manifest',required=True)
+    forecasts.add_argument('--checkpoint',required=True)
+    forecasts.add_argument('--output',required=True)
+    forecasts.add_argument('--kind',choices=['rigid','rope'],required=True)
+    forecasts.add_argument('--condition',choices=['clean','occlusion'],required=True)
+    forecasts.add_argument('--training-seed',type=int,required=True)
+    forecasts.add_argument('--splits',nargs='+',choices=['train','val','test'],required=True)
+    forecasts.add_argument('--lengths',nargs='+',type=int,default=[0,18])
+    forecasts.add_argument('--source-limit',type=int)
+    forecasts.add_argument('--sampling-seed',type=int,default=0)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -157,6 +168,10 @@ def main():
     elif args.command=='encode-reference':
         from .features import encode_reference
         encode_reference(args.manifest,args.checkpoint,args.output,args.kind,args.splits,args.lengths)
+    elif args.command=='cache-forecasts':
+        from .forecast import cache_forecasts
+        cache_forecasts(args.manifest,args.checkpoint,args.output,args.kind,args.condition,args.training_seed,
+                        args.splits,args.lengths,args.source_limit,args.sampling_seed)
 
 
 if __name__ == '__main__':
