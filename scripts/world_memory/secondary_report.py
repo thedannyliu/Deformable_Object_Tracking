@@ -38,6 +38,17 @@ def collect_secondary(primary_config,cloth_config,output,promote=False):
     output=Path(output);output.mkdir(parents=True,exist_ok=False);audits={};ratio=[];tracker=[];transfer=[]
     try:
         assert read_json(ROOT/'results/world_memory/primary_report_v3/COMPLETION.json')['status']=='passed'
+        from .validation_competence import assess
+        assess(primary_config,output/'validation_competence')
+        from .counterfactual_supplement import collect_supplement
+        collect_supplement(primary_config,ROOT/'results/world_memory/e5_supplement_v1',output/'e5_supplement')
+        pose_root=ROOT/'results/world_memory/rigid_pose_v1'
+        assert read_json(pose_root/'report.json')['status']=='completed'
+        audits['rigid_pose']=dict(report_sha256=sha256(pose_root/'report.json'))
+        visual=read_json(ROOT/'results/world_memory/visual_review_v1/report.json')
+        assert visual['status']=='completed' and all(sha256(item['path'])==item['sha256'] for item in visual['artifacts'])
+        audits['visual_review']=dict(report_sha256=sha256(ROOT/'results/world_memory/visual_review_v1/report.json'),
+                                     artifacts=len(visual['artifacts']),selection_rule=visual['selection_rule'])
         for kind in ['rigid','rope']:
             root=ROOT/f'results/world_memory/secondary/ratios/{kind}'
             report=read_json(root/'report.json');assert report['status']=='completed' and report['cases']==680
@@ -61,12 +72,14 @@ def collect_secondary(primary_config,cloth_config,output,promote=False):
                'Ratio、WM→tracker、released-task sensitivity與cloth cohort已完成，通過case數量與artifact hash驗收；cloth位置另做獨立重算。',
                '', '各表先在physical source內平均重複量測；ratio/tracker每類20sources，released task每個5sources，cloth40test sources、3training seeds。',
                '', 'Workspace比例不等於物體遮擋率；tracker結果只驗證2D下游誤差。Published mini-val sensitivity不是未見任務zero-shot泛化。Cloth為無彎曲剛度的不可伸長三角sheet，不代表已校準真實紡織材料。',
-               '', '結果表：RATIO_SOURCE_SUMMARY.csv、TRACKER_SOURCE_SUMMARY.csv、TRANSFER_SOURCE_SUMMARY.csv與cloth/CLOTH_PRIMARY_EFFECTS.csv。',
+               '', '結果表：RATIO_SOURCE_SUMMARY.csv、TRACKER_SOURCE_SUMMARY.csv、TRANSFER_SOURCE_SUMMARY.csv、CLOTH_PRIMARY_EFFECTS.csv、RIGID_POSE_SUMMARY.csv與E5_L18_NOISE_CONTROLS.csv。',
                '', '完整來源、方法與claim限制見EXPERIMENTS_zh_TW.md；這些延伸不改寫已凍結的主test假說。']
         (output/'SECONDARY_RESULTS_zh_TW.md').write_text('\n'.join(lines)+'\n')
         if promote:
             destination=ROOT/'docs/experiments/2026-10-27-world-memory';files=[]
-            for path in list(output.glob('*.csv'))+[output/'SECONDARY_RESULTS_zh_TW.md',output/'COMPLETION.json']+list((output/'cloth').glob('*.csv')):
+            for path in (list(output.glob('*.csv'))+[output/'SECONDARY_RESULTS_zh_TW.md',output/'COMPLETION.json']
+                         +list((output/'cloth').glob('*.csv'))+list((output/'e5_supplement').glob('*.csv'))
+                         +list((output/'validation_competence').glob('*.csv'))+[pose_root/'RIGID_POSE_SUMMARY.csv']):
                 name='SECONDARY_COMPLETION.json' if path.name=='COMPLETION.json' else path.name
                 shutil.copyfile(path,destination/name);files.append(str((destination/name).relative_to(ROOT)))
             branch=subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip()

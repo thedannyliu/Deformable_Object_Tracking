@@ -135,7 +135,8 @@ def main():
     cf.add_argument('--kind',choices=['rigid','rope'],required=True)
     cf.add_argument('--condition',choices=['clean','occlusion'],required=True)
     cf.add_argument('--training-seed',type=int,required=True)
-    cf.add_argument('--length',type=int,choices=[0,40],default=40)
+    cf.add_argument('--length',type=int,choices=[0,18,40],default=40)
+    cf.add_argument('--sampling-seed',type=int,default=0)
     memaudit=commands.add_parser('memory-audit')
     memaudit.add_argument('--output',required=True)
     memtrain=commands.add_parser('fit-memory')
@@ -222,6 +223,17 @@ def main():
     secondarycollect.add_argument('--cloth-config',required=True)
     secondarycollect.add_argument('--output',required=True)
     secondarycollect.add_argument('--promote',action='store_true')
+    cfsupplement=commands.add_parser('counterfactual-supplement')
+    cfsupplement.add_argument('--config',required=True)
+    cfsupplement.add_argument('--output',required=True)
+    cfsupplement.add_argument('--kind',choices=['rigid','rope'],required=True)
+    cfsupplement.add_argument('--training-seed',type=int,choices=[0,1,2],required=True)
+    pose=commands.add_parser('rigid-pose')
+    pose.add_argument('--config',required=True)
+    pose.add_argument('--output',required=True)
+    review=commands.add_parser('visual-review')
+    review.add_argument('--config',required=True)
+    review.add_argument('--output',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -304,7 +316,7 @@ def main():
         plan_counterfactual(args.config,args.output)
     elif args.command=='counterfactual':
         from .counterfactual import run_counterfactual
-        run_counterfactual(args.manifest,args.checkpoint,args.probes,args.output,args.kind,args.condition,args.training_seed,args.length)
+        run_counterfactual(args.manifest,args.checkpoint,args.probes,args.output,args.kind,args.condition,args.training_seed,args.length,sampling_seed=args.sampling_seed)
     elif args.command=='memory-audit':
         from .memory import architecture_audit
         architecture_audit(args.output)
@@ -368,6 +380,15 @@ def main():
     elif args.command=='collect-secondary':
         from .secondary_report import collect_secondary
         collect_secondary(args.primary_config,args.cloth_config,args.output,args.promote)
+    elif args.command=='counterfactual-supplement':
+        from .counterfactual_supplement import supplement
+        supplement(args.config,args.output,args.kind,args.training_seed)
+    elif args.command=='rigid-pose':
+        from .rigid_pose import evaluate_rigid_pose
+        evaluate_rigid_pose(args.config,args.output)
+    elif args.command=='visual-review':
+        from .visual_review import make_review
+        make_review(args.config,args.output)
 
 
 if __name__ == '__main__':

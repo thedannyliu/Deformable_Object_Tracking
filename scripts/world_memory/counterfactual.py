@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .core import code_version,read_json,sha256,write_json
+from .core import code_version,read_json,sha256,write_json,specification_hash
 from .forecast import read_forecast_inputs,native_forecast
 from .iws import IWSAdapter
 from .probes import FrozenProbe,resolve_probe
@@ -66,19 +66,33 @@ def _resume(adapter,bank,inputs,seed,intervention,anchor,donor):
     return np.asarray(values),bank.cpu().numpy(),extra
 
 
-def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,training_seed,length=40,generated_probe=None):
+def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,training_seed,length=40,generated_probe=None,sampling_seed=0):
+    if length not in [0,18,40]:raise ValueError('Registered counterfactual lengths are0/18/40')
     manifest=read_json(manifest_path);pairs=[p for p in manifest['pairs'] if p['kind']==kind]
     assert len(pairs)==manifest['config']['pairs_per_kind']
     probe_file=resolve_probe(probes,kind)
     probe=FrozenProbe(probe_file)
     generated=GeneratedProbe(generated_probe) if generated_probe else None
-    output=Path(output)/kind/condition/f'trainseed{training_seed}'/f'L{length}';output.mkdir(parents=True,exist_ok=True)
+    output=Path(output)/kind/condition/f'trainseed{training_seed}'
+    if sampling_seed:output=output/f'sampling{sampling_seed}'
+    output=output/f'L{length}';output.mkdir(parents=True,exist_ok=True)
     adapter=IWSAdapter(f'sim_{kind}_{condition}',checkpoint=checkpoint);model_hash=sha256(checkpoint)
+    source_hashes={}
+    for pair in pairs:
+        for source in pair['members']:
+            root=Path(source['output']);digest=sha256(root/'episode.npz')
+            assert digest==read_json(root/'metadata.json')['episode_sha256']
+            source_hashes[str(root)]=digest
+    inputs_signature=specification_hash(dict(model_sha256=model_hash,config_sha256=adapter.metadata['config_sha256'],
+            manifest_sha256=sha256(manifest_path),probe_sha256=sha256(probe_file),generated_probe_sha256=sha256(generated_probe) if generated_probe else None,
+            kind=kind,condition=condition,training_seed=training_seed,sampling_seed=sampling_seed,length=length,
+            source_sha256=source_hashes,code=code_version()['package_sha256']))
     rows=[]
     for pair in pairs:
         target=output/f'pair{pair["pair"]:02d}'
         if (target/'completion.json').exists():
             record=read_json(target/'completion.json');assert record['model_sha256']==model_hash
+            assert record.get('inputs_signature')==inputs_signature,'Changed or legacy inputs: use the original frozen package or a new output root'
             assert all(sha256(target/n)==v for n,v in record['artifacts'].items())
             rows.extend(read_json(target/'scores.json')['rows']);continue
         target.mkdir(parents=True,exist_ok=False)
@@ -87,16 +101,16 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
         observed=[];truth=[]
         for source in pair['members']:
             with np.load(Path(source['output'])/'episode.npz') as data:
-                image=data['rgb_clean'][32:72].copy();image[:,8:120,8:120]=127;observed.append(image)
+                image=data['rgb_clean'][32:32+length].copy();image[:,8:120,8:120]=127;observed.append(image)
                 truth.append(data['material_positions_3d'][32:96].copy())
         identical=np.array_equal(*observed)
-        if length==40 and not identical:
+        if length and not identical:
             write_json(target/'failure.json',dict(reason='actual masked observations differ',max_pixel_difference=int(np.max(np.abs(observed[0].astype(int)-observed[1].astype(int))))))
             raise ValueError('Counterfactual observation equality failed; no posthoc mask adjustment')
         before=dict(adapter.counts)
         baselines=[];banks=[]
         for value in inputs:
-            z,bank=native_forecast(adapter,value,sampling_seed=0);baselines.append(z);banks.append(bank)
+            z,bank=native_forecast(adapter,value,sampling_seed=sampling_seed);baselines.append(z);banks.append(bank)
         anchors=[adapter.encode(value.rgb_prefix[31]) for value in inputs]
         pair_rows=[];artifacts=[]
         for member in range(2):
@@ -107,7 +121,7 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
                 if intervention=='native':
                     values=base[18:];final=banks[member][71];extra={}
                 else:
-                    values,final,extra=_resume(adapter,torch.from_numpy(banks[member][49]).to(adapter.device),inputs[member],0,
+                    values,final,extra=_resume(adapter,torch.from_numpy(banks[member][49]).to(adapter.device),inputs[member],sampling_seed,
                             intervention,anchors[other if intervention=='wrong_anchor31' else member],
                             torch.from_numpy(banks[other][49]).to(adapter.device))
                 if intervention=='sham':assert np.array_equal(values,base[18:]),'Sham replay differs'
@@ -121,9 +135,11 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
                 donor_error=np.linalg.norm(prediction-truth[other][18:],axis=-1)/probe.scale
                 # Physical reference is exclusively a scoring target, never an intervention value.
                 row=dict(pair=pair['pair'],member=member,source_seed=pair['members'][member]['seed'],regime=pair['regime'],
-                         intervention=intervention,condition=condition,training_seed=training_seed,length=length,
+                         intervention=intervention,condition=condition,training_seed=training_seed,sampling_seed=sampling_seed,length=length,
                          epe50_71=float(np.minimum(error[:22],1).mean()),epe72_95=float(np.minimum(error[22:],1).mean()),
                          donor_epe50_71=float(np.minimum(donor_error[:22],1).mean()),
+                         post_intervention5_epe=float(np.minimum(error[:5],1).mean()),
+                         first_unmasked5_epe=float(np.minimum(error[32+length-50:32+length-45],1).mean()) if 32+length>=50 else None,
                          reference_domain_epe50_71=float(np.minimum(np.linalg.norm(reference_prediction[:22]-truth[member][18:40],axis=-1)/probe.scale,1).mean()),
                          latent_difference_from_native=float(np.abs(values-base[18:]).mean()),**extra)
                 pair_rows.append(row)
@@ -131,21 +147,21 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
                 np.savez_compressed(path,latents=values,source_frame_ids=np.arange(50,96))
                 artifacts.append(path.name)
         bank_distance={str(frame):float(np.mean(np.abs(banks[0][frame]-banks[1][frame]))) for frame in [31,35,40,49,50,71]}
-        write_json(target/'scores.json',dict(rows=pair_rows,kind=kind,pair=pair,length=length,masked_observations_identical=identical,
+        write_json(target/'scores.json',dict(rows=pair_rows,kind=kind,pair=pair,length=length,sampling_seed=sampling_seed,masked_observations_identical=identical if length else None,
                    controls_identical=True,bank_mean_absolute_differences=bank_distance,
                    physical_state_contrast50_m=float(np.linalg.norm(truth[0][18]-truth[1][18],axis=-1).mean()),
                    intervention_frame=50,sham_exact=True,model=adapter.metadata,code=code_version(),
                    operation_counts={k:adapter.counts[k]-before.get(k,0) for k in adapter.counts},
                    primary_readout_domain='generated native states' if generated else 'observed/reference images',
-                   access='Visible RGB0..31 then native forecasting; external observations32..71 are never injected; L40 equality audited, L0 is unmasked codec control',
+                   access=f'Visible RGB0..31 then native forecasting; external masked observations[32,{32+length}) audited but never injected; L0 is codec control',
                    intervention_scope='swap_old8 fixes latest latent/actions/slots/noise; swap_all9 and roundtrip change latest too; anchors are observed frame31 RGB only'))
         artifacts.append('scores.json')
-        write_json(target/'completion.json',dict(status='completed',model_sha256=model_hash,artifacts={n:sha256(target/n) for n in artifacts}))
+        write_json(target/'completion.json',dict(status='completed',model_sha256=model_hash,inputs_signature=inputs_signature,artifacts={n:sha256(target/n) for n in artifacts}))
         rows.extend(pair_rows)
         write_json(output/'worker.json',dict(status='running',completed_pairs=pair['pair']+1,planned_pairs=len(pairs)))
         print(f'COUNTERFACTUAL {kind} {condition} seed{training_seed} pair{pair["pair"]}',flush=True)
     write_json(output/'report.json',dict(status='completed',kind=kind,condition=condition,training_seed=training_seed,
-               pairs=len(pairs),length=length,rows=rows,manifest_sha256=sha256(manifest_path),model_sha256=model_hash,
-               probe_sha256=sha256(probe_file),generated_probe_sha256=sha256(generated_probe) if generated_probe else None,code=code_version(),
-               independent_unit='Disjoint physical source pair; two members, interventions and training seeds are repeated measures'))
+               pairs=len(pairs),length=length,sampling_seed=sampling_seed,rows=rows,manifest_sha256=sha256(manifest_path),model_sha256=model_hash,
+               probe_sha256=sha256(probe_file),generated_probe_sha256=sha256(generated_probe) if generated_probe else None,source_sha256=source_hashes,code=code_version(),
+               independent_unit='Disjoint physical source pair; two members, interventions, model seeds and sampling seeds are repeated measures'))
     write_json(output/'worker.json',dict(status='completed',completed_pairs=len(pairs),planned_pairs=len(pairs)))

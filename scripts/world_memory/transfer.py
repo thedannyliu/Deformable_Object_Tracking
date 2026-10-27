@@ -5,7 +5,7 @@ import gc
 import cv2,h5py,numpy as np,torch
 from omegaconf import OmegaConf
 from .acquire import MODEL_REVISION,DATA_REVISION,download
-from .core import ROOT,read_json,write_json,sha256,code_version
+from .core import ROOT,read_json,write_json,sha256,code_version,specification_hash
 from .data import URDFKinematics,official_action_function
 from .iws import IWSAdapter,random_stream
 
@@ -53,6 +53,7 @@ def run_transfer(model,output):
     assert model in SECONDARY
     root=ROOT/f'checkpoints/iws/{model}';adapter=IWSAdapter(model,checkpoint=root/'checkpoints/best.ckpt',config=root/'.hydra/config.yaml')
     output=Path(output)/model;output.mkdir(parents=True,exist_ok=True);rows=[]
+    version=code_version()
     for episode in range(5):
         rgb,actions,source=_episode(model,episode)
         assert actions.ndim==2 and actions.shape[-1]==int(adapter.metadata['effective_algorithm']['action_dim'])
@@ -60,8 +61,11 @@ def run_transfer(model,output):
             first={}
             for condition,history,online,length in [('native_h1',1,False,0),('native_h9',9,False,0),('online_clean_h9',9,True,0),('online_mask18_h9',9,True,18)]:
                 target=output/f'episode{episode}'/f'seed{seed}'/condition
+                signature=specification_hash(dict(source_sha256=source['source_sha256'],model=adapter.metadata,
+                            code=version,seed=seed,condition=condition,history=history,length=length,online=online))
                 if (target/'completion.json').exists():
                     completed=read_json(target/'completion.json');assert all(sha256(target/n)==v for n,v in completed['artifacts'].items())
+                    assert completed.get('inputs_signature')==signature,'Changed task/camera inputs; use a new attempt root'
                     rows.append(read_json(target/'run.json')['score']);continue
                 target.mkdir(parents=True,exist_ok=False);counts=dict(adapter.counts)
                 bank=torch.stack([adapter.encode(image)[0] for image in rgb[32-history:32]])[None];predictions=[]
@@ -89,6 +93,6 @@ def run_transfer(model,output):
                            operation_counts={k:adapter.counts[k]-counts.get(k,0) for k in adapter.counts},
                            temporal_access='RGB through31 then native prediction; online arms inject current real RGB only after predicting that frame',
                            scope='Development-only RGB stress/transfer; no material-point3D GT; camera1 shares source identity with camera0'))
-                write_json(target/'completion.json',dict(status='completed',artifacts={n:sha256(target/n) for n in ['predictions.npz','run.json']}))
+                write_json(target/'completion.json',dict(status='completed',inputs_signature=signature,artifacts={n:sha256(target/n) for n in ['predictions.npz','run.json']}))
         print('TRANSFER',model,episode,flush=True)
     write_json(output/'report.json',dict(status='completed',model=model,physical_sources=5,sampling_seeds=3,cases=60,rows=rows,code=code_version()))

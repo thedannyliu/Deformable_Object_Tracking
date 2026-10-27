@@ -4,7 +4,7 @@ from pathlib import Path
 import gc,sys,time
 import numpy as np
 import torch
-from .core import ROOT,read_json,write_json,sha256,code_version
+from .core import ROOT,read_json,write_json,sha256,code_version,specification_hash
 from .iws import IWSAdapter
 from .probes import FrozenProbe
 
@@ -28,16 +28,22 @@ def ratio_experiment(config_path,output,kind):
     sources=[s for s in manifest['sources'] if s['kind']==kind and s['split']=='test'][:20]
     assert len(sources)==20
     probe=FrozenProbe(ROOT/setting['probe_file']);output=Path(output)/kind;output.mkdir(parents=True,exist_ok=True);rows=[]
+    version=code_version();probe_hash=sha256(ROOT/setting['probe_file'])
     for condition in ['clean','occlusion']:
         checkpoint=ROOT/setting['training_manifest'].rsplit('/',1)[0]/kind/f'seed0/{condition}/attempt01/final.ckpt'
         adapter=IWSAdapter(f'sim_{kind}_{condition}',checkpoint=checkpoint)
         for source in sources:
+            source_root=Path(source['output']);source_hash=sha256(source_root/'episode.npz')
+            assert source_hash==read_json(source_root/'metadata.json')['episode_sha256']
             with np.load(Path(source['output'])/'episode.npz') as data:
                 rgb=data['rgb_clean'][:96].copy();robot=data['robot_actions'][:96].copy()
             for ratio,length in [(0.,0)]+[(r,l) for r in [.25,.5,.75,1.] for l in [5,10,20,40]]:
                 target=output/condition/source['regime']/f'seed{source["seed"]}'/f'ratio{ratio}_L{length}'
+                signature=specification_hash(dict(source_sha256=source_hash,model=adapter.metadata,probe_sha256=probe_hash,
+                            code=version,config_sha256=sha256(config_path),ratio=ratio,length=length))
                 if (target/'completion.json').exists():
                     record=read_json(target/'completion.json');assert all(sha256(target/n)==h for n,h in record['artifacts'].items())
+                    assert record.get('inputs_signature')==signature,'Changed ratio inputs; use a new attempt root'
                     rows.append(read_json(target/'run.json')['score']);continue
                 target.mkdir(parents=True,exist_ok=False)
                 controls=np.concatenate([robot,np.zeros((96,1))],axis=1).astype(np.float32);controls[32:32+length,-1]=1
@@ -61,7 +67,7 @@ def ratio_experiment(config_path,output,kind):
                      operation_counts={k:adapter.counts[k]-counts.get(k,0) for k in adapter.counts},
                      protocol='Predict current frame first, then inject current observation; fixed exogenous left workspace strip, no future GT placement',
                      interpretation='P1 observation-clamping stress; nominal workspace area is not actual object coverage. Partial masks differ from full-mask training; no native-forecast memory claim'))
-                write_json(target/'completion.json',dict(status='completed',artifacts={n:sha256(target/n) for n in ['predictions.npz','run.json']}))
+                write_json(target/'completion.json',dict(status='completed',inputs_signature=signature,artifacts={n:sha256(target/n) for n in ['predictions.npz','run.json']}))
             print('RATIO',kind,condition,source['seed'],flush=True)
         del adapter;gc.collect();torch.cuda.empty_cache()
     write_json(output/'report.json',dict(status='completed',kind=kind,independent_sources=20,training_seeds=1,cases=680,rows=rows,code=code_version()))
@@ -76,7 +82,10 @@ def tracker_pipeline(config_path,output,kind):
     config=read_json(config_path);setting=config['cohorts'][kind];root=ROOT/config['output']
     sources=[s for s in read_json(ROOT/setting['dataset_manifest'])['sources'] if s['kind']==kind and s['split']=='test'][:20]
     output=Path(output)/kind;output.mkdir(parents=True,exist_ok=True);rows=[]
+    version=code_version();adapter_hash=sha256(ROOT/'scripts/run_rgb_tracker.py')
     for source in sources:
+        source_root=Path(source['output']);source_hash=sha256(source_root/'episode.npz')
+        assert source_hash==read_json(source_root/'metadata.json')['episode_sha256']
         with np.load(Path(source['output'])/'episode.npz') as data:
             prefix=data['rgb_clean'][31:32].copy();actual=data['rgb_clean'][31:96].copy()
             uv=data['projected_points_2d'][31:96].copy();visible=data['point_visible_clean'][31:96].copy();known=data['visibility_known'][31:96].copy()
@@ -94,10 +103,15 @@ def tracker_pipeline(config_path,output,kind):
             with np.load(path) as data:videos[f'WM_{method}_L18']=np.concatenate([prefix,data['rgb']])
             dependencies[f'WM_{method}_L18']=dict(path=str(path),sha256=sha256(path))
         for model,function,checkpoint in [('cotracker3_online',cotracker,ROOT/'checkpoints/scaled_online.pth'),('bootstapir_offline',bootstapir,ROOT/'checkpoints/bootstapir_checkpoint_v2.pt')]:
+            checkpoint_hash=sha256(checkpoint)
             for condition,video in videos.items():
                 target=output/model/source['regime']/f'seed{source["seed"]}'/condition
+                signature=specification_hash(dict(source_sha256=source_hash,dependency=dependencies.get(condition),
+                            checkpoint_sha256=checkpoint_hash,adapter_sha256=adapter_hash,code=version,condition=condition,
+                            config_sha256=sha256(config_path),torch_version=torch.__version__,query_indices=chosen.tolist()))
                 if (target/'completion.json').exists():
                     record=read_json(target/'completion.json');assert all(sha256(target/n)==v for n,v in record['artifacts'].items())
+                    assert record.get('inputs_signature')==signature,'Changed tracker inputs; use a new attempt root'
                     rows.append(read_json(target/'run.json')['score']);continue
                 target.mkdir(parents=True,exist_ok=False);counts=Counter();original=torch.nn.Module._call_impl
                 def audited(module,*args,**kwargs):
@@ -126,7 +140,7 @@ def tracker_pipeline(config_path,output,kind):
                      access='Actual-RGB control sees real future observations; WM arms see generated futures only. Tracker online-window/offline access kept explicit; no causal-WM equivalence',
                      position_protocol='GT clean-visible points scored even during artificial occlusion; predicted visibility never gates position',
                      scope='2D downstream error,20predetermined sources/kind,base training seed0 only; not independent3D or manipulation validation'))
-                write_json(target/'completion.json',dict(status='completed',artifacts={n:sha256(target/n) for n in ['predictions.npz','run.json']}))
+                write_json(target/'completion.json',dict(status='completed',inputs_signature=signature,artifacts={n:sha256(target/n) for n in ['predictions.npz','run.json']}))
                 rows.append(row);gc.collect();torch.cuda.empty_cache()
         print('TRACKER PIPELINE',kind,source['seed'],flush=True)
     write_json(output/'report.json',dict(status='completed',kind=kind,independent_sources=20,cases=280,rows=rows,code=code_version()))

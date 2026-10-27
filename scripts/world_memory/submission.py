@@ -37,6 +37,7 @@ class JobSubmitter:
         wrapper='run_cpu.sbatch' if cpu else 'run_tracker.sbatch' if tracker else 'run.sbatch'
         wrapper_path=ROOT/'scripts/world_memory'/wrapper
         request=dict(name=name,args=[str(x) for x in args],gpu=gpu,hours=hours,cpu=cpu,tracker=tracker,
+                     dependencies=[str(x) for x in dependencies],
                      dependency_type=dependency_type,cpu_cores=cpu_cores,memory_gb=memory_gb,wrapper_sha256=sha256(wrapper_path),
                      frozen_code=str(self.code),code=self.version)
         signature=specification_hash(request)
@@ -92,6 +93,15 @@ def _submit_secondary(primary_config,output):
     submitter=JobSubmitter(code,output)
     config=code/'cloth_pipeline.json'
     try:
+        for kind in ['rigid','rope']:
+            for seed in range(3):
+                submitter.submit(f'wm-cf-extra-{kind}-s{seed}',
+                    ['counterfactual-supplement','--config',primary_config,'--output',ROOT/'results/world_memory/e5_supplement_v1',
+                     '--kind',kind,'--training-seed',seed],gpu='h100' if seed==1 else 'h200',hours=4)
+        submitter.submit('wm-rigid-pose',['rigid-pose','--config',primary_config,
+                         '--output',ROOT/'results/world_memory/rigid_pose_v1'],cpu=True,hours=4)
+        submitter.submit('wm-visual-review',['visual-review','--config',primary_config,
+                         '--output',ROOT/'results/world_memory/visual_review_v1'],cpu=True,hours=2)
         for kind in ['rigid','rope']:
             submitter.submit(f'wm-ratios-{kind}-r2',['ratio-experiment','--config',primary_config,'--output',ROOT/'results/world_memory/secondary/ratios','--kind',kind],gpu='l40s')
             submitter.submit(f'wm-tracker-{kind}-r2',['tracker-pipeline','--config',primary_config,'--output',ROOT/'results/world_memory/secondary/tracker','--kind',kind],gpu='a40',tracker=True)

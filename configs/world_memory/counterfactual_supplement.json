@@ -1,0 +1,13 @@
+{
+  "protocol": "original-plan-counterfactual-first-reappearance-and-noise-controls-v1",
+  "source_pairs_per_kind": 40,
+  "model_training_seeds": [0,1,2],
+  "sampling_seeds": [0,1,2],
+  "lengths": [0,18,40],
+  "intervention_frame": 50,
+  "primary_contrast": "L18 first-unmasked50..54 EPE, swap_old8 minus native, with latest latent/actions/slots/noise fixed",
+  "secondary_contrasts": ["swap_all9 minus native", "right_anchor31 minus wrong_anchor31", "roundtrip versus native with L0 codec control"],
+  "noise_reuse": "Existing sampling0 L0/L40 artifacts retained; other seven cells per model/condition added under a separate root",
+  "independent_unit": "40physical source pairs; average two worlds,3training seeds and3sampling seeds inside each pair",
+  "scope": "Supplement originally specified L18 and multi-noise controls; does not change frozen primary L40 results or fit new models to test"
+}

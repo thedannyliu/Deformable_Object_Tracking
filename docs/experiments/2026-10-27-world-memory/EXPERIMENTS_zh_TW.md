@@ -1,7 +1,8 @@
 # World-model memory：實驗設計、設定、結果與證據解讀
 
 更新：2026-10-27。這是一份持續更新的研究紀錄，**E0–E6 尚未全部驗收完成**。
-本次進度查核時間為2026-10-27 10:13 EDT；E4／E5的局部結果明列為暫定，仍須通過整體獨立audit。
+本次進度查核時間為2026-10-27 10:52 EDT；Rigid與Rope的E4主測試皆已完成，E5／E6仍在執行。
+E4／E5的局部結果明列為暫定，仍須通過整體獨立audit。
 
 本文回答四件事：每個實驗如何比較、驗證什麼假說、實際量到什麼，以及目前可以提出什麼主張。
 原始執行前規劃見[PLAN](PLAN_zh_TW.md)，目前工作清單見[EXECUTION](EXECUTION.md)，
@@ -209,7 +210,39 @@ Primary為occlusion-trained model、L18、masked window；每個model seed在val
 **不能主張：**Latent完全沒有資訊。Probe可能受空間pooling、函式類別或生成分布影響；需要E5及可見狀態校準一起判讀。
 目前也不能由Rope單類結果推導H2。
 
-證據：[E4_ROPE_INTERIM](E4_ROPE_INTERIM.json)。進度：Rope3/3test cohorts完成；Rigid2/3完成、另一組仍在測試／評分。
+證據：[E4_ROPE_INTERIM](E4_ROPE_INTERIM.json)。進度：Rope與Rigid皆3/3test cohorts完成。
+
+**Rigid暫定test結果：**同樣為100個sources、3個training seeds、occlusion-trained模型、L18 masked window。
+
+| 方法 | Normalized 3D EPE |
+|---|---:|
+| Constant-velocity estimated | 0.10190 |
+| Last-seen estimated | 0.13106 |
+| Action-only，600train sources | 0.30608 |
+| Generated-current trained probe | 0.32198 |
+| Generated-bank trained probe | 0.52610 |
+| Generated shuffled-label control | 0.61345 |
+
+Rigid目前的bank readout也未優於簡單運動控制。Bank優於shuffled-label probe，與「優於strong baseline」是不同檢驗，不能互相替代。
+證據：[E4_RIGID_INTERIM](E4_RIGID_INTERIM.json)。跨物體主假說的正式校正與獨立重算仍由完整cohort collector執行。
+
+### 7.1 乾淨動態能力的validation檢查
+
+為避免把一般預測失準當成記憶失敗，另檢查L0、32–95全視窗：每個regime先在validation選擇last-seen或constant-velocity中較強者，
+比較generated-state讀出誤差，三個training seeds先在source內平均。以下是occlusion-trained模型在**無外部遮擋L0**的結果；負值表示probe較好。
+
+| 類別／regime | 獨立validation sources | Current probe減控制 | Bank probe減控制 |
+|---|---:|---:|---:|
+| Rigid moving | 33 | −0.21469 | −0.16144 |
+| Rigid contact | 33 | −0.11194 | −0.07929 |
+| Rope moving | 33 | +0.05405 | +0.06564 |
+| Rope contact | 33 | +0.05103 | +0.06634 |
+
+**Insight：**Rigid在這些非靜止validation條件具有超過簡單運動控制的讀出能力；Rope尚未建立同等證據。
+因此Rope的遮擋失準可能混合一般動態預測與讀出品質問題，不能單獨歸因於memory capacity。
+這是validation診斷；控制選擇也使用同一validation set，CI不是新的confirmatory test，不據此修改已凍結的主模型或test規則。
+完整clean／occlusion-trained模型與static／moving／contact分層見[CLEAN_VALIDATION_COMPETENCE.csv](CLEAN_VALIDATION_COMPETENCE.csv)，
+輸入hash與計算記錄見[CLEAN_VALIDATION_COMPETENCE.json](CLEAN_VALIDATION_COMPETENCE.json)。
 
 ## 8. E5：Matched hidden worlds與因果介入
 
@@ -274,7 +307,7 @@ MAC不包含所有nonlinearity、memory traffic與kernel latency，實測時間�
 Base IWS訓練看過較長遮擋；memory module只訓練到L18，因此L40是module的duration extrapolation。
 
 **結果狀態：**三方法工程gradient與closed-loop smoke通過；正式模型仍在訓練／validation／test。
-截至本次查核，6/18memory models已完成2000steps，尚無完整方法勝負結論。
+正式工作正平行執行；18個memory模型尚未全部完成validation／test與獨立驗收，尚無完整方法勝負結論。
 
 **能支持H3的條件：**GRU／slots須勝過相同額外標籤與容量的FF，並檢查position、visibility及生成影像。
 只優於原IWS可能來自額外supervision或history access。只學會保留最後位置，也不能被寫成已學會複雜物理推理。
@@ -285,7 +318,8 @@ Rigid平面限制、不同幾何與接觸路徑仍存在，不能把物體類別
 
 ## 10. 原始想法的延伸實驗
 
-這些正式工作排在主cohort獨立驗收後。先前因50-job上限取消的jobs沒有執行結果，目前須由deferred dispatcher重新提交。
+這些正式工作排在主cohort獨立驗收後。先前因50-job上限取消的jobs沒有執行結果。
+已提交等待主驗收的CPU dispatcher，按配額逐筆提交並保存Slurm IDs；只有主驗收通過才會啟動延伸。
 
 | 延伸 | 設計與設定 | 驗證內容與目前證據 |
 |---|---|---|

@@ -23,6 +23,8 @@ def test_completed_dependencies_and_exact_resume_do_not_duplicate_jobs(tmp_path,
     assert sum(command[0]=='sbatch' for command in calls)==1
     with pytest.raises(ValueError,match='changed'):
         submitter.submit('case',['command','--seed','1'],gpu='l40s')
+    with pytest.raises(ValueError,match='changed'):
+        submitter.submit('case',['command','--seed','0'],gpu='l40s',dependencies=['21'])
 
 
 def test_quota_rejection_preserves_attempt_and_accepts_only_one_job(tmp_path,monkeypatch):

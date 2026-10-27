@@ -58,6 +58,9 @@ Original snapshots/commits reproduce historical attempts without renaming paths.
 | State readout | `features`, `forecast`, `probes`, `generated_probes`, `state_evaluate` | Native features, future-input isolation, separate reference/generated probes and controls |
 | Causal/method experiments | `counterfactual`, `memory`, `memory_evaluate` | Matched hidden worlds, swaps/anchors/roundtrip, FF/GRU/slots in actual closed loop |
 | Campaign and review | `readiness`, `pipeline`, `final_report`, `cohort_audit` | CPU prerequisite gates, E4→E5→E6 order, source-level statistics and independent output checks |
+| Original-plan completion | `counterfactual_supplement`, `rigid_pose`, `visual_review`, `validation_competence` | L18 and sampling-noise controls, fixed-ID planar pose, declared-source overlays and validation-only competence checks |
+| Separate extensions | `secondary`, `transfer`, `cloth`, `cloth_campaign` | Ratio, downstream 2D tracking, released-task sensitivity and self-occluding sheet cohort |
+| Scheduling and collection | `submission`, `job_watch`, `secondary_report` | Quota-aware exact-request resumption, immutable registries and audited extension reports |
 
 All interfaces are subcommands of `python -m scripts.world_memory`; use `--help`
 or `<command> --help`. GPU work uses `run.sbatch`, CPU preparation/reporting uses
