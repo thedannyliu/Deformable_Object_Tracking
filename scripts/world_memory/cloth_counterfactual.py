@@ -15,12 +15,15 @@ BOARD_CENTER=np.array([0.,0.,.35])
 BOARD_HALF=np.array([.4,.22,.01])
 
 
-def matched_scene(center):
+def matched_scene(center, settings=None):
+    settings=settings or {}
     x,y=center
     corners=[(0,-1,-1),(8,-1,1),(72,1,-1),(80,1,1)]
     grips=''.join(f'<body name="grip{k}" mocap="true" pos="{x+sx*.15} {y+sy*.15} .03"><geom type="sphere" size=".012" rgba=".85 .35 .12 1" contype="0" conaffinity="0"/></body>' for k,(_,sx,sy) in enumerate(corners))
     equality=''.join(f'<connect name="grasp{k}" body1="cloth_{vertex}" body2="grip{k}" anchor="0 0 0" solref=".02 1"/>' for k,(vertex,_,_) in enumerate(corners))
     uv=' '.join(f'{i/8} {j/8}' for i in range(9) for j in range(9))
+    edge_solref=' '.join(map(str,settings.get('edge_solref',[.02,1])))
+    edge_solimp=' '.join(map(str,settings.get('edge_solimp',[.9,.95,.001])))
     return f'''<mujoco><compiler angle="radian"/><option timestep=".001" integrator="implicitfast" solver="Newton" iterations="80" jacobian="sparse"/>
     <visual><global offwidth="128" offheight="128"/></visual>
     <asset><texture name="sheettex" type="2d" builtin="checker" width="256" height="256" rgb1=".10 .30 .65" rgb2=".3 .55 .9"/><material name="sheetmat" texture="sheettex" texrepeat="2 2"/></asset>
@@ -31,7 +34,7 @@ def matched_scene(center):
     <geom name="visual_baffle" type="box" pos="0 0 .35" size=".4 .22 .01" rgba=".30 .36 .42 1" contype="0" conaffinity="0" group="5"/>
     {grips}<body name="paddle" mocap="true" pos="{x} -.65 .06"><geom name="paddle_geom" type="box" size=".22 .025 .06" rgba=".85 .35 .12 1"/></body>
     <flexcomp name="cloth" type="grid" count="9 9 1" spacing=".0375 .0375 .0375" pos="{x} {y} .03" dim="2" mass=".05" radius=".004" material="sheetmat" texcoord="{uv}">
-    <edge equality="true" damping=".01" solref=".02 1"/><contact selfcollide="auto" friction=".15 .005 .001" solref=".02 1"/>
+    <edge equality="true" damping=".01" solref="{edge_solref}" solimp="{edge_solimp}"/><contact selfcollide="auto" friction=".15 .005 .001" solref=".02 1"/>
     </flexcomp></worldbody><equality>{equality}</equality></mujoco>'''
 
 
@@ -58,10 +61,10 @@ def set_grasps_active(eq_active, grasp_ids, active):
     eq_active[grasp_ids]=int(active)
 
 
-def trajectory(seed, variant, frames=230, failure_path=None):
+def trajectory(seed, variant, frames=230, failure_path=None, settings=None):
     import mujoco
     rng=np.random.default_rng(seed);center=np.array([rng.uniform(-.015,.015),-.45+rng.uniform(-.005,.005)])
-    xml=matched_scene(center)
+    xml=matched_scene(center,settings)
     if failure_path is not None:
         (Path(failure_path)/'scene.xml').write_text(xml)
     model=mujoco.MjModel.from_xml_string(xml);data=mujoco.MjData(model)
@@ -115,7 +118,7 @@ def pilot(config_path,output):
         try:
             worlds=[]
             for variant in ['left_over_right','right_over_left']:
-                case=folder/variant;case.mkdir();xml,a,warnings=trajectory(seed,variant,config['frames'],case)
+                case=folder/variant;case.mkdir();xml,a,warnings=trajectory(seed,variant,config['frames'],case,config)
                 (case/'scene.xml').write_text(xml);np.savez_compressed(case/'trajectory.npz',**a)
                 pair['variants'].append(dict(variant=variant,path=str(case),scene_sha256=sha256(case/'scene.xml'),trajectory_sha256=sha256(case/'trajectory.npz'),warnings=warnings))
                 worlds.append(a)

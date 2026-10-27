@@ -14,6 +14,8 @@
 
 最新完成：[保留 pretrained dynamics 初始化後的 matched clean-generation 比較](PRETRAINED_ADAPTATION_RESULTS_zh_TW.md)。相同資料／codec／3,000 updates 下，三個 rigid 開發來源的 object IoU 都提高，三個 rope 來源都下降；六支 GT／scratch／pretrained-init+FT 影片全部保留。影片仍有破碎與工具消失，尚不能說 clean baseline 已合格，也不是 memory 改善結論。
 
+自然場景進度：[V1–V5 GT 開發與影片](NATURAL_DEVELOPMENT_zh_TW.md)。V4 曾出現「比例為0%卻只剩1–2個物體像素」的假重現，已保留並判定不合格；V5 rope 三個固定 development seeds 通過較強的面積／depth visibility／hidden deformation 門檻。這是 GT 場景驗收，rigid／cloth 與模型記憶能力尚未完成。
+
 ## 0. 用同一條繩子，一步步理解整個研究
 
 ### 第一步：先分清楚「答案」與「預測」

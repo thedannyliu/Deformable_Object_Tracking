@@ -270,6 +270,13 @@ def main():
     matched_cloth=commands.add_parser('matched-cloth-pilot')
     matched_cloth.add_argument('--config',required=True)
     matched_cloth.add_argument('--output',required=True)
+    natural_audit=commands.add_parser('natural-audit')
+    natural_audit.add_argument('--input',required=True)
+    natural_audit.add_argument('--output',required=True)
+    natural_codec=commands.add_parser('natural-codec-check')
+    natural_codec.add_argument('--config',required=True)
+    natural_codec.add_argument('--output',required=True)
+    natural_codec.add_argument('--ffmpeg',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -453,6 +460,12 @@ def main():
     elif args.command=='matched-cloth-pilot':
         from .cloth_counterfactual import pilot
         pilot(args.config,args.output)
+    elif args.command=='natural-audit':
+        from .natural_audit import audit
+        audit(args.input,args.output)
+    elif args.command=='natural-codec-check':
+        from .natural_codec import check
+        check(args.config,args.output,args.ffmpeg)
 
 
 if __name__ == '__main__':

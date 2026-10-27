@@ -1,0 +1,13 @@
+kind,candidate,seed,passed,physics_query_passed,full_start,full_stop,full_frames,reveal_start,reveal_stop,reveal_frames,min_required_return_pixels,min_return_pixels,min_return_known_visible_points,hidden_displacement_m,hidden_max_mean_pair_change_m,undefined_reference_frames,video
+rope,paddle_legacy_bend,40000,True,True,68,85,17,140,160,20,74,93,5,0.14602902535700024,0.020979561811924338,0,docs/experiments/2026-10-27-world-memory/natural_v5/media/rope_paddle_legacy_bend_seed40000.mp4
+rope,paddle_legacy_bend,40001,True,True,61,87,26,123,136,13,74,89,7,0.21934958870435262,0.03287278005061567,0,docs/experiments/2026-10-27-world-memory/natural_v5/media/rope_paddle_legacy_bend_seed40001.mp4
+rope,paddle_legacy_bend,40002,True,True,62,87,25,137,160,23,74,87,4,0.20750537054021492,0.03282811073165172,0,docs/experiments/2026-10-27-world-memory/natural_v5/media/rope_paddle_legacy_bend_seed40002.mp4
+rope,paddle_bend20k,40000,False,True,60,87,27,127,128,1,73,92,4,0.22143694983298368,0.046743130586582006,0,docs/experiments/2026-10-27-world-memory/natural_v5/media/rope_paddle_bend20k_seed40000.mp4
+rope,paddle_bend20k,40001,False,True,63,89,26,123,124,1,74,88,4,0.2108647520263615,0.04281480393259283,0,docs/experiments/2026-10-27-world-memory/natural_v5/media/rope_paddle_bend20k_seed40001.mp4
+rope,paddle_bend20k,40002,False,True,61,89,28,126,128,2,74,92,4,0.230048737741127,0.04622794969920947,0,docs/experiments/2026-10-27-world-memory/natural_v5/media/rope_paddle_bend20k_seed40002.mp4
+rope,paddle_bend2k,40000,False,True,63,87,24,0,0,0,73,,,0.20074195117298943,0.04182057540545323,1,docs/experiments/2026-10-27-world-memory/natural_v5/media/rope_paddle_bend2k_seed40000.mp4
+rope,paddle_bend2k,40001,False,True,65,89,24,132,135,3,74,89,4,0.19863986255659336,0.03657344949190693,0,docs/experiments/2026-10-27-world-memory/natural_v5/media/rope_paddle_bend2k_seed40001.mp4
+rope,paddle_bend2k,40002,False,True,77,89,12,0,0,0,74,,,0.08557688994665237,0.018256629379256144,0,docs/experiments/2026-10-27-world-memory/natural_v5/media/rope_paddle_bend2k_seed40002.mp4
+rigid,paddle_legacy_bend,40000,False,False,60,66,6,0,0,0,266,,,0.07058948562838666,3.2959746043559335e-17,0,docs/experiments/2026-10-27-world-memory/natural_v5/media/rigid_paddle_legacy_bend_seed40000.mp4
+rigid,paddle_legacy_bend,40001,False,False,63,69,6,0,0,0,276,,,0.06638013064674508,5.798932762551041e-17,0,docs/experiments/2026-10-27-world-memory/natural_v5/media/rigid_paddle_legacy_bend_seed40001.mp4
+rigid,paddle_legacy_bend,40002,False,False,72,81,9,0,0,0,274,,,0.07985211872960883,3.6924828274363464e-17,0,docs/experiments/2026-10-27-world-memory/natural_v5/media/rigid_paddle_legacy_bend_seed40002.mp4

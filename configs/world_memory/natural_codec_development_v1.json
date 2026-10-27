@@ -1,0 +1,18 @@
+{
+  "protocol": "natural-v5-current-RGB-codec-development-v1",
+  "kind": "rope",
+  "candidate": "paddle_legacy_bend",
+  "seeds": [40000, 40001, 40002],
+  "sampling_seed": 0,
+  "audit_report": "docs/experiments/2026-10-27-world-memory/natural_v5/report.json",
+  "render_report": "results/world_memory/natural_render_v5/report.json",
+  "checkpoint": "results/world_memory/pretrained_adaptation_v1/models/rope/seed0/clean/attempt02/final.ckpt",
+  "checkpoint_sha256": "3041d2d5ac68bdadff670952f6cc4caf4d5110b39296bfde6ca656c715b51964",
+  "codec_provenance": "Shared simulation AE (500updates), exactly equal566non-dynamics tensors in matched scratch/pretrained-init fits; dynamics never executes here",
+  "minimum_target_pixels": 20,
+  "minimum_per_source_iou": 0.6,
+  "minimum_macro_iou": 0.7,
+  "gate": "EachsourceobjectANDtoolIoU>=.6andthree-sourceequalmacro>=.7foreachtype,onGT-present>=20pixel frames. Undefinednotpass; preserveGT-absentfalsepositivepixelcountsseparately.",
+  "scope": "Privileged reconstruction sees current actual board-on RGB; not native forecast or memory evidence. Development only; all3fixedsources/all160frames retained, no fitting or formaltest selection.",
+  "storage_reservation_bytes": 67108864
+}
