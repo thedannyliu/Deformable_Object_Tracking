@@ -12,3 +12,5 @@ Evidence is frozen to completed reports; no ongoing pretrained adaptation/natura
 
 - [Portable package with HTML videos and frozen evidence](../../../results/weekly_progress_20261027_v1/Weekly_Progress_Package.zip)
 - [Version history](CHANGELOG.md)
+
+Detailed Traditional Chinese speaker materials for V1: [逐頁中文講稿](SPEAKER_NOTES_zh_TW.md) and [English slides with Chinese presenter notes](../../../results/weekly_progress_20261027_v1/Weekly_Progress_ZH_Notes.pptx).28pages,22,323characters; visible slide XML and all media bytes match the original English PPTX exactly. Validation: [CHINESE_NOTES_VALIDATION.json](CHINESE_NOTES_VALIDATION.json).

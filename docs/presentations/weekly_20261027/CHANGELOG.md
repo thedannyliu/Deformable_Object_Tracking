@@ -11,3 +11,9 @@
 - Pendingadaptation/natural-occlusion resultsexcluded. Futureverifiedresultswillbeaddedasversionedupdates.
 
 See LATEST.json forcurrentdeliverypaths anddelivery_validation.json forevidencechecks.
+
+## v1 Chinese presenter materials — 2026-10-27
+
+- Added detailed Traditional Chinese notes for all28pages (22,323characters), with oral script, context, metric definitions, visual inspection instructions, transition and evidence limits.
+- Separate English-slide PPTX with Chinese presenter notes; every visible slide XML and media byte unchanged from V1.
+- Last two personal-demo pages retain blank visuals; notes contain explicitly unfilled templates, not fabricated observations.
