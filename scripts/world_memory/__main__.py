@@ -76,6 +76,13 @@ def main():
     precisionaudit.add_argument('--manifest',required=True)
     precisionaudit.add_argument('--checkpoint',required=True)
     precisionaudit.add_argument('--output',required=True)
+    trainplan=commands.add_parser('train-plan')
+    trainplan.add_argument('--config',required=True)
+    trainplan.add_argument('--output',required=True)
+    trainpair=commands.add_parser('train-pair')
+    trainpair.add_argument('--manifest',required=True)
+    trainpair.add_argument('--kind',choices=['rigid','rope'],required=True)
+    trainpair.add_argument('--seed',type=int,choices=[0,1,2],required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -128,6 +135,12 @@ def main():
     elif args.command=='precision-audit':
         from .precision_audit import precision_audit
         precision_audit(args.manifest,args.checkpoint,args.output)
+    elif args.command=='train-plan':
+        from .training_campaign import plan_training
+        plan_training(args.config,args.output)
+    elif args.command=='train-pair':
+        from .training_campaign import train_pair
+        train_pair(args.manifest,args.kind,args.seed)
 
 
 if __name__ == '__main__':
