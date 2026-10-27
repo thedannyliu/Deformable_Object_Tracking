@@ -245,6 +245,15 @@ def main():
     trajectories=commands.add_parser('trajectory-metrics')
     trajectories.add_argument('--config',required=True)
     trajectories.add_argument('--output',required=True)
+    readouts=commands.add_parser('audit-readouts')
+    readouts.add_argument('--config',required=True)
+    readouts.add_argument('--output',required=True)
+    readouts.add_argument('--kind',choices=['rigid','rope'],required=True)
+    readouts.add_argument('--phase',choices=['E4','E5','both'],default='both')
+    collect_readouts=commands.add_parser('collect-readout-audits')
+    collect_readouts.add_argument('--config',required=True)
+    collect_readouts.add_argument('--audit-root',required=True)
+    collect_readouts.add_argument('--output',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -409,6 +418,12 @@ def main():
     elif args.command=='trajectory-metrics':
         from .physical_metrics import evaluate_trajectories
         evaluate_trajectories(args.config,args.output)
+    elif args.command=='audit-readouts':
+        from .readout_audit import audit_readouts
+        audit_readouts(args.config,args.output,args.kind,args.phase)
+    elif args.command=='collect-readout-audits':
+        from .readout_audit import collect_readout_audits
+        collect_readout_audits(args.config,args.audit_root,args.output)
 
 
 if __name__ == '__main__':
