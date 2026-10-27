@@ -2,7 +2,9 @@
 
 更新：2026-10-27。**E0–E6尚未全部驗收完成。**本文件先解釋研究，再列實驗與證據；排程、配額與各時間點的完成數放在第14節。
 
-**研究有效性修正：**使用者指出GT互動過弱與L0生成崩壞；目前Rope結果不能歸因於memory failure。灰幕／已知occluder-bit診斷也不等於自然遮擋。自然partial/full對照、cloth左右fold matched counterfactual及完整p/v/f/c memory尚未完成。現有數字保留為診斷證據，主研究路徑須先補足資料與clean-dynamics gate；見[研究有效性檢討與缺項](RESEARCH_VALIDITY_REVIEW_zh_TW.md)。
+**研究有效性修正：**使用者指出GT互動過弱，且Rope與Rigid兩支影片的L0生成均不合格；目前兩類結果均不能把生成失敗歸因於memory failure。灰幕／已知occluder-bit診斷也不等於自然遮擋。自然partial/full對照、cloth左右fold matched counterfactual及完整p/v/f/c memory尚未完成。現有數字保留為診斷證據，主研究路徑須先補足資料與clean-dynamics gate；見[研究有效性檢討與缺項](RESEARCH_VALIDITY_REVIEW_zh_TW.md)。
+
+**影片模型來源：**`WM native`指自建MuJoCo資料上重新訓練、未加E6 memory的IWS架構；不是官方發布的pretrained dynamics示範。Shared AE由官方rope權重warm-start後適配500updates，各類dynamics從隨機初始化訓練3000updates。影片目前屬失敗診斷；原標籤未充分表達這項區別。兩類皆正在做[AE／單步／連續預測前置診斷](FOUNDATION_PROTOCOL_zh_TW.md)。
 
 ## 0. 用同一條繩子，一步步理解整個研究
 

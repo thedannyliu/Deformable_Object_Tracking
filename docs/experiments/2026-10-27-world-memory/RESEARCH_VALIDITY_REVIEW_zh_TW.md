@@ -1,16 +1,22 @@
 # 研究有效性檢討：自然遮擋、互動能力與原始提案的缺項
 
-2026-10-27。使用者看過Rope影片後指出GT繩子近乎不動、未遮擋WM在接觸附近模糊／丟失球體、遮擋後物體不再正確出現，並要求釐清OOD、partial/full遮擋與原始A/B/C設計。本檢討優先於「完成了多少作業」的進度敘述；數值稽核通過不等於研究假說已得到有效支持。
+2026-10-27。使用者先看過Rope，後續明確指出Rope與Rigid兩支影片的WM native皆不合格，包含GT繩子近乎不動、未遮擋WM在接觸附近模糊／丟失球體、遮擋後物體不再正確出現，並要求釐清OOD、partial/full遮擋與原始A/B/C設計。本檢討優先於「完成了多少作業」的進度敘述；數值稽核通過不等於研究假說已得到有效支持。
 
 ## 人類觀察與計算量測
 
-人類觀察：上述影片現象由使用者指出，目前沒有把物體消失原因指定為memory failure。
+人類觀察：上述影片現象由使用者指出，並已重新檢視兩類的關鍵幀；兩者L0均有形狀／工具維持失敗，不能把問題限於Rope。目前沒有把物體消失原因指定為memory failure。
 
 計算量測：原test例rope/contact/seed20002的GT在frame31→50，8個材料點平均位移6.594mm，平均投影位移僅0.491pixel。整段32–71只有32、33兩個action steps發生球／繩接觸；95相對31的平均投影位移也僅1.056pixel。32–95的材料點pair-distance相對31最大平均改變1.435mm。這個例子有小幅物理運動，卻不足以代表持續的hidden manipulation或強形變測試。
 
 原灰幕在此例32–71覆蓋的實際GT物體pixel比例另由object_mask計算；原始量測保留於`results/world_memory/storage_recovery_20261027/rope20002_foundation_diagnostic.json`。不可只看名義contact regime或矩形面積，就宣稱有充分接觸／物體運動／形變或partial/full對照。
 
 既有validation亦顯示Rope的L0 readouts未勝過簡單motion controls；與使用者對未遮擋生成的觀察一起，要求重新驗收一般dynamics／representation能力。現有物理數值穩定與AE重建gate不夠，不能單獨放行memory機制結論。這是本輪設計與驗收需要修正之處。
+
+## 模型來源與影片標籤更正
+
+這兩支comparison不是官方發布的pretrained IWS在官方真實場景的示範。它們使用IWS同一架構，在自建MuJoCo場景訓練：shared encoder／decoder由官方rope權重warm-start後適配500updates；各類dynamics從隨機初始化訓練3000updates，未載入官方dynamics權重。這些設定能由training.py的build_model與specification.json核對。`WM native`只表示未加入E6 residual memory，不表示官方發布權重或已通過生成品質驗收。先前影片標示不足；保留原artifact IDs／影片bytes，於文件明確補足來源與失敗標記。
+
+Rigid readout在部分clean validation勝過簡單控制，不等於其生成影像／形狀／互動已合格。兩類都必須通過更完整的baseline前置檢查。新增[Foundation診斷協定](FOUNDATION_PROTOCOL_zh_TW.md)在固定validation來源比較AE、teacher-forced one-step與open-loop；兩種privileged controls不能拿來當memory成功。
 
 ## 現有灰幕實驗究竟測了什麼
 
