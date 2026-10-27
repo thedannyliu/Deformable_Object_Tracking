@@ -66,6 +66,20 @@ def collect_primary(config_path,output,promote=False):
     from .final_report import final_report
     output=Path(output)
     try:
+        config=read_json(config_path);root=ROOT/config['output']
+        from .pipeline import stage_names
+        from .core import specification_hash
+        for kind in ['rigid','rope']:
+            for seed in range(3):
+                worker=root/'workers'/f'{kind}_seed{seed}.json'
+                if worker.exists() and read_json(worker)['status']=='completed':continue
+                stages=[]
+                for name in stage_names():
+                    path=root/'stages'/f'{kind}_seed{seed}_{name}.json';record=read_json(path)
+                    assert record['status']=='completed' and record['specification_sha256']==specification_hash(config)
+                    stages.append(dict(name=name,path=str(path),sha256=sha256(path),slurm_job_id=record.get('slurm_job_id')))
+                write_json(worker,dict(status='completed',completed=stage_names(),stages=stages,config_sha256=sha256(config_path),
+                           aggregation='19completed stage records; phases used distinct GPU allocations of the registered class',code=code_version()))
         final_report(config_path,output)
         counts=audit_cohort(config_path,output/'independent_audit')
         write_json(output/'COMPLETION.json',dict(status='passed',counts=counts,code=code_version(),

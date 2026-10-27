@@ -13,12 +13,26 @@ from .memory_evaluate import evaluate_memory
 from .generated_probes import fit_generated_probes
 
 
-def formal_pair(config_path,kind,seed):
+def stage_names():
+    return (['E4_development_forecasts','E4_fit_generated_probe_clean','E4_fit_generated_probe_occlusion','E4_validation','E4_test_forecasts','E4_test']+
+            [f'E5_{condition}_L{length}' for condition in ['clean','occlusion'] for length in [40,0]]+
+            [f'E6_{operation}_{method}' for method in ['ff','gru','slots'] for operation in ['train','validate','test']])
+
+
+def formal_pair(config_path,kind,seed,phase='all'):
     config=read_json(config_path);setting=config['cohorts'][kind]
     resolve=lambda value:ROOT/value
     output=resolve(config['output']);output.mkdir(parents=True,exist_ok=True)
-    worker=output/'workers'/f'{kind}_seed{seed}.json'
+    worker=output/'workers'/f'{kind}_seed{seed}{"" if phase=="all" else "_"+phase}.json'
     completed=[];spec_hash=specification_hash(config)
+    for name in stage_names():
+        path=output/'stages'/f'{kind}_seed{seed}_{name}.json'
+        if path.exists():
+            previous=read_json(path);assert previous['status']=='completed' and previous['specification_sha256']==spec_hash
+            completed.append(name)
+    required={'all':[], 'E4-development':[], 'E4-test':stage_names()[:4], 'E5':stage_names()[:6],
+              'E6-ff':stage_names()[:10], 'E6-gru':stage_names()[:10], 'E6-slots':stage_names()[:10]}[phase]
+    assert set(required)<=set(completed),f'Phase prerequisites missing: {set(required)-set(completed)}'
     dataset=resolve(setting['dataset_manifest']);training=resolve(setting['training_manifest'])
     reference=resolve(setting['reference_features']);probes=resolve(setting['probe_file'])
     development=resolve(setting['development_campaigns'][str(seed)])
@@ -47,32 +61,37 @@ def formal_pair(config_path,kind,seed):
         if record.exists():
             previous=read_json(record)
             assert previous['status']=='completed' and previous['specification_sha256']==spec_hash
-            completed.append(name);return
+            if name not in completed:completed.append(name)
+            return
         write_json(worker,dict(status='running',stage=name,completed=completed,**provenance))
         start=time.perf_counter();operation();gc.collect();torch.cuda.empty_cache()
         write_json(record,dict(status='completed',stage=name,elapsed_seconds=time.perf_counter()-start,**provenance))
         completed.append(name)
     try:
-        stage('E4_development_forecasts',lambda:forecast_pair(training,dataset,development,kind,seed,'development'))
         generated=output/'e4/generated_probes'/kind/f'seed{seed}'
-        for condition in ['clean','occlusion']:
-            stage(f'E4_fit_generated_probe_{condition}',lambda c=condition:fit_generated_probes(development,reference,kind,seed,c,generated/c))
-        stage('E4_validation',lambda:evaluate_states(development,reference,probes,output/'e4/validation'/kind/f'seed{seed}',kind,'val',[seed],generated))
-        stage('E4_test_forecasts',lambda:forecast_pair(training,dataset,output/'e4/test_forecasts',kind,seed,'test'))
-        stage('E4_test',lambda:evaluate_states(output/'e4/test_forecasts',reference,probes,output/'e4/test'/kind/f'seed{seed}',kind,'test',[seed],generated))
-        for condition in ['clean','occlusion']:
-            checkpoint=modelroot/condition/'attempt01/final.ckpt'
-            for length in [40,0]:
-                stage(f'E5_{condition}_L{length}',lambda c=condition,l=length,p=checkpoint:run_counterfactual(
-                      resolve(config['counterfactual_manifest']),p,probes,output/'e5',kind,c,seed,l,generated/c/'probes.pt'))
+        if phase in ['all','E4-development']:
+            stage('E4_development_forecasts',lambda:forecast_pair(training,dataset,development,kind,seed,'development'))
+            for condition in ['clean','occlusion']:
+                stage(f'E4_fit_generated_probe_{condition}',lambda c=condition:fit_generated_probes(development,reference,kind,seed,c,generated/c))
+            stage('E4_validation',lambda:evaluate_states(development,reference,probes,output/'e4/validation'/kind/f'seed{seed}',kind,'val',[seed],generated))
+        if phase in ['all','E4-test']:
+            stage('E4_test_forecasts',lambda:forecast_pair(training,dataset,output/'e4/test_forecasts',kind,seed,'test'))
+            stage('E4_test',lambda:evaluate_states(output/'e4/test_forecasts',reference,probes,output/'e4/test'/kind/f'seed{seed}',kind,'test',[seed],generated))
+        if phase in ['all','E5']:
+            for condition in ['clean','occlusion']:
+                checkpoint=modelroot/condition/'attempt01/final.ckpt'
+                for length in [40,0]:
+                    stage(f'E5_{condition}_L{length}',lambda c=condition,l=length,p=checkpoint:run_counterfactual(
+                          resolve(config['counterfactual_manifest']),p,probes,output/'e5',kind,c,seed,l,generated/c/'probes.pt'))
         checkpoint=modelroot/'occlusion/attempt01/final.ckpt'
         for method in config['memory_methods']:
+            if phase not in ['all',f'E6-{method}']:continue
             memory=output/'e6/models'/kind/f'seed{seed}'/method
             stage(f'E6_train_{method}',lambda m=method,p=memory:fit_memory(development,reference,kind,seed,m,p,config['memory_steps']))
             stage(f'E6_validate_{method}',lambda p=memory:evaluate_memory(dataset,checkpoint,p/'memory.pt',output/'e6/forecasts',
                   kind,seed,'val',[0,18]))
             stage(f'E6_test_{method}',lambda p=memory:evaluate_memory(dataset,checkpoint,p/'memory.pt',output/'e6/forecasts',
                   kind,seed,'test',config['test_lengths']))
-        write_json(worker,dict(status='completed',completed=completed,**provenance))
+        write_json(worker,dict(status='completed' if len(completed)==19 else 'phase_completed',phase=phase,completed=completed,**provenance))
     except Exception as error:
         write_json(worker,dict(status='failed',error=str(error),completed=completed,**provenance));raise

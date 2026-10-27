@@ -165,6 +165,7 @@ def main():
     pipeline.add_argument('--config',required=True)
     pipeline.add_argument('--kind',choices=['rigid','rope'],required=True)
     pipeline.add_argument('--seed',type=int,choices=[0,1,2],required=True)
+    pipeline.add_argument('--phase',choices=['all','E4-development','E4-test','E5','E6-ff','E6-gru','E6-slots'],default='all')
     ready=commands.add_parser('await-ready')
     ready.add_argument('--config',required=True)
     ready.add_argument('--output',required=True)
@@ -280,7 +281,7 @@ def main():
         physics_preflight(args.manifest,args.output)
     elif args.command=='formal-pair':
         from .pipeline import formal_pair
-        formal_pair(args.config,args.kind,args.seed)
+        formal_pair(args.config,args.kind,args.seed,args.phase)
     elif args.command=='await-ready':
         from .readiness import await_ready
         await_ready(args.config,args.output)
