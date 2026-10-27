@@ -32,6 +32,8 @@ def main():
     campaign.add_argument('--stages',nargs='+',choices=['E1a','E1b','E2'],required=True)
     campaign.add_argument('--shard',type=int,default=0)
     campaign.add_argument('--shards',type=int,default=1)
+    simulation=commands.add_parser('sim-pilot')
+    simulation.add_argument('--output',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -52,6 +54,9 @@ def main():
     elif args.command=='campaign':
         from .campaign import execute
         execute(args.manifest,args.task,args.stages,args.shard,args.shards)
+    elif args.command=='sim-pilot':
+        from .sim import pilot
+        pilot(args.output)
 
 
 if __name__ == '__main__':

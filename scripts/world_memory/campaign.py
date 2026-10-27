@@ -8,6 +8,7 @@ import numpy as np
 import torch
 
 from .core import ROOT, code_version, read_json, runtime, sha256, snapshot_package, specification_hash, write_json
+from .acquire import TASKS
 from .data import load_episode
 from .evaluate import comparison_video, observation_metrics
 from .iws import IWSAdapter, random_stream
@@ -37,7 +38,10 @@ def plan(config_path, output):
         for ep in config['episodes']:
             episode=load_episode(task,ep)
             sources[f'{task}/{ep}']=episode.metadata
-    manifest={'protocol':config['protocol'],'config':config,'runs':runs,'sources':sources,'code':code_version()}
+    models={task:{'checkpoint_sha256':sha256(ROOT/f'checkpoints/iws/{TASKS[task]}/checkpoints/best.ckpt'),
+                  'config_sha256':sha256(ROOT/f'checkpoints/iws/{TASKS[task]}/.hydra/config.yaml')}
+            for task in config['tasks']}
+    manifest={'protocol':config['protocol'],'config':config,'runs':runs,'sources':sources,'models':models,'code':code_version()}
     manifest['specification_sha256']=specification_hash(manifest)
     write_json(output/'manifest.json',manifest)
     snapshot_package(output/'code')
@@ -83,6 +87,8 @@ def execute(manifest_path, task, stages, shard=0, shards=1):
     if not chosen:
         raise ValueError('Empty campaign shard')
     adapter=IWSAdapter(task)
+    if any(adapter.metadata[k]!=v for k,v in manifest['models'][task].items()):
+        raise ValueError('Checkpoint/config changed since manifest freezing')
     cache={}
     worker=root/f'worker_{task}_{shard}of{shards}_{"_".join(stages)}.json'
     completed=[]

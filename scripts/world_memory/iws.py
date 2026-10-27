@@ -6,6 +6,7 @@ from contextlib import contextmanager
 import hashlib
 import json
 import sys
+import subprocess
 import time
 
 import numpy as np
@@ -43,6 +44,9 @@ class IWSAdapter:
         torch.backends.cudnn.allow_tf32 = False
         register_resolvers()
         source = ROOT/'external/interactive_world_sim'
+        actual_commit=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()
+        if actual_commit!=IWS_COMMIT or subprocess.run(['git','-C',str(source),'diff','--quiet']).returncode:
+            raise RuntimeError('IWS source differs from the audited pinned checkout')
         sys.path.insert(0, str(source)) if str(source) not in sys.path else None
         from interactive_world_sim.algorithms.latent_dynamics.latent_world_model import LatentWorldModel
         from interactive_world_sim.algorithms.common.diffusion_helper import render_img_cm

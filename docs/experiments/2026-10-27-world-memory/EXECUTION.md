@@ -6,9 +6,9 @@ records actual status; job submission never means scientific completion.
 
 | Experiment | Required outputs | Status |
 |---|---|---|
-| E0 | Audited replay of PushT/Rope, parity, causality, operation/timing evidence | Implementing |
-| E1a/E1b | History lengths and matched fixed-slot read interventions | Waiting for E0 |
-| E2 | Observation injection, object/background controls, output-only invariant | Waiting for E0/E1 |
+| E0 | Audited replay of PushT/Rope, parity, causality, operation/timing evidence | Completed; see E0_RESULTS.md |
+| E1a/E1b | History lengths and matched fixed-slot read interventions | Engineering smoke passed; full campaign next |
+| E2 | Observation injection, object/background controls, output-only invariant | Engineering smoke passed; full campaign next |
 | E3 | Paired physics GT, stable material IDs, clean/occlusion-trained baselines | Simulator feasibility in parallel |
 | E4 | Frozen probes, action-only/current-image/last-seen/velocity/shuffle controls | Waiting for E3 |
 | E5 | Counterfactual histories, swaps, round-trip, anchor rescue | Waiting for E3/readout calibration |
