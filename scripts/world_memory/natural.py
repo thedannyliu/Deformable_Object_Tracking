@@ -62,8 +62,9 @@ def development_scene(kind, seed, tool='cylinder', bend=2e5, baffle=True, settin
         if tool not in sizes:
             raise ValueError('Unknown development tool')
         geom.set('size', sizes[tool])
-    if 'front_wall_y' in settings:
-        xml.find(".//geom[@name='wall_front']").set('pos', f"0 {settings['front_wall_y']} .05")
+    for name,key in [('wall_front','front_wall_y'),('wall_back','back_wall_y')]:
+        if key in settings:
+            xml.find(f".//geom[@name='{name}']").set('pos', f"0 {settings[key]} .05")
     if baffle:
         location = settings.get('baffle_center', BAFFLE_CENTER)
         half = settings.get('baffle_half', BAFFLE_HALF)
