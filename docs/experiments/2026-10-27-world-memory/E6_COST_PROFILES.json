@@ -2069,9 +2069,9 @@
   "config_sha256": "4e0586a78b356e142ddc06e42f8bca6a10c75fa5327614536d80c4a578bfbdff",
   "executed_source_snapshot": "results/world_memory/cost_diagnostics_code_v1",
   "executed_snapshot_sha256": "480d9a77327647518ee783595d0f8868612ab1e244347b85ce898c60d6eab96b",
-  "summary_script_sha256": "743d716e379da1a933d2c8042c1eb2f2773034a68a54a3db24bbe5abf4dcf79f",
+  "summary_script_sha256": "ef52954aaf8317ffa302800c392433f351ee8012bf6340fc15125cea678171d2",
   "summary_code": {
-    "commit": "1f8b4beca8394582ed3c35d95d7f445f8b12732f",
+    "commit": "64924f029f5f053136b9e3553459f32621cd7373",
     "package_sha256": {
       "__init__.py": "558967a4cf2142fd77a68f9bc626fde9117ae1d78ab15ce4ea5df6efed9170aa",
       "__main__.py": "780a77c7110e95b2eb8ad1ab76c1c5da96bf2860917a483e4ae3d95bf25b60bc",
@@ -2121,9 +2121,9 @@
     }
   },
   "artifacts": {
-    "E6_COST_SUMMARY.csv": "cceec504594d9d5c45fd82d89678c440613652224736ad61d96dc8fbba2c3957",
+    "E6_COST_SUMMARY.csv": "066e753af3c2d33f582e5adb33978a97255c857f92c7e5313ec2ea56361527a7",
     "E6_COST.png": "7f4ca3a746381339dad0b4fe3993d0e6ed6530e8ef4f08bd76b2a7e3e9778e10"
   },
-  "recorded_unix": 1793123962.6366534,
+  "recorded_unix": 1793124249.1154447,
   "interpretation": "Engineering evidence on one predetermined validation moving source perkind. Repeated timings are not independent sources; no speed significance or accuracy claim. Native uses9prefix encodes, memory methods32burn-in updates; nativebank CPUprobe and memoryGPUheads have declared distinct readout paths. All native attention executed."
 }
