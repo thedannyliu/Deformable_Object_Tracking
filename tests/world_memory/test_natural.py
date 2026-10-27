@@ -1,0 +1,32 @@
+"""Natural-occluder ray semantics, including parallel axes and future endpoints."""
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.world_memory.natural import covered_by_box, development_scene, longest_run
+
+
+def test_baffle_intersection_uses_segment_not_infinite_ray():
+    points = np.array([[0, 0, 0], [0, 0, 1.5], [3, 0, 0], [0, 0, -2]])
+    result = covered_by_box(np.array([0, 0, 2]), points, np.zeros(3), np.array([.5, .5, .5]))
+    np.testing.assert_array_equal(result, [True, False, False, True])
+    # Parallel ray outside x slab must not be labelled occluded.
+    assert not covered_by_box(np.array([2, 0, 2]), np.array([[2, 0, -2]]), np.zeros(3), np.ones(3)).any()
+
+
+def test_visual_baffle_cannot_create_contacts():
+    xml, _ = development_scene('rope', 40000)
+    tree = ET.fromstring(xml)
+    board = tree.find(".//geom[@name='visual_baffle']")
+    assert board.attrib['contype'] == board.attrib['conaffinity'] == '0'
+    assert board.attrib['group'] == '5'
+    assert len(tree.findall('.//joint')) == len(ET.fromstring(development_scene('rope', 40000, baffle=False)[0]).findall('.//joint'))
+
+
+def test_disjoint_hidden_frames_do_not_count_as_long_memory_interval():
+    start, stop = longest_run([True]*8+[False]+[True]*8)
+    assert stop-start == 8
+    assert longest_run([False]*10) == (0, 0)

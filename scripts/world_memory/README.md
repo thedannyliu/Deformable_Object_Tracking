@@ -130,3 +130,10 @@ thereby calibrated. It is a warmstart followed by fine-tuning, not unchanged
 pretrained inference. Development-only matched settings are registered in
 `configs/world_memory/pretrained_adaptation.json`; baseline visual competence
 must be established before new memory-method comparisons.
+
+`natural-pilot --output OUTPUT` is a renderer-free development gate for a fixed
+noncolliding3D baffle. It preserves all15prespecified candidate/seed results,
+compares physics with/without the baffle, checks a contiguous hidden interval and
+reappearance, and measures actual material motion/deformation. Eight-query
+geometric box coverage is not renderer pixel visibility. Development seeds40000–
+40002 are not formal held-out sources. No learned model is evaluated by this CLI.

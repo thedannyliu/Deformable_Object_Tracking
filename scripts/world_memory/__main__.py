@@ -260,6 +260,8 @@ def main():
     foundation.add_argument('--output',required=True)
     foundation.add_argument('--kind',choices=['rigid','rope'],required=True)
     foundation.add_argument('--ffmpeg',required=True)
+    natural=commands.add_parser('natural-pilot')
+    natural.add_argument('--output',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -434,6 +436,9 @@ def main():
     elif args.command=='foundation-check':
         from .foundation import diagnose
         diagnose(args.config,args.output,args.kind,args.ffmpeg)
+    elif args.command=='natural-pilot':
+        from .natural import pilot
+        pilot(args.output)
 
 
 if __name__ == '__main__':
