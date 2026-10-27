@@ -20,6 +20,11 @@ do not make another unindexed presentation version the research entry point.
 
 Script names above are under `scripts/`. `scripts/README.md` is a complete inventory.
 
+The [world-memory experiment plan](experiments/2026-10-27-world-memory/PLAN_zh_TW.md)
+proposes a separate `scripts/world_memory/` package and isolated IWS environment.
+This is a planned boundary, not an implemented runner. Existing tracking CLIs and
+historical campaign paths remain the reproducibility interfaces for their results.
+
 ## Data flow
 
 ```text

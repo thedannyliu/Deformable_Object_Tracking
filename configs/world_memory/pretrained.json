@@ -1,0 +1,20 @@
+{
+  "protocol": "iws-pretrained-memory-diagnostics-v1",
+  "tasks": ["pusht", "bimanual_rope"],
+  "episodes": [0, 1, 2, 3, 4],
+  "sampling_seeds": [0, 1, 2],
+  "forecast_start": 32,
+  "forecast_end_exclusive": 96,
+  "history_lengths": [1, 2, 5, 9],
+  "read_interventions": ["older_repeat", "older_noise", "sham"],
+  "read_slots": 4,
+  "occlusion_episodes": [0, 1],
+  "occlusion_lengths": [4, 9, 18],
+  "mask_value": 127,
+  "rectangles_xyxy": {
+    "pusht": {"object": [30, 34, 75, 79], "background": [79, 80, 124, 125]},
+    "bimanual_rope": {"object": [18, 45, 98, 82], "background": [24, 88, 104, 125]}
+  },
+  "roi_selection": "Fixed from source frame0 before intervention outputs; no claim of full-object coverage.",
+  "source_split": "public mini val, development diagnostics only"
+}

@@ -1,0 +1,58 @@
+"""Single entrypoint for registered world-memory campaigns."""
+import argparse
+import json
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    acquisition = commands.add_parser('acquire')
+    acquisition.add_argument('--episodes', type=int, default=2)
+    acquisition.add_argument('--workers', type=int, default=2)
+    prepare = commands.add_parser('prepare')
+    prepare.add_argument('--task', choices=['pusht', 'bimanual_rope'], required=True)
+    prepare.add_argument('--episode', type=int, required=True)
+    replay = commands.add_parser('replay')
+    replay.add_argument('--task', choices=['pusht', 'bimanual_rope'], required=True)
+    replay.add_argument('--episode', type=int, default=0)
+    replay.add_argument('--seed', type=int, default=0)
+    replay.add_argument('--steps', type=int, default=64)
+    replay.add_argument('--output', required=True)
+    replay.add_argument('--history', type=int, default=9)
+    replay.add_argument('--no-decode', action='store_true')
+    audit = commands.add_parser('audit')
+    audit.add_argument('--task', choices=['pusht', 'bimanual_rope'], required=True)
+    audit.add_argument('--output', required=True)
+    planning=commands.add_parser('plan')
+    planning.add_argument('--config',required=True)
+    planning.add_argument('--output',required=True)
+    campaign=commands.add_parser('campaign')
+    campaign.add_argument('--manifest',required=True)
+    campaign.add_argument('--task',choices=['pusht','bimanual_rope'],required=True)
+    campaign.add_argument('--stages',nargs='+',choices=['E1a','E1b','E2'],required=True)
+    campaign.add_argument('--shard',type=int,default=0)
+    campaign.add_argument('--shards',type=int,default=1)
+    args = parser.parse_args()
+    if args.command == 'acquire':
+        from .acquire import acquire
+        records = acquire(args.episodes, args.workers)
+        print(json.dumps({'status': 'completed', 'artifacts': len(records)}))
+    elif args.command == 'prepare':
+        from .data import prepare_episode
+        print(prepare_episode(args.task, args.episode))
+    elif args.command == 'replay':
+        from .rollout import replay
+        replay(args)
+    elif args.command == 'audit':
+        from .rollout import audit
+        audit(args)
+    elif args.command=='plan':
+        from .campaign import plan
+        plan(args.config,args.output)
+    elif args.command=='campaign':
+        from .campaign import execute
+        execute(args.manifest,args.task,args.stages,args.shard,args.shards)
+
+
+if __name__ == '__main__':
+    main()
