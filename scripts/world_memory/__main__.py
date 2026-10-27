@@ -109,6 +109,13 @@ def main():
     probes.add_argument('--kind',choices=['rigid','rope'],required=True)
     probes.add_argument('--output',required=True)
     probes.add_argument('--steps',type=int,default=2000)
+    simforecast=commands.add_parser('forecast-pair')
+    simforecast.add_argument('--training-manifest',required=True)
+    simforecast.add_argument('--manifest',required=True)
+    simforecast.add_argument('--output',required=True)
+    simforecast.add_argument('--kind',choices=['rigid','rope'],required=True)
+    simforecast.add_argument('--seed',type=int,choices=[0,1,2],required=True)
+    simforecast.add_argument('--phase',choices=['development','test'],required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -180,6 +187,9 @@ def main():
     elif args.command=='fit-probes':
         from .probes import fit_probes
         fit_probes(args.reference,args.kind,args.output,args.steps)
+    elif args.command=='forecast-pair':
+        from .sim_campaign import forecast_pair
+        forecast_pair(args.training_manifest,args.manifest,args.output,args.kind,args.seed,args.phase)
 
 
 if __name__ == '__main__':

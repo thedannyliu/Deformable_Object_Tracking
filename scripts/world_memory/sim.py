@@ -15,6 +15,8 @@ def scene_xml(kind, center, yaw):
     if kind not in ('rigid','rope'):
         raise ValueError('Unknown physical object')
     x,y=center
+    tool_shape='type="cylinder" size=".028 .10"' if kind=='rigid' else 'type="sphere" size=".028"'
+    tool_z=.10 if kind=='rigid' else .04
     if kind=='rigid':
         target=f'''<body name="target" pos="{x} {y} .04" euler="0 0 {yaw}">
           <freejoint/><geom name="stem" type="box" size=".04 .13 .02" rgba=".65 .24 .65 1" mass=".12"/>
@@ -38,11 +40,19 @@ def scene_xml(kind, center, yaw):
         <geom name="wall_right" type="box" pos=".48 0 .05" size=".02 .5 .05" rgba=".5 .5 .5 1"/>
         <geom name="wall_back" type="box" pos="0 .48 .05" size=".5 .02 .05" rgba=".5 .5 .5 1"/>
         <geom name="wall_front" type="box" pos="0 -.48 .05" size=".5 .02 .05" rgba=".5 .5 .5 1"/>
-        <body name="left_pusher" mocap="true" pos="-.5 -.4 .04"><geom name="left_tool" type="sphere" size=".028" rgba=".85 .35 .12 1"/></body>
-        <body name="right_pusher" mocap="true" pos=".5 -.4 .04"><geom name="right_tool" type="sphere" size=".028" rgba=".85 .35 .12 1"/></body>
+        <body name="left_pusher" mocap="true" pos="-.5 -.4 {tool_z}"><geom name="left_tool" {tool_shape} rgba=".85 .35 .12 1"/></body>
+        <body name="right_pusher" mocap="true" pos=".5 -.4 {tool_z}"><geom name="right_tool" {tool_shape} rgba=".85 .35 .12 1"/></body>
         {target}
       </worldbody>
     </mujoco>'''
+
+
+def tool_command(kind,regime,nominal,frame):
+    z=.10 if kind=='rigid' else (.035 if regime=='contact' else .04)
+    if regime=='contact':
+        y=nominal[1]-.30+.60*min(frame/60,1)
+        return np.array([[nominal[0]-.10,y,z],[nominal[0]+.10,y,z]])
+    return np.array([[-.5,-.4,z],[.5,-.4,z]])
 
 
 def _project(model,data,points,width=128,height=128):
@@ -100,13 +110,7 @@ def generate(kind,regime,seed,output,*,variant=0,frames=200,save_video=False):
     rgb=[];positions=[];uvs=[];visible=[];known=[];masks=[];qpos=[];qvel=[];actions=[];contacts=[];poses=[]
     initial_velocity=rng.uniform([.10,-.03],[.14,.03])
     for frame in range(frames):
-        if regime=='contact':
-            phase=min(frame/60,1)
-            tool_y=nominal[1]-.30+.60*phase
-            tool_x=[nominal[0]-.10,nominal[0]+.10]
-            tool=np.array([[tool_x[0],tool_y,.035],[tool_x[1],tool_y,.035]])
-        else:
-            tool=np.array([[-.5,-.4,.04],[.5,-.4,.04]])
+        tool=tool_command(kind,regime,nominal,frame)
         data.mocap_pos[:]=tool
         if frame==20 and regime=='moving':
             free=[j for j in range(model.njnt) if model.jnt_type[j]==mujoco.mjtJoint.mjJNT_FREE]
@@ -152,7 +156,7 @@ def generate(kind,regime,seed,output,*,variant=0,frames=200,save_video=False):
                         source_frame_ids=np.arange(frames),timestamps=np.arange(1,frames+1)*.1)
     scale=.6 if kind=='rope' else .36
     displacement=np.linalg.norm(positions-positions[:1],axis=-1).mean(axis=-1)
-    metadata=dict(protocol='mujoco-material-memory-v1',kind=kind,regime_intended=regime,physical_seed=seed,variant=variant,
+    metadata=dict(protocol='mujoco-material-memory-v2-cylinder-rigid' if kind=='rigid' else 'mujoco-material-memory-v1',kind=kind,regime_intended=regime,physical_seed=seed,variant=variant,
                   source_group=f'{kind}/{regime}/seed{seed}',frames=frames,mujoco_version=mujoco.__version__,
                   physics_timestep=.005,substeps_per_action=20,action_seconds=.1,render_wh=[128,128],
                   material_identity='fixed geometry ID and fixed local surface coordinate; no per-frame reassignment',

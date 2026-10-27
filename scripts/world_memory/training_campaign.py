@@ -15,8 +15,9 @@ def plan_training(config_path,output):
     ae=ROOT/config['autoencoder_checkpoint']
     if sha256(ae)!=config['autoencoder_sha256']:raise ValueError('AE checkpoint changed')
     dataset=ROOT/config['dataset_manifest']
-    audit=read_json(ROOT/'results/world_memory/e3/data_audit/audit.json')
-    assert audit['status']=='passed' and audit['audited']==1600
+    audit=read_json(ROOT/config.get('dataset_audit','results/world_memory/e3/data_audit/audit.json'))
+    assert audit['status']=='passed' and audit['audited']==len(read_json(dataset)['sources'])
+    assert audit['manifest_sha256']==sha256(dataset)
     models=[]
     for kind in config['kinds']:
         for seed in config['training_seeds']:
