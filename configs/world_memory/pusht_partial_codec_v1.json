@@ -1,0 +1,12 @@
+{
+  "parent_manifest": "results/world_memory/pusht_partial_v1/manifest.json",
+  "parent_audit": "docs/experiments/2026-10-27-world-memory/pusht_partial_v1/audit.json",
+  "seed": 0,
+  "methods": ["current_AE_privileged", "previous_AE_persistence", "raw_previous_persistence", "IWS_P1_cached"],
+  "protocol": "Frozen released PushT codec controls on the exact two development sources and masks from the completed P1 pilot.",
+  "hypotheses": [
+    "If masked current-image AE already increases outside-bar error against matched clean AE, some image degradation occurs without dynamics. This does not separate encoder from decoder or identify a memory limitation.",
+    "Compare P1 prediction against previous-observation AE persistence with the same decoder(seed, target_frame), and raw previous-observation persistence, on exactly the same target frames and outside-bar pixels."
+  ],
+  "scope": "Two development sources, one sampling seed, no training, no material/3D GT, no inferential population claim. Current AE sees actual RGB(t) and is privileged; persistence and P1 see RGB only through t-1. No additive codec/dynamics error decomposition."
+}
