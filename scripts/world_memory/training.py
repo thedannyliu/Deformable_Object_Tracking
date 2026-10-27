@@ -197,5 +197,10 @@ def train(manifest_path,output,*,stage,kind,condition,seed,steps,batch_size,sour
                    sampled_parameter_max_change=changed,operation_counts=dict(evidence.counts),
                    peak_allocated_bytes=torch.cuda.max_memory_allocated(),**runtime()))
     except Exception as error:
-        write_json(output/'status.json',dict(status='failed',error=str(error),**runtime()))
+        cleanup_error=None
+        if 'evidence' in locals() and evidence.profile is not None:
+            try:evidence.profile.stop()
+            except Exception as cleanup:cleanup_error=repr(cleanup)
+            evidence.profile=None
+        write_json(output/'status.json',dict(status='failed',error=str(error),profiler_cleanup_error=cleanup_error,**runtime()))
         raise

@@ -6,7 +6,7 @@ import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from scripts.world_memory.initialization import ACTION_WEIGHT, XYZ_COLUMNS, transfer_state
+from scripts.world_memory.initialization import ACTION_WEIGHT, XYZ_COLUMNS, transfer_state, initialize_dynamics
 
 
 def test_projection_equivalence_and_preservation_of_other_weights():
@@ -36,3 +36,32 @@ def test_undeclared_transfer_is_rejected(error):
     if error == 'unexpected_shape': source['dynamics.block'] = torch.ones(4)
     if error == 'nonfinite': source['dynamics.block'][0] = float('nan')
     with pytest.raises(ValueError): transfer_state(source, target)
+
+
+def test_partial_initialization_cannot_reload_normalizer_or_codec(tmp_path):
+    class DestructiveNormalizer(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.register_buffer('scale', torch.tensor([2., 3.]))
+
+        def _load_from_state_dict(self, *args, **kwargs):
+            raise AssertionError('Whole-model partial load would rebuild upstream normalizer')
+
+    model = torch.nn.Module()
+    model.dynamics = torch.nn.Module()
+    model.dynamics.module = torch.nn.Module()
+    model.dynamics.module.action_emd = torch.nn.Sequential(torch.nn.Linear(7, 64))
+    model.normalizer = DestructiveNormalizer()
+    model.encoder = torch.nn.Linear(3, 3)
+    model.decoder = torch.nn.Linear(3, 3)
+    before = {k: v.clone() for k, v in model.state_dict().items() if not k.startswith('dynamics.')}
+    source = {k: v.clone() for k, v in model.state_dict().items()}
+    source[ACTION_WEIGHT] = torch.ones(64, 8)
+    source['encoder.weight'].fill_(999)
+    source['decoder.weight'].fill_(999)
+    path = tmp_path/'released.ckpt'
+    torch.save(dict(state_dict=source), path)
+    report = initialize_dynamics(model, path)
+    assert report['normalizer_unchanged_verified']
+    for key, value in before.items():
+        torch.testing.assert_close(model.state_dict()[key], value, rtol=0, atol=0)
