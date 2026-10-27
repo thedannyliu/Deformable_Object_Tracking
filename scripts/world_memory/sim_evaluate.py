@@ -30,7 +30,8 @@ def ae_check(manifest_path,output,checkpoint=None,source_limit=4):
             weights={k[len(prefix):]:v for k,v in state.items() if k.startswith(prefix)}
             getattr(adapter.model,name).load_state_dict(weights,strict=True)
     rows=[];gallery=[]
-    for kind in ['rigid','rope']:
+    kinds=sorted({s['kind'] for s in manifest['sources']})
+    for kind in kinds:
         sources=[s for s in manifest['sources'] if s['split']=='val' and s['kind']==kind][:source_limit]
         if len(sources)!=source_limit:raise ValueError('Validation subset incomplete')
         for source in sources:
@@ -60,7 +61,7 @@ def ae_check(manifest_path,output,checkpoint=None,source_limit=4):
                     cv2.putText(pane,f'{kind} seed{source["seed"]}: GT | AE',(2,12),cv2.FONT_HERSHEY_SIMPLEX,.28,(255,255,255),1)
                     gallery.append(pane)
     summary={}
-    for kind in ['rigid','rope']:
+    for kind in kinds:
         values=[r for r in rows if r['kind']==kind]
         summary[kind]={key:float(np.mean([r[key] for r in values])) for key in ['mse','color_readout_iou','reference_color_readout_iou','centroid_error_normalized']}
     write_json(output/'report.json',dict(status='calibration_measured',checkpoint_sha256=sha256(checkpoint) if checkpoint else None,

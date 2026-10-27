@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 
 from .core import code_version,read_json,sha256,write_json
-from .probes import FrozenProbe,action_features,reference_sources
+from .probes import FrozenProbe,action_features,reference_sources,resolve_probe
 from .sim_evaluate import color_mask
 
 
@@ -18,7 +18,8 @@ def position_errors(prediction,target,scale):
 
 
 def evaluate_states(campaign,reference,probes,output,kind,split,seeds):
-    probe=FrozenProbe(Path(probes)/kind/'probes.pt');rows=[];image_rows=[];audits=[]
+    probe_file=resolve_probe(probes,kind)
+    probe=FrozenProbe(probe_file);rows=[];image_rows=[];audits=[]
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     selected=[]
     for completion in Path(campaign).glob(f'{kind}/*/trainseed*/sampling0/{split}/*/seed*/L*/completion.json'):
@@ -100,7 +101,7 @@ def evaluate_states(campaign,reference,probes,output,kind,split,seeds):
         audits.append(dict(forecast=str(folder),completion_sha256=sha256(folder/'completion.json'),points_sha256=sha256(prediction_path)))
     write_json(output/'report.json',dict(status='completed',kind=kind,split=split,training_seeds=seeds,cases=len(selected),
                independent_sources=len({r['source_id'] for r in rows}),rows=rows,image_rows=image_rows,audits=audits,
-               probe_sha256=sha256(Path(probes)/kind/'probes.pt'),code=code_version(),
+               probe_sha256=sha256(probe_file),code=code_version(),
                position_scope='Fixed material IDs; all physical points scored including observation-hidden; missing/nonfinite count as clipped error1',
                visibility_scope='Learned readout probability separately compared with known observed visibility; never gates position',
                uncertainty_unit='Physical source; training seeds/durations/frames are repeated measures, not independent n'))

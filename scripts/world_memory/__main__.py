@@ -158,6 +158,13 @@ def main():
     memeval.add_argument('--split',choices=['val','test'],required=True)
     memeval.add_argument('--lengths',nargs='+',type=int,required=True)
     memeval.add_argument('--source-limit',type=int)
+    physical=commands.add_parser('physics-preflight')
+    physical.add_argument('--manifest',required=True)
+    physical.add_argument('--output',required=True)
+    pipeline=commands.add_parser('formal-pair')
+    pipeline.add_argument('--config',required=True)
+    pipeline.add_argument('--kind',choices=['rigid','rope'],required=True)
+    pipeline.add_argument('--seed',type=int,choices=[0,1,2],required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -250,6 +257,12 @@ def main():
     elif args.command=='evaluate-memory':
         from .memory_evaluate import evaluate_memory
         evaluate_memory(args.manifest,args.checkpoint,args.memory_checkpoint,args.output,args.kind,args.seed,args.split,args.lengths,args.source_limit)
+    elif args.command=='physics-preflight':
+        from .physics_preflight import physics_preflight
+        physics_preflight(args.manifest,args.output)
+    elif args.command=='formal-pair':
+        from .pipeline import formal_pair
+        formal_pair(args.config,args.kind,args.seed)
 
 
 if __name__ == '__main__':

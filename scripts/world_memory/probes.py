@@ -7,6 +7,11 @@ from torch import nn
 from .core import code_version, read_json, sha256, write_json
 
 
+def resolve_probe(path,kind):
+    path=Path(path)
+    return path if path.suffix=='.pt' else path/kind/'probes.pt'
+
+
 def pooled(z):
     z=np.asarray(z,dtype=np.float32)
     if z.shape[-3:]!=(4,32,32):raise ValueError(f'Unexpected native latent shape: {z.shape}')

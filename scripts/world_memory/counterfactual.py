@@ -6,7 +6,7 @@ import torch
 from .core import code_version,read_json,sha256,write_json
 from .forecast import read_forecast_inputs,native_forecast
 from .iws import IWSAdapter
-from .probes import FrozenProbe
+from .probes import FrozenProbe,resolve_probe
 
 
 def plan_counterfactual(config_path,output):
@@ -48,7 +48,8 @@ def _resume(adapter,bank,inputs,seed,intervention,anchor,donor):
 def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,training_seed,length=40):
     manifest=read_json(manifest_path);pairs=[p for p in manifest['pairs'] if p['kind']==kind]
     assert len(pairs)==manifest['config']['pairs_per_kind']
-    probe=FrozenProbe(Path(probes)/kind/'probes.pt')
+    probe_file=resolve_probe(probes,kind)
+    probe=FrozenProbe(probe_file)
     output=Path(output)/kind/condition/f'trainseed{training_seed}'/f'L{length}';output.mkdir(parents=True,exist_ok=True)
     adapter=IWSAdapter(f'sim_{kind}_{condition}',checkpoint=checkpoint);model_hash=sha256(checkpoint)
     rows=[]
@@ -117,6 +118,6 @@ def run_counterfactual(manifest_path,checkpoint,probes,output,kind,condition,tra
         print(f'COUNTERFACTUAL {kind} {condition} seed{training_seed} pair{pair["pair"]}',flush=True)
     write_json(output/'report.json',dict(status='completed',kind=kind,condition=condition,training_seed=training_seed,
                pairs=len(pairs),length=length,rows=rows,manifest_sha256=sha256(manifest_path),model_sha256=model_hash,
-               probe_sha256=sha256(Path(probes)/kind/'probes.pt'),code=code_version(),
+               probe_sha256=sha256(probe_file),code=code_version(),
                independent_unit='Disjoint physical source pair; two members, interventions and training seeds are repeated measures'))
     write_json(output/'worker.json',dict(status='completed',completed_pairs=len(pairs),planned_pairs=len(pairs)))
