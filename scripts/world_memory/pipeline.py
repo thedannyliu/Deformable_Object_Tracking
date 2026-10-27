@@ -33,7 +33,7 @@ def formal_pair(config_path,kind,seed,phase='all'):
             completed.append(name)
     before_memory=10 if include_counterfactual else 6
     required={'all':[], 'E4-development':[], 'E4-test':names[:4], 'E5':names[:6],
-              'E6-ff':names[:before_memory], 'E6-gru':names[:before_memory], 'E6-slots':names[:before_memory]}[phase]
+              **{name:names[:before_memory] for method in ['ff','gru','slots'] for name in [f'E6-{method}',f'E6-train-{method}']}}[phase]
     assert set(required)<=set(completed),f'Phase prerequisites missing: {set(required)-set(completed)}'
     dataset=resolve(setting['dataset_manifest']);training=resolve(setting['training_manifest'])
     reference=resolve(setting['reference_features']);probes=resolve(setting['probe_file'])
@@ -89,9 +89,10 @@ def formal_pair(config_path,kind,seed,phase='all'):
                           resolve(config['counterfactual_manifest']),p,probes,output/'e5',kind,c,seed,l,generated/c/'probes.pt'))
         checkpoint=modelroot/'occlusion/attempt01/final.ckpt'
         for method in config['memory_methods']:
-            if phase not in ['all',f'E6-{method}']:continue
+            if phase not in ['all',f'E6-{method}',f'E6-train-{method}']:continue
             memory=output/'e6/models'/kind/f'seed{seed}'/method
             stage(f'E6_train_{method}',lambda m=method,p=memory:fit_memory(development,reference,kind,seed,m,p,config['memory_steps']))
+            if phase==f'E6-train-{method}':continue
             stage(f'E6_validate_{method}',lambda p=memory:evaluate_memory(dataset,checkpoint,p/'memory.pt',output/'e6/forecasts',
                   kind,seed,'val',[0,18]))
             stage(f'E6_test_{method}',lambda p=memory:evaluate_memory(dataset,checkpoint,p/'memory.pt',output/'e6/forecasts',

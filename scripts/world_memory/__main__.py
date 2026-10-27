@@ -166,7 +166,7 @@ def main():
     pipeline.add_argument('--config',required=True)
     pipeline.add_argument('--kind',choices=['rigid','rope','cloth'],required=True)
     pipeline.add_argument('--seed',type=int,choices=[0,1,2],required=True)
-    pipeline.add_argument('--phase',choices=['all','E4-development','E4-test','E5','E6-ff','E6-gru','E6-slots'],default='all')
+    pipeline.add_argument('--phase',choices=['all','E4-development','E4-test','E5','E6-ff','E6-gru','E6-slots','E6-train-ff','E6-train-gru','E6-train-slots'],default='all')
     ready=commands.add_parser('await-ready')
     ready.add_argument('--config',required=True)
     ready.add_argument('--output',required=True)
