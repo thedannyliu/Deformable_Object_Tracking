@@ -81,7 +81,7 @@ def main():
     trainplan.add_argument('--output',required=True)
     trainpair=commands.add_parser('train-pair')
     trainpair.add_argument('--manifest',required=True)
-    trainpair.add_argument('--kind',choices=['rigid','rope'],required=True)
+    trainpair.add_argument('--kind',choices=['rigid','rope','cloth'],required=True)
     trainpair.add_argument('--seed',type=int,choices=[0,1,2],required=True)
     encparity=commands.add_parser('encoder-parity')
     encparity.add_argument('--checkpoint',required=True)
@@ -163,7 +163,7 @@ def main():
     physical.add_argument('--output',required=True)
     pipeline=commands.add_parser('formal-pair')
     pipeline.add_argument('--config',required=True)
-    pipeline.add_argument('--kind',choices=['rigid','rope'],required=True)
+    pipeline.add_argument('--kind',choices=['rigid','rope','cloth'],required=True)
     pipeline.add_argument('--seed',type=int,choices=[0,1,2],required=True)
     pipeline.add_argument('--phase',choices=['all','E4-development','E4-test','E5','E6-ff','E6-gru','E6-slots'],default='all')
     ready=commands.add_parser('await-ready')
@@ -200,6 +200,20 @@ def main():
     tracking.add_argument('--config',required=True)
     tracking.add_argument('--output',required=True)
     tracking.add_argument('--kind',choices=['rigid','rope'],required=True)
+    clothplan=commands.add_parser('cloth-plan')
+    clothplan.add_argument('--config',required=True)
+    clothplan.add_argument('--output',required=True)
+    clothdata=commands.add_parser('cloth-generate')
+    clothdata.add_argument('--manifest',required=True)
+    clothdata.add_argument('--shard',type=int,default=0)
+    clothdata.add_argument('--shards',type=int,default=1)
+    clothae=commands.add_parser('cloth-prepare-ae')
+    clothae.add_argument('--config',required=True)
+    clothfeatures=commands.add_parser('cloth-prepare-features')
+    clothfeatures.add_argument('--config',required=True)
+    clothcollect=commands.add_parser('collect-cloth')
+    clothcollect.add_argument('--config',required=True)
+    clothcollect.add_argument('--output',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -325,6 +339,21 @@ def main():
     elif args.command=='tracker-pipeline':
         from .secondary import tracker_pipeline
         tracker_pipeline(args.config,args.output,args.kind)
+    elif args.command=='cloth-plan':
+        from .cloth import plan_dataset
+        plan_dataset(args.config,args.output)
+    elif args.command=='cloth-generate':
+        from .cloth import generate_dataset
+        generate_dataset(args.manifest,args.shard,args.shards)
+    elif args.command=='cloth-prepare-ae':
+        from .cloth_campaign import prepare_ae
+        prepare_ae(args.config)
+    elif args.command=='cloth-prepare-features':
+        from .cloth_campaign import prepare_features
+        prepare_features(args.config)
+    elif args.command=='collect-cloth':
+        from .cloth_campaign import collect_cloth
+        collect_cloth(args.config,args.output)
 
 
 if __name__ == '__main__':

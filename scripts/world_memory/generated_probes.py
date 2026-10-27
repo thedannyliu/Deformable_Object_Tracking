@@ -4,7 +4,7 @@ import numpy as np
 import torch
 from torch import nn
 from .core import read_json,write_json,sha256,code_version
-from .probes import pooled,ordered_bank_features,action_features,fit_ridge,ridge_predict,source_error
+from .probes import pooled,ordered_bank_features,action_features,fit_ridge,ridge_predict,source_error,reference_sources
 
 
 def _rows(campaign,reference,kind,seed,condition,split):
@@ -12,7 +12,7 @@ def _rows(campaign,reference,kind,seed,condition,split):
     images=[];banks=[];actions=[];labels=[];groups=[];records=[]
     root=Path(campaign)/kind/condition/f'trainseed{seed}'/'sampling0'/split
     files=sorted(root.glob('*/seed*/L*/completion.json'))
-    expected=128 if split=='train' else 200
+    expected=128 if split=='train' else 2*len(reference_sources(reference,kind,'val'))
     assert len(files)==expected,f'Incomplete generated probe inputs: {len(files)}/{expected}'
     for completion in files:
         folder=completion.parent;run=read_json(folder/'run.json');source=run['source'];length=run['length']
@@ -71,7 +71,7 @@ def fit_generated_probes(campaign,reference,kind,seed,condition,output,steps=200
             if mlp_score<score:result=dict(type='mlp',mean=mean,std=std,weights={k:v.cpu() for k,v in network.state_dict().items()},inputs=inputs.shape[1])
         models[name]=result;selection['selected']=result['type'];scores[name]=selection
     torch.save(dict(models=models,scale=scale,kind=kind,condition=condition,seed=seed),output/'probes.pt')
-    write_json(output/'fit.json',dict(status='completed',kind=kind,seed=seed,condition=condition,train_sources=64,validation_sources=100,
+    write_json(output/'fit.json',dict(status='completed',kind=kind,seed=seed,condition=condition,train_sources=len(np.unique(groups)),validation_sources=len(np.unique(vgroups)),
                training_lengths=[0,18],training_frame_stride=4,mlp_steps=steps,selection=scores,train_records=train_records,
                validation_records=val_records,model_sha256=sha256(output/'probes.pt'),code=code_version(),
                scope='Frozen generated-state probe; bank includes9ordered spatially pooled slots; train-only XYZ/visibility labels, validation-only readout selection; no test rows'))

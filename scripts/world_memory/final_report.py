@@ -30,13 +30,13 @@ def _csv(path,rows):
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
 
 
-def _source_summary(grouped):
+def _source_summary(grouped,expected_sources=100):
     output=[]
     for key,values in sorted(grouped.items()):
-        assert len(values)==100 and all(len(v)==3 for v in values.values()),'Source/seed completeness failed'
+        assert len(values)==expected_sources and all(len(v)==3 for v in values.values()),'Source/seed completeness failed'
         per_source=np.asarray([np.mean(v) for _,v in sorted(values.items())]);effect=_effect(per_source)
         output.append(dict(kind=key[0],condition=key[1],method=key[2],length=key[3],window=key[4],
-                           sources=100,model_seeds=3,mean=effect['mean_difference'],ci95_low=effect['ci95_low'],ci95_high=effect['ci95_high']))
+                           sources=expected_sources,model_seeds=3,mean=effect['mean_difference'],ci95_low=effect['ci95_low'],ci95_high=effect['ci95_high']))
     return output
 
 

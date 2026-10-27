@@ -1,0 +1,24 @@
+{
+  "protocol": "same-renderer-cloth-memory-extension-v1",
+  "output": "results/world_memory/cloth_formal_v3",
+  "maximum_reference_probe_validation_epe": 0.1,
+  "validation_sources_per_kind": 40,
+  "test_sources_per_kind": 40,
+  "memory_methods": ["ff", "gru", "slots"],
+  "memory_steps": 2000,
+  "test_lengths": [0,4,5,9,10,18,20,36,40],
+  "cohorts": {
+    "cloth": {
+      "dataset_manifest": "data/world_memory/cloth_v3/manifest.json",
+      "physical_audit": "results/world_memory/cloth_formal_v3/data_audit/audit.json",
+      "training_manifest": "results/world_memory/cloth_formal_v3/dynamics/manifest.json",
+      "reference_features": "results/world_memory/cloth_formal_v3/features",
+      "probe_file": "results/world_memory/cloth_formal_v3/probes/cloth/probes.pt",
+      "development_campaigns": {
+        "0": "results/world_memory/cloth_formal_v3/development",
+        "1": "results/world_memory/cloth_formal_v3/development",
+        "2": "results/world_memory/cloth_formal_v3/development"
+      }
+    }
+  }
+}

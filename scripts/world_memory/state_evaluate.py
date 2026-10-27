@@ -20,7 +20,7 @@ def position_errors(prediction,target,scale):
     return error,finite,np.where(finite,np.minimum(error,1),1.)
 
 
-def evaluate_states(campaign,reference,probes,output,kind,split,seeds,generated_probes=None):
+def evaluate_states(campaign,reference,probes,output,kind,split,seeds,generated_probes=None,expected_sources=100):
     torch.set_num_threads(4)
     probe_file=resolve_probe(probes,kind)
     probe=FrozenProbe(probe_file);rows=[];image_rows=[];audits=[]
@@ -33,7 +33,7 @@ def evaluate_states(campaign,reference,probes,output,kind,split,seeds,generated_
     if not selected:raise ValueError('No completed forecast cases')
     lengths=[0,18] if split=='val' else [0,4,5,9,10,18,20,36,40]
     sources=reference_sources(reference,kind,split)
-    assert len(sources)==100,'Main evaluation requires the registered 100 physical sources'
+    assert len(sources)==expected_sources,'Evaluation requires the registered physical source count'
     expected={(int(p.parent.name.removeprefix('seed')),seed,condition,length)
               for p in sources for seed in seeds for condition in ['clean','occlusion'] for length in lengths}
     actual={(run['source']['seed'],run['training_seed'],run['model']['task'].removeprefix(f'sim_{kind}_'),run['length']) for _,run in selected}

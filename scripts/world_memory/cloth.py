@@ -89,15 +89,38 @@ def generate_cloth(regime,seed,output,frames=200):
     np.savez_compressed(output/'episode.npz',**arrays,rigid_pose=np.empty((0,)),material_geom_ids=point_ids,material_local_offsets=np.zeros((8,3)),
                         source_frame_ids=np.arange(frames),timestamps=np.arange(1,frames+1)*.1)
     xyz=arrays['material_positions_3d'];q=arrays['qpos'];v=arrays['qvel']
-    meta=dict(protocol='mujoco-inextensible-triangular-sheet-v2',kind='cloth',regime_intended=regime,physical_seed=seed,source_group=f'cloth/{regime}/seed{seed}',
+    meta=dict(protocol='mujoco-inextensible-triangular-sheet-v3-interior-queries',kind='cloth',regime_intended=regime,physical_seed=seed,source_group=f'cloth/{regime}/seed{seed}',
               frames=frames,mujoco_version=mujoco.__version__,physics_timestep=.001,substeps_per_action=100,scale_m=.6,
               point_ids=[f'cloth/vertex{i}' for i in point_ids],visibility='Exact double-sided mesh ray intersections plus native geometric ray; fixed vertices, no tracker pseudo-GT',
               hidden_window_displacement_m=float(np.linalg.norm(xyz[50]-xyz[31],axis=-1).mean()),contact_steps_32_72=int(np.count_nonzero(arrays['contact_count'][32:72])),
               self_occluded_point_fraction=float(arrays['point_self_occluded_clean'][32:96].mean()),solver_warning_counts=warnings,
               constitutive_scope='Inextensible triangular sheet, zero bending stiffness; not a calibrated textile material',
+              action_seconds=.1,render_wh=[128,128],material_identity='Eight canonical interior mesh vertices, fixed across frames and sources before test generation',
               pixel_convention='Integer center, principal point63.5,63.5',camera_position=data.cam_xpos[0].tolist(),camera_rotation=data.cam_xmat[0].tolist(),camera_fovy=float(model.cam_fovy[0]),
               physics_state_sha256=hashlib.sha256(q.tobytes()+v.tobytes()).hexdigest(),scene_sha256=sha256(output/'scene.xml'),
               episode_sha256=sha256(output/'episode.npz'),generator_sha256=sha256(__file__),reference_access='evaluator/supervised train targets only')
     write_json(output/'metadata.json',meta)
     print('CLOTH',regime,seed,'hidden',meta['self_occluded_point_fraction'],flush=True)
     return meta
+
+
+def plan_dataset(config_path,output):
+    config=read_json(config_path);output=Path(output).resolve();output.mkdir(parents=True,exist_ok=False);sources=[]
+    for split,setting in config['splits'].items():
+        for index in range(setting['sources']):
+            regime=config['regimes'][index%len(config['regimes'])];seed=setting['seed_start']+index
+            sources.append(dict(kind='cloth',regime=regime,seed=seed,split=split,output=str(output/split/'cloth'/regime/f'seed{seed}')))
+    write_json(output/'manifest.json',dict(config=config,sources=sources,generator_sha256=sha256(__file__)))
+
+
+def generate_dataset(manifest_path,shard=0,shards=1):
+    manifest=read_json(manifest_path);assert manifest['generator_sha256']==sha256(__file__)
+    sources=[s for s in manifest['sources'] if s['seed']%shards==shard];completed=[]
+    for source in sources:
+        root=Path(source['output'])
+        if (root/'metadata.json').exists():
+            meta=read_json(root/'metadata.json');assert meta['generator_sha256']==manifest['generator_sha256'] and sha256(root/'episode.npz')==meta['episode_sha256']
+        else:generate_cloth(source['regime'],source['seed'],root)
+        completed.append(source['output'])
+        write_json(Path(manifest_path).parent/f'worker_{shard}of{shards}.json',dict(status='running',completed=completed,planned=len(sources)))
+    write_json(Path(manifest_path).parent/f'worker_{shard}of{shards}.json',dict(status='completed',completed=completed,planned=len(sources)))
