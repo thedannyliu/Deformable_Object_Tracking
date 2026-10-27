@@ -118,3 +118,15 @@ deformation references are evaluated after prediction arrays are saved. Pixel,
 object-color and orange-tool-color metrics diagnose rendering; color masks are
 not independent tracking labels. This command does not validate natural
 occlusion, memory capacity or material identity generalization.
+
+`train --dynamics-checkpoint RELEASED_CKPT` optionally preserves all compatible
+released dynamics tensors and explicitly remaps its8D action projection to the
+simulation7D input. The mapping copies normalized XYZ-role columns, holds released
+gripper inputs at normalized0 and initializes the new occluder column at0.
+`initialization.py` rejects any other key/shape mismatch. The default training
+interface retains scratch dynamics. This option retains the same shared adapted
+AE and simulation train-only normalizer; latent coordinates/world frames are not
+thereby calibrated. It is a warmstart followed by fine-tuning, not unchanged
+pretrained inference. Development-only matched settings are registered in
+`configs/world_memory/pretrained_adaptation.json`; baseline visual competence
+must be established before new memory-method comparisons.

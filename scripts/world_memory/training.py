@@ -59,7 +59,7 @@ class SimulationInputs(IterableDataset):
                    'action':torch.from_numpy(action)}
 
 
-def build_model(stage,seed,train_sources,*,ae_checkpoint=None,warm_start=True,attention_backend='math'):
+def build_model(stage,seed,train_sources,*,ae_checkpoint=None,warm_start=True,attention_backend='math',dynamics_checkpoint=None):
     import lightning.pytorch as pl
     from interactive_world_sim.algorithms.latent_dynamics.latent_world_model import LatentWorldModel
     from interactive_world_sim.utils.normalizer import LinearNormalizer,get_image_range_normalizer
@@ -104,6 +104,11 @@ def build_model(stage,seed,train_sources,*,ae_checkpoint=None,warm_start=True,at
     normalizer.fit({'action':np.concatenate(controls).astype(np.float32)})
     normalizer['camera_0_color']=get_image_range_normalizer()
     model.set_normalizer(normalizer)
+    if dynamics_checkpoint:
+        if stage!=2:raise ValueError('Dynamics transfer is only defined for stage2')
+        from .initialization import initialize_dynamics
+        transfer=initialize_dynamics(model,dynamics_checkpoint)
+        initialization=dict(initialization or {},dynamics_transfer=transfer)
     from torch.nn.attention import SDPBackend
     for module in model.modules():
         if hasattr(module,'cuda_backends'):
@@ -115,7 +120,7 @@ def build_model(stage,seed,train_sources,*,ae_checkpoint=None,warm_start=True,at
 
 
 def train(manifest_path,output,*,stage,kind,condition,seed,steps,batch_size,source_limit=None,ae_checkpoint=None,
-          precision='32-true',attention_backend='math'):
+          precision='32-true',attention_backend='math',dynamics_checkpoint=None):
     import lightning.pytorch as pl
     from lightning.pytorch.callbacks import ModelCheckpoint
     os.environ['WANDB_MODE']='disabled'
@@ -132,7 +137,7 @@ def train(manifest_path,output,*,stage,kind,condition,seed,steps,batch_size,sour
     output=Path(output).resolve();output.mkdir(parents=True,exist_ok=False)
     write_json(output/'status.json',dict(status='initializing',**runtime()))
     try:
-        model,cfg,initialization=build_model(stage,seed,sources,ae_checkpoint=ae_checkpoint,attention_backend=attention_backend)
+        model,cfg,initialization=build_model(stage,seed,sources,ae_checkpoint=ae_checkpoint,attention_backend=attention_backend,dynamics_checkpoint=dynamics_checkpoint)
         dataset=SimulationInputs(sources,seed=seed,stage=stage,condition=condition)
         loader=DataLoader(dataset,batch_size=batch_size,num_workers=0,pin_memory=True)
         specification=dict(stage=stage,kind=kind,condition=condition,seed=seed,optimizer_steps=steps,batch_size=batch_size,

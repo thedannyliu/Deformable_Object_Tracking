@@ -57,6 +57,7 @@ def main():
     training.add_argument('--batch-size',type=int,default=8)
     training.add_argument('--source-limit',type=int)
     training.add_argument('--ae-checkpoint')
+    training.add_argument('--dynamics-checkpoint')
     training.add_argument('--precision',choices=['32-true','bf16-mixed'],default='32-true')
     training.add_argument('--attention-backend',choices=['math','auto'],default='math')
     protocols=commands.add_parser('protocol-audit')
@@ -295,7 +296,8 @@ def main():
         from .training import train
         train(args.manifest,args.output,stage=args.stage,kind=args.kind,condition=args.condition,
               seed=args.seed,steps=args.steps,batch_size=args.batch_size,source_limit=args.source_limit,
-              ae_checkpoint=args.ae_checkpoint,precision=args.precision,attention_backend=args.attention_backend)
+              ae_checkpoint=args.ae_checkpoint,precision=args.precision,attention_backend=args.attention_backend,
+              dynamics_checkpoint=args.dynamics_checkpoint)
     elif args.command=='protocol-audit':
         from .protocol_audit import protocol_audit
         protocol_audit(args.task,args.output)
