@@ -16,6 +16,8 @@
 
 這兩支comparison不是官方發布的pretrained IWS在官方真實場景的示範。它們使用IWS同一架構，在自建MuJoCo場景訓練：shared encoder／decoder由官方rope權重warm-start後適配500updates；各類dynamics從隨機初始化訓練3000updates，未載入官方dynamics權重。這些設定能由training.py的build_model與specification.json核對。`WM native`只表示未加入E6 residual memory，不表示官方發布權重或已通過生成品質驗收。先前影片標示不足；保留原artifact IDs／影片bytes，於文件明確補足來源與失敗標記。
 
+為什麼沒有直接用pretrained dynamics：原決策為了有精確材料點GT、共同相機與rigid／rope可控互動，改成自建MuJoCo domain。官方rope action是8維（每臂XYZ與gripper），現場景是6維推具XYZ加1維occluder bit，不能把兩者當相同模型輸入直接載入。但action／影像domain差異只構成適配的理由，不構成必須丟棄全部pretrained dynamics的理由；應先評估保留相容權重與action-interface適配／fine-tuning，並保留官方原場景baseline。E0–E2確有使用完整官方pretrained weights；目前兩支comparison屬E3以後的自建domain。未先驗收scratch L0基本能力就擴展E4–E6，是實驗順序的缺陷。後續必須把官方domain記憶診斷、受控物理GT與pretrained-vs-scratch適配比較分開，不能由任一domain推論另一domain能力。
+
 Rigid readout在部分clean validation勝過簡單控制，不等於其生成影像／形狀／互動已合格。兩類都必須通過更完整的baseline前置檢查。新增[Foundation診斷協定](FOUNDATION_PROTOCOL_zh_TW.md)在固定validation來源比較AE、teacher-forced one-step與open-loop；兩種privileged controls不能拿來當memory成功。
 
 ## 現有灰幕實驗究竟測了什麼

@@ -65,11 +65,28 @@
       "report_path": "results/world_memory/storage_recovery_20261027/verified_groups/rigid_seed1_ff/report.json",
       "report_sha256": "677722e86d4b3f8f17f7f24a15b727416d10e13c336e750fb995e5dd6ab1d309",
       "new_cases_since_original_snapshot": 742
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "method": "slots",
+      "cases": 1100,
+      "split_counts": {
+        "val": 200,
+        "test": 900
+      },
+      "scalar_checks": 60200,
+      "maximum_scalar_delta": 1.5612511283791264e-17,
+      "recovery_job": "6628182",
+      "memory_sha256": "d4a645ce019b41ce916f7138b19a9b15818f9a388ecc2725c92a3cd85944d4bb",
+      "report_path": "results/world_memory/storage_recovery_20261027/verified_groups/rigid_seed0_slots/report.json",
+      "report_sha256": "cf19173df08448c7d22859072bcb99dccbb637eb5b99e4ef92dbd337f37be1b6",
+      "new_cases_since_original_snapshot": 651
     }
   ],
   "previous_verified_snapshot_cases": 10556,
-  "currently_verified_cases": 13204,
+  "currently_verified_cases": 13855,
   "expected_cases": 19800,
   "notes": "Original verified snapshot10556cases; additions count only newly recovered cases (rigid0FF496,rigid0GRU626,rope2GRU784, and additional fields per subsequently certified group). Every listed group independently recomputed all1100val/testcases. This verifies numbers/artifacts, not visual baseline competence or H3.",
-  "unix": 1793129462.1242692
+  "unix": 1793129581.149901
 }
