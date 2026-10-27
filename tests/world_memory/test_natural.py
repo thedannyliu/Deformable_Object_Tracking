@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from scripts.world_memory.natural import covered_by_box, development_scene, longest_run
+from scripts.world_memory.natural import covered_by_box, development_scene, development_action, longest_run
 
 
 def test_baffle_intersection_uses_segment_not_infinite_ray():
@@ -39,3 +39,15 @@ def test_development_geometry_is_explicit_and_default_reproducible():
     assert center[1] < -.30
     board = ET.fromstring(configured).find(".//geom[@name='visual_baffle']")
     np.testing.assert_array_equal(np.fromstring(board.attrib['size'], sep=' '), [.4, .16, .01])
+
+
+def test_broad_paddles_keep_sweeping_contact_plane_and_explicit_dimensions():
+    settings = {'paddle_half': [.16, .025, .06], 'tool_x': {'rope': .14}, 'tool_lag': .04}
+    xml, center = development_scene('rope', 40000, tool='box', settings=settings)
+    for name in ['left_tool', 'right_tool']:
+        geom = ET.fromstring(xml).find(f".//geom[@name='{name}']")
+        assert geom.attrib['type'] == 'box'
+        np.testing.assert_array_equal(np.fromstring(geom.attrib['size'], sep=' '), [.16, .025, .06])
+    action = development_action('rope', 'box', center, 70, settings)
+    np.testing.assert_allclose(action[:, 2], .06)
+    assert action[0, 1] > action[1, 1]

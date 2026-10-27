@@ -57,7 +57,11 @@ def development_scene(kind, seed, tool='cylinder', bend=2e5, baffle=True, settin
     for name in ['left_tool', 'right_tool']:
         geom = xml.find(f".//geom[@name='{name}']")
         geom.set('type', tool)
-        geom.set('size', '.028 .06' if tool == 'cylinder' else '.028')
+        sizes = {'sphere': '.028', 'cylinder': '.028 .06',
+                 'box': ' '.join(map(str, settings.get('paddle_half', [.16, .025, .06])))}
+        if tool not in sizes:
+            raise ValueError('Unknown development tool')
+        geom.set('size', sizes[tool])
     if baffle:
         location = settings.get('baffle_center', BAFFLE_CENTER)
         half = settings.get('baffle_half', BAFFLE_HALF)
@@ -73,8 +77,8 @@ def development_action(kind, tool, center, frame, settings=None):
     settings = settings or {}
     phase = np.clip((frame-20)/100, 0, 1)
     y = center[1]-.08+settings.get('travel_y', .65)*phase
-    lag = .07*np.sin(np.pi*phase) if kind == 'rope' else 0.
-    z = .06 if tool == 'cylinder' else .035
+    lag = settings.get('tool_lag', .07)*np.sin(np.pi*phase) if kind == 'rope' else 0.
+    z = .06 if tool in {'cylinder', 'box'} else .035
     x = settings.get('tool_x', {}).get(kind, .12 if kind == 'rope' else .10)
     return np.array([[center[0]-x, y+lag, z], [center[0]+x, y, z]])
 
@@ -128,6 +132,8 @@ def pilot(output, config_path=None):
     settings = read_json(config_path) if config_path else {}
     candidates = [('sphere_legacy_bend', 'sphere', 2e5), ('cylinder_legacy_bend', 'cylinder', 2e5),
                   ('cylinder_bend20k', 'cylinder', 2e4), ('cylinder_bend2k', 'cylinder', 2e3)]
+    candidates = settings.get('candidates', candidates)
+    rigid_candidates = settings.get('rigid_candidates') or [candidates[min(1, len(candidates)-1)]]
     report = dict(status='running', role='development_only_no_models', rows=[],
                   candidate_order=candidates, seeds=[40000, 40001, 40002], settings=settings,
                   config_sha256=sha256(config_path) if config_path else None, code=code_version(), **runtime(),
@@ -137,7 +143,7 @@ def pilot(output, config_path=None):
                   visibility_scope='Geometric baffle coverage of8fixedqueries, not renderer pixel fraction or self-visibility')
     write_json(output/'report.json', report)
     for kind in ['rope', 'rigid']:
-        for name, tool, bend in candidates if kind == 'rope' else [candidates[1]]:
+        for name, tool, bend in candidates if kind == 'rope' else rigid_candidates:
             for seed in report['seeds']:
                 case = output/kind/name/f'seed{seed}'
                 case.mkdir(parents=True)
@@ -185,7 +191,7 @@ def pilot(output, config_path=None):
                 write_json(output/'report.json', report)
                 print('NATURAL DEVELOPMENT', row, flush=True)
     report['status'] = 'completed_development_measurements'
-    report['selected_candidates'] = {kind: next((name for name, _, _ in candidates
+    report['selected_candidates'] = {kind: next((name for name, _, _ in (candidates if kind == 'rope' else rigid_candidates)
         if len([r for r in report['rows'] if r['kind'] == kind and r['candidate'] == name]) == 3
         and all(r['passed'] for r in report['rows'] if r['kind'] == kind and r['candidate'] == name)), None)
         for kind in ['rope', 'rigid']}
