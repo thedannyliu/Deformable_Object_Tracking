@@ -8,6 +8,10 @@
 
 修正後的完整研究順序與逐項可保留結論，見[實驗重設與仍有效的結論](REDESIGN_AND_VALID_CLAIMS_zh_TW.md)。以下保留原實驗的實際設定與證據，不能視為修正後設計已執行。
 
+新完成：[兩類AE／單步／連續預測對照影片與結果](FOUNDATION_RESULTS_zh_TW.md)。24cases已核對；這是baseline失敗定位，不是memory改善證據。
+
+另附：[完整官方pretrained在原場景的比較影片](PRETRAINED_BASELINES_zh_TW.md)。它們來自已稽核E1a caches，與自建MuJoCo模型的domain／初始化不同，不能直接排名。
+
 ## 0. 用同一條繩子，一步步理解整個研究
 
 ### 第一步：先分清楚「答案」與「預測」
@@ -849,7 +853,7 @@ E4的legacy `points/`便利輸出只保存reference-domain的`generated_current_
 
 ## 14. 執行狀態與歷史快照
 
-截至本次更新：18/18個memory fits已完成並驗證，10/18組test輸出完成；Rigid0 FF／GRU與Rope2 GRU三組各1100case的完整數值重算已通過。先前已驗證快照加上這三組新增cases，累計12,462/19,800cases通過artifact核對；這三組另通過全部保存視窗的獨立數值重算。獨立E4／E5重算作業6628592／6628593與collector6628594均COMPLETED0:0，H1 family結果已發布；其餘E6／H2／H3仍待完成。Rigid seed1 FF亦已完成輸出，正在另行數值驗證，不先加入已驗證case總數。
+截至本次更新：18/18個memory fits已完成並驗證，12/18組test輸出完成；原三組加Rigid1 FF與Rigid0 slots，共五組各1100case的完整數值重算已通過。先前已驗證快照加上這些組別新增cases，累計13,855/19,800cases通過artifact核對；五組另通過全部保存視窗的獨立數值重算。獨立E4／E5重算作業6628592／6628593與collector6628594均COMPLETED0:0，H1 family結果已發布；其餘E6／H2／H3仍待完成。Rigid seed1 FF與Rigid seed0 slots已完成數值驗證，H100上Rigid1 GRU仍恢復中。這些數字的核對不表示兩類visual baseline已合格。
 
 目前仍執行的forecast恢復為6628182（Rigid0 slots）、6628326（Rigid1 FF），6628327（Rigid1 GRU）尚待排程；quota guard6628361只監控固定允許清單中的本研究恢復作業。
 
