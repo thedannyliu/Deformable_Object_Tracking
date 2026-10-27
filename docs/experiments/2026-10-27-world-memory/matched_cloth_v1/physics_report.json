@@ -1,0 +1,275 @@
+{
+  "status": "completed_development_measurements",
+  "role": "development_only_matched_cloth_GT_no_model",
+  "config": {
+    "protocol": "matched-fold-natural-occlusion-development-v3",
+    "seeds": [
+      41000,
+      41001,
+      41002
+    ],
+    "frames": 230,
+    "edge_solref": [
+      0.005,
+      1
+    ],
+    "edge_solimp": [
+      0.99,
+      0.999,
+      0.001
+    ],
+    "role": "Development solver revision after valid equality schedule still exceeded5%edge strain; no formal-test tuning",
+    "shared": "Identical initial81vertex mesh/state/XML. Only4namedgraspconnectsreleaseat75; mesh equality alwaysactive. Same post-release controls.",
+    "gates": "Unchanged5%maximumrelativeedgeerror, finite/bounded/no warnings,32uncoveredhistoryframes,opposite2mmleft/rightheightorder,10commonfullandclearframes,2cmhidden/revealstatecontrast",
+    "reason": "V2all3seedsfailedatframe12:6.26%maxedgeerror; initialframe10already2.99%strain under compliant20msedgeconstraint. Tighten edge solver reference to5ms and impedance; do not weaken the5%physical gate.",
+    "next_gate": "Independent fixed-ID state/edge/actions readback, exact occludedRGBmatching and renderer/depth visibility before any memory-swap experiment",
+    "material_scope": "Finite-compliance triangular sheet approximating inextensibility,zero bending stiffness; not calibrated textile",
+    "storage_reservation_bytes": 33554432
+  },
+  "config_sha256": "da6301b6952481b71f4d38523fddf9806c1a6b5b7ac9494ff65f6c0b03b65e44",
+  "code": {
+    "commit": "e0a90a964bb4a7666d5d5cd856fa50ea7f991d2e",
+    "package_sha256": {
+      "__init__.py": "558967a4cf2142fd77a68f9bc626fde9117ae1d78ab15ce4ea5df6efed9170aa",
+      "__main__.py": "8ec771a11f3c953c55df7025a04853ac07d10e3d30e7a016b6d9ada555fcf839",
+      "acquire.py": "e191b23b9cc052c9a6fb57ea6d26ac9d674da75fd8bc2ad0ef6816b82ded92c3",
+      "campaign.py": "1da57c3207bbf6c6e7b5a3165bc5d17dbfb06f1c903ba2823f8b7f1facf1c205",
+      "cloth.py": "d989896b6f1bf2828909343702e53139946bb527ee698da2c751bc6096af8d38",
+      "cloth_campaign.py": "6d5e02327ceac791ebf4663f572c4ace14bb3c6f80f337112059bf9b6ff04cd9",
+      "cloth_counterfactual.py": "78f1e8fef784bfc21397c724eceee5069d5f6d988c34bc17218afcfa70e7cd11",
+      "cohort_audit.py": "e83d42b9a76a3cc4ad2bead5f89a7bd48650f970eecaca7fe3e823ebeeeaa88d",
+      "core.py": "18a25ef4f57cac6fcfd8ed6f5184dbfc1b4a1af7bbb7d4e3fa5c2ffc0863b03b",
+      "cost_profile.py": "8ea4309a2b21a55aa52cd1e89c764ae31de207b6210d62e4f9ed04bc8589dd51",
+      "counterfactual.py": "3e233d75c9263f24a5bc6ffef895a6868e169fa0e0de0d8d4dc2b703360d9a32",
+      "counterfactual_supplement.py": "188a454b0a7b72896f3a6e4aaceb874cfeebfcc3eb78f02498381ca13bba0704",
+      "data.py": "2beb8b6f7f2100bb9c49885bd5bd8dfc31569738b6bafab5c68dd18935ff12b4",
+      "evaluate.py": "929cce7379f12a468a7a5b5040afd2b854908067d5dac666c4c2ea23b2cfcda0",
+      "features.py": "5115654f251bc1972c169904e67a0201344fe85ac8017916094c73cd610cf6db",
+      "final_report.py": "5c13e5ec8ed99a0abe17eb3ffd09d7d1094857ae8ae1040280d7ef6cfef24cbe",
+      "forecast.py": "04674e1309baf88ecf444b7f3d53c7fe28052989d05baf2ead8b771a009b3e43",
+      "foundation.py": "3169779bc154ed33fa43ede600b8e69219e18690fcfdaedf9fce4145dd54589e",
+      "generated_probes.py": "8acebe3671e411da6f66401fc9d88f0cd8131b4d8981ed1a3d980bbbe6a5522c",
+      "initialization.py": "4025382c1d9fc0a549aaaf1d971466f3246a69d9da3f18ef6c031dabd6f8705d",
+      "iws.py": "fe2a4a4d4d7fd2de6c445e0e8fdbab3abf1cce2a5559e7f8baab10eb122d0af1",
+      "job_watch.py": "a38f6a4e7931947643e8b86958a94e34958921f35cc068c7fea3d46cbe2f70d4",
+      "memory.py": "8d6ae9b205821356f04027514b1b39424e0c1166e8b81e33b99aca5ab8cf7f91",
+      "memory_evaluate.py": "76d7eeb0f899c1963aa6e619b18eee0e1ddcb261273431bf42899229a2fc0de0",
+      "natural.py": "db50cf8175b64fc6c2f6125b44641935fe5544838f9ee36d33ae29c8d9c67fb5",
+      "natural_audit.py": "25c1e00f4242b7412657e26fc81bd0b0dd0f22dc255412db79b718e31683463c",
+      "natural_codec.py": "185d3774ffa2dea5bf8361a0a94bea8bc2d72227487780c8671324d775229207",
+      "natural_render.py": "279ba0c7b52c5f06baee51a19a95130a35f2e9554f161241f85e2b9d3bad92ff",
+      "physical_metrics.py": "e1f489b97aed685f3958eef0b0120b7fe6710ee29aa6905de85425ebbeb32cf6",
+      "physics_preflight.py": "b9596d4e9605f3d10cf37d63c6f6aa775bc5a242aa2d37045a10cc8f057c4f79",
+      "pipeline.py": "2903f7d442bde46bbb0de22a92012e7525e5cd915424574c9cd317e6503ff592",
+      "precision_audit.py": "d88a59066412ca2e330242982bce7d0743f69fcec8e72bab03d2b6575fab7452",
+      "probes.py": "9901eacb57c787f9a35ce50d44984f91d264e2d752c63857c824cd0ac793592b",
+      "protocol_audit.py": "2c44346f79c8cbce7af620b166f5d663bf88a993d24ccd293298a895174237e4",
+      "readiness.py": "ceb08d27e8edfbbdcd2ac27353c17a2fa94e0d6c974b0d9f1314c98f43c3a6ad",
+      "readout_audit.py": "a6eedd5de25ff5a7f09c317ef70902684fd8ac49910bb8f033f0c95b40500280",
+      "report.py": "0817fa430c75668901f3c1cbfe134bc83ec35375b7fe8fd85bdf87b07adeeb72",
+      "rigid_pose.py": "a71d073b3b4f5897f2c72b212fcbce9f6d0faf68a41d2518481ee4d75c2ced13",
+      "rollout.py": "7256afc0066a0de309324c780dcdb85b5a2820e147192d02a5bce7166464cc3c",
+      "secondary.py": "156cf93816161531a1d8867afdf98f6a7dc6b0fbae7d7cdb877eb156978f291f",
+      "secondary_audit.py": "c58533acadbaaae51465218caf318b79e84c91a55c832442ce7a71133f37683a",
+      "secondary_report.py": "7a198d830b3cf15555a326e4b6445b86dccd162b5339201b63628ae21b504da1",
+      "sim.py": "862350108699fda76d319bc8bba67cd1a405103b8e3992ec521c04d3048f7ec9",
+      "sim_audit.py": "10b74386d53be6002476ac5b1d4a9a37e0c7d2bbcecfb05b471049ba30fa1773",
+      "sim_campaign.py": "c644785747253b817fce10845a3cf98fcf755ea6d0bbd786092c2c1a08a585e0",
+      "sim_evaluate.py": "3a040f65f4e858b2da939eec740f85f1f06c4f5ac0794625c174961fbe28bd8c",
+      "state_evaluate.py": "6a86fd74cbd79510849e9ddbc792572bf77f94d9bce5c42c13b76561354d5fae",
+      "submission.py": "7a80bc4d91676c8d30a268b6eead05e05cbb58b571af2797ee7a88a36cf8e3fb",
+      "training.py": "320ced0c88ee19c8a9c9cd44cd2ffba972043b18c6953ff6c24d2a80202f4e3e",
+      "training_campaign.py": "e16fbb7980d9686b5e11cab8d470ac744491d1fea4287fb21174eeb62f35481b",
+      "transfer.py": "4dfb93e9eb90404c2e876e7ef89e2366914ecf9c26b9d3fa161bfc26ff571473",
+      "validation_competence.py": "8b4f074dc01efb6123c3088ebc14b927151faf504a44b2101633ba462b6901df",
+      "visual_review.py": "190a5e4a007b341da2c473d8ca6187c05f165be8e05b091edfe0bba7afdda483"
+    }
+  },
+  "pairs": [
+    {
+      "seed": 41000,
+      "status": "completed_GT_measurements",
+      "variants": [
+        {
+          "variant": "left_over_right",
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/matched_cloth_development_v3/seed41000/left_over_right",
+          "scene_sha256": "04f73e3cc7eeb556e3ba3ba1a0fc865a7c52c5dde97bf122ea926fd2f295b034",
+          "trajectory_sha256": "d92fb53ac67fed5b485420ff334b9e2eb06e4775dbd3335ac587f72999abcb5c",
+          "warnings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "variant": "right_over_left",
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/matched_cloth_development_v3/seed41000/right_over_left",
+          "scene_sha256": "04f73e3cc7eeb556e3ba3ba1a0fc865a7c52c5dde97bf122ea926fd2f295b034",
+          "trajectory_sha256": "e43b526c96e96907b37e7adcbbac5ccbe34e44f9c185b673605ff8b23868ece1",
+          "warnings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "passed": true,
+      "initial_state_exact": true,
+      "scene_exact": true,
+      "post_release_actions_exact": true,
+      "equality_schedule_exact": true,
+      "prefix32_all_vertices_uncovered": true,
+      "common_full_vertex_interval": [
+        127,
+        152
+      ],
+      "common_clear_reappearance_interval": [
+        185,
+        230
+      ],
+      "hidden_mean_material_contrast_m": 0.06573558544401963,
+      "reappearance_mean_material_contrast_m": 0.06828264163440591,
+      "pre_release_left_minus_right_mean_height_m": [
+        0.029313784272888426,
+        -0.029845383335970997
+      ],
+      "maximum_edge_relative_error": 0.013611639204786252,
+      "visibility_scope": "All81mesh-vertex camera rays; exact RGB matching/pixel/depth verification still required"
+    },
+    {
+      "seed": 41001,
+      "status": "completed_GT_measurements",
+      "variants": [
+        {
+          "variant": "left_over_right",
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/matched_cloth_development_v3/seed41001/left_over_right",
+          "scene_sha256": "1fadd2eb542c089980170cba636d22732381ff323d926bc998cec6f382ae57ed",
+          "trajectory_sha256": "4a40e6a6cd22d2d27402cf7f2e8647534c305ffb39b1a8964edc666f7e0218fb",
+          "warnings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "variant": "right_over_left",
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/matched_cloth_development_v3/seed41001/right_over_left",
+          "scene_sha256": "1fadd2eb542c089980170cba636d22732381ff323d926bc998cec6f382ae57ed",
+          "trajectory_sha256": "ac65c3100b3007f947ef1212714107e886d0bfe80c019da0ff2ddfb247bc8f60",
+          "warnings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "passed": true,
+      "initial_state_exact": true,
+      "scene_exact": true,
+      "post_release_actions_exact": true,
+      "equality_schedule_exact": true,
+      "prefix32_all_vertices_uncovered": true,
+      "common_full_vertex_interval": [
+        127,
+        152
+      ],
+      "common_clear_reappearance_interval": [
+        185,
+        230
+      ],
+      "hidden_mean_material_contrast_m": 0.05607663037976497,
+      "reappearance_mean_material_contrast_m": 0.05044577003418535,
+      "pre_release_left_minus_right_mean_height_m": [
+        0.029313784273381892,
+        -0.029844328167723918
+      ],
+      "maximum_edge_relative_error": 0.013611639331359449,
+      "visibility_scope": "All81mesh-vertex camera rays; exact RGB matching/pixel/depth verification still required"
+    },
+    {
+      "seed": 41002,
+      "status": "completed_GT_measurements",
+      "variants": [
+        {
+          "variant": "left_over_right",
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/matched_cloth_development_v3/seed41002/left_over_right",
+          "scene_sha256": "3949afab79a87fb586a65dda2852024bea554b47191db10118f4c4215f40f78e",
+          "trajectory_sha256": "a168ce66f908ad2441a36353cd7e41c39faf100aee61dbc4bb79e508db577953",
+          "warnings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "variant": "right_over_left",
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/matched_cloth_development_v3/seed41002/right_over_left",
+          "scene_sha256": "3949afab79a87fb586a65dda2852024bea554b47191db10118f4c4215f40f78e",
+          "trajectory_sha256": "db5c69596fbdebf7b637cd65c71aaf77cf8f066fef86dcffb8b7b3be39e3d098",
+          "warnings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "passed": true,
+      "initial_state_exact": true,
+      "scene_exact": true,
+      "post_release_actions_exact": true,
+      "equality_schedule_exact": true,
+      "prefix32_all_vertices_uncovered": true,
+      "common_full_vertex_interval": [
+        127,
+        152
+      ],
+      "common_clear_reappearance_interval": [
+        185,
+        230
+      ],
+      "hidden_mean_material_contrast_m": 0.053420000297672486,
+      "reappearance_mean_material_contrast_m": 0.0461168819982047,
+      "pre_release_left_minus_right_mean_height_m": [
+        0.02931378427552431,
+        -0.029845383302092715
+      ],
+      "maximum_edge_relative_error": 0.013611639880570792,
+      "visibility_scope": "All81mesh-vertex camera rays; exact RGB matching/pixel/depth verification still required"
+    }
+  ],
+  "host": "atl1-1-02-004-15-2.pace.gatech.edu",
+  "slurm_job_id": "6630417",
+  "slurm_step_id": "-5",
+  "unix_time": 1793136891.6684153,
+  "all_development_pairs_passed": true
+}

@@ -1,0 +1,574 @@
+{
+  "status": "completed_codec_diagnostics",
+  "rows": [
+    {
+      "id": "episode4_p1_clean",
+      "episode": 4,
+      "condition": "p1_clean",
+      "method": "current_AE_privileged",
+      "frames": 199,
+      "bounds_y": null,
+      "outside_mse": 0.00012785184756441338,
+      "matched_clean_outside_mse": 0.00012785184756441338,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.0001278518475644135,
+      "observed_target_mse": 0.00012785184756441333,
+      "privileged": true
+    },
+    {
+      "id": "episode4_p1_clean",
+      "episode": 4,
+      "condition": "p1_clean",
+      "method": "previous_AE_persistence",
+      "frames": 199,
+      "bounds_y": null,
+      "outside_mse": 0.0021219077208171695,
+      "matched_clean_outside_mse": 0.0021219077208171695,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.002121907720817167,
+      "observed_target_mse": 0.0021219077208171687,
+      "privileged": false
+    },
+    {
+      "id": "episode4_p1_clean",
+      "episode": 4,
+      "condition": "p1_clean",
+      "method": "raw_previous_persistence",
+      "frames": 199,
+      "bounds_y": null,
+      "outside_mse": 0.002056102448907231,
+      "matched_clean_outside_mse": 0.002056102448907231,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.0020561024489070155,
+      "observed_target_mse": 0.002056102448907017,
+      "privileged": false
+    },
+    {
+      "id": "episode4_p1_clean",
+      "episode": 4,
+      "condition": "p1_clean",
+      "method": "IWS_P1_cached",
+      "frames": 199,
+      "bounds_y": null,
+      "outside_mse": 0.00030053114944725794,
+      "matched_clean_outside_mse": 0.00030053114944725794,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.00030053114944725794,
+      "observed_target_mse": 0.00030053114944725794,
+      "privileged": false
+    },
+    {
+      "id": "episode4_p1_narrow",
+      "episode": 4,
+      "condition": "p1_narrow",
+      "method": "current_AE_privileged",
+      "frames": 199,
+      "bounds_y": [
+        57,
+        63
+      ],
+      "outside_mse": 0.0008661666359684764,
+      "matched_clean_outside_mse": 0.00012434013231506387,
+      "outside_ratio": 6.966106757661378,
+      "clean_all_mse": 0.007371365528587939,
+      "observed_target_mse": 0.001968580246059999,
+      "privileged": true
+    },
+    {
+      "id": "episode4_p1_narrow",
+      "episode": 4,
+      "condition": "p1_narrow",
+      "method": "previous_AE_persistence",
+      "frames": 199,
+      "bounds_y": [
+        57,
+        63
+      ],
+      "outside_mse": 0.0025030729644009357,
+      "matched_clean_outside_mse": 0.0020040853181209984,
+      "outside_ratio": 1.2489852312015244,
+      "clean_all_mse": 0.008949555198543672,
+      "observed_target_mse": 0.003534215850512135,
+      "privileged": false
+    },
+    {
+      "id": "episode4_p1_narrow",
+      "episode": 4,
+      "condition": "p1_narrow",
+      "method": "raw_previous_persistence",
+      "frames": 199,
+      "bounds_y": [
+        57,
+        63
+      ],
+      "outside_mse": 0.0019383376149647484,
+      "matched_clean_outside_mse": 0.0019383376149647484,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.013437548056237897,
+      "observed_target_mse": 0.0018474780392630807,
+      "privileged": false
+    },
+    {
+      "id": "episode4_p1_narrow",
+      "episode": 4,
+      "condition": "p1_narrow",
+      "method": "IWS_P1_cached",
+      "frames": 199,
+      "bounds_y": [
+        57,
+        63
+      ],
+      "outside_mse": 0.0014845873423376165,
+      "matched_clean_outside_mse": 0.0002881516312666926,
+      "outside_ratio": 5.152104590945689,
+      "clean_all_mse": 0.0033981009291158756,
+      "observed_target_mse": 0.007758395854642522,
+      "privileged": false
+    },
+    {
+      "id": "episode4_p1_medium",
+      "episode": 4,
+      "condition": "p1_medium",
+      "method": "current_AE_privileged",
+      "frames": 199,
+      "bounds_y": [
+        53,
+        67
+      ],
+      "outside_mse": 0.000829575335839805,
+      "matched_clean_outside_mse": 0.0001196043470945217,
+      "outside_ratio": 6.9359965251447155,
+      "clean_all_mse": 0.021188870436923433,
+      "observed_target_mse": 0.0014562282323305963,
+      "privileged": true
+    },
+    {
+      "id": "episode4_p1_medium",
+      "episode": 4,
+      "condition": "p1_medium",
+      "method": "previous_AE_persistence",
+      "frames": 199,
+      "bounds_y": [
+        53,
+        67
+      ],
+      "outside_mse": 0.0022937187897944795,
+      "matched_clean_outside_mse": 0.001812528370804849,
+      "outside_ratio": 1.2654802135736827,
+      "clean_all_mse": 0.022502400807560486,
+      "observed_target_mse": 0.0027613124709755057,
+      "privileged": false
+    },
+    {
+      "id": "episode4_p1_medium",
+      "episode": 4,
+      "condition": "p1_medium",
+      "method": "raw_previous_persistence",
+      "frames": 199,
+      "bounds_y": [
+        53,
+        67
+      ],
+      "outside_mse": 0.0017472470027037042,
+      "matched_clean_outside_mse": 0.0017472470027037042,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.028833275903888598,
+      "observed_target_mse": 0.0015561418617828224,
+      "privileged": false
+    },
+    {
+      "id": "episode4_p1_medium",
+      "episode": 4,
+      "condition": "p1_medium",
+      "method": "IWS_P1_cached",
+      "frames": 199,
+      "bounds_y": [
+        53,
+        67
+      ],
+      "outside_mse": 0.0017816810604798484,
+      "matched_clean_outside_mse": 0.0002704767919234566,
+      "outside_ratio": 6.587186456219333,
+      "clean_all_mse": 0.013700685066965475,
+      "observed_target_mse": 0.007644672720036379,
+      "privileged": false
+    },
+    {
+      "id": "episode4_p1_wide",
+      "episode": 4,
+      "condition": "p1_wide",
+      "method": "current_AE_privileged",
+      "frames": 199,
+      "bounds_y": [
+        47,
+        73
+      ],
+      "outside_mse": 0.0008193635782681616,
+      "matched_clean_outside_mse": 0.00011179700364907907,
+      "outside_ratio": 7.329029862375127,
+      "clean_all_mse": 0.04302163283573124,
+      "observed_target_mse": 0.0014536978817617223,
+      "privileged": true
+    },
+    {
+      "id": "episode4_p1_wide",
+      "episode": 4,
+      "condition": "p1_wide",
+      "method": "previous_AE_persistence",
+      "frames": 199,
+      "bounds_y": [
+        47,
+        73
+      ],
+      "outside_mse": 0.0019342463711448624,
+      "matched_clean_outside_mse": 0.0014581852894602167,
+      "outside_ratio": 1.326475026956877,
+      "clean_all_mse": 0.043919229184807174,
+      "observed_target_mse": 0.0023415394379657684,
+      "privileged": false
+    },
+    {
+      "id": "episode4_p1_wide",
+      "episode": 4,
+      "condition": "p1_wide",
+      "method": "raw_previous_persistence",
+      "frames": 199,
+      "bounds_y": [
+        47,
+        73
+      ],
+      "outside_mse": 0.0013946446592132467,
+      "matched_clean_outside_mse": 0.0013946446592132467,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.05360087280863431,
+      "observed_target_mse": 0.0011113574628104559,
+      "privileged": false
+    },
+    {
+      "id": "episode4_p1_wide",
+      "episode": 4,
+      "condition": "p1_wide",
+      "method": "IWS_P1_cached",
+      "frames": 199,
+      "bounds_y": [
+        47,
+        73
+      ],
+      "outside_mse": 0.0021050385519881523,
+      "matched_clean_outside_mse": 0.00023582402097109862,
+      "outside_ratio": 8.92631099800531,
+      "clean_all_mse": 0.022774555918783627,
+      "observed_target_mse": 0.014749884754280638,
+      "privileged": false
+    },
+    {
+      "id": "episode2_p1_clean",
+      "episode": 2,
+      "condition": "p1_clean",
+      "method": "current_AE_privileged",
+      "frames": 95,
+      "bounds_y": null,
+      "outside_mse": 0.00012856564396434794,
+      "matched_clean_outside_mse": 0.00012856564396434794,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.00012856564396434796,
+      "observed_target_mse": 0.00012856564396434794,
+      "privileged": true
+    },
+    {
+      "id": "episode2_p1_clean",
+      "episode": 2,
+      "condition": "p1_clean",
+      "method": "previous_AE_persistence",
+      "frames": 95,
+      "bounds_y": null,
+      "outside_mse": 0.001669062924731885,
+      "matched_clean_outside_mse": 0.001669062924731885,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.0016690629247318866,
+      "observed_target_mse": 0.0016690629247318857,
+      "privileged": false
+    },
+    {
+      "id": "episode2_p1_clean",
+      "episode": 2,
+      "condition": "p1_clean",
+      "method": "raw_previous_persistence",
+      "frames": 95,
+      "bounds_y": null,
+      "outside_mse": 0.0016033434353544187,
+      "matched_clean_outside_mse": 0.0016033434353544187,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.001603343435354231,
+      "observed_target_mse": 0.0016033434353542328,
+      "privileged": false
+    },
+    {
+      "id": "episode2_p1_clean",
+      "episode": 2,
+      "condition": "p1_clean",
+      "method": "IWS_P1_cached",
+      "frames": 95,
+      "bounds_y": null,
+      "outside_mse": 0.00028121640855970325,
+      "matched_clean_outside_mse": 0.00028121640855970325,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.00028121640855970314,
+      "observed_target_mse": 0.0002812164085597032,
+      "privileged": false
+    },
+    {
+      "id": "episode2_p1_narrow",
+      "episode": 2,
+      "condition": "p1_narrow",
+      "method": "current_AE_privileged",
+      "frames": 95,
+      "bounds_y": [
+        42,
+        46
+      ],
+      "outside_mse": 0.0006396802031399677,
+      "matched_clean_outside_mse": 0.0001283953487619071,
+      "outside_ratio": 4.982113521309667,
+      "clean_all_mse": 0.005282951063986063,
+      "observed_target_mse": 0.0017354878054429085,
+      "privileged": true
+    },
+    {
+      "id": "episode2_p1_narrow",
+      "episode": 2,
+      "condition": "p1_narrow",
+      "method": "previous_AE_persistence",
+      "frames": 95,
+      "bounds_y": [
+        42,
+        46
+      ],
+      "outside_mse": 0.0019217006224209038,
+      "matched_clean_outside_mse": 0.001606746423609388,
+      "outside_ratio": 1.1960198536518314,
+      "clean_all_mse": 0.006547350840499797,
+      "observed_target_mse": 0.002979129292580204,
+      "privileged": false
+    },
+    {
+      "id": "episode2_p1_narrow",
+      "episode": 2,
+      "condition": "p1_narrow",
+      "method": "raw_previous_persistence",
+      "frames": 95,
+      "bounds_y": [
+        42,
+        46
+      ],
+      "outside_mse": 0.0015397199429142507,
+      "matched_clean_outside_mse": 0.0015397199429142507,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.01035530303533307,
+      "observed_target_mse": 0.001491603694698016,
+      "privileged": false
+    },
+    {
+      "id": "episode2_p1_narrow",
+      "episode": 2,
+      "condition": "p1_narrow",
+      "method": "IWS_P1_cached",
+      "frames": 95,
+      "bounds_y": [
+        42,
+        46
+      ],
+      "outside_mse": 0.0009297621523480449,
+      "matched_clean_outside_mse": 0.00027838281612052633,
+      "outside_ratio": 3.3398690526411756,
+      "clean_all_mse": 0.0021310958574948186,
+      "observed_target_mse": 0.00589604491019369,
+      "privileged": false
+    },
+    {
+      "id": "episode2_p1_medium",
+      "episode": 2,
+      "condition": "p1_medium",
+      "method": "current_AE_privileged",
+      "frames": 95,
+      "bounds_y": [
+        40,
+        48
+      ],
+      "outside_mse": 0.0010033989805103435,
+      "matched_clean_outside_mse": 0.0001281412556249398,
+      "outside_ratio": 7.8304132078057656,
+      "clean_all_mse": 0.013938116692064182,
+      "observed_target_mse": 0.0014341893091757239,
+      "privileged": true
+    },
+    {
+      "id": "episode2_p1_medium",
+      "episode": 2,
+      "condition": "p1_medium",
+      "method": "previous_AE_persistence",
+      "frames": 95,
+      "bounds_y": [
+        40,
+        48
+      ],
+      "outside_mse": 0.0021901896615070145,
+      "matched_clean_outside_mse": 0.0015325986406951244,
+      "outside_ratio": 1.4290692966513618,
+      "clean_all_mse": 0.015064782746471463,
+      "observed_target_mse": 0.0025461116169794374,
+      "privileged": false
+    },
+    {
+      "id": "episode2_p1_medium",
+      "episode": 2,
+      "condition": "p1_medium",
+      "method": "raw_previous_persistence",
+      "frames": 95,
+      "bounds_y": [
+        40,
+        48
+      ],
+      "outside_mse": 0.00146431197529194,
+      "matched_clean_outside_mse": 0.00146431197529194,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.019152098514293395,
+      "observed_target_mse": 0.0013727924768360434,
+      "privileged": false
+    },
+    {
+      "id": "episode2_p1_medium",
+      "episode": 2,
+      "condition": "p1_medium",
+      "method": "IWS_P1_cached",
+      "frames": 95,
+      "bounds_y": [
+        40,
+        48
+      ],
+      "outside_mse": 0.0031151930221996137,
+      "matched_clean_outside_mse": 0.00027474281684493714,
+      "outside_ratio": 11.33857859496944,
+      "clean_all_mse": 0.011190547263971623,
+      "observed_target_mse": 0.0070238290724146946,
+      "privileged": false
+    },
+    {
+      "id": "episode2_p1_wide",
+      "episode": 2,
+      "condition": "p1_wide",
+      "method": "current_AE_privileged",
+      "frames": 95,
+      "bounds_y": [
+        36,
+        52
+      ],
+      "outside_mse": 0.0007603957578087367,
+      "matched_clean_outside_mse": 0.00012614737916269593,
+      "outside_ratio": 6.027836351859774,
+      "clean_all_mse": 0.029375360655712713,
+      "observed_target_mse": 0.0013188544097257288,
+      "privileged": true
+    },
+    {
+      "id": "episode2_p1_wide",
+      "episode": 2,
+      "condition": "p1_wide",
+      "method": "previous_AE_persistence",
+      "frames": 95,
+      "bounds_y": [
+        36,
+        52
+      ],
+      "outside_mse": 0.0018006484689474125,
+      "matched_clean_outside_mse": 0.0013771867120873664,
+      "outside_ratio": 1.3074831852089366,
+      "clean_all_mse": 0.03028571783453625,
+      "observed_target_mse": 0.0022302674153899175,
+      "privileged": false
+    },
+    {
+      "id": "episode2_p1_wide",
+      "episode": 2,
+      "condition": "p1_wide",
+      "method": "raw_previous_persistence",
+      "frames": 95,
+      "bounds_y": [
+        36,
+        52
+      ],
+      "outside_mse": 0.001306732358728786,
+      "matched_clean_outside_mse": 0.001306732358728786,
+      "outside_ratio": 1.0,
+      "clean_all_mse": 0.03734988842155748,
+      "observed_target_mse": 0.001143390813887582,
+      "privileged": false
+    },
+    {
+      "id": "episode2_p1_wide",
+      "episode": 2,
+      "condition": "p1_wide",
+      "method": "IWS_P1_cached",
+      "frames": 95,
+      "bounds_y": [
+        36,
+        52
+      ],
+      "outside_mse": 0.0017774613649217995,
+      "matched_clean_outside_mse": 0.0002633498966604838,
+      "outside_ratio": 6.74942875414658,
+      "clean_all_mse": 0.02122623663079907,
+      "observed_target_mse": 0.007452994299882359,
+      "privileged": false
+    }
+  ],
+  "videos": [
+    {
+      "video": "episode4_p1_clean.mp4",
+      "sha256": "37c3873c23b0bf31f6a7084d2ac667ef883e5bd0d415b0c524a65127943332a2",
+      "frames": 199
+    },
+    {
+      "video": "episode4_p1_narrow.mp4",
+      "sha256": "bf69494479339a71cfa872de8d68b14b0d6eca879c8038f24197b97e666fed3a",
+      "frames": 199
+    },
+    {
+      "video": "episode4_p1_medium.mp4",
+      "sha256": "f00eba0d7d571e19ed8cd8f9f61666976fb22a0e70ce8c8f772cf61ebc59da18",
+      "frames": 199
+    },
+    {
+      "video": "episode4_p1_wide.mp4",
+      "sha256": "8c0d0861e6bc80db24de7655cbde1db9c79882a8ad9feca205ac08ac7c1b7435",
+      "frames": 199
+    },
+    {
+      "video": "episode2_p1_clean.mp4",
+      "sha256": "f895251642f565f5343629ff52b71f8069d625fe7a79644a728b4c9de5ad5f55",
+      "frames": 95
+    },
+    {
+      "video": "episode2_p1_narrow.mp4",
+      "sha256": "055d60c490a33bfc8c4119e139283ae01511ceceb24c0fde7f2677625a06e3bf",
+      "frames": 95
+    },
+    {
+      "video": "episode2_p1_medium.mp4",
+      "sha256": "d84fa5db441ca3caa1038416f9f980dbe23cbd8cb572b06be08a66f4c9376b10",
+      "frames": 95
+    },
+    {
+      "video": "episode2_p1_wide.mp4",
+      "sha256": "cfa397210be46374cf24c81c1de07412a724bc2dd683858cd1176909877b5d5c",
+      "frames": 95
+    }
+  ],
+  "manifest_sha256": "68fb0c3432f92414381d342d9f55456bf92c90606c8d90bc937369a54af102be",
+  "independent_development_sources": 2,
+  "sampling_seeds": [
+    0
+  ],
+  "scope": "Two development sources, one sampling seed, no training, no material/3D GT, no inferential population claim. Current AE sees actual RGB(t) and is privileged; persistence and P1 see RGB only through t-1. No additive codec/dynamics error decomposition.",
+  "analysis_code_sha256": "1b2abf2b508648a9cb5d50861060390b60b4bf045402a47fbf23fed786c009f3"
+}

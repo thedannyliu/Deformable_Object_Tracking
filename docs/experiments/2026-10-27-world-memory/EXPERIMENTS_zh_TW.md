@@ -4,6 +4,8 @@
 
 **新增官方權重部分遮擋展示：**[PushT 從下往上穿過黑條：設定、10 個完成條件與影片](PUSHT_PARTIAL_OCCLUSION_zh_TW.md)。使用未訓練修改的官方 `pusht_cam1` 權重與官方實拍片段，兩個場景各比較 native clean、P1 clean、窄／中／寬黑條。此處 P1 是先預測、再寫入當前真實觀測的額外流程；不是官方 native rollout，也不是物理橋。六個黑條條件皆為部分遮擋，不能當成 full-occlusion 或 memory-capacity 證據。
 
+**後續定位已完成：**[PushT AE／persistence 對照](PUSHT_CODEC_CONTROLS_zh_TW.md)顯示，不執行 dynamics 的當前 masked-image AE 也有黑條外失真，六條件約為對應 clean AE 的 4.98–7.83 倍；這進一步限制了 memory 歸因。[Cloth 左右摺疊配對 GT](MATCHED_CLOTH_GT_zh_TW.md)的三個開發來源則通過獨立核對：完全遮擋時整張 RGB 相同 25 幀，重現 45 幀且材料點配置／摺疊順序仍不同。這是 Experiment B 的場景驗收，尚無 learned cloth model 的記憶預測結果。
+
 **研究有效性修正：**使用者指出GT互動過弱，且Rope與Rigid兩支影片的L0生成均不合格；目前兩類結果均不能把生成失敗歸因於memory failure。灰幕／已知occluder-bit診斷也不等於自然遮擋。自然partial/full對照、cloth左右fold matched counterfactual及完整p/v/f/c memory尚未完成。現有數字保留為診斷證據，主研究路徑須先補足資料與clean-dynamics gate；見[研究有效性檢討與缺項](RESEARCH_VALIDITY_REVIEW_zh_TW.md)。
 
 **影片模型來源：**`WM native`指自建MuJoCo資料上重新訓練、未加E6 memory的IWS架構；不是官方發布的pretrained dynamics示範。Shared AE由官方rope權重warm-start後適配500updates，各類dynamics從隨機初始化訓練3000updates。影片目前屬失敗診斷；原標籤未充分表達這項區別。兩類皆正在做[AE／單步／連續預測前置診斷](FOUNDATION_PROTOCOL_zh_TW.md)。

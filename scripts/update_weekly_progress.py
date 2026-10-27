@@ -83,8 +83,45 @@ def append_pusht_update(path):
   w.notes('Read the five columns from left to right as the original real photograph, P1 clean, narrow strip, medium strip and wide strip predictions. Only the reference is ground truth; the other four are model outputs. No black bar has been pasted onto the generated outputs. Inputs and full three-column per-condition movies are in the experiment report. Human inspection finds recognizable real-domain appearance in clean predictions, but some masked frames have distorted or incomplete T shapes and implausible strip-associated structures. Even frame-zero autoencoder reconstruction need not preserve a pure black strip, so the artifacts cannot all be attributed to memory. Episode four ultimately clears all three strips; episode two wide remains partly intersecting throughout this clip. There is no fully hidden phase or hidden physical-state GT here. This pilot establishes an input-robustness issue under this specific P1 interface and suggests masked-image codec controls before any history-ablation claim. The complete 200 or 96 source frames are shown at ten FPS for inspection, with source timestamps printed. Playback FPS is not the acquisition rate.',path,report_path)
 
 
+def append_codec_update(path):
+ audit=w.read(path);assert audit['status']=='passed_independent_partial_codec_audit'
+ report_path=ROOT/audit['report_path'];assert w.sha(report_path)==audit['report_sha256']
+ report=w.read(report_path);folder=report_path.parent
+ for video in audit['videos']:assert w.sha(ROOT/video['path'])==video['sha256']
+ w.new('Masked inputs already distort the image codec','No dynamics executed  |  Outside-bar MSE x1000; each row uses exactly the same evaluation ROI',section='CODEC CONTROL UPDATE')
+ table=[]
+ for ep in [4,2]:
+  for condition in ['narrow','medium','wide']:
+   rows={r['method']:r for r in report['rows'] if r['id']==f'episode{ep}_p1_{condition}'}
+   table.append([f'Ep{ep} / {condition}']+[f"{1000*rows[m]['outside_mse']:.3f}" for m in ['current_AE_privileged','raw_previous_persistence','IWS_P1_cached']]+[f"{rows['current_AE_privileged']['outside_ratio']:.2f}x"])
+ w.table(['Source / bar','AE(t)*','RGB(t-1)','IWS P1','AE / clean'],table,[2.5,2.4,2.4,2.4,2.4],y=2.45,row_h=.48,size=17)
+ w.text('Codec degradation exists without dynamics; this is not a memory-failure diagnosis.',.65,6.1,12,.6,size=20,bold=True,color=w.ACCENT)
+ w.small('* AE(t) sees current real RGB: privileged. Other columns use only past RGB. 2 development clips, seed 0.',6.72)
+ w.notes('The same released checkpoint, observations, black strips and target-frame decoder noise are used. All eight new conditions execute encoder and decoder only, zero dynamics. Current AE encodes actual masked RGB at t and is privileged; raw persistence uses only masked RGB at t minus one. The table uses the same outside-bar pixels within each row and excludes frame zero. Current AE outside-bar error is 4.98 to 7.83 times its exact same-ROI clean AE control in all six masked conditions. This establishes image degradation in the combined encoder-decoder pipeline without dynamics, but does not isolate encoder versus decoder, prove OOD is the sole cause, or imply dynamics has no problems. Clean P1 beats raw and encoded persistence on both clips. Under masks, P1 beats raw persistence in only two of six conditions, but encoded persistence in four of six; retain both. These baselines have different information than privileged AE, so errors cannot be additively decomposed. Independent readback checked 15448 numeric/array entries with zero difference, exact parent frame-zero RGB and latents on matching hardware, zero dynamics counts, full eight-video decode, hashes and actual Slurm completion.',path,report_path,folder/'summary.csv')
+ w.new('Inspect reconstruction before attributing failure','Episode 4  |  Observed RGB / privileged AE(t) / AE(t-1) persistence / IWS P1(t)',section='CODEC CONTROL UPDATE')
+ for i,c in enumerate(['medium','wide']):
+  video=folder/f'episode4_p1_{c}.mp4';x=.65+6.1*i
+  w.text(c.title()+' strip',x,2.35,5.95,.4,size=22,bold=True)
+  w.movie(w.video_asset(video,f'pusht_codec_ep4_{c}','AE(t) is privileged; no dynamics in codec/persistence controls'),x,3.0,5.95,1.704427)
+ w.bullets(['Artifacts can appear in AE reconstruction before dynamics.','Current AE is a diagnostic oracle, not a competing predictor.','Natural occlusion and controlled history tests still need baseline gates.'],y=5.25,size=19,gap=.48)
+ w.notes('These movies show unchanged outputs, with no output overlay. The first column is the actual black-strip image, second current-image AE reconstruction, third previous-image AE persistence with target-frame decoder RNG, and fourth the cached P1 prediction. Current AE has already seen real RGB at the target frame, so it is explicitly privileged. Human inspection shows that AE can reconstruct a black strip as implausible arm-like structures, and under wide masks the T can be distorted even without dynamics. P1 can introduce further distortions, but its different temporal information prevents a simple subtraction-based causal decomposition. The simple persistence controls and all eight videos, including clean and episode two, are in the report. These findings strengthen the reason to keep synthetic-mask robustness separate from physical-memory claims.',path,report_path)
+
+
+def append_cloth_update(path):
+ audit=w.read(path);assert audit['status']=='passed_independent_matched_cloth_GT_audit';folder=path.parent
+ assert w.sha(folder/'primary_report.json')==audit['source_report_sha256']
+ w.new('Matched cloth states behind identical observations','GT scene validation only  |  No learned world-model prediction on this page',section='COUNTERFACTUAL GT UPDATE')
+ table=[[str(c['seed']),f"{1000*c['hidden_material_contrast_m']:.1f}",f"{1000*c['reveal_material_contrast_m']:.1f}"] for c in audit['cases']]
+ w.table(['Seed','Hidden mm','Reveal mm'],table,[1.35,1.65,1.65],y=2.45,row_h=.52,size=16)
+ case=audit['cases'][0];video=folder/f"seed{case['seed']}.mp4";assert w.sha(video)==case['video_sha256']
+ w.movie(w.video_asset(video,'matched_cloth_GT_seed41000','Four GT panels: A off / B off / A on / B on. No learned forecasts.'),5.55,2.65,7.1,2.1078125)
+ w.text('25 frames: entire current RGB identical\n45 frames: valid reappearance',.65,5.15,12,1.05,size=24,bold=True,color=w.ACCENT)
+ w.small('Same scene / initial state / post-release actions. Opposite material-layer order persists. Three development pairs.',6.62)
+ w.notes('All four video columns are MuJoCo physical GT: A board-off reference, B board-off reference, A board-on observation and B board-on observation. The board-off reference is privileged and must never enter a normal model input. The scene, 81-vertex mesh and initial state are identical. Pre-release folding actions differ to create left-over-right versus right-over-left material configurations. Four corner grasps release at frame seventy-five, while the implicit cloth edge equality remains active; all actions match exactly from frame seventy-five onward. All three fixed development seeds have 25 full frames127 through151 with exact entire board-on RGB equality, followed by45valid return frames185 through229. The table measures mean 3D distance of the same eight material IDs across the two GT worlds, not prediction error; left-minus-right material height remains positive in A and negative in B. Independent CPU replay recomputed all six worlds, 22080 visibility labels,11040 self-occlusion labels and111780board-vertex labels, with zero vertex/projection/strain differences. Saved segmentation masks were read back, not independently rerendered. Earlier disabled-mesh and excessive-strain failures remain preserved. These results validate stimuli for Experiment B, but learned cloth codec/clean dynamics, counterfactual forecasts, memory swaps and held-out tests remain unfinished. Generated latent history can preserve information not visible in the current RGB; identical images do not imply identical native latent state.',path,folder/'primary_report.json',folder/'summary.csv')
+
+
 def main():
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',required=True);parser.add_argument('--adaptation-results',required=True);parser.add_argument('--natural-results');parser.add_argument('--base-version',default='v1');parser.add_argument('--natural-audit');parser.add_argument('--pusht-partial-audit');args=parser.parse_args()
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',required=True);parser.add_argument('--adaptation-results',required=True);parser.add_argument('--natural-results');parser.add_argument('--base-version',default='v1');parser.add_argument('--natural-audit');parser.add_argument('--pusht-partial-audit');parser.add_argument('--pusht-codec-audit');parser.add_argument('--matched-cloth-audit');args=parser.parse_args()
  assert re.fullmatch(r'v[2-9][0-9]*',args.version), 'Use a fresh version v2 or later'
  assert re.fullmatch(r'v[1-9][0-9]*',args.base_version)
  catalog=ROOT/'docs/presentations/weekly_20261027';base=ROOT/f'results/weekly_progress_20261027_{args.base_version}';base_doc=catalog if args.base_version=='v1' else catalog/args.base_version;out=ROOT/f'results/weekly_progress_20261027_{args.version}';doc=catalog/args.version
@@ -159,6 +196,12 @@ def main():
   pusht_path=Path(args.pusht_partial_audit).resolve();append_pusht_update(pusht_path)
   shutil.copyfile(pusht_path,out/'evidence'/'pusht_partial_audit.json')
   shutil.copyfile(ROOT/w.read(pusht_path)['report_path'],out/'evidence'/'pusht_partial_report.json')
+ if args.pusht_codec_audit:
+  codec_path=Path(args.pusht_codec_audit).resolve();append_codec_update(codec_path)
+  shutil.copyfile(codec_path,out/'evidence'/'pusht_codec_audit.json')
+ if args.matched_cloth_audit:
+  cloth_path=Path(args.matched_cloth_audit).resolve();append_cloth_update(cloth_path)
+  shutil.copyfile(cloth_path,out/'evidence'/'matched_cloth_GT_audit.json')
  for title in ['IWS Web Demo — PushT Failure Cases','IWS Web Demo — Rope Routing Failure Cases']:
   w.new(title,blank=True);w.notes('Reserved for the presenter’s own web-demo recordings and observations. No failure mechanism, screenshot or measurement has been fabricated for this page.')
  # Exact original slide XML for first26pages, including their native numeric tables.
@@ -194,7 +237,7 @@ def main():
  with zipfile.ZipFile(pptx) as archive:
   assert archive.testzip() is None;embedded=[p for p in archive.namelist() if p.startswith('ppt/media/') and p.endswith('.mp4')]
   assert {hashlib.sha256(archive.read(p)).hexdigest() for p in embedded}=={w.sha(out/m['file']) for m in w.MOVIES}
- assert len(embedded)==len(w.MOVIES)==old_movie_count+(6 if args.base_version=='v1' else 0)+(4 if args.natural_audit else 0)+(4 if args.pusht_partial_audit else 0)
+ assert len(embedded)==len(w.MOVIES)==old_movie_count+(6 if args.base_version=='v1' else 0)+(4 if args.natural_audit else 0)+(4 if args.pusht_partial_audit else 0)+(2 if args.pusht_codec_audit else 0)+(1 if args.matched_cloth_audit else 0)
  validation=dict(status='passed_versioned_update_checks',version=args.version,slides=n,embedded_videos=len(embedded),original_first26_slide_XML_exact=True,preserved_prefix_slides=keep,base_pptx_sha256=w.sha(base/'Weekly_Progress_EN.pptx'),new_result_sha256=w.sha(evidence_path),natural_result_sha256=w.sha(natural_path) if natural_path else None,natural_audit_sha256=w.sha(args.natural_audit) if args.natural_audit else None,all_media_fully_decoded=True,all_embedded_media_hashes_match=True,blank_pages_last=True,numeric_table='Read directly from independently audited per-source CSV; base visible-slide prefix unchanged',native_Office_playback='Unavailable on cluster; HTML alternative included',pdf='Static Pillow layout preview, not native Office rendering',builder_sha256=w.sha(__file__),source_hashes=w.SOURCES)
  w.write(out/'validation.json',validation);w.write(doc/'validation.json',validation)
  files={}

@@ -145,3 +145,6 @@ P1 是我們加的測試介面，不能稱為官方原始 rollout。正式比較
 下一輪若要問「遮擋前記憶有沒有幫助」，應先加入 masked-image AE reconstruction 對照，確認失真有多少在 dynamics 前已發生，再固定有乾淨前史與乾淨離開橫條的片段，配對改變可用歷史。真正的橋則需另外做官方 MuJoCo scene 的被動遮擋幾何，並先通過 released checkpoint 的 camera/domain 適配檢查。本輪沒有訓練新模型。
 
 [完整數值 CSV](pusht_partial_v1/summary.csv)・[主要報告](pusht_partial_v1/report.json)・[獨立核對](pusht_partial_v1/audit.json)・[固定設定與來源 hash](pusht_partial_v1/manifest.json)・[Slurm 指令與狀態](pusht_partial_v1/slurm_steps.json)・[可重現核對程式](pusht_partial_v1/audit_operator.py)
+
+
+**後續已完成：**[黑條 AE／previous-frame persistence 對照](PUSHT_CODEC_CONTROLS_zh_TW.md)。六個黑條條件即使不經 dynamics，當前 AE 的黑條外 MSE 也增加約 4.98–7.83 倍；請搭配此結果解讀上面的生成失真，不能直接稱為 memory failure。

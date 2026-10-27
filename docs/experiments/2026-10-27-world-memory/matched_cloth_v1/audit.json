@@ -1,0 +1,97 @@
+{
+  "status": "passed_independent_matched_cloth_GT_audit",
+  "cases": [
+    {
+      "seed": 41000,
+      "hidden_interval": [
+        127,
+        152
+      ],
+      "reveal_interval": [
+        185,
+        230
+      ],
+      "exact_RGB_all_hidden": true,
+      "hidden_material_contrast_m": 0.06573558544401963,
+      "reveal_material_contrast_m": 0.06828264163440591,
+      "height_order_hidden_and_reveal": [
+        [
+          0.009651605623995273,
+          -0.008888229914808846
+        ],
+        [
+          0.009641717481306628,
+          -0.008951705965278738
+        ]
+      ],
+      "video": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/matched_cloth_render_v1/seed41000/comparison.mp4",
+      "video_sha256": "d05593bdf650816eb4e998107690102ac2f93de1a63f1882bdc94c43e25754ab",
+      "video_frames": 230
+    },
+    {
+      "seed": 41001,
+      "hidden_interval": [
+        127,
+        152
+      ],
+      "reveal_interval": [
+        185,
+        230
+      ],
+      "exact_RGB_all_hidden": true,
+      "hidden_material_contrast_m": 0.05607663037976497,
+      "reveal_material_contrast_m": 0.05044577003418535,
+      "height_order_hidden_and_reveal": [
+        [
+          0.009490240621306111,
+          -0.008887046862035095
+        ],
+        [
+          0.009482498767487354,
+          -0.008949093668950496
+        ]
+      ],
+      "video": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/matched_cloth_render_v1/seed41001/comparison.mp4",
+      "video_sha256": "a8e67dabfbbb8a599cb5f8003984e119bc88832400d5f1ae2b1f86c72cf7a5a1",
+      "video_frames": 230
+    },
+    {
+      "seed": 41002,
+      "hidden_interval": [
+        127,
+        152
+      ],
+      "reveal_interval": [
+        185,
+        230
+      ],
+      "exact_RGB_all_hidden": true,
+      "hidden_material_contrast_m": 0.053420000297672486,
+      "reveal_material_contrast_m": 0.0461168819982047,
+      "height_order_hidden_and_reveal": [
+        [
+          0.009489799158220756,
+          -0.008881795998931461
+        ],
+        [
+          0.00948306502466839,
+          -0.00895565224068584
+        ]
+      ],
+      "video": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/matched_cloth_render_v1/seed41002/comparison.mp4",
+      "video_sha256": "e6226dcc8afd4d4c1b5f2551d1c6d3d6a6fa712e20c53cfbd23b88f96cce77d3",
+      "video_frames": 230
+    }
+  ],
+  "source_report_sha256": "f20f332ef0401af2edb1a5e2556e5ee4af7a9c4b0a6356d7e42d2b73505aa32a",
+  "physics_report_sha256": "367bcda51fa569a56dd5da8f60380d9e0bbc2ad9e1cbf425a69696dfbc098688",
+  "maximum_vertex_delta": 0.0,
+  "maximum_projection_delta": 0.0,
+  "maximum_strain_delta": 0.0,
+  "checked_visibility_labels": 22080,
+  "checked_self_occlusion_labels": 11040,
+  "checked_board_vertex_labels": 111780,
+  "segmentation_scope": "Saved mask readback only; no independent segmentation rerender. Full RGB equality and all vertex camera-box rays independently verified.",
+  "scope": "Three development GT pairs, no learned world model predictions or memory claims.",
+  "auditor_sha256": "2056aa3337488d895a5ad221ab5206c1b1ce50e8967e123d873ddafa0ac4705a"
+}

@@ -1,0 +1,4 @@
+seed,full_frames,reveal_frames,exact_current_RGB,hidden_material_contrast_mm,reveal_material_contrast_mm,video
+41000,25,45,True,65.73558544401962,68.2826416344059,seed41000.mp4
+41001,25,45,True,56.07663037976497,50.44577003418535,seed41001.mp4
+41002,25,45,True,53.42000029767249,46.1168819982047,seed41002.mp4
