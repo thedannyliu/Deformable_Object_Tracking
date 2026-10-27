@@ -5,7 +5,7 @@ import gc,sys,time
 import numpy as np
 import torch
 from .core import ROOT,read_json,write_json,sha256,code_version,specification_hash
-from .iws import IWSAdapter
+from .iws import IWSAdapter,model_identity
 from .probes import FrozenProbe
 
 
@@ -39,7 +39,7 @@ def ratio_experiment(config_path,output,kind):
                 rgb=data['rgb_clean'][:96].copy();robot=data['robot_actions'][:96].copy()
             for ratio,length in [(0.,0)]+[(r,l) for r in [.25,.5,.75,1.] for l in [5,10,20,40]]:
                 target=output/condition/source['regime']/f'seed{source["seed"]}'/f'ratio{ratio}_L{length}'
-                signature=specification_hash(dict(source_sha256=source_hash,model=adapter.metadata,probe_sha256=probe_hash,
+                signature=specification_hash(dict(source_sha256=source_hash,model=model_identity(adapter.metadata),probe_sha256=probe_hash,
                             code=version,config_sha256=sha256(config_path),ratio=ratio,length=length))
                 if (target/'completion.json').exists():
                     record=read_json(target/'completion.json');assert all(sha256(target/n)==h for n,h in record['artifacts'].items())
@@ -114,6 +114,7 @@ def tracker_pipeline(config_path,output,kind):
                     assert record.get('inputs_signature')==signature,'Changed tracker inputs; use a new attempt root'
                     rows.append(read_json(target/'run.json')['score']);continue
                 target.mkdir(parents=True,exist_ok=False);counts=Counter();original=torch.nn.Module._call_impl
+                torch.manual_seed(0);np.random.seed(0)
                 def audited(module,*args,**kwargs):
                     counts[module.__class__.__name__]+=1
                     return original(module,*args,**kwargs)
@@ -135,7 +136,7 @@ def tracker_pipeline(config_path,output,kind):
                 np.savez_compressed(target/'predictions.npz',tracks=tracks,visible=pred_visible,confidence=confidence,point_indices=chosen,queries=queries,source_frame_ids=np.arange(31,96))
                 write_json(target/'run.json',dict(score=row,source=source,details=details,module_forward_counts=dict(counts),
                      checkpoint_sha256=sha256(checkpoint),adapter_sha256=sha256(ROOT/'scripts/run_rgb_tracker.py'),dependencies=dependencies.get(condition),code=code_version(),
-                     precision='FP32;TF32disabled',torch_version=torch.__version__,gpu=torch.cuda.get_device_name(),
+                     precision='FP32;TF32disabled',sampling_seed=0,torch_version=torch.__version__,gpu=torch.cuda.get_device_name(),
                      query_protocol='Fixed physical IDs, initial frame31 visible/known 2D queries only; no future reference refinement',
                      access='Actual-RGB control sees real future observations; WM arms see generated futures only. Tracker online-window/offline access kept explicit; no causal-WM equivalence',
                      position_protocol='GT clean-visible points scored even during artificial occlusion; predicted visibility never gates position',

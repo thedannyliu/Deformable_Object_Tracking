@@ -1,7 +1,7 @@
 # World-model memory：實驗設計、設定、結果與證據解讀
 
 更新：2026-10-27。這是一份持續更新的研究紀錄，**E0–E6 尚未全部驗收完成**。
-本次進度查核時間為2026-10-27 10:52 EDT；Rigid與Rope的E4主測試皆已完成，E5／E6仍在執行。
+本次進度查核時間為2026-10-27 11:00 EDT；Rigid與Rope的E4主測試皆已完成，E5／E6仍在執行。
 E4／E5的局部結果明列為暫定，仍須通過整體獨立audit。
 
 本文回答四件事：每個實驗如何比較、驗證什麼假說、實際量到什麼，以及目前可以提出什麼主張。
@@ -180,7 +180,7 @@ GT不進入world-model inference；只用於評分或明確標示的train superv
 
 ## 7. E4：Frozen state probes與強baseline
 
-**H1：**生成狀態中存在可讀取的hidden physical-state資訊，且在遮擋期間優於預先選定的無歷史控制。
+**H1：**生成狀態中存在可讀取的hidden physical-state資訊，且在遮擋期間優於validation預先選定的強基線。
 
 **設計與設定：**分開訓練reference-image與generated-state讀出器，避免把兩者的分布落差混成「忘記」。
 Generated probes使用64train sources/model、100val；current latent或9格ordered bank先空間pool到8×8。
@@ -200,7 +200,7 @@ Primary為occlusion-trained model、L18、masked window；每個model seed在val
 | Generated-current probe | 0.10334 |
 | Generated-bank probe | 0.21671 |
 
-三個seed的validation皆選last-seen。Bank減去所選控制為+0.19822，source-bootstrap95%CI[+0.19530,+0.20109]。
+三個seed的validation皆選last-seen。Bank減去所選控制為+0.19822，source-bootstrap95%CI[+0.19536,+0.20118]。
 這是表現較差的方向；跨兩物體的family校正與最終raw-artifact audit尚未完成。
 
 **目前可主張：**這個Rope集合中last-seen很強；目前的固定讀出器尚未建立H1。
@@ -308,6 +308,7 @@ Base IWS訓練看過較長遮擋；memory module只訓練到L18，因此L40是mo
 
 **結果狀態：**三方法工程gradient與closed-loop smoke通過；正式模型仍在訓練／validation／test。
 正式工作正平行執行；18個memory模型尚未全部完成validation／test與獨立驗收，尚無完整方法勝負結論。
+Rope seed0的FF／GRU／slots三個test shards已完成，每個900cases；其他training seeds與Rigid仍在執行，不能把單一seed當成完整方法結論。
 
 **能支持H3的條件：**GRU／slots須勝過相同額外標籤與容量的FF，並檢查position、visibility及生成影像。
 只優於原IWS可能來自額外supervision或history access。只學會保留最後位置，也不能被寫成已學會複雜物理推理。

@@ -1,12 +1,13 @@
 """Audited summaries of the registered ratio, tracker, task and cloth extensions."""
-from collections import defaultdict
+from collections import defaultdict,Counter
 from pathlib import Path
-import shutil,subprocess
+import shutil,subprocess,json
 
 from .core import ROOT,read_json,write_json,sha256,code_version
 from .final_report import _effect,_csv
 from .cohort_audit import audit_cohort
 from .cloth_campaign import collect_cloth
+from .secondary_audit import audit_ratio,audit_tracker,audit_transfer
 
 
 def _summary(rows,keys,metric,expected_sources):
@@ -24,13 +25,15 @@ def _summary(rows,keys,metric,expected_sources):
     return result
 
 
-def _audit_artifacts(root,expected_cases):
+def _audit_artifacts(root,expected_cases,reported_rows):
     paths=list(Path(root).glob('**/completion.json'))
     assert len(paths)==expected_cases,f'Incomplete secondary case set: {len(paths)}/{expected_cases}'
     for path in paths:
         record=read_json(path)
         assert record['status']=='completed'
         assert all(sha256(path.parent/name)==digest for name,digest in record['artifacts'].items())
+    actual_rows=[read_json(path.parent/'run.json')['score'] for path in paths]
+    assert Counter(json.dumps(row,sort_keys=True) for row in actual_rows)==Counter(json.dumps(row,sort_keys=True) for row in reported_rows),'Summary rows differ from audited case records'
     return dict(cases=len(paths),all_artifact_hashes_passed=True)
 
 
@@ -52,14 +55,17 @@ def collect_secondary(primary_config,cloth_config,output,promote=False):
         for kind in ['rigid','rope']:
             root=ROOT/f'results/world_memory/secondary/ratios/{kind}'
             report=read_json(root/'report.json');assert report['status']=='completed' and report['cases']==680
-            audits[f'ratio_{kind}']=_audit_artifacts(root,680);ratio.extend(report['rows'])
+            audits[f'ratio_{kind}']=_audit_artifacts(root,680,report['rows']);ratio.extend(report['rows'])
+            audits[f'ratio_{kind}']['independent_readback']=audit_ratio(root,primary_config,kind)
             root=ROOT/f'results/world_memory/secondary/tracker/{kind}'
             report=read_json(root/'report.json');assert report['status']=='completed' and report['cases']==280
-            audits[f'tracker_{kind}']=_audit_artifacts(root,280);tracker.extend(report['rows'])
+            audits[f'tracker_{kind}']=_audit_artifacts(root,280,report['rows']);tracker.extend(report['rows'])
+            audits[f'tracker_{kind}']['independent_readback']=audit_tracker(root,primary_config,kind)
         for model in ['bimanual_rope_cam1','single_grasp_cam0','bimanual_sweep_cam0']:
             root=ROOT/f'results/world_memory/secondary/transfer/{model}'
             report=read_json(root/'report.json');assert report['status']=='completed' and report['cases']==60
-            audits[model]=_audit_artifacts(root,60);transfer.extend(report['rows'])
+            audits[model]=_audit_artifacts(root,60,report['rows']);transfer.extend(report['rows'])
+            audits[model]['independent_readback']=audit_transfer(root)
         _csv(output/'RATIO_SOURCE_SUMMARY.csv',_summary(ratio,['kind','condition','workspace_fraction','length'],'epe_all',20))
         _csv(output/'TRACKER_SOURCE_SUMMARY.csv',_summary(tracker,['kind','model','condition'],'pck4_clean_visible',20))
         _csv(output/'TRANSFER_SOURCE_SUMMARY.csv',_summary(transfer,['model','condition'],'rgb_mse',5))

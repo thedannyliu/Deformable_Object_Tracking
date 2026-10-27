@@ -10,11 +10,11 @@ records actual status; job submission never means scientific completion.
 | E1a/E1b | History lengths and matched fixed-slot read interventions | Completed120+36; independently audited; E1_RESULTS.md |
 | E2 | Observation injection, object/background controls, output-only invariant | Completed84; full240-branch audit and protocol checks passed; E2_RESULTS.md |
 | E3 | Paired physics GT, stable material IDs, clean/occlusion-trained baselines | Primary data/audits and12/12models trained; ropeV1/planar-rigidV3; old rigidV1/V2 rejected; clean-dynamics interpretation gate remains explicit |
-| E4 | Frozen probes, action-only/current-image/last-seen/velocity/shuffle controls | Rope3/3test cohorts scored; rigid3cohorts testing/scoring; final independent audit pending |
-| E5 | Counterfactual histories, swaps, round-trip, anchor rescue | Rope seeds0/2 completed40pair interventions; seed1 running; rigid follows E4 |
-| E6 | Matched rigid/deformable, memory methods and compute/supervision controls | 4/18formal memory models trained2000steps; validation/test running; no established improvement yet |
+| E4 | Frozen probes, action-only/current-image/last-seen/velocity/shuffle controls | Rope3/3 and rigid3/3test cohorts scored; final independent audit pending; both interim tables in EXPERIMENTS_zh_TW.md |
+| E5 | Counterfactual histories, swaps, round-trip, anchor rescue |5/6model cohorts complete; rigidseed1 running; original-plan L18/multi-sampling supplement registered separately |
+| E6 | Matched rigid/deformable, memory methods and compute/supervision controls | Rope seed0 FF/GRU/slots tests complete900cases each; other seeds/kind running; no complete-cohort improvement claim |
 
-Status checked2026-10-27 09:36 America/New_York. These counts are a dated
+Status checked2026-10-27 11:00 America/New_York. These counts are a dated
 snapshot; authoritative progress is in `results/world_memory/formal_pipeline_v1/stages/`
 and scheduler states. Primary jobs are registered in
 `results/world_memory/primary_jobs_v2.json`; monitor6625682 and collection6625683.
@@ -22,11 +22,22 @@ The collection job promotes results only after completeness and independent
 artifact/identity/position checks. [Frozen statistics](STATISTICAL_PROTOCOL.md)
 were committed before main held-out scoring. [Rope interim readouts](E4_ROPE_INTERIM.json)
 are provisional: last-seen is strong and current probes have not established H1.
+The Traditional Chinese [experiment/evidence document](EXPERIMENTS_zh_TW.md) is
+the reader-facing account of each design, settings, hypothesis, result and claim.
+Validation-only clean-dynamics checks show Rope readouts still lose to simple
+motion controls; this limits memory-specific interpretations independently of
+whether all formal jobs complete.
 
 Secondary ratio/tracker/transfer/cloth jobs6625846–6625860 were cancelled before
 execution after reaching the50-job submission cap. They are **not running or
-completed**. Downloaded secondary artifacts remain valid; deferred submission is
-being prepared so these arms follow primary completion without filling the queue.
+completed**. Downloaded secondary artifacts passed15source/camera/action checks.
+A deferred CPU dispatcher waits for collector6625683 and requires the primary
+independent audit to pass. It submits39supplement/extension experiments plus a
+watcher/collector, retaining each accepted job and exact request before proceeding.
+These include original-plan L18/multi-noise controls, rigid pose, declared-source
+GT/prediction videos, ratio, tracker, released-task sensitivity and cloth.
+Secondary evaluation independently reads saved predictions and recomputes scores;
+tracker position never uses predicted visibility as an exclusion mask.
 
 ## Original idea coverage
 
@@ -39,7 +50,7 @@ retained explicitly so the main E0–E6 sequence does not silently omit them.
 | History shortening, corruption, pre-occlusion anchor | E1/E5 |
 | Output-only, observation injection, trained physical occlusion | E2/E3/E5; separate temporal protocols |
 | Occlusion duration 0/5/10/20/40 and context-boundary tests | E2 pilot 4/9/18, E3–E6 extended 0/5/10/20/40 plus registered boundary values |
-| Occlusion ratios 25/50/75/100 percent | E3–E6 controlled masks, measured visibility and fixed observation schedules |
+| Occlusion ratios 25/50/75/100 percent | Separate20-source/kind P1ratio sweep; actual object-pixel coverage measured independently |
 | Static, moving, contact, self-occlusion | E3 motion strata; cloth/self-occlusion extension after rope audit |
 | Rigid pose and deformable fixed-material-point GT | E3/E4; no tracker pseudo-GT |
 | Latent state probes and action-only/last-seen controls | E4 |

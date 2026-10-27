@@ -7,7 +7,7 @@ from omegaconf import OmegaConf
 from .acquire import MODEL_REVISION,DATA_REVISION,download
 from .core import ROOT,read_json,write_json,sha256,code_version,specification_hash
 from .data import URDFKinematics,official_action_function
-from .iws import IWSAdapter,random_stream
+from .iws import IWSAdapter,random_stream,model_identity
 
 SECONDARY={'bimanual_rope_cam1':('bimanual_rope','bimanual_rope'),
            'single_grasp_cam0':('single_grasp','single_grasp'),
@@ -61,7 +61,7 @@ def run_transfer(model,output):
             first={}
             for condition,history,online,length in [('native_h1',1,False,0),('native_h9',9,False,0),('online_clean_h9',9,True,0),('online_mask18_h9',9,True,18)]:
                 target=output/f'episode{episode}'/f'seed{seed}'/condition
-                signature=specification_hash(dict(source_sha256=source['source_sha256'],model=adapter.metadata,
+                signature=specification_hash(dict(source_sha256=source['source_sha256'],model=model_identity(adapter.metadata),
                             code=version,seed=seed,condition=condition,history=history,length=length,online=online))
                 if (target/'completion.json').exists():
                     completed=read_json(target/'completion.json');assert all(sha256(target/n)==v for n,v in completed['artifacts'].items())

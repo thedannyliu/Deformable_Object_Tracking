@@ -20,6 +20,12 @@ from .core import ROOT, sha256
 IWS_COMMIT = '3ba69b41d070d7a56e79c287da5b24a7d90742aa'
 
 
+def model_identity(metadata):
+    """Stable numerical identity for caches; runtime/load duration is recorded separately."""
+    return {key:metadata[key] for key in ['checkpoint_sha256','config_sha256','effective_algorithm',
+            'iws_commit','precision','torch_version','attention_backend']}
+
+
 def register_resolvers():
     if not OmegaConf.has_resolver('eval'):
         OmegaConf.register_new_resolver('eval', lambda text: eval(text, {'__builtins__': {}, 'len': len, 'int': int, 'float': float, 'None': None}))
