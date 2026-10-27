@@ -59,6 +59,7 @@ Original snapshots/commits reproduce historical attempts without renaming paths.
 | Causal/method experiments | `counterfactual`, `memory`, `memory_evaluate` | Matched hidden worlds, swaps/anchors/roundtrip, FF/GRU/slots in actual closed loop |
 | Campaign and review | `readiness`, `pipeline`, `final_report`, `cohort_audit` | CPU prerequisite gates, E4→E5→E6 order, source-level statistics and independent output checks |
 | Original-plan completion | `counterfactual_supplement`, `rigid_pose`, `visual_review`, `validation_competence` | L18 and sampling-noise controls, fixed-ID planar pose, declared-source overlays and validation-only competence checks |
+| Trajectory/cost diagnostics | `physical_metrics`, `cost_profile` | Fixed-ID per-point/geometry/reappearance readback, matched-device core/render/readout latency and VRAM |
 | Separate extensions | `secondary`, `transfer`, `cloth`, `cloth_campaign` | Ratio, downstream 2D tracking, released-task sensitivity and self-occluding sheet cohort |
 | Scheduling and collection | `submission`, `job_watch`, `secondary_audit`, `secondary_report` | Quota-aware exact-request resumption, immutable registries, independent prediction/identity/operation readback and audited reports |
 
@@ -77,7 +78,19 @@ retaining the same numerical algorithms. Exact job commands are registered in
 under `stages/`. The CPU collection job promotes result tables only after all
 workers and independent hash/identity/position checks pass. Secondary cloth,
 ratio, transfer and downstream tracker arms keep separate completion records.
-The deferred extension graph uses `secondary_dispatch_code_v3` (commit7bfa3bc),
-dispatcher6627269 after primary collector6625683, and incrementally records
-submissions in `results/world_memory/secondary_submission_v4/`. Its registration
-is not an experiment result; prerequisite/audit failures stop collection.
+The old dispatcher6627269, monitor6625682 andcollector6625683 failed at the
+300GiB quota interruption; their snapshots/registrations are retained. Recovery
+requests live in `results/world_memory/storage_recovery_20261027/resumed_jobs.json`.
+The latest prepared extension snapshot is `secondary_dispatch_code_v4`
+(commit1f8b4be), not submitted. Primary audit, completed E6 cost profiles and
+adequate output reservations remain required before the40-experiment graph.
+H100/H200 useice-gpu explicitly; tracker has8arms/320cases perkind, including
+output-maskedWM_L0. The cloth corrected query manifest retains original pointIDs
+and physics, while accurately describing5edge/3interior vertices.
+
+`profile-cost` has completed both kinds onH200 steps6626706.4/.5; see
+`docs/experiments/2026-10-27-world-memory/E6_COST_PROFILES.json`.
+`trajectory-metrics` reads completed saved predictions, preserves missing-position
+failures, and reports fixed-ID vs geometry-only errors separately. Sustained
+accuracy uses15known clean-visible GT steps,5consecutive correct predictions and
+10-frame restricted censoring; native forecasts receive no newRGB after31.

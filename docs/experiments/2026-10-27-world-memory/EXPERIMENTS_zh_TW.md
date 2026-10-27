@@ -4,7 +4,7 @@
 最新狀態：Rigid與Rope的E4、E5主批次皆已完成；2026-10-27 11:35 EDT左右，scratch達到300GiB個人配額，剩餘E6及監控／彙整工作中斷。
 清理快取後正進行恢復；截至13:29 EDT的已驗證快照，E6有15/18個模組完成訓練，7/18個完整test shards完成；10,556/19,800個validation＋test cases通過完成檔與artifact hash核對，其餘9,244個尚待完成。這個快照不包含後續恢復作業正在新增的cases。
 這是cache完整性檢查，**不等於最終位置重算、統計及整體驗收已完成**。E4／E5的數字仍明列為暫定；E5補充控制及原始想法的延伸也尚未全部執行。
-中斷、已回收空間與恢復驗收見[儲存恢復紀錄](STORAGE_RECOVERY_zh_TW.md)；Rope seed1 slots恢復作業6627977已成功完成，全部1,100個val＋test cases重新核對artifact hashes；rigid seed0 FF（6628109，H200）及rope seed2 GRU（6628110，L40S）正以原凍結設定分批恢復。
+中斷、已回收空間與恢復驗收見[儲存恢復紀錄](STORAGE_RECOVERY_zh_TW.md)；Rope seed1 slots恢復作業6627977已成功完成，全部1,100個val＋test cases重新核對artifact hashes；目前依原凍結設定分批恢復rigid seed0 FF／GRU／slots（6628109／6628181／6628182，H200）、rope seed2 GRU（6628110，L40S）及rigid seed1 FF／GRU（6628326／6628327，H100）；提交與完成仍分開計。
 
 本文回答四件事：每個實驗如何比較、驗證什麼假說、實際量到什麼，以及目前可以提出什麼主張。
 原始執行前規劃見[PLAN](PLAN_zh_TW.md)，目前工作清單見[EXECUTION](EXECUTION.md)，
@@ -245,7 +245,7 @@ PSNR／MSE實作在[evaluate.py：`observation_metrics`](../../../scripts/world_
 CoTracker3 online使用window資訊，BootsTAPIR offline可看整段影片；最終軌跡的準確度不能直接當成兩者相同資訊預算下的即時恢復能力。
 程式：[secondary.py：`tracker_pipeline`](../../../scripts/world_memory/secondary.py)、[run_rgb_tracker.py](../../../scripts/run_rgb_tracker.py)。這個延伸尚未產生正式結果。
 
-Timing須分開model loading、burn-in、dynamics、decoder、CPU readout及檔案I/O。MAC／參數量相近不保證latency或VRAM相近；目前memory的參數／主要矩陣MAC已量測。Matched-device成本已提交H200作業6628192／6628193：每類固定最小numeric validation moving source、seed0／L18，Native-bank／FF／GRU／slots各1次完整warmup＋3次相同sampling0測量，逐次驗證prediction hash、完整attention及memory update counts。分別報core forecast（含burn-in）、render、CPU readout、總推論時間與resident／peak VRAM；load／input／write／GT評分不列入總推論時間。這是工程成本重複量測，不能把3次timings當3個獨立場景。程式：[cost_profile.py：`profile`](../../../scripts/world_memory/cost_profile.py)。
+Timing須分開model loading、burn-in、dynamics、decoder、CPU readout及檔案I/O。MAC／參數量相近不保證latency或VRAM相近；目前memory的參數／主要矩陣MAC已量測。Matched-device成本已完成（原排隊6628192／6628193改由H200 steps6626706.4／.5執行，詳第9.1節）：每類固定最小numeric validation moving source、seed0／L18，Native-bank／FF／GRU／slots各1次完整warmup＋3次相同sampling0測量，逐次驗證prediction hash、完整attention及memory update counts。分別報core forecast（含burn-in）、render、CPU readout、總推論時間與resident／peak VRAM；load／input／write／GT評分不列入總推論時間。這是工程成本重複量測，不能把3次timings當3個獨立場景。程式：[cost_profile.py：`profile`](../../../scripts/world_memory/cost_profile.py)。
 
 #### 2.5.7 如何讀平均值、CI和「有改善」？
 
@@ -626,6 +626,31 @@ Base IWS訓練看過較長遮擋；memory module只訓練到L18，因此L40是mo
 
 **H2的限制：**使用每個source相對L0的penalty，分開static/moving/contact，另在共同motion／visibility／contact strata比較。
 Rigid平面限制、不同幾何與接觸路徑仍存在，不能把物體類別平均差直接稱為deformability的因果效應。
+
+### 9.1 已完成：同一H200上的推論成本
+
+原排隊成本作業6628192／6628193在開始前取消，改用已配置且確認無compute process的H200，依序執行Slurm steps **6626706.4／6626706.5**，皆COMPLETED、exit0:0。IDE allocation保留。使用原凍結`cost_diagnostics_code_v1`，兩類均固定validation moving seed10001、training seed0、L18、sampling0；每方法1次完整warmup＋3次固定噪聲測量。
+
+下表每列是**生成64幀**的3次平均；GPU皆為NVIDIA H200、FP32 math attention、TF32關閉。不是完整作業從啟動到結束的wall time，沒有把Python／模型載入與檔案I/O混進推論速度。
+
+| 類別 | 方法 | Core＋prefix/burn-in秒 | Decoder秒 | 總推論秒 | Torch peak allocated GiB |
+|---|---|---:|---:|---:|---:|
+| rigid | native_bank | 0.970 | 3.013 | 3.986 | 0.6104 |
+| rigid | ff | 1.013 | 3.083 | 4.096 | 0.6160 |
+| rigid | gru | 1.016 | 2.985 | 4.002 | 0.6155 |
+| rigid | slots | 1.024 | 3.032 | 4.057 | 0.6165 |
+| rope | native_bank | 0.970 | 2.992 | 3.964 | 0.6104 |
+| rope | ff | 1.013 | 3.091 | 4.104 | 0.6160 |
+| rope | gru | 1.033 | 3.110 | 4.144 | 0.6155 |
+| rope | slots | 1.041 | 3.112 | 4.153 | 0.6165 |
+
+![E6 H200成本分解](E6_COST.png)
+
+**量測帶來的insight：**在這兩個固定案例，總推論約4秒，RGB decoder約佔四分之三；額外memory主要增加core／burn-in部分。三個memory方法的Torch peakallocated約0.615–0.616GiB，原生約0.610GiB。這是已測設定的工程成本，尚不足以把方法作一般速度排名，也不能證明accuracy變好。
+
+Native使用9張prefix encodes，memory使用32張burn-in encodes；CPU bank probe和GPU memory heads的路徑也不同。Memory heads的成本已在core內，另列CPU readout接近零不代表head免費。Torch allocated不包含全部CUDA context／driver／外部配置，所以不是nvidia-smi的整張卡總使用量；reserved另存於CSV。圖中誤差棒為3次repeat SD，不是獨立source uncertainty或95% CI。
+
+每次實際執行64次dynamics、704次attention及192次decoder；encoder為9或32，memory更新96次。同方法的三次prediction hashes完全一致。原始checkpoint／readout／source hashes另行重算通過。完整計時、模型載入秒數、source與code provenance見[E6_COST_PROFILES](E6_COST_PROFILES.json)，彙總見[E6_COST_SUMMARY.csv](E6_COST_SUMMARY.csv)。
 
 ## 10. 原始想法的延伸實驗
 

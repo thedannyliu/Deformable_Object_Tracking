@@ -14,7 +14,7 @@ records actual status; job submission never means scientific completion.
 | E5 | Counterfactual histories, swaps, round-trip, anchor rescue |6/6primary model cohorts complete,40pairs/kind with3training seeds; original-plan L18/multi-sampling supplement registered separately; independent final audit pending |
 | E6 | Matched rigid/deformable, memory methods and compute/supervision controls | Quota-interrupted;7/18complete test shards,15/18trained modules verified. Recovery6627977 completed;6628109/6628110 restoring rigid0FF/rope2GRU; no complete-cohort improvement claim |
 
-Status checked2026-10-27 13:29 America/New_York. At11:35 scratch reached its300GiB user quota; incomplete E6, monitor6625682, collector6625683 and deferred dispatcher6627269 failed. E4/E5primary outputs remain available. After authorized cache cleanup,10,458cases passed declared artifact hashes; the completed6627977 recovery added98verified cases (10,556/19,800val+test;9,244remaining at that snapshot). Read [storage recovery](STORAGE_RECOVERY_zh_TW.md) for quota measurements, exact cleanup scope and preservation rules. Current bounded recoveries are6628109/6628110; they use original frozen numerical code/config/checkpoints. The original monitor/collector IDs are terminal failures, not live monitors.
+Status checked2026-10-27 13:29 America/New_York. At11:35 scratch reached its300GiB user quota; incomplete E6, monitor6625682, collector6625683 and deferred dispatcher6627269 failed. E4/E5primary outputs remain available. After authorized cache cleanup,10,458cases passed declared artifact hashes; the completed6627977 recovery added98verified cases (10,556/19,800val+test;9,244remaining at that snapshot). Read [storage recovery](STORAGE_RECOVERY_zh_TW.md) for quota measurements, exact cleanup scope and preservation rules. Current bounded recoveries are6628109/6628110/6628181/6628182/6628326/6628327, acrossH200/L40S/H100; they use original frozen numerical code/config/checkpoints. Their planned remaining output reservations leave8.90GiB; emergencyquota guard6628361 watchesonlytheseownrecoverybatches. The original monitor/collector IDs are terminal failures, not live monitors.
 
 Primary jobs remain historically registered in `results/world_memory/primary_jobs_v2.json`; recovery requests are separately preserved in `results/world_memory/storage_recovery_20261027/resumed_jobs.json`.
 The collection job promotes results only after completeness and independent
@@ -98,3 +98,9 @@ registered600 train sources per kind; held-out test is not used for model choice
 Working commands, failures and job IDs: local `runbook/streams/world_memory_execution.md`.
 Durable result tables and source-level denominators will be added here as each
 stage passes. Current scientific claims and remaining checks are listed in EXPERIMENTS_zh_TW.md; submitted jobs are never counted as completed experiments.
+
+## 2026-10-27 14:00 update
+
+Matched-device E6 profiles completed on H200 allocation6626706, steps4and5, exit0:0. Pending batches6628192/93 were cancelled beforeexecution, preserving their registration. Samepredeterminedvalidationmovingseed10001/kind, one warmup and3timed fixed-noise repeats/method; allprediction hashes andnative/memoryoperationcounts verified. Results: E6_COST_SUMMARY.csv, E6_COST_PROFILES.json andE6_COST.png. This is one-source engineering evidence, not anaccuracy comparison ormethodspeed significance claim.
+
+Extension code/tests frozen assecondary_dispatch_code_v4 (commit1f8b4be), notsubmitted. Primaryaudit andstorageheadroom remainrequired. Full105passed2skipped. Newcomplete source-level numericalaudits stillpending allprimaryworkers.

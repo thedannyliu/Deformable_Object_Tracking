@@ -6,7 +6,7 @@
 
 `profile-cost`固定每類最小numeric validation moving source、training seed0、L18、sampling0；Native-bank／FF／GRU／slots各1次warmup、3次固定噪聲重複。同一作業內使用同一GPU，保留adapter的GPU名稱、checkpoint／readout／source／code hashes。每次prediction hash須完全相同，native與memory operation counts須符合實際完整運算。
 
-報告同步core forecast（包含prefix/burn-in）、decoder、CPU readout、總推論時間與resident／peakallocated／peakreservedVRAM；載入、input preparation、寫檔與GT評分另列。三次時間測量不是三個獨立source。作業6628192／6628193使用凍結`cost_diagnostics_code_v1`；提交不代表量測已完成。
+報告同步core forecast（包含prefix/burn-in）、decoder、CPU readout、總推論時間與resident／peakallocated／peakreservedVRAM；載入、input preparation、寫檔與GT評分另列。三次時間測量不是三個獨立source。最初排隊6628192／6628193取消後，以凍結`cost_diagnostics_code_v1`在steps6626706.4／.5完成；量測與hash／operation核對已通過，見[E6_COST_PROFILES](E6_COST_PROFILES.json)。
 
 ## 固定材料點與重現窗
 
