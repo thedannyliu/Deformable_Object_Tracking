@@ -18,8 +18,11 @@ def scene_xml(kind, center, yaw):
     tool_shape='type="cylinder" size=".028 .10"' if kind=='rigid' else 'type="sphere" size=".028"'
     tool_z=.10 if kind=='rigid' else .04
     if kind=='rigid':
-        target=f'''<body name="target" pos="{x} {y} .04" euler="0 0 {yaw}">
-          <freejoint/><geom name="stem" type="box" size=".04 .13 .02" rgba=".65 .24 .65 1" mass=".12"/>
+        target=f'''<body name="target" pos="{x} {y} .021" euler="0 0 {yaw}">
+          <joint name="target_x" type="slide" axis="1 0 0"/>
+          <joint name="target_y" type="slide" axis="0 1 0"/>
+          <joint name="target_yaw" type="hinge" axis="0 0 1" damping=".002"/>
+          <geom name="stem" type="box" size=".04 .13 .02" rgba=".65 .24 .65 1" mass=".12"/>
           <geom name="cap" type="box" pos="0 .10 0" size=".13 .04 .02" rgba=".65 .24 .65 1" mass=".08"/>
         </body>'''
     else:
@@ -50,9 +53,25 @@ def scene_xml(kind, center, yaw):
 def tool_command(kind,regime,nominal,frame):
     z=.10 if kind=='rigid' else (.035 if regime=='contact' else .04)
     if regime=='contact':
-        y=nominal[1]-.30+.60*min(frame/60,1)
+        y=nominal[1]-.30+(.40 if kind=='rigid' else .60)*min(frame/60,1)
         return np.array([[nominal[0]-.10,y,z],[nominal[0]+.10,y,z]])
     return np.array([[-.5,-.4,z],[.5,-.4,z]])
+
+
+def apply_motion_impulse(model,data,kind,velocity):
+    import mujoco
+    if kind=='rigid':
+        # Slide axes rotate with the initial body yaw; convert world XY velocity.
+        body=mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_BODY,'target')
+        rotation=data.xmat[body].reshape(3,3)
+        local=rotation.T@np.r_[velocity,0.]
+        for index,name in enumerate(['target_x','target_y']):
+            joint=mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_JOINT,name)
+            data.qvel[model.jnt_dofadr[joint]]=local[index]
+    else:
+        free=[j for j in range(model.njnt) if model.jnt_type[j]==mujoco.mjtJoint.mjJNT_FREE]
+        if len(free)!=1:raise ValueError('Expected one root free joint')
+        address=model.jnt_dofadr[free[0]];data.qvel[address:address+2]=velocity
 
 
 def _project(model,data,points,width=128,height=128):
@@ -113,11 +132,7 @@ def generate(kind,regime,seed,output,*,variant=0,frames=200,save_video=False):
         tool=tool_command(kind,regime,nominal,frame)
         data.mocap_pos[:]=tool
         if frame==20 and regime=='moving':
-            free=[j for j in range(model.njnt) if model.jnt_type[j]==mujoco.mjtJoint.mjJNT_FREE]
-            if len(free)!=1:
-                raise ValueError('Expected one root free joint')
-            address=model.jnt_dofadr[free[0]]
-            data.qvel[address:address+2]=initial_velocity
+            apply_motion_impulse(model,data,kind,initial_velocity)
         action_contact_count=0
         for _ in range(20):
             mujoco.mj_step(model,data)
@@ -156,7 +171,7 @@ def generate(kind,regime,seed,output,*,variant=0,frames=200,save_video=False):
                         source_frame_ids=np.arange(frames),timestamps=np.arange(1,frames+1)*.1)
     scale=.6 if kind=='rope' else .36
     displacement=np.linalg.norm(positions-positions[:1],axis=-1).mean(axis=-1)
-    metadata=dict(protocol='mujoco-material-memory-v2-cylinder-rigid' if kind=='rigid' else 'mujoco-material-memory-v1',kind=kind,regime_intended=regime,physical_seed=seed,variant=variant,
+    metadata=dict(protocol='mujoco-material-memory-v3-planar-rigid' if kind=='rigid' else 'mujoco-material-memory-v1',kind=kind,regime_intended=regime,physical_seed=seed,variant=variant,
                   source_group=f'{kind}/{regime}/seed{seed}',frames=frames,mujoco_version=mujoco.__version__,
                   physics_timestep=.005,substeps_per_action=20,action_seconds=.1,render_wh=[128,128],
                   material_identity='fixed geometry ID and fixed local surface coordinate; no per-frame reassignment',

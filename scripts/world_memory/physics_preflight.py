@@ -2,7 +2,7 @@
 from pathlib import Path
 import numpy as np
 import mujoco
-from .sim import scene_xml,tool_command
+from .sim import scene_xml,tool_command,apply_motion_impulse
 from .core import read_json,write_json,code_version
 
 
@@ -19,9 +19,7 @@ def physics_preflight(manifest_path,output):
         for frame in range(manifest['config']['frames']):
             data.mocap_pos[:]=tool_command(kind,regime,nominal,frame)
             if frame==20 and regime=='moving':
-                free=[j for j in range(model.njnt) if model.jnt_type[j]==mujoco.mjtJoint.mjJNT_FREE]
-                assert len(free)==1
-                address=model.jnt_dofadr[free[0]];data.qvel[address:address+2]=initial_velocity
+                apply_motion_impulse(model,data,kind,initial_velocity)
             for _ in range(20):
                 mujoco.mj_step(model,data)
                 positions=data.xpos[target]

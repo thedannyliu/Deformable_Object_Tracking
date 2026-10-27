@@ -19,25 +19,31 @@ def action_features(actions,length):
     return np.concatenate([actions,np.cumsum(actions,axis=0)/np.arange(1,len(actions)+1)[:,None],t,t*t,flag],axis=1).astype(np.float32)
 
 
+def bank_features(latents):
+    x=pooled(latents)
+    return np.concatenate([x,np.stack([x[max(0,t-8):t+1].mean(0) for t in range(len(x))])],axis=1)
+
+
 def reference_sources(root,kind,split):
     return sorted((Path(root)/kind/split).glob('*/seed*/L0.npz'))
 
 
 def load_rows(root,kind,split):
-    images=[];actions=[];targets=[];groups=[];files=[]
+    images=[];banks=[];actions=[];targets=[];groups=[];files=[]
     for path in reference_sources(root,kind,split):
         for length in [0,18]:
             p=path.with_name(f'L{length}.npz')
             with np.load(p) as data:
                 frames=np.arange(0,96,4)
                 images.append(pooled(data['latents'][frames]))
+                banks.append(bank_features(data['latents'])[frames])
                 actions.append(action_features(data['robot_actions'],length)[frames])
                 xyz=data['reference_xyz'][frames]
                 visible=data['reference_visible_observed'][frames].astype(np.float32)
                 targets.append(np.concatenate([xyz.reshape(len(frames),-1),visible],axis=1))
                 groups.extend([str(path.parent)]*len(frames))
             files.append(dict(path=str(p),sha256=sha256(p)))
-    return np.concatenate(images),np.concatenate(actions),np.concatenate(targets).astype(np.float32),np.asarray(groups),files
+    return np.concatenate(images),np.concatenate(banks),np.concatenate(actions),np.concatenate(targets).astype(np.float32),np.asarray(groups),files
 
 
 def fit_ridge(x,y,alpha):
@@ -67,8 +73,8 @@ class StateMLP(nn.Module):
 def fit_probes(root,kind,output,steps=2000):
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(4);torch.manual_seed(0)
-    x,a,y,groups,train_files=load_rows(root,kind,'train')
-    vx,va,vy,vgroups,val_files=load_rows(root,kind,'val')
+    x,b,a,y,groups,train_files=load_rows(root,kind,'train')
+    vx,vb,va,vy,vgroups,val_files=load_rows(root,kind,'val')
     points=y.shape[1]//4;scale=.36 if kind=='rigid' else .6
     models={};selection={}
     # Shuffle whole source trajectories within motion regime; never shuffle frames independently.
@@ -78,7 +84,7 @@ def fit_probes(root,kind,output,steps=2000):
         names=[g for g in unique if f'/{regime}/' in g]
         donor=rng.permutation(names)
         for receiver,source in zip(names,donor):shuffled[groups==receiver]=y[groups==source]
-    for name,inputs,vinputs,labels in [('image',x,vx,y),('action',a,va,y),('shuffled',x,vx,shuffled)]:
+    for name,inputs,vinputs,labels in [('image',x,vx,y),('bank',b,vb,y),('action',a,va,y),('shuffled',x,vx,shuffled)]:
         candidates=[]
         for alpha in [.001,.1,10.,1000.]:
             model=fit_ridge(inputs,labels,alpha)
@@ -130,3 +136,4 @@ class FrozenProbe:
         return value
     def shuffled(self,z):return ridge_predict(self.payload['ridges']['shuffled'],pooled(z))
     def action(self,features):return ridge_predict(self.payload['ridges']['action'],features)
+    def bank(self,latents):return ridge_predict(self.payload['ridges']['bank'],bank_features(latents))
