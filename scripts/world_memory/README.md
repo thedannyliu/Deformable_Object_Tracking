@@ -103,3 +103,18 @@ Threeintegration tests assert these phases never invoke evaluation or altersteps
 `audit-readouts` runs onCPU and recomputes E4/E5 saved scores without changing
 models. `collect-readout-audits` requires both kinds passed before collecting the
 frozenH1family; E6/H2/H3 andextensions retain separate completion requirements.
+### Foundation diagnosis after visual validity review
+
+`foundation-check --config CONFIG --output OUTPUT --kind rope --ffmpeg FFMPEG`
+compares current-image AE reconstruction, actual-past9 teacher-forced one-step
+prediction and original-prefix open-loop prediction. It fixes training seed0,
+sampling0 and the lowest numeric **validation** source per static/moving/contact
+regime, tests clean/occlusion-trained checkpoints and L0/L18, and records all64
+target frames32..95. AE and teacher-forcing receive privileged observations and
+are diagnostic controls, not competing memory methods. The first one-step/native
+latent must match exactly; runtime operation counts and all artifact hashes are
+checked. Original model/source/forecast paths are read-only. Position/contact/
+deformation references are evaluated after prediction arrays are saved. Pixel,
+object-color and orange-tool-color metrics diagnose rendering; color masks are
+not independent tracking labels. This command does not validate natural
+occlusion, memory capacity or material identity generalization.

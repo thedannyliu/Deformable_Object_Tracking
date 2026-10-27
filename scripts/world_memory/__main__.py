@@ -254,6 +254,11 @@ def main():
     collect_readouts.add_argument('--config',required=True)
     collect_readouts.add_argument('--audit-root',required=True)
     collect_readouts.add_argument('--output',required=True)
+    foundation=commands.add_parser('foundation-check')
+    foundation.add_argument('--config',required=True)
+    foundation.add_argument('--output',required=True)
+    foundation.add_argument('--kind',choices=['rigid','rope'],required=True)
+    foundation.add_argument('--ffmpeg',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -424,6 +429,9 @@ def main():
     elif args.command=='collect-readout-audits':
         from .readout_audit import collect_readout_audits
         collect_readout_audits(args.config,args.audit_root,args.output)
+    elif args.command=='foundation-check':
+        from .foundation import diagnose
+        diagnose(args.config,args.output,args.kind,args.ffmpeg)
 
 
 if __name__ == '__main__':
