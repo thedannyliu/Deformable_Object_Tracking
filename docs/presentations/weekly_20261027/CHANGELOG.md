@@ -17,3 +17,12 @@ See LATEST.json forcurrentdeliverypaths anddelivery_validation.json forevidencec
 - Added detailed Traditional Chinese notes for all28pages (22,323characters), with oral script, context, metric definitions, visual inspection instructions, transition and evidence limits.
 - Separate English-slide PPTX with Chinese presenter notes; every visible slide XML and media byte unchanged from V1.
 - Last two personal-demo pages retain blank visuals; notes contain explicitly unfilled templates, not fabricated observations.
+
+## v2 — 2026-10-27
+
+-32slides,25embeddedH264movies; originalV1first26visible-slideXML unchanged, prior delivery retained.
+-Added matched cleanL0 pretrained-init+fine-tuning vs scratch table and all6prespecifiedsource videos. RigidobjectIoU improves,ropeobjectIoU declines; no memory/photorealism success claim.
+-ToolIoU usesGT-presentframes; noGTtoolreportedN/A, explicitdenominators/falsepositivecounts retained.
+-Added completed naturalV4development physics/query gates (rope9/9,rigid0/3); actualpixel/depthrenderer gate still separate/pending.
+-Finaltwo personaldemo blankpages now31/32.
+-Detailed32pageTraditionalChinese script(26,456characters) andseparateEnglishslideswithChinese presenter notes; everyvisible-slideXML/media byte unchanged fromEnglishV2.

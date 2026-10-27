@@ -1,5 +1,7 @@
 # Weekly Progress — English Deck
 
+**Latest: V2 —32slides,25embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v2/Weekly_Progress_EN.pptx) · [詳細繁體中文講稿](v2/SPEAKER_NOTES_zh_TW.md) · [英文投影片＋中文講者備註](../../../results/weekly_progress_20261027_v2/Weekly_Progress_ZH_Notes.pptx) · [HTML playback](../../../results/weekly_progress_20261027_v2/review.html). V2 adds verified matched pretrained-adaptation results and the completed natural-development physics/query gate; renderer verification remains separate. Original V1 is preserved below.
+
 - [Editable PPTX](../../../results/weekly_progress_20261027_v1/Weekly_Progress_EN.pptx)
 - [Static PDF preview](../../../results/weekly_progress_20261027_v1/Weekly_Progress_Static_Preview.pdf)
 - [Video presentation](../../../results/weekly_progress_20261027_v1/review.html)
