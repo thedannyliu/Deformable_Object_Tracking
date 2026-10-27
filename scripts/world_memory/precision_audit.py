@@ -12,7 +12,8 @@ from .training import build_model
 def precision_audit(manifest_path,checkpoint,output):
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     manifest=read_json(manifest_path)
-    sources=[s for s in manifest['sources'] if s['split']=='train' and s['kind']=='rope'][:8]
+    sources=[s for s in manifest['sources'] if s['split']=='train'][:8]
+    if not sources:raise ValueError('Precision audit requires declared training sources')
     model,cfg,_=build_model(2,0,sources,ae_checkpoint=checkpoint)
     model.to('cuda').eval()
     generator=torch.Generator(device='cuda').manual_seed(0)

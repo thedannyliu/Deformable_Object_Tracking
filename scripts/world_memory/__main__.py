@@ -136,6 +136,28 @@ def main():
     cf.add_argument('--condition',choices=['clean','occlusion'],required=True)
     cf.add_argument('--training-seed',type=int,required=True)
     cf.add_argument('--length',type=int,choices=[0,40],default=40)
+    memaudit=commands.add_parser('memory-audit')
+    memaudit.add_argument('--output',required=True)
+    memtrain=commands.add_parser('fit-memory')
+    memtrain.add_argument('--campaign',required=True)
+    memtrain.add_argument('--reference',required=True)
+    memtrain.add_argument('--kind',choices=['rigid','rope'],required=True)
+    memtrain.add_argument('--seed',type=int,required=True)
+    memtrain.add_argument('--method',choices=['ff','gru','slots'],required=True)
+    memtrain.add_argument('--output',required=True)
+    memtrain.add_argument('--steps',type=int,default=2000)
+    memtrain.add_argument('--source-limit',type=int,default=64)
+    memtrain.add_argument('--baseline-condition',choices=['clean','occlusion'],default='occlusion')
+    memeval=commands.add_parser('evaluate-memory')
+    memeval.add_argument('--manifest',required=True)
+    memeval.add_argument('--checkpoint',required=True)
+    memeval.add_argument('--memory-checkpoint',required=True)
+    memeval.add_argument('--output',required=True)
+    memeval.add_argument('--kind',choices=['rigid','rope'],required=True)
+    memeval.add_argument('--seed',type=int,required=True)
+    memeval.add_argument('--split',choices=['val','test'],required=True)
+    memeval.add_argument('--lengths',nargs='+',type=int,required=True)
+    memeval.add_argument('--source-limit',type=int)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -219,6 +241,15 @@ def main():
     elif args.command=='counterfactual':
         from .counterfactual import run_counterfactual
         run_counterfactual(args.manifest,args.checkpoint,args.probes,args.output,args.kind,args.condition,args.training_seed,args.length)
+    elif args.command=='memory-audit':
+        from .memory import architecture_audit
+        architecture_audit(args.output)
+    elif args.command=='fit-memory':
+        from .memory import fit_memory
+        fit_memory(args.campaign,args.reference,args.kind,args.seed,args.method,args.output,args.steps,args.source_limit,args.baseline_condition)
+    elif args.command=='evaluate-memory':
+        from .memory_evaluate import evaluate_memory
+        evaluate_memory(args.manifest,args.checkpoint,args.memory_checkpoint,args.output,args.kind,args.seed,args.split,args.lengths,args.source_limit)
 
 
 if __name__ == '__main__':
