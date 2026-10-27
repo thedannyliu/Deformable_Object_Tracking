@@ -84,6 +84,7 @@ def execute(manifest_path, task, stages, shard=0, shards=1):
         raise ValueError('Execute from the frozen code snapshot; source changed')
     config=manifest['config'];start=config['forecast_start'];end=config['forecast_end_exclusive']
     chosen=[r for r in manifest['runs'] if r['task']==task and r['stage'] in stages and (r['episode']*len(config['sampling_seeds'])+r['seed'])%shards==shard]
+    chosen.sort(key=lambda r:(['E1a','E1b','E2'].index(r['stage']),r['episode'],r['seed'],r['condition']))
     if not chosen:
         raise ValueError('Empty campaign shard')
     adapter=IWSAdapter(task)
