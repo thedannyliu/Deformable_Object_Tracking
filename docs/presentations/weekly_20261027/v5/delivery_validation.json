@@ -1,0 +1,31 @@
+{
+  "status": "passed_versioned_delivery_checks",
+  "version": "v5",
+  "files": {
+    "Weekly_Progress_EN.pptx": {
+      "bytes": 48585865,
+      "sha256": "7187b11f4a38f07be07d3fbc0bad0336b986958bdfea517c9297702bee6c3eff"
+    },
+    "Weekly_Progress_Static_Preview.pdf": {
+      "bytes": 4451597,
+      "sha256": "2eab4d46e632f8a85a14b05d3194f3b80a43b1636e770ec5a4cbd5e3494e0be8"
+    },
+    "review.html": {
+      "bytes": 52078,
+      "sha256": "85865899f874e705ddf288dae408050e952e7f478e5838c77b4dad31319e2f37"
+    },
+    "SPEAKER_NOTES_EN.md": {
+      "bytes": 45425,
+      "sha256": "9b6bc1f1913dabdcdf77f30cec5c6c3ec527c6bad9296cda67aea34a936e19d3"
+    },
+    "Weekly_Progress_Package.zip": {
+      "bytes": 107616252,
+      "sha256": "caf314930fa2b553609ad12705001dbb54c056115090ca6424e1cc1e5f583ab2"
+    }
+  },
+  "slides": 42,
+  "movies": 36,
+  "base_preserved": true,
+  "preserved_prefix_slides": 37,
+  "first26_slide_XML_exact": true
+}

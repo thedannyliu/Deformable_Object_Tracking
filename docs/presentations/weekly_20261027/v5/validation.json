@@ -1,0 +1,30 @@
+{
+  "status": "passed_versioned_update_checks",
+  "version": "v5",
+  "slides": 42,
+  "embedded_videos": 36,
+  "original_first26_slide_XML_exact": true,
+  "preserved_prefix_slides": 37,
+  "base_pptx_sha256": "0172b59fb42eecf625b65e50989205b713ab25afafbcace51d0c11d0f9b8823f",
+  "new_result_sha256": "115455a0423e6e986977b85e6224187671f5403a9099564579b9bbff0db70a2b",
+  "natural_result_sha256": null,
+  "natural_audit_sha256": null,
+  "all_media_fully_decoded": true,
+  "all_embedded_media_hashes_match": true,
+  "blank_pages_last": true,
+  "numeric_table": "Read directly from independently audited per-source CSV; base visible-slide prefix unchanged",
+  "native_Office_playback": "Unavailable on cluster; HTML alternative included",
+  "pdf": "Static Pillow layout preview, not native Office rendering",
+  "builder_sha256": "2c16a2218a5a9f59e790bca0e98d310e0dc8de4286665b019b59f334c73d56a5",
+  "source_hashes": {
+    "docs/experiments/2026-10-27-world-memory/pusht_partial_codec_v1/audit.json": "6d6e56fd74d1319280f0a24b406d665f8e192f935f15bb16e5d17b6a204cabb4",
+    "docs/experiments/2026-10-27-world-memory/pusht_partial_codec_v1/report.json": "160edc1b8c55e9fa214b2add0c85045a555f7a4c309460d7e31faf65493f20a4",
+    "docs/experiments/2026-10-27-world-memory/pusht_partial_codec_v1/summary.csv": "5eebf2c34824b4f598ef250594f0d3207f6c584cacb3f27ad01a0643020632b5",
+    "docs/experiments/2026-10-27-world-memory/pusht_partial_codec_v1/episode4_p1_medium.mp4": "f00eba0d7d571e19ed8cd8f9f61666976fb22a0e70ce8c8f772cf61ebc59da18",
+    "docs/experiments/2026-10-27-world-memory/pusht_partial_codec_v1/episode4_p1_wide.mp4": "8c0d0861e6bc80db24de7655cbde1db9c79882a8ad9feca205ac08ac7c1b7435",
+    "docs/experiments/2026-10-27-world-memory/matched_cloth_v1/audit.json": "ad4fc64f02db1436d9f3e27258b2877429bddbacc5ce23d6fe376c6ecf6506aa",
+    "docs/experiments/2026-10-27-world-memory/matched_cloth_v1/seed41000.mp4": "d05593bdf650816eb4e998107690102ac2f93de1a63f1882bdc94c43e25754ab",
+    "docs/experiments/2026-10-27-world-memory/matched_cloth_v1/primary_report.json": "f20f332ef0401af2edb1a5e2556e5ee4af7a9c4b0a6356d7e42d2b73505aa32a",
+    "docs/experiments/2026-10-27-world-memory/matched_cloth_v1/summary.csv": "fa6bd1c48d821213da5e114fb4f627fc9b258e6cd15e02395abc5698d1f6fbac"
+  }
+}

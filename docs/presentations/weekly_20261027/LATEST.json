@@ -1,14 +1,14 @@
 {
-  "version": "v4",
-  "updated_utc": "2026-10-27T22:37:06.516209+00:00",
-  "slides": 39,
-  "embedded_videos": 33,
-  "pptx": "results/weekly_progress_20261027_v4/Weekly_Progress_EN.pptx",
-  "pdf_preview": "results/weekly_progress_20261027_v4/Weekly_Progress_Static_Preview.pdf",
-  "video_presentation": "results/weekly_progress_20261027_v4/review.html",
-  "package": "results/weekly_progress_20261027_v4/Weekly_Progress_Package.zip",
-  "speaker_notes": "docs/presentations/weekly_20261027/v4/SPEAKER_NOTES_EN.md",
+  "version": "v5",
+  "updated_utc": "2026-10-27T22:59:09.935273+00:00",
+  "slides": 42,
+  "embedded_videos": 36,
+  "pptx": "results/weekly_progress_20261027_v5/Weekly_Progress_EN.pptx",
+  "pdf_preview": "results/weekly_progress_20261027_v5/Weekly_Progress_Static_Preview.pdf",
+  "video_presentation": "results/weekly_progress_20261027_v5/review.html",
+  "package": "results/weekly_progress_20261027_v5/Weekly_Progress_Package.zip",
+  "speaker_notes": "docs/presentations/weekly_20261027/v5/SPEAKER_NOTES_EN.md",
   "update_policy": "Only independently verified completed evidence; preserve prior deliveries and blank final two pages.",
-  "chinese_speaker_notes": "docs/presentations/weekly_20261027/v4/SPEAKER_NOTES_zh_TW.md",
-  "chinese_notes_pptx": "results/weekly_progress_20261027_v4/Weekly_Progress_ZH_Notes.pptx"
+  "chinese_speaker_notes": "docs/presentations/weekly_20261027/v5/SPEAKER_NOTES_zh_TW.md",
+  "chinese_notes_pptx": "results/weekly_progress_20261027_v5/Weekly_Progress_ZH_Notes.pptx"
 }
