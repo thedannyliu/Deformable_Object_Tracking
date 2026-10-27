@@ -184,6 +184,9 @@ def main():
     collect.add_argument('--config',required=True)
     collect.add_argument('--output',required=True)
     collect.add_argument('--promote',action='store_true')
+    watch=commands.add_parser('watch-jobs')
+    watch.add_argument('--registry',required=True)
+    watch.add_argument('--output',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -294,6 +297,9 @@ def main():
     elif args.command=='collect-primary':
         from .cohort_audit import collect_primary
         collect_primary(args.config,args.output,args.promote)
+    elif args.command=='watch-jobs':
+        from .job_watch import watch_jobs
+        watch_jobs(args.registry,args.output)
 
 
 if __name__ == '__main__':

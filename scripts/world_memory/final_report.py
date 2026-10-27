@@ -183,10 +183,12 @@ def _plot(output,e4,e6):
     for column,kind in enumerate(['rigid','rope']):
         for method in ['generated_bank_trained_probe','action_only','last_seen_estimated','velocity_estimated']:
             rows=sorted([r for r in e4 if r['kind']==kind and r['condition']=='occlusion' and r['window']=='all32_95' and r['method']==method],key=lambda r:r['length'])
-            axes[0,column].plot([r['length'] for r in rows],[r['mean'] for r in rows],marker='.',label=method)
+            line,=axes[0,column].plot([r['length'] for r in rows],[r['mean'] for r in rows],marker='.',label=method)
+            axes[0,column].fill_between([r['length'] for r in rows],[r['ci95_low'] for r in rows],[r['ci95_high'] for r in rows],color=line.get_color(),alpha=.15)
         for method in ['ff','gru','slots']:
             rows=sorted([r for r in e6 if r['kind']==kind and r['window']=='all32_95' and r['method']==method],key=lambda r:r['length'])
-            axes[1,column].plot([r['length'] for r in rows],[r['mean'] for r in rows],marker='.',label=method)
+            line,=axes[1,column].plot([r['length'] for r in rows],[r['mean'] for r in rows],marker='.',label=method)
+            axes[1,column].fill_between([r['length'] for r in rows],[r['ci95_low'] for r in rows],[r['ci95_high'] for r in rows],color=line.get_color(),alpha=.15)
         for row in range(2):
             axes[row,column].set(title=f'{kind}: '+('frozen probes' if row==0 else 'matched memory methods'),xlabel='Occlusion duration (frames)',ylabel='Source-macro normalized EPE');axes[row,column].legend(fontsize=7);axes[row,column].grid(alpha=.2)
     fig.savefig(output/'PRIMARY_RESULTS.png',dpi=180);fig.savefig(output/'PRIMARY_RESULTS.svg');plt.close(fig)
