@@ -104,6 +104,11 @@ def main():
     forecasts.add_argument('--lengths',nargs='+',type=int,default=[0,18])
     forecasts.add_argument('--source-limit',type=int)
     forecasts.add_argument('--sampling-seed',type=int,default=0)
+    probes=commands.add_parser('fit-probes')
+    probes.add_argument('--reference',required=True)
+    probes.add_argument('--kind',choices=['rigid','rope'],required=True)
+    probes.add_argument('--output',required=True)
+    probes.add_argument('--steps',type=int,default=2000)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -172,6 +177,9 @@ def main():
         from .forecast import cache_forecasts
         cache_forecasts(args.manifest,args.checkpoint,args.output,args.kind,args.condition,args.training_seed,
                         args.splits,args.lengths,args.source_limit,args.sampling_seed)
+    elif args.command=='fit-probes':
+        from .probes import fit_probes
+        fit_probes(args.reference,args.kind,args.output,args.steps)
 
 
 if __name__ == '__main__':

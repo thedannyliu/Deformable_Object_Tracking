@@ -67,8 +67,10 @@ def cache_forecasts(dataset_manifest,checkpoint,output,kind,condition,training_s
                 inputs=read_forecast_inputs(source['output'],length)
                 before=dict(adapter.counts);torch.cuda.synchronize();started=time.perf_counter()
                 z,banks=native_forecast(adapter,inputs,sampling_seed=sampling_seed)
+                images=np.stack([np.clip(adapter.decode(torch.from_numpy(value)[None,None].to(adapter.device),sampling_seed,frame)*255,0,255).astype(np.uint8)
+                                 for value,frame in zip(z,range(32,96))])
                 torch.cuda.synchronize();elapsed=time.perf_counter()-started
-                np.savez_compressed(target/'predictions.npz',latents=z,source_frame_ids=np.arange(32,96))
+                np.savez_compressed(target/'predictions.npz',latents=z,rgb=images,source_frame_ids=np.arange(32,96))
                 np.savez_compressed(target/'banks.npz',**{f'frame{t}':v for t,v in banks.items()})
                 # Reference is opened only after all predictions have been saved.
                 with np.load(Path(source['output'])/'episode.npz') as data:
