@@ -58,6 +58,7 @@ def main():
     training.add_argument('--source-limit',type=int)
     training.add_argument('--ae-checkpoint')
     training.add_argument('--dynamics-checkpoint')
+    training.add_argument('--decoder-only',action='store_true')
     training.add_argument('--precision',choices=['32-true','bf16-mixed'],default='32-true')
     training.add_argument('--attention-backend',choices=['math','auto'],default='math')
     protocols=commands.add_parser('protocol-audit')
@@ -263,6 +264,8 @@ def main():
     natural=commands.add_parser('natural-pilot')
     natural.add_argument('--output',required=True)
     natural.add_argument('--config')
+    natural.add_argument('--shard',type=int,default=0)
+    natural.add_argument('--shards',type=int,default=1)
     natural_render=commands.add_parser('natural-render')
     natural_render.add_argument('--input',required=True)
     natural_render.add_argument('--output',required=True)
@@ -281,6 +284,13 @@ def main():
     matched_render.add_argument('--input',required=True)
     matched_render.add_argument('--output',required=True)
     matched_render.add_argument('--ffmpeg',required=True)
+    natural_export=commands.add_parser('natural-training-export')
+    natural_export.add_argument('--input',required=True)
+    natural_export.add_argument('--output',required=True)
+    natural_export.add_argument('--split',choices=['train','val'],required=True)
+    natural_combine=commands.add_parser('natural-training-combine')
+    natural_combine.add_argument('--config',required=True)
+    natural_combine.add_argument('--output',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -318,7 +328,7 @@ def main():
         train(args.manifest,args.output,stage=args.stage,kind=args.kind,condition=args.condition,
               seed=args.seed,steps=args.steps,batch_size=args.batch_size,source_limit=args.source_limit,
               ae_checkpoint=args.ae_checkpoint,precision=args.precision,attention_backend=args.attention_backend,
-              dynamics_checkpoint=args.dynamics_checkpoint)
+              dynamics_checkpoint=args.dynamics_checkpoint,decoder_only=args.decoder_only)
     elif args.command=='protocol-audit':
         from .protocol_audit import protocol_audit
         protocol_audit(args.task,args.output)
@@ -457,7 +467,7 @@ def main():
         diagnose(args.config,args.output,args.kind,args.ffmpeg)
     elif args.command=='natural-pilot':
         from .natural import pilot
-        pilot(args.output,args.config)
+        pilot(args.output,args.config,args.shard,args.shards)
     elif args.command=='natural-render':
         from .natural_render import render_pilot
         render_pilot(args.input,args.output,args.ffmpeg)
@@ -473,6 +483,12 @@ def main():
     elif args.command=='matched-cloth-render':
         from .cloth_counterfactual_render import render
         render(args.input,args.output,args.ffmpeg)
+    elif args.command=='natural-training-export':
+        from .natural_training_data import export
+        export(args.input,args.output,args.split)
+    elif args.command=='natural-training-combine':
+        from .natural_training_data import combine
+        combine(args.config,args.output)
 
 
 if __name__ == '__main__':

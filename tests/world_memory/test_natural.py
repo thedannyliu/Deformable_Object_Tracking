@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from scripts.world_memory.natural import covered_by_box, development_scene, development_action, longest_run
+from scripts.world_memory.natural import covered_by_box, development_scene, development_action, longest_run,source_selection
 
 
 def test_baffle_intersection_uses_segment_not_infinite_ray():
@@ -60,3 +60,11 @@ def test_tools_withdraw_after_contact_without_state_feedback():
     late=development_action('rope','box',center,150,settings)
     np.testing.assert_allclose(late[:,2],.32)
     np.testing.assert_allclose(late[:,0],[-.6,.6])
+
+
+def test_source_shards_are_disjoint_and_preserve_original_default():
+    assert source_selection({})==(['rope','rigid'],[40000,40001,40002])
+    settings={'kinds':['rope'],'seeds':list(range(50000,50064))}
+    shards=[source_selection(settings,i,4)[1] for i in range(4)]
+    assert sorted(s for shard in shards for s in shard)==settings['seeds']
+    assert len(set(s for shard in shards for s in shard))==64

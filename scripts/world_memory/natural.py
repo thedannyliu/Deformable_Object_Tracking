@@ -132,24 +132,38 @@ def _trajectory(kind, seed, tool, bend, baffle, settings=None):
                 warnings=[int(w.number) for w in data.warning])
 
 
-def pilot(output, config_path=None):
+def source_selection(settings, shard=0, shards=1):
+    seeds=settings.get('seeds',[40000,40001,40002])
+    kinds=settings.get('kinds',['rope','rigid'])
+    if not seeds or len(set(seeds))!=len(seeds) or any(type(s) is not int or s<0 for s in seeds):
+        raise ValueError('Distinct nonnegative physical seeds required')
+    if not kinds or len(set(kinds))!=len(kinds) or not set(kinds)<={'rope','rigid'}:
+        raise ValueError('Invalid natural-scene kinds')
+    if type(shards) is not int or type(shard) is not int or shards<1 or not 0<=shard<shards:
+        raise ValueError('Invalid source shard')
+    return kinds,[s for s in seeds if s%shards==shard]
+
+
+def pilot(output, config_path=None, shard=0, shards=1):
     """All prespecified candidates and failures retained; no held-out selection."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     settings = read_json(config_path) if config_path else {}
+    kinds,seeds=source_selection(settings,shard,shards)
+    if not seeds:raise ValueError('Empty source shard')
     candidates = [('sphere_legacy_bend', 'sphere', 2e5), ('cylinder_legacy_bend', 'cylinder', 2e5),
                   ('cylinder_bend20k', 'cylinder', 2e4), ('cylinder_bend2k', 'cylinder', 2e3)]
     candidates = settings.get('candidates', candidates)
     rigid_candidates = settings.get('rigid_candidates') or [candidates[min(1, len(candidates)-1)]]
-    report = dict(status='running', role='development_only_no_models', rows=[],
-                  candidate_order=candidates, seeds=[40000, 40001, 40002], settings=settings,
+    report = dict(status='running', role=settings.get('role','development_only_no_models'), rows=[],
+                  candidate_order=candidates, seeds=seeds, kinds=kinds,shard=shard,shards=shards,settings=settings,
                   config_sha256=sha256(config_path) if config_path else None, code=code_version(), **runtime(),
                   gate=dict(min_consecutive_full_query_frames=10, min_consecutive_reappeared_frames=10,
                             min_full_interval_displacement_m=.03, min_rope_pair_change_m=.01,
                             max_clean_occluded_physics_delta=1e-12),
                   visibility_scope='Geometric baffle coverage of8fixedqueries, not renderer pixel fraction or self-visibility')
     write_json(output/'report.json', report)
-    for kind in ['rope', 'rigid']:
+    for kind in kinds:
         for name, tool, bend in candidates if kind == 'rope' else rigid_candidates:
             for seed in report['seeds']:
                 case = output/kind/name/f'seed{seed}'
@@ -202,7 +216,7 @@ def pilot(output, config_path=None):
                 print('NATURAL DEVELOPMENT', row, flush=True)
     report['status'] = 'completed_development_measurements'
     report['selected_candidates'] = {kind: next((name for name, _, _ in (candidates if kind == 'rope' else rigid_candidates)
-        if len([r for r in report['rows'] if r['kind'] == kind and r['candidate'] == name]) == 3
+        if len([r for r in report['rows'] if r['kind'] == kind and r['candidate'] == name]) == len(seeds)
         and all(r['passed'] for r in report['rows'] if r['kind'] == kind and r['candidate'] == name)), None)
-        for kind in ['rope', 'rigid']}
+        for kind in kinds}
     write_json(output/'report.json', report)
