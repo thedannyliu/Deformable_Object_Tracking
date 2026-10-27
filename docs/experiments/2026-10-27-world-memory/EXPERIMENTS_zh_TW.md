@@ -1,7 +1,7 @@
 # World-model memory：實驗設計、設定、結果與證據解讀
 
 更新：2026-10-27。這是一份持續更新的研究紀錄，**E0–E6 尚未全部驗收完成**。
-本次進度查核時間為2026-10-27 11:00 EDT；Rigid與Rope的E4主測試皆已完成，E5／E6仍在執行。
+本次進度查核時間為2026-10-27 11:06 EDT；Rigid與Rope的E4、E5主批次皆已完成，E5補充控制及E6尚未完成。
 E4／E5的局部結果明列為暫定，仍須通過整體獨立audit。
 
 本文回答四件事：每個實驗如何比較、驗證什麼假說、實際量到什麼，以及目前可以提出什麼主張。
@@ -279,7 +279,22 @@ Occlusion-trained模型A/B bank平均絕對差由frame31的0.00433降至frame71�
 **目前insight：**正確與錯誤anchor的改善幾乎相同，不能稱為成功的特定記憶rescue。
 Swap的物理讀出差值很小；roundtrip也可能改善這個讀出器。一般分布／表示擾動仍是可行解釋，不能把任何介入敏感度都解釋成物理記憶機制。
 
-**限制與待補項：**以上絕對readout誤差偏大，限制機制主張；Rigid尚未完成。
+**Rigid主批次的新結果：**兩個training條件、3seeds均完成40pairs，sampling seed0、L40；以下為occlusion-trained模型72–95讀出。
+
+| 介入 | EPE |
+|---|---:|
+| Native／Sham | 0.607424 |
+| Swap-old8 | 0.607430 |
+| Swap-all9 | 0.607432 |
+| Roundtrip | 0.602044 |
+| Right anchor31 | 0.606299 |
+| Wrong anchor31 | 0.606299 |
+
+Frame50的A/B真實材料點平均差為6.18cm。Bank平均絕對差由frame31的0.00537降至frame71的0.00000592。
+與Rope一致，正確／錯誤anchor效果幾乎相同；目前沒有支持特定物理記憶rescue的證據。
+原始量值、clean條件及輸入hash見[E5_RIGID_INTERIM](E5_RIGID_INTERIM.json)。
+
+**限制與待補項：**兩類的絕對readout誤差偏大，限制機制主張。
 目前sampling seed固定0。原規劃的L18首次重現與多sampling-seed補充尚未完成，不能視為已涵蓋。
 局部數字仍待整體獨立audit，沒有由這些test結果調整已執行模型或primary設定。
 量值與來源hash見[E5_ROPE_INTERIM](E5_ROPE_INTERIM.json)。

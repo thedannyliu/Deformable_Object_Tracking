@@ -1,0 +1,270 @@
+{
+  "status": "provisional_before_complete_cohort_independent_audit",
+  "as_of": "2026-10-27 11:05 America/New_York",
+  "physical_pairs": 40,
+  "model_training_seeds": 3,
+  "sampling_seeds": [
+    0
+  ],
+  "length": 40,
+  "physical_state_contrast50_m": 0.06176660836363425,
+  "rows": [
+    {
+      "condition": "clean",
+      "intervention": "native",
+      "metric": "epe50_71",
+      "mean": 0.4960578124553804
+    },
+    {
+      "condition": "clean",
+      "intervention": "native",
+      "metric": "epe72_95",
+      "mean": 0.4859903617709719
+    },
+    {
+      "condition": "clean",
+      "intervention": "right_anchor31",
+      "metric": "epe50_71",
+      "mean": 0.4946740205774519
+    },
+    {
+      "condition": "clean",
+      "intervention": "right_anchor31",
+      "metric": "epe72_95",
+      "mean": 0.48519020833681087
+    },
+    {
+      "condition": "clean",
+      "intervention": "roundtrip_all9",
+      "metric": "epe50_71",
+      "mean": 0.4921710614429383
+    },
+    {
+      "condition": "clean",
+      "intervention": "roundtrip_all9",
+      "metric": "epe72_95",
+      "mean": 0.48335420951633196
+    },
+    {
+      "condition": "clean",
+      "intervention": "sham",
+      "metric": "epe50_71",
+      "mean": 0.4960578124553804
+    },
+    {
+      "condition": "clean",
+      "intervention": "sham",
+      "metric": "epe72_95",
+      "mean": 0.4859903617709719
+    },
+    {
+      "condition": "clean",
+      "intervention": "swap_all9",
+      "metric": "epe50_71",
+      "mean": 0.5132378627856611
+    },
+    {
+      "condition": "clean",
+      "intervention": "swap_all9",
+      "metric": "epe72_95",
+      "mean": 0.5050788558359082
+    },
+    {
+      "condition": "clean",
+      "intervention": "swap_old8",
+      "metric": "epe50_71",
+      "mean": 0.5350967888799162
+    },
+    {
+      "condition": "clean",
+      "intervention": "swap_old8",
+      "metric": "epe72_95",
+      "mean": 0.5284892810866865
+    },
+    {
+      "condition": "clean",
+      "intervention": "wrong_anchor31",
+      "metric": "epe50_71",
+      "mean": 0.4949842910197174
+    },
+    {
+      "condition": "clean",
+      "intervention": "wrong_anchor31",
+      "metric": "epe72_95",
+      "mean": 0.48540269239540523
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "native",
+      "metric": "epe50_71",
+      "mean": 0.5030415719985888
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "native",
+      "metric": "epe72_95",
+      "mean": 0.6074241427301934
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "right_anchor31",
+      "metric": "epe50_71",
+      "mean": 0.5028522378631488
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "right_anchor31",
+      "metric": "epe72_95",
+      "mean": 0.6062987559823487
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "roundtrip_all9",
+      "metric": "epe50_71",
+      "mean": 0.5032201935547376
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "roundtrip_all9",
+      "metric": "epe72_95",
+      "mean": 0.6020437488611726
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "sham",
+      "metric": "epe50_71",
+      "mean": 0.5030415719985888
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "sham",
+      "metric": "epe72_95",
+      "mean": 0.6074241427301934
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "swap_all9",
+      "metric": "epe50_71",
+      "mean": 0.5030407535585941
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "swap_all9",
+      "metric": "epe72_95",
+      "mean": 0.6074316392694951
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "swap_old8",
+      "metric": "epe50_71",
+      "mean": 0.5030408994468534
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "swap_old8",
+      "metric": "epe72_95",
+      "mean": 0.6074299015109557
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "wrong_anchor31",
+      "metric": "epe50_71",
+      "mean": 0.502854281292373
+    },
+    {
+      "condition": "occlusion",
+      "intervention": "wrong_anchor31",
+      "metric": "epe72_95",
+      "mean": 0.6062989801465741
+    }
+  ],
+  "bank_distances": [
+    {
+      "condition": "clean",
+      "frame": 31,
+      "mean_absolute_bank_difference": 0.00536654113093391
+    },
+    {
+      "condition": "clean",
+      "frame": 35,
+      "mean_absolute_bank_difference": 0.005187906740078082
+    },
+    {
+      "condition": "clean",
+      "frame": 40,
+      "mean_absolute_bank_difference": 0.00481380796409212
+    },
+    {
+      "condition": "clean",
+      "frame": 49,
+      "mean_absolute_bank_difference": 0.0045525622544422125
+    },
+    {
+      "condition": "clean",
+      "frame": 50,
+      "mean_absolute_bank_difference": 0.004551770560404596
+    },
+    {
+      "condition": "clean",
+      "frame": 71,
+      "mean_absolute_bank_difference": 0.005352557008275956
+    },
+    {
+      "condition": "occlusion",
+      "frame": 31,
+      "mean_absolute_bank_difference": 0.00536654113093391
+    },
+    {
+      "condition": "occlusion",
+      "frame": 35,
+      "mean_absolute_bank_difference": 0.0035785053187282756
+    },
+    {
+      "condition": "occlusion",
+      "frame": 40,
+      "mean_absolute_bank_difference": 0.0008980947131931316
+    },
+    {
+      "condition": "occlusion",
+      "frame": 49,
+      "mean_absolute_bank_difference": 8.101668120919688e-05
+    },
+    {
+      "condition": "occlusion",
+      "frame": 50,
+      "mean_absolute_bank_difference": 6.591044898414111e-05
+    },
+    {
+      "condition": "occlusion",
+      "frame": 71,
+      "mean_absolute_bank_difference": 5.920641599270009e-06
+    }
+  ],
+  "input_hashes": [
+    {
+      "path": "results/world_memory/formal_pipeline_v1/e5/rigid/clean/trainseed0/L40/report.json",
+      "sha256": "333f13e41131d23bc13a3871ce525b8d138cce48e83778c680111499dd3510e1"
+    },
+    {
+      "path": "results/world_memory/formal_pipeline_v1/e5/rigid/clean/trainseed1/L40/report.json",
+      "sha256": "e0be3b63c8ba473f691b5c21ac9e459ed4f375182e97254fa9659c7b5b6753b8"
+    },
+    {
+      "path": "results/world_memory/formal_pipeline_v1/e5/rigid/clean/trainseed2/L40/report.json",
+      "sha256": "9f3755788b63230a5440ef72a143f1afdd3aec8fe5f677c16895bf21378a712e"
+    },
+    {
+      "path": "results/world_memory/formal_pipeline_v1/e5/rigid/occlusion/trainseed0/L40/report.json",
+      "sha256": "a9729fdb425abed78e44fa1232f3917bc8a0d7d3be0e66fad442da733bfb8b62"
+    },
+    {
+      "path": "results/world_memory/formal_pipeline_v1/e5/rigid/occlusion/trainseed1/L40/report.json",
+      "sha256": "5ea0e6d0eb120828ff14a4c6ed37b72e1467d3d1334404863559f1c448161c5d"
+    },
+    {
+      "path": "results/world_memory/formal_pipeline_v1/e5/rigid/occlusion/trainseed2/L40/report.json",
+      "sha256": "651a2e5bdee0a7bade173595b350610f0166357c674371daf64f7f0e3608b213"
+    }
+  ],
+  "interpretation": "Nonzero bank differences do not establish useful state; sham and full-bank donor equality are protocol checks. Source pairs are independent, model seeds/member worlds are repeated measures; L18/noise supplements pending"
+}

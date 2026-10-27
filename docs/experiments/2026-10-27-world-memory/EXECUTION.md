@@ -11,10 +11,10 @@ records actual status; job submission never means scientific completion.
 | E2 | Observation injection, object/background controls, output-only invariant | Completed84; full240-branch audit and protocol checks passed; E2_RESULTS.md |
 | E3 | Paired physics GT, stable material IDs, clean/occlusion-trained baselines | Primary data/audits and12/12models trained; ropeV1/planar-rigidV3; old rigidV1/V2 rejected; clean-dynamics interpretation gate remains explicit |
 | E4 | Frozen probes, action-only/current-image/last-seen/velocity/shuffle controls | Rope3/3 and rigid3/3test cohorts scored; final independent audit pending; both interim tables in EXPERIMENTS_zh_TW.md |
-| E5 | Counterfactual histories, swaps, round-trip, anchor rescue |5/6model cohorts complete; rigidseed1 running; original-plan L18/multi-sampling supplement registered separately |
+| E5 | Counterfactual histories, swaps, round-trip, anchor rescue |6/6primary model cohorts complete,40pairs/kind with3training seeds; original-plan L18/multi-sampling supplement registered separately; independent final audit pending |
 | E6 | Matched rigid/deformable, memory methods and compute/supervision controls | Rope seed0 FF/GRU/slots tests complete900cases each; other seeds/kind running; no complete-cohort improvement claim |
 
-Status checked2026-10-27 11:00 America/New_York. These counts are a dated
+Status checked2026-10-27 11:06 America/New_York. These counts are a dated
 snapshot; authoritative progress is in `results/world_memory/formal_pipeline_v1/stages/`
 and scheduler states. Primary jobs are registered in
 `results/world_memory/primary_jobs_v2.json`; monitor6625682 and collection6625683.
