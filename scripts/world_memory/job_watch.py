@@ -15,11 +15,11 @@ def watch_jobs(registry,output,timeout_seconds=57000):
         for line in raw.splitlines():
             fields=line.split('|')
             if len(fields)>=3 and fields[0] in ids:states[fields[0]]=dict(state=fields[1].split()[0].rstrip('+'),exit_code=fields[2])
-        pending=subprocess.check_output(['squeue','-h','-j',','.join(ids),'-o','%i|%T|%R'],text=True)
+        pending=subprocess.run(['squeue','-h','-j',','.join(ids),'-o','%i|%T|%R'],text=True,capture_output=True).stdout
         cancelled=[]
         for line in pending.splitlines():
             job,state,reason=line.split('|',2)
-            if job in ids and state=='PENDING' and reason=='DependencyNeverSatisfied':
+            if job in ids and state=='PENDING' and reason.strip('()')=='DependencyNeverSatisfied':
                 subprocess.run(['scancel',job],check=True);cancelled.append(job)
         done=len(states)==len(ids) and all(value['state'] in terminal for value in states.values())
         failed={job:value for job,value in states.items() if value['state'] in terminal and value['state']!='COMPLETED'}
