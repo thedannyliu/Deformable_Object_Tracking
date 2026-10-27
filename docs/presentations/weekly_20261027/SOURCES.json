@@ -1,0 +1,17 @@
+{
+  "status": "design_inventory_not_finished_deck",
+  "evidence_sources": {
+    "docs/experiments/2026-10-27-long-memory/ALL_MODELS.csv": "a4d50daabdfe3dc5a5018fb9b147aedf3f15f43b79d2aa713f59600f181fed89",
+    "docs/experiments/2026-10-27-long-memory/ALL_MODELS_PER_CLIP.csv": "19945d9ccb6425b66786084749caba5f4a7433998e6aae42282247c775ef9e9a",
+    "docs/experiments/2026-10-26-chat-tracking/ALL_SIX_RESULTS_zh_TW.md": "92824c41868d6bf8fd8def208ed5283039889faa479456676330003398306947",
+    "docs/experiments/2026-10-27-world-memory/H1_AUDITED_RESULTS.json": "113d4e3082366ba1777f4ad5f68713a37363da57ab6156026f5a26808080f099",
+    "docs/experiments/2026-10-27-world-memory/FOUNDATION_RESULTS.json": "147751381a6e87e1f6e5c2487e518014f4baffa065084654fcb394c754bf0e13",
+    "docs/experiments/2026-10-27-world-memory/media/pretrained_examples_v1/manifest.json": "d1f395c48465026f77abde74f2c0b9daef5455d3da8eb65738059c7f5732dd06"
+  },
+  "design_only": true,
+  "not_included": [
+    "ongoing_pretrained_adaptation",
+    "unrun_natural_occlusion_results",
+    "unfinished_E6_full_cohort"
+  ]
+}
