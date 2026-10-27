@@ -12,7 +12,7 @@ from .evaluate import comparison_video, observation_metrics
 from .iws import IWSAdapter, random_stream
 
 
-def trajectory(adapter, episode, *, steps, history=9, seed=0, decode=True):
+def trajectory(adapter, episode, *, steps, history=9, seed=0, decode=True,display_transform=None):
     if not 1 <= history <= adapter.context or steps >= len(episode.rgb):
         raise ValueError('Invalid history/horizon')
     counts_before = dict(adapter.counts)
@@ -25,7 +25,8 @@ def trajectory(adapter, episode, *, steps, history=9, seed=0, decode=True):
     rgb = []
     traces = []
     if decode:
-        rgb.append(adapter.decode(initial[:,0],seed,0))
+        image=adapter.decode(initial[:,0],seed,0)
+        rgb.append(display_transform(image,0) if display_transform else image)
     for frame in range(1, steps+1):
         bank = bank[:,-history:]
         first = frame-bank.shape[1]
@@ -34,7 +35,8 @@ def trajectory(adapter, episode, *, steps, history=9, seed=0, decode=True):
         bank = torch.cat([bank,result],dim=1)[:,-history:]
         latents.append(result[0,0].detach().cpu().numpy())
         if decode:
-            rgb.append(adapter.decode(result[:,0],seed,frame))
+            image=adapter.decode(result[:,0],seed,frame)
+            rgb.append(display_transform(image,frame) if display_transform else image)
         traces.append({'prediction_frame':frame,'history_frames':list(range(first,frame)),
                        'conditioning_frames':list(range(first,frame+1))})
     torch.cuda.synchronize()

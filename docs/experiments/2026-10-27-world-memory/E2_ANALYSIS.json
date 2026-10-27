@@ -1,0 +1,364 @@
+{
+  "status": "completed",
+  "audited": 84,
+  "full_manifest_audited": 240,
+  "summary": [
+    {
+      "task": "pusht",
+      "condition": "observed_clean",
+      "length": 0,
+      "mse": 0.000526829771391042,
+      "object_roi_mse": 0.0005183337409611145,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "pusht",
+      "condition": "observed_object",
+      "length": 4,
+      "mse": 0.0006502735160713593,
+      "object_roi_mse": 0.0014748350674405138,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "pusht",
+      "condition": "observed_object",
+      "length": 9,
+      "mse": 0.0008815568755472492,
+      "object_roi_mse": 0.003230714833713786,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "pusht",
+      "condition": "observed_object",
+      "length": 18,
+      "mse": 0.0013034488436788022,
+      "object_roi_mse": 0.006273268604449294,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "pusht",
+      "condition": "observed_background",
+      "length": 4,
+      "mse": 0.0005288879476717902,
+      "object_roi_mse": 0.0005189126020014965,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "pusht",
+      "condition": "observed_background",
+      "length": 9,
+      "mse": 0.000571921853331888,
+      "object_roi_mse": 0.0005235460187450896,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "pusht",
+      "condition": "observed_background",
+      "length": 18,
+      "mse": 0.0010966135467081535,
+      "object_roi_mse": 0.0005334293475796532,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "bimanual_rope",
+      "condition": "observed_clean",
+      "length": 0,
+      "mse": 0.000533786948624164,
+      "object_roi_mse": 0.0008874862238558476,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "bimanual_rope",
+      "condition": "observed_object",
+      "length": 4,
+      "mse": 0.0006012901201676568,
+      "object_roi_mse": 0.0012669224987658504,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "bimanual_rope",
+      "condition": "observed_object",
+      "length": 9,
+      "mse": 0.0009486694778219366,
+      "object_roi_mse": 0.0031732627094092766,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "bimanual_rope",
+      "condition": "observed_object",
+      "length": 18,
+      "mse": 0.001548119636532438,
+      "object_roi_mse": 0.006435051477772811,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "bimanual_rope",
+      "condition": "observed_background",
+      "length": 4,
+      "mse": 0.0005347943493326074,
+      "object_roi_mse": 0.0008908655609357217,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "bimanual_rope",
+      "condition": "observed_background",
+      "length": 9,
+      "mse": 0.0005356595588972529,
+      "object_roi_mse": 0.0008943780903593113,
+      "independent_sources": 2,
+      "runs": 6
+    },
+    {
+      "task": "bimanual_rope",
+      "condition": "observed_background",
+      "length": 18,
+      "mse": 0.0005356599189842623,
+      "object_roi_mse": 0.0008952430720920365,
+      "independent_sources": 2,
+      "runs": 6
+    }
+  ],
+  "scope": "Observed-clean paired with observed-corrupted injection. Fixed ROI is not physical GT.",
+  "first_unmasked_before_injection": [
+    {
+      "task": "pusht",
+      "location": "object",
+      "length": 4,
+      "first_unmasked_roi_mse": 0.021590268882422967,
+      "paired_clean_delta_roi_mse": 0.021222180961128777,
+      "sources": [
+        {
+          "episode": 0,
+          "roi_mse": 0.006712169856993037,
+          "delta_roi_mse": 0.006431770006625109
+        },
+        {
+          "episode": 1,
+          "roi_mse": 0.0364683679078529,
+          "delta_roi_mse": 0.03601259191563245
+        }
+      ]
+    },
+    {
+      "task": "pusht",
+      "location": "object",
+      "length": 9,
+      "first_unmasked_roi_mse": 0.023995984145705748,
+      "paired_clean_delta_roi_mse": 0.022553996268551778,
+      "sources": [
+        {
+          "episode": 0,
+          "roi_mse": 0.013528106783751373,
+          "delta_roi_mse": 0.013358002972367312
+        },
+        {
+          "episode": 1,
+          "roi_mse": 0.03446386150766012,
+          "delta_roi_mse": 0.03174998956473624
+        }
+      ]
+    },
+    {
+      "task": "pusht",
+      "location": "object",
+      "length": 18,
+      "first_unmasked_roi_mse": 0.021154131018059318,
+      "paired_clean_delta_roi_mse": 0.020938292625001003,
+      "sources": [
+        {
+          "episode": 0,
+          "roi_mse": 0.015668981069965268,
+          "delta_roi_mse": 0.015598857506670985
+        },
+        {
+          "episode": 1,
+          "roi_mse": 0.026639280966153363,
+          "delta_roi_mse": 0.02627772774333102
+        }
+      ]
+    },
+    {
+      "task": "pusht",
+      "location": "background",
+      "length": 4,
+      "first_unmasked_roi_mse": 0.00036714719050450417,
+      "paired_clean_delta_roi_mse": -9.407307896820385e-07,
+      "sources": [
+        {
+          "episode": 0,
+          "roi_mse": 0.00025560773449909293,
+          "delta_roi_mse": -2.479211586883447e-05
+        },
+        {
+          "episode": 1,
+          "roi_mse": 0.0004786866465099154,
+          "delta_roi_mse": 2.2910654289470394e-05
+        }
+      ]
+    },
+    {
+      "task": "pusht",
+      "location": "background",
+      "length": 9,
+      "first_unmasked_roi_mse": 0.0015395264109146095,
+      "paired_clean_delta_roi_mse": 9.753853376064527e-05,
+      "sources": [
+        {
+          "episode": 0,
+          "roi_mse": 0.00023313695428839006,
+          "delta_roi_mse": 6.303314290433034e-05
+        },
+        {
+          "episode": 1,
+          "roi_mse": 0.0028459158675408287,
+          "delta_roi_mse": 0.0001320439246169602
+        }
+      ]
+    },
+    {
+      "task": "pusht",
+      "location": "background",
+      "length": 18,
+      "first_unmasked_roi_mse": 0.00026056534245087157,
+      "paired_clean_delta_roi_mse": 4.4726949392561066e-05,
+      "sources": [
+        {
+          "episode": 0,
+          "roi_mse": 0.0001429976974864165,
+          "delta_roi_mse": 7.287413419213566e-05
+        },
+        {
+          "episode": 1,
+          "roi_mse": 0.00037813298741532663,
+          "delta_roi_mse": 1.6579764592986474e-05
+        }
+      ]
+    },
+    {
+      "task": "bimanual_rope",
+      "location": "object",
+      "length": 4,
+      "first_unmasked_roi_mse": 0.01115907780606383,
+      "paired_clean_delta_roi_mse": 0.010093724575156088,
+      "sources": [
+        {
+          "episode": 0,
+          "roi_mse": 0.013890817660060154,
+          "delta_roi_mse": 0.012890319348401999
+        },
+        {
+          "episode": 1,
+          "roi_mse": 0.008427337952067508,
+          "delta_roi_mse": 0.0072971298019101774
+        }
+      ]
+    },
+    {
+      "task": "bimanual_rope",
+      "location": "object",
+      "length": 9,
+      "first_unmasked_roi_mse": 0.023604942027099604,
+      "paired_clean_delta_roi_mse": 0.022826097334527187,
+      "sources": [
+        {
+          "episode": 0,
+          "roi_mse": 0.023587538122184098,
+          "delta_roi_mse": 0.022596699057279512
+        },
+        {
+          "episode": 1,
+          "roi_mse": 0.02362234593201511,
+          "delta_roi_mse": 0.02305549561177486
+        }
+      ]
+    },
+    {
+      "task": "bimanual_rope",
+      "location": "object",
+      "length": 18,
+      "first_unmasked_roi_mse": 0.023579393771610536,
+      "paired_clean_delta_roi_mse": 0.02304060562488742,
+      "sources": [
+        {
+          "episode": 0,
+          "roi_mse": 0.02145352219035654,
+          "delta_roi_mse": 0.020950973204324232
+        },
+        {
+          "episode": 1,
+          "roi_mse": 0.02570526535286453,
+          "delta_roi_mse": 0.025130238045450604
+        }
+      ]
+    },
+    {
+      "task": "bimanual_rope",
+      "location": "background",
+      "length": 4,
+      "first_unmasked_roi_mse": 0.0010901505395000822,
+      "paired_clean_delta_roi_mse": 2.479730859233963e-05,
+      "sources": [
+        {
+          "episode": 0,
+          "roi_mse": 0.0010231584598664935,
+          "delta_roi_mse": 2.266014820833841e-05
+        },
+        {
+          "episode": 1,
+          "roi_mse": 0.0011571426191336709,
+          "delta_roi_mse": 2.6934468976340848e-05
+        }
+      ]
+    },
+    {
+      "task": "bimanual_rope",
+      "location": "background",
+      "length": 9,
+      "first_unmasked_roi_mse": 0.0008198663299395466,
+      "paired_clean_delta_roi_mse": 4.102163736712637e-05,
+      "sources": [
+        {
+          "episode": 0,
+          "roi_mse": 0.001020012344025159,
+          "delta_roi_mse": 2.9173279120573473e-05
+        },
+        {
+          "episode": 1,
+          "roi_mse": 0.0006197203158539341,
+          "delta_roi_mse": 5.286999561367927e-05
+        }
+      ]
+    },
+    {
+      "task": "bimanual_rope",
+      "location": "background",
+      "length": 18,
+      "first_unmasked_roi_mse": 0.0005365880691747154,
+      "paired_clean_delta_roi_mse": -2.200077548398484e-06,
+      "sources": [
+        {
+          "episode": 0,
+          "roi_mse": 0.000504762620667521,
+          "delta_roi_mse": 2.213634635215099e-06
+        },
+        {
+          "episode": 1,
+          "roi_mse": 0.0005684135176819099,
+          "delta_roi_mse": -6.6137897320120665e-06
+        }
+      ]
+    }
+  ]
+}

@@ -68,3 +68,29 @@ def report(campaign,output,stages=None):
     (output/'REPORT.md').write_text('\n'.join(lines)+'\n')
     print(f"AUDITED {len(rows)}/{len(selected)} status={result['status']}",flush=True)
     return result
+
+
+def plot_diagnostics(evidence):
+    import csv
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    evidence=Path(evidence)
+    with (evidence/'E1_SUMMARY.csv').open() as stream:rows=list(csv.DictReader(stream))
+    e2=read_json(evidence/'E2_ANALYSIS.json')['first_unmasked_before_injection']
+    fig,axes=plt.subplots(1,2,figsize=(10,3.8),constrained_layout=True)
+    colors={'pusht':'#8f3f9b','bimanual_rope':'#1769aa'}
+    labels={'pusht':'Released PushT','bimanual_rope':'Released Rope'}
+    for task in colors:
+        points=sorted([(int(r['condition'].replace('history','')),float(r['source_macro_mse'])) for r in rows if r['stage']=='E1a' and r['task']==task])
+        axes[0].plot(*zip(*points),marker='o',color=colors[task],label=labels[task])
+        for location,style in [('object','-'),('background','--')]:
+            values=sorted([(r['length'],r['paired_clean_delta_roi_mse']) for r in e2 if r['task']==task and r['location']==location])
+            axes[1].plot(*zip(*values),style,marker='o',color=colors[task],label=f'{labels[task]}: {location}')
+    axes[0].set(title='E1: joint temporal-context stress',xlabel='Effective latent history',ylabel='Source-macro RGB MSE',xticks=[1,2,5,9])
+    axes[1].set(title='E2: first unmasked frame, before injection',xlabel='Artificial occlusion steps',ylabel='Object-ROI MSE minus matched clean',xticks=[4,9,18])
+    axes[1].axhline(0,color='gray',lw=.7)
+    for axis in axes:axis.grid(alpha=.2);axis.legend(fontsize=8)
+    fig.suptitle('Pretrained input diagnostics: E1 n=5 / E2 n=2 development sources per task',fontsize=11)
+    for suffix in ['png','svg']:fig.savefig(evidence/f'E1_E2_DIAGNOSTICS.{suffix}',dpi=180)
+    plt.close(fig)

@@ -57,6 +57,16 @@ def main():
     training.add_argument('--batch-size',type=int,default=8)
     training.add_argument('--source-limit',type=int)
     training.add_argument('--ae-checkpoint')
+    protocols=commands.add_parser('protocol-audit')
+    protocols.add_argument('--task',choices=['pusht','bimanual_rope'],required=True)
+    protocols.add_argument('--output',required=True)
+    aecheck=commands.add_parser('ae-check')
+    aecheck.add_argument('--manifest',required=True)
+    aecheck.add_argument('--output',required=True)
+    aecheck.add_argument('--checkpoint')
+    aecheck.add_argument('--source-limit',type=int,default=4)
+    plotting=commands.add_parser('plot-diagnostics')
+    plotting.add_argument('--evidence',required=True)
     args = parser.parse_args()
     if args.command == 'acquire':
         from .acquire import acquire
@@ -94,6 +104,15 @@ def main():
         train(args.manifest,args.output,stage=args.stage,kind=args.kind,condition=args.condition,
               seed=args.seed,steps=args.steps,batch_size=args.batch_size,source_limit=args.source_limit,
               ae_checkpoint=args.ae_checkpoint)
+    elif args.command=='protocol-audit':
+        from .protocol_audit import protocol_audit
+        protocol_audit(args.task,args.output)
+    elif args.command=='ae-check':
+        from .sim_evaluate import ae_check
+        ae_check(args.manifest,args.output,args.checkpoint,args.source_limit)
+    elif args.command=='plot-diagnostics':
+        from .report import plot_diagnostics
+        plot_diagnostics(args.evidence)
 
 
 if __name__ == '__main__':

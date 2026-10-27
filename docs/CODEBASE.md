@@ -20,10 +20,11 @@ do not make another unindexed presentation version the research entry point.
 
 Script names above are under `scripts/`. `scripts/README.md` is a complete inventory.
 
-The [world-memory experiment plan](experiments/2026-10-27-world-memory/PLAN_zh_TW.md)
-proposes a separate `scripts/world_memory/` package and isolated IWS environment.
-This is a planned boundary, not an implemented runner. Existing tracking CLIs and
-historical campaign paths remain the reproducibility interfaces for their results.
+The [world-memory package](../scripts/world_memory/README.md) owns IWS acquisition,
+audited replay, frozen E1/E2 campaigns, physics GT generation and simulation
+training in an isolated environment. Its [execution ledger](experiments/2026-10-27-world-memory/EXECUTION.md)
+links completed results and pending E3–E6 work. All commands use
+`python -m scripts.world_memory`; conditions live in `configs/world_memory/`.
 
 ## Data flow
 
