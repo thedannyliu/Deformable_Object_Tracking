@@ -1,0 +1,17 @@
+split,kind,regime,sources,old_L18_total,ray_L18_total,old_L18_nonzero_sources,ray_L18_nonzero_sources,changed_sources,added_L18,removed_L18,known_old_hidden_ray_visible,known_old_visible_ray_hidden,old_ambiguous
+val,rope,all,100,277,336,35,42,10,59,0,3867,1202,12962
+val,rope,static,34,253,272,32,34,5,19,0,64,0,1152
+val,rope,moving,33,24,64,3,8,5,40,0,893,1198,5632
+val,rope,contact,33,0,0,0,0,0,0,0,2910,4,6178
+val,rigid,all,100,217,682,45,100,100,465,0,52,50,13346
+val,rigid,static,34,203,272,34,34,34,69,0,0,0,4416
+val,rigid,moving,33,11,264,8,33,33,253,0,0,0,3907
+val,rigid,contact,33,3,146,3,33,33,143,0,52,50,5023
+test,rope,all,100,239,328,30,41,12,89,0,3841,1095,15754
+test,rope,static,34,231,272,29,34,6,41,0,0,0,2624
+test,rope,moving,33,8,56,1,7,6,48,0,1225,1091,5923
+test,rope,contact,33,0,0,0,0,0,0,0,2616,4,7207
+test,rigid,all,100,225,700,49,100,97,475,0,71,65,12827
+test,rigid,static,34,208,272,34,34,31,64,0,0,0,4096
+test,rigid,moving,33,12,264,10,33,33,252,0,0,0,3841
+test,rigid,contact,33,5,164,5,33,33,159,0,71,65,4890

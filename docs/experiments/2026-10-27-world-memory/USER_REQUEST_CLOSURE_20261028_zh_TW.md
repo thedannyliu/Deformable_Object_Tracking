@@ -6,6 +6,8 @@
 
 **本次新增收尾：**[完整200來源validation reference QA](LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md)通過40,000幀幾何與320,000-ray交點比對，獨立重算全部1,800個eligibility條件。L18有可評分點的rigid來源45→100／100、rope35→42／100；rope contact仍0／33。這是舊評分分母的診斷，沒有改GT／分數或宣稱memory改善。
 
+**相同規則的held-out核對：**[200test來源reference QA](LEGACY_HELDOUT_REFERENCE_QA_zh_TW.md)亦完成，沒有讀取模型預測或重選門檻；L18有eligible點的rigid來源49→100／100、rope30→41／100。這補上舊test資料域的技術適用性，仍未採用新GT或重評分；不等於模型test能力通過。
+
 | 要求 | 已查核的內容 | 範圍與尚缺項目 |
 |---|---|---|
 | 1. 環境正確 | 官方固定 commit、實拍 camera1 資料及其 crop／resize、原始時間、官方 FK 轉換的 4D robot 條件、官方 Hydra/checkpoint；完整 attention 執行 | 驗證的是該官方**實拍資料域的推論介面**。沒有將自建 MuJoCo 場景稱為官方環境；官方 gym-aloha submodule 尚未完整建立，不能說官方模擬環境已 ready |
@@ -37,4 +39,4 @@
 
 [儲存空間收尾](STORAGE_CLOSURE_20261028_zh_TW.md)記錄安全清理後約 18.96 GiB scratch 可用的當時 quota；仍不足 survey 所列 60–80 GiB 的工作預算，不能直接啟動完整訓練。
 
-已核對的內容整合於[目前簡報入口](../../presentations/weekly_20261027/README.md)。最新程式測試為 **176 passed、2 skipped**；原生Office播放未在本機驗證。歷史版本與其當時的驗證範圍保留。
+已核對的內容整合於[目前簡報入口](../../presentations/weekly_20261027/README.md)；最新V9涵蓋完整validation QA，held-out補充會與下一批已驗證E6進度一起更新。最新程式測試為 **177 passed、2 skipped**；原生Office播放未在本機驗證。歷史版本與其當時的驗證範圍保留。

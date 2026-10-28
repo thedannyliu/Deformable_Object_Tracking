@@ -70,9 +70,13 @@
         {
           "path": "docs/experiments/2026-10-27-world-memory/LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md",
           "sha256": "fdb303a887612559354d7d9110435705a8aff8f4b24efc6833e8cbb1892183e2"
+        },
+        {
+          "path": "docs/experiments/2026-10-27-world-memory/LEGACY_HELDOUT_REFERENCE_QA_zh_TW.md",
+          "sha256": "d2f9bf221cca2c95717f210a5de050849694cc2573b15a4c9282a8029eac647d"
         }
       ],
-      "limits": "Original gates/GT/scores retained. Full200-source validation geometry and denominator QA passed; new reference adoption/rescoring, formal rigid return criterion and competent clean WM remain missing."
+      "limits": "Original gates/GT/scores retained. Full200val+200test sources passed frozen geometry/denominator technical QA; formal revised-reference adoption/rescoring, natural return criterion and competent clean WM remain missing."
     },
     {
       "id": "E4",

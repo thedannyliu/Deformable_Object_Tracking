@@ -2,6 +2,8 @@
 
 更新：2026-10-28。**E0–E6尚未全部驗收完成。**本文件先解釋研究，再列實驗與證據；排程、配額與各時間點的完成數放在第14節。
 
+**Held-out參考收尾：**[完整200test來源的凍結規則QA與圖](LEGACY_HELDOUT_REFERENCE_QA_zh_TW.md)通過40,000幀幾何／320,000-ray pairs與1,800個分母獨立重算。L18有eligible點的來源，rigid49→100／100、rope30→41／100，rope contact仍0／33。沒有讀取模型預測或調門檻；這是test reference技術驗證，不是新模型test score，尚未採用新GT／重評分。
+
 **完整validation參考收尾：**[200來源geometry／visibility QA與圖](LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md)把相同規則擴展到rope與rigid各100個validation來源，40,000幀與320,000-ray pairs通過，1,800個eligibility條件獨立重算。L18至少有一個可評分點的來源，rigid從45／100變100／100、rope35／100變42／100；rope contact仍0／33。這是reference分母問題的範圍，不是模型recovery accuracy或memory改善；原GT與模型分數保留。
 
 **E6 新增正式數值核對：**rigid seed1 slots／rigid seed2 FF兩組各1,100 cases，已完成獨立array／source hashes、固定IDs與全部score windows核對（合計120,400 scalar comparisons），producer與CPU audits均 `COMPLETED 0:0`。扣除402個舊cases，只新增1,798，累積dated＋incremental驗證為 **16,500／19,800**；其他舊arrays沒有因此被宣稱重新驗證，完整H3與baseline品質驗收仍缺。Rope seed2 slots正在H200續跑。[增量證據與目前續跑條件](E6_RECOVERY_20261028_zh_TW.md)保留原數字、failed attempts與科學限制。

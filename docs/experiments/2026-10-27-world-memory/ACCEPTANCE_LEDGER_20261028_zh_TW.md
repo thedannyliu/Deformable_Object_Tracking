@@ -6,6 +6,8 @@
 
 ## 1. 本次新增了哪些可靠證據？
 
+- Held-out參考技術QA：[完整200test來源凍結規則驗證](LEGACY_HELDOUT_REFERENCE_QA_zh_TW.md)沿用validation的同一幾何／ray／eligibility公式與門檻，40,000幀／320,000-ray pairs通過，1,800個條件獨立重算；無model predictions讀取或調參。L18有eligible點的rigid來源49→100／100、rope30→41／100，rope contact仍0／33。這補上候選reference在舊test資料域的技術驗證，不是新test模型表現，也尚未正式採用新GT或重新評分。
+
 - 完整validation參考QA：[200來源幾何與eligibility核對](LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md)沿用六來源凍結公式與門檻；40,000幀／320,000-ray pairs通過，全部1,800個source×L分母獨立重算。L18有eligible點的rigid來源45→100／100、rope35→42／100；rope contact仍0／33。未採用新GT／重新評分或訓練，E3 baseline品質、正式H2/H3仍未完成。
 
 - Legacy 參考適用性：[六來源 geometry phase／eligibility](LEGACY_REFERENCE_ALIGNMENT_zh_TW.md)把保存 qpos 與 render geometry 的 5 ms 階段差分開，1,200 幀座標與9,600 rays核對通過；L18部分rigid分母改變，未重新評分或採用新GT。這是既有參考的診斷，不取代正式E4–E6結果。
@@ -25,7 +27,7 @@
 | E0 | 兩任務各兩次64step replay；時間/FK、upstream parity、RNG、完整model操作核對 | 已完成被測介面的工程驗收 | 不等於物理記憶正確或新環境泛化 |
 | E1a／b | 120 history branches＋36 fixed-slot branches已獨立核對 | 已完成官方real-data context／擾動診斷 | E1a同時截短action context；E1b只做單步，未取代自然遮擋長期A |
 | E2 | 84 injection branches；另有官方PushT partial/full補測 | 已完成指定P1/OOD診斷 | 未訓練過遮擋的模型不能直接拿來識別memory失敗 |
-| E3 | 舊sim physics與GT；完整200val來源geometry／eligibility QA；自然rope三來源；cloth三配對；rigid V7負結果與visibility／MSAA校準 | 部分GT與資料工程可重現，已定位confidence proxy問題；舊資料完整val參考診斷通過 | 新版本visibility reference正式採用／適用域驗證、正式rigid return條件、品質驗收、合格clean native WM仍缺 |
+| E3 | 舊sim physics與GT；完整200val＋200test來源geometry／eligibility QA；自然rope三來源；cloth三配對；rigid V7負結果與visibility／MSAA校準 | 部分GT與資料工程可重現，已定位confidence proxy問題；舊val／test資料域的凍結規則技術診斷通過 | 新版本visibility reference正式採用／重新評分政策、正式rigid return條件、品質驗收、合格clean native WM仍缺 |
 | E4 | 兩類E4val/test及E5主要readback；100test sources/kind、3training seeds的H1條件式負結果 | 舊固定readout／模型／budget的數值診斷完成 | 尚非已驗收自然遮擋WM上的hidden-state retention結論 |
 | E5 | 舊40pairs/object的交換／sham／donor readback；cloth GT matched-current-observation驗收 | 舊介入數值與新GT場景分開成立 | 沒有learned cloth WM的正確／交換history預測與semantic rescue比較 |
 | E6 | 18個簡化FF／GRU／slots fits；15個完整producer forecast groups；新增兩組各1,100-case readback | Fit artifacts完整；累積dated＋incremental數值驗證16,500／19,800，未全體重新驗證 | 3,300 cases尚未完成全組數值驗收；合格baseline、完整array/numeric readback及正式H2/H3仍缺 |

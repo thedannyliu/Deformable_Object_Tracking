@@ -1,0 +1,6 @@
+{
+  "render_qpos": true,
+  "eligible_points": true,
+  "saved_frame_geometry_and_ray_loop_AST_exact": true,
+  "ray_helper_bytes_exact": true
+}
