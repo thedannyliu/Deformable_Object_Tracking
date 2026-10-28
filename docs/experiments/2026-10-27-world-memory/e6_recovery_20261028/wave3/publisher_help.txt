@@ -1,0 +1,9 @@
+usage: promote_numeric_final_groups.py [-h] --group
+                                       {rigid_seed2_gru,rigid_seed2_slots}
+                                       --audit-job AUDIT_JOB --version VERSION
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --group {rigid_seed2_gru,rigid_seed2_slots}
+  --audit-job AUDIT_JOB
+  --version VERSION

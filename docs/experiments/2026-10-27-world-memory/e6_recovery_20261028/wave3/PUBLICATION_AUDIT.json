@@ -1,0 +1,23 @@
+{
+  "status": "prepared_inputs_but_not_admitted",
+  "files_sha256": {
+    "PREPARATION_CHECK.json": "81bd201a8dcd46ac9dbc07e76815126ec9f7383fdf4db868911eb2e725d437ff",
+    "prepare_operator.txt": "dda53abb18c99773d2797550f190242b63ef9ea3e8b64e3d56ca940216ca50ae",
+    "FAILED_CAPACITY_ATTEMPT01.json": "1057ea935f600e1e4e9a5ad0369657202ae4d62ccbdeba1bf4db147513502112",
+    "plan.json": "c3ea00cb85188e414462f5709d90f45b036589aa6c8ab38a6a2e15ff383c0d1d",
+    "capacity_operator.txt": "f39bf869ca0c87bac4f49172d3e799b45c9290df0909b46c811ee6f39a862936",
+    "CAPACITY_AFTER_ROPE_AUDIT.json": "419b843fd941377be6bdf804b4381784e4076b51d903dea9acfd34d8e66bf4fd",
+    "publisher_help.txt": "46e574a224bd788a0ee4df8462ad28a8bb299f58001ef4bfaa94982ae096ac68",
+    "final_publisher_operator.txt": "655ce53554393c7e64ef3308b680bf9665a5b30274ec40f1bb3fecee9ed6c180",
+    "worker_operator.txt": "238431f5dda9a5c7c240b20450e78cf0708f9915445be1196fcb5a8a71bf4755"
+  },
+  "missing_cases": 2200,
+  "groups": [
+    "rigid_seed2_gru",
+    "rigid_seed2_slots"
+  ],
+  "workers_byte_exact": true,
+  "new_gpu_jobs_submitted": false,
+  "capacity_deficit_bytes": 7927656448,
+  "scope": "Actual existing-checkpoint/source input proof and failed fresh capacity gate, not forecasts/numeric results. First read-only capacity predicate failure retained; no scientific run failed here."
+}

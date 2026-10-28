@@ -2,6 +2,8 @@
 
 更新：2026-10-28。**E0–E6尚未全部驗收完成。**本文件先解釋研究，再列實驗與證據；排程、配額與各時間點的完成數放在第14節。
 
+**E6最新增量：**rope seed2 slots已完成1,100-case獨立數值readback，55,700 scalar comparisons、最大差異1.12757e-17；producer／audit均COMPLETED0:0。新增1,100後累積dated＋incremental驗證 **17,600／19,800**，未重新讀取全部舊arrays，也不是H3。最後rigid seed2 GRU／slots共2,200僅完成輸入核對，fresh容量檢查缺約7.38GiB，尚未提交GPU。[增量、未提交原因與完整證據](E6_RECOVERY_20261028_zh_TW.md)；[V10英文簡報／中文講稿](../../presentations/weekly_20261027/v10/README.md)。下面原16,500等敘述保留其當時snapshot。
+
 **Held-out參考收尾：**[完整200test來源的凍結規則QA與圖](LEGACY_HELDOUT_REFERENCE_QA_zh_TW.md)通過40,000幀幾何／320,000-ray pairs與1,800個分母獨立重算。L18有eligible點的來源，rigid49→100／100、rope30→41／100，rope contact仍0／33。沒有讀取模型預測或調門檻；這是test reference技術驗證，不是新模型test score，尚未採用新GT／重評分。
 
 **完整validation參考收尾：**[200來源geometry／visibility QA與圖](LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md)把相同規則擴展到rope與rigid各100個validation來源，40,000幀與320,000-ray pairs通過，1,800個eligibility條件獨立重算。L18至少有一個可評分點的來源，rigid從45／100變100／100、rope35／100變42／100；rope contact仍0／33。這是reference分母問題的範圍，不是模型recovery accuracy或memory改善；原GT與模型分數保留。

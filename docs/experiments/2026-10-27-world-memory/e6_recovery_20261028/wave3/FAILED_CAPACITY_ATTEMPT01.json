@@ -1,0 +1,19 @@
+{
+  "status": "failed_read_only_predicate_before_quota_or_mutation",
+  "failed_command": [
+    "/opt/slurm/current/bin/sacct",
+    "-n",
+    "-P",
+    "-j",
+    "6653695,6653696",
+    "--format=JobID,State,ExitCode"
+  ],
+  "failed_predicate": "x.startswith(job+'|COMPLETED|0:0|')",
+  "reason": "sacct -P omits the final delimiter for a three-field format; use split fields.",
+  "traceback": "File <stdin>, line4: AssertionError",
+  "authoritative_repoll_unix": 1793200465.7892118,
+  "authoritative_repoll_stdout": "6653695|COMPLETED|0:0\n6653695.batch|COMPLETED|0:0\n6653695.extern|COMPLETED|0:0\n6653696|COMPLETED|0:0\n6653696.batch|COMPLETED|0:0\n6653696.extern|COMPLETED|0:0\n",
+  "producer_and_audit_actually_completed": true,
+  "new_jobs_submitted": false,
+  "corrected_operator": "capacity_check.py"
+}

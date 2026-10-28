@@ -58,7 +58,22 @@
     "numeric_increment_v2/PREVIOUS_requirements.json": "235d8b095c0521ec98bd7334c99b5fdb358a45769a6b75b7dc0a400e59c3d487",
     "wave2/DISPATCH_AFTER_ADMISSION.json": "7a27a1de0cbbd5119e9c5c1d77059912c3b3a516cfcc4c0c0942fb61f2c84eb9",
     "status_operator_current.txt": "27b63caf00c2fce9c49e8d154a1ada7c43655cdfb00db2e704d69be12569f0a2",
-    "numeric_increment_v1/FAILED_PUBLICATION_ATTEMPT.json": "2051c88a42c53466dca5f43231df7628d3de161f00b4fec78d21225d3aed9ca2"
+    "numeric_increment_v1/FAILED_PUBLICATION_ATTEMPT.json": "2051c88a42c53466dca5f43231df7628d3de161f00b4fec78d21225d3aed9ca2",
+    "numeric_increment_v3/publication_operator.txt": "26b8250570645ccd6dfb448f0f9830083c6fdf058b895002d861102a7e176928",
+    "numeric_increment_v3/PUBLICATION_AUDIT.json": "452d405ce0a86fcd41152ae78fe9be5828142822b773e83106ccce0a29eb3304",
+    "numeric_increment_v3/PREVIOUS_E6_RECOVERY_AUDITS.json": "e4942905bedca40e94bd4cc8f72a100cc080ae4dab90e6e86ed44c5a583005d5",
+    "numeric_increment_v3/NUMERIC_READBACK.json": "1dcac5ce0710f1e104ea0fdc06a900e0c520345868f0d8e365ece662bbbeb37e",
+    "numeric_increment_v3/PREVIOUS_requirements.json": "1c4861463d3f2c14b4e6ecb4f93ffd17916b3e2b928590423814d7f4afb5f944",
+    "wave3/PREPARATION_CHECK.json": "81bd201a8dcd46ac9dbc07e76815126ec9f7383fdf4db868911eb2e725d437ff",
+    "wave3/prepare_operator.txt": "dda53abb18c99773d2797550f190242b63ef9ea3e8b64e3d56ca940216ca50ae",
+    "wave3/PUBLICATION_AUDIT.json": "eba03783b2550c8ae120e80e6c48616614bc1804f6fd9e5ec2820957a340feb7",
+    "wave3/FAILED_CAPACITY_ATTEMPT01.json": "1057ea935f600e1e4e9a5ad0369657202ae4d62ccbdeba1bf4db147513502112",
+    "wave3/plan.json": "c3ea00cb85188e414462f5709d90f45b036589aa6c8ab38a6a2e15ff383c0d1d",
+    "wave3/capacity_operator.txt": "f39bf869ca0c87bac4f49172d3e799b45c9290df0909b46c811ee6f39a862936",
+    "wave3/CAPACITY_AFTER_ROPE_AUDIT.json": "419b843fd941377be6bdf804b4381784e4076b51d903dea9acfd34d8e66bf4fd",
+    "wave3/publisher_help.txt": "46e574a224bd788a0ee4df8462ad28a8bb299f58001ef4bfaa94982ae096ac68",
+    "wave3/final_publisher_operator.txt": "655ce53554393c7e64ef3308b680bf9665a5b30274ec40f1bb3fecee9ed6c180",
+    "wave3/worker_operator.txt": "238431f5dda9a5c7c240b20450e78cf0708f9915445be1196fcb5a8a71bf4755"
   },
   "result_claim": false
 }

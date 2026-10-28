@@ -1,0 +1,65 @@
+"""Finish all delivery checks before changing the latest-deck pointer."""
+from pathlib import Path
+import datetime,hashlib,json,re,shutil
+from pptx import Presentation
+
+ROOT=Path(__file__).resolve().parents[3];OP=Path(__file__).resolve().parent
+DOC=ROOT/'docs/presentations/weekly_20261027';V=DOC/'v10';OUT=ROOT/'results/weekly_progress_20261027_v10';SCI=ROOT/'docs/experiments/2026-10-27-world-memory'
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+read=lambda p:json.loads(Path(p).read_text())
+def save(p,v):p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+latest=read(DOC/'LATEST.json');assert latest['version']=='v9'
+meta=read(V/'VALIDATION.json');assert meta['status']=='built_checks_passed_pending_visual_review'
+pptx=OUT/'Weekly_Progress_EN.pptx';assert sha(pptx)==meta['pptx_sha256']
+source=ROOT/meta['source_pptx'];assert sha(source)==meta['source_pptx_sha256']
+prs=Presentation(pptx);old=Presentation(source);assert len(prs.slides)==51
+for i in range(51):
+    if i not in [25,48]:assert prs.slides[i].notes_slide.notes_text_frame.text==old.slides[i].notes_slide.notes_text_frame.text
+en=re.split(r'(?m)^## Slide (\d+) \| ([^\n]+)\n',(V/'SPEAKER_NOTES_EN.md').read_text());assert len(en)==154
+for i in range(1,len(en),3):assert en[i+2].strip()==prs.slides[int(en[i])-1].notes_slide.notes_text_frame.text.strip()
+frozen=read(V/'FROZEN_E6_RECOVERY_AUDITS.json');assert frozen['currently_verified_cases']==17600
+assert sha(V/'FROZEN_E6_RECOVERY_AUDITS.json')==sha(SCI/'E6_RECOVERY_AUDITS.json')
+for g in frozen['groups']:assert sha(ROOT/g['report_path'])==g['report_sha256']
+for split,suffix in [('val','validation_v1'),('test','test_v1')]:
+    directory=SCI/f'legacy_visibility_{suffix}'
+    for name in ['PUBLICATION_AUDIT.json','independent_readback.json']:assert sha(V/f'FROZEN_{split.upper()}_{name}')==sha(directory/name)
+    proof=read(directory/'PUBLICATION_AUDIT.json')
+    for name,digest in proof['files_sha256'].items():assert sha(directory/name)==digest,name
+    # QA receipts bind their own dated requirements snapshot, not the now-updated E6 ledger.
+for x in read(SCI/'acceptance_20261028/requirements.json')['requirements']:
+    for e in x['evidence']:assert sha(ROOT/e['path'])==e['sha256']
+meta.update(status='passed',reviewed_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),approximate_new_page_preview_assistant_viewed=True,native_Office_rendering=False,native_Office_playback=False,speaker_notes_sha256={n:sha(V/n) for n in ['SPEAKER_NOTES_zh_TW.md','SPEAKER_NOTES_EN.md']})
+save(V/'VALIDATION.json',meta);shutil.copyfile(__file__,V/'closing_operator.txt')
+(V/'README.md').write_text('''# Weekly Progress V10 — 51 slides / 38 movies
+
+[English PPTX](../../../../results/weekly_progress_20261027_v10/Weekly_Progress_EN.pptx) · [51頁詳細繁體中文講稿](SPEAKER_NOTES_zh_TW.md) · [English notes](SPEAKER_NOTES_EN.md) · [第49頁近似預覽](../../../../results/weekly_progress_20261027_v10/slide49_approx.png)
+
+只更新第26頁E6完成數與第49頁完整validation／held-out reference QA。其他49頁visible XML與notes、18個原生數值表及全部歷史media bytes保持一致，38支影片保留；個人demo空白仍在50／51。V9與更早版本保留。
+
+E6增加一組rope seed2 slots的完整1,100-case數值readback，producer6653695／audit6653696均COMPLETED0:0。累積dated＋incremental驗證17,600／19,800，尚有2,200未完成；沒有重新讀取全體17,600個arrays，也不是H3或clean-quality admission。
+
+第49頁合併400val＋test sources、80,000幀／640,000-ray pairs技術QA；L18可評分來源rigid45→100／49→100、rope35→42／30→41，各split每kind100來源。這是reference分母診斷，沒有採用新GT、重評分或新memory收益。
+
+[完整E6增量證據](../../../experiments/2026-10-27-world-memory/e6_recovery_20261028/numeric_increment_v3/PUBLICATION_AUDIT.json) · [Validation QA](../../../experiments/2026-10-27-world-memory/LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md) · [Held-out reference QA](../../../experiments/2026-10-27-world-memory/LEGACY_HELDOUT_REFERENCE_QA_zh_TW.md) · [凍結E6紀錄](FROZEN_E6_RECOVERY_AUDITS.json) · [驗證](VALIDATION.json) · [交付核對](DELIVERY_CHECK.json)
+
+新增圖及第49頁Pillow／DejaVu近似預覽已檢視；沒有原生Office render／影片播放驗證。完整程式測試177passed、2skipped，108.95秒；之後只有既有模型評估、證據／簡報更新，沒有新ML數值程式變更。From-scratch survey仍等待人類確認。
+''')
+paths=[V/'README.md',V/'SPEAKER_NOTES_EN.md',V/'SPEAKER_NOTES_zh_TW.md'];links=[]
+for p in paths:
+    for target in re.findall(r'\]\(([^)]+)\)',p.read_text()):
+        if '://' in target or target.startswith('#'):continue
+        path=(p.parent/target.split('#')[0]).resolve()
+        assert path.exists() or path==(V/'DELIVERY_CHECK.json').resolve(),(p,target)
+        links.append(path)
+save(V/'DELIVERY_CHECK.json',dict(status='passed',slides=51,movies=38,local_markdown_links_checked=len(links),pptx_sha256=sha(pptx),source_pptx_sha256=sha(source),validation_sha256=sha(V/'VALIDATION.json'),Chinese_notes_sha256=sha(V/'SPEAKER_NOTES_zh_TW.md'),English_notes_sha256=sha(V/'SPEAKER_NOTES_EN.md'),only_visible_pages_changed=[26,49],all_other49_notes_exact=True,all_original_media_bytes_exact=True,closing_operator_sha256=sha(__file__),native_Office=False,whole_goal_complete=False))
+assert all(p.exists() for p in links)
+# Only a fully checked delivery may become the latest version.
+updated=dict(version='v10',updated_utc=meta['reviewed_utc'],slides=51,embedded_videos=38,pptx=str(pptx.relative_to(ROOT)),speaker_notes=str((V/'SPEAKER_NOTES_EN.md').relative_to(ROOT)),chinese_speaker_notes=str((V/'SPEAKER_NOTES_zh_TW.md').relative_to(ROOT)),validation=str((V/'VALIDATION.json').relative_to(ROOT)),approximate_updated_page_preview=str((OUT/'slide49_approx.png').relative_to(ROOT)),experiment_report=str((SCI/'E6_RECOVERY_20261028_zh_TW.md').relative_to(ROOT)),blank_demo_pages=[50,51],verified_E6_cases=17600,full_E6_complete=False,previous_delivery=latest,addenda=[],update_policy='Only independently verified evidence; whole E6/H3 incomplete, original GT/scores preserved, from-scratch survey awaits confirmation.')
+save(DOC/'LATEST.json',updated)
+p=DOC/'README.md';s=p.read_text().replace('**Latest: V9 —','**Historical V9 —')
+intro='**Latest: V10 — 51 slides, 38 embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v10/Weekly_Progress_EN.pptx) · [51頁詳細繁體中文講稿](v10/SPEAKER_NOTES_zh_TW.md) · [版本與驗證](v10/README.md). Page26:17,600/19,800 verified E6 cases; page49:400-source validation/held-out reference QA. Other49visible pages/notes, all18tables and original media bytes preserved; personalblank50/51. No new H3 claim.\n\n'
+p.write_text(s.replace('# Weekly Progress — English Deck\n\n','# Weekly Progress — English Deck\n\n'+intro,1))
+p=DOC/'CHANGELOG.md';p.write_text(p.read_text()+'\n## 2026-10-28 — V10 rope numeric certification + held-out reference QA\n\n- Same51slides/38movies. Onlypage26progress/notes andpage49referenceQAfigure/text/notes updated. E6dated+incremental17,600/19,800,2,200remaining after full1100-case rope seed2slots audit; no fresh all-array re-audit/H3 claim.\n- ReferenceQA400sources/80000frames/640000raypairs,3,600independentlyrecomputedeligibilityrecords; frozenvalrules appliedtoheldoutwithoutretuning/modeloutputselection. OriginalGT/labels/scoresretained.\n- Other49visibleXML/notes,18tables andalloriginalmediabytesexact; blank50/51. Full51Chinese/Englishscripts,source/proof/media/relationships/ZIPchecks,approxpage49previewreviewed; no nativeOffice.\n')
+for target in re.findall(r'\]\(([^)]+)\)',(DOC/'README.md').read_text()):
+    if '://' not in target and not target.startswith('#'):assert (DOC/target.split('#')[0]).exists(),target
+print(json.dumps(read(V/'DELIVERY_CHECK.json'),indent=2))

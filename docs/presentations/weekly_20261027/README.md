@@ -1,6 +1,8 @@
 # Weekly Progress — English Deck
 
-**Latest: V9 — 51 slides, 38 embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v9/Weekly_Progress_EN.pptx) · [51頁詳細繁體中文講稿](v9/SPEAKER_NOTES_zh_TW.md) · [版本與驗證](v9/README.md). Newpage49 covers full200-source validation reference QA; all original50visible pages/notes/tables/media preserved. Personal blank pages50/51. No new memory-performance claim; E6 remains16,500/19,800 verified.
+**Latest: V10 — 51 slides, 38 embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v10/Weekly_Progress_EN.pptx) · [51頁詳細繁體中文講稿](v10/SPEAKER_NOTES_zh_TW.md) · [版本與驗證](v10/README.md). Page26:17,600/19,800 verified E6 cases; page49:400-source validation/held-out reference QA. Other49visible pages/notes, all18tables and original media bytes preserved; personalblank50/51. No new H3 claim.
+
+**Historical V9 — 51 slides, 38 embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v9/Weekly_Progress_EN.pptx) · [51頁詳細繁體中文講稿](v9/SPEAKER_NOTES_zh_TW.md) · [版本與驗證](v9/README.md). Newpage49 covers full200-source validation reference QA; all original50visible pages/notes/tables/media preserved. Personal blank pages50/51. No new memory-performance claim; E6 remains16,500/19,800 verified.
 
 **Historical V8 — 50 slides, 38 embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v8/Weekly_Progress_EN.pptx) · [50頁詳細繁體中文講稿](v8/SPEAKER_NOTES_zh_TW.md) · [驗證與版本說明](v8/README.md). Page26 now records16,500/19,800 dated+incremental verified E6 cases after two complete numeric readbacks; all old tables/media and49 other visible pages remain exact. Personal blanks49/50 retained. No new H3 or baseline-quality claim.
 

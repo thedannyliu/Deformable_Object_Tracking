@@ -2,7 +2,7 @@
 
 2026-10-28。這份文件對應「先完成 survey，確認後再從零訓練；先收尾舊實驗」的要求。**官方實拍 PushT 六組遮擋診斷已完成驗證；整體 E0–E6 與自然遮擋 memory 研究尚未全部完成。**
 
-**後續執行：**[E6 既有評估續跑](E6_RECOVERY_20261028_zh_TW.md)的兩組 producer 與獨立 numeric readback 已完成，兩組各核對1,100 cases，只增加1,798個原本缺漏cases，累積dated＋incremental驗證16,500／19,800。另有rope seed2 slots正在續跑，未完成全組稽核前不增加正式數字。這些沿用既有fit，沒有啟動待確認的新訓練線。
+**後續執行：**[E6 既有評估續跑](E6_RECOVERY_20261028_zh_TW.md)的三組producer與獨立numeric readback已完成，各核對1,100 cases。前兩組只增加1,798個缺漏cases；rope seed2 slots再增加1,100，累積dated＋incremental驗證 **17,600／19,800**。最後rigid seed2 GRU／slots共2,200已核對輸入，但fresh容量檢查缺約7.38GiB，尚未提交GPU。這些沿用既有fit，沒有啟動待確認的新訓練線。
 
 **本次新增收尾：**[完整200來源validation reference QA](LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md)通過40,000幀幾何與320,000-ray交點比對，獨立重算全部1,800個eligibility條件。L18有可評分點的rigid來源45→100／100、rope35→42／100；rope contact仍0／33。這是舊評分分母的診斷，沒有改GT／分數或宣稱memory改善。
 
@@ -26,7 +26,7 @@
 
 ## 哪些還不能說完成？
 
-- E6 已有18個fit artifacts；rigid seed1 slots／rigid seed2 FF兩組各1,100-case readback已通過，只增加851＋947＝1,798個缺漏cases。累積dated＋incremental驗證為 **16,500／19,800**，尚有3,300未完成全組數值驗收。Rope seed2 slots正在續跑；原14,702-case census保留為歷史快照，不能與live producer輸出直接相加。不是完整評估。
+- E6已有18個fit artifacts；三組新增full readbacks共重算3,300 cases，其中402個舊cases不重複計數，新增2,898。累積dated＋incremental驗證為 **17,600／19,800**，尚有2,200未提交（capacity gate未通過）；原14,702-case census保留為歷史快照，也沒有重新驗證全體舊arrays。這不是完整E6／H3或clean-quality驗收。
 - 自然遮擋下具有合格 clean dynamics 的 baseline、完整 history ablation，以及 learned cloth history／memory swap 尚未完成。
 - 現有 slots 候選不等於已實作完整 material-point position／velocity／feature／confidence memory。
 - 兩個 PushT 來源是 development sources，不代表新 held-out test 或對所有任務的泛化。
@@ -39,4 +39,4 @@
 
 [儲存空間收尾](STORAGE_CLOSURE_20261028_zh_TW.md)記錄安全清理後約 18.96 GiB scratch 可用的當時 quota；仍不足 survey 所列 60–80 GiB 的工作預算，不能直接啟動完整訓練。
 
-已核對的內容整合於[目前簡報入口](../../presentations/weekly_20261027/README.md)；最新V9涵蓋完整validation QA，held-out補充會與下一批已驗證E6進度一起更新。最新程式測試為 **177 passed、2 skipped**；原生Office播放未在本機驗證。歷史版本與其當時的驗證範圍保留。
+已核對的內容整合於[V10英文簡報與51頁中文講稿](../../presentations/weekly_20261027/v10/README.md)，涵蓋17,600-case進度及完整validation／held-out reference QA。最新程式測試為 **177 passed、2 skipped**；原生Office播放未在本機驗證。歷史版本與其當時的驗證範圍保留。

@@ -137,16 +137,35 @@
       "new_cases_since_original_snapshot": 947,
       "audit_job": "6650899",
       "previously_completed_cases_rechecked": 153
+    },
+    {
+      "kind": "rope",
+      "seed": 2,
+      "method": "slots",
+      "cases": 1100,
+      "split_counts": {
+        "val": 200,
+        "test": 900
+      },
+      "scalar_checks": 55700,
+      "maximum_scalar_delta": 1.1275702593849246e-17,
+      "recovery_job": "6653695",
+      "memory_sha256": "8ad433a82ddadd3e3ae33bf6ddbd6b8526ea03db7c2bfdb791fbc8b5fc98aa9f",
+      "report_path": "docs/experiments/2026-10-27-world-memory/e6_recovery_20261028/numeric_increment_v3/NUMERIC_READBACK.json",
+      "report_sha256": "1dcac5ce0710f1e104ea0fdc06a900e0c520345868f0d8e365ece662bbbeb37e",
+      "new_cases_since_original_snapshot": 1100,
+      "audit_job": "6653696",
+      "previously_completed_cases_rechecked": 0
     }
   ],
   "previous_verified_snapshot_cases": 10556,
-  "currently_verified_cases": 16500,
+  "currently_verified_cases": 17600,
   "expected_cases": 19800,
-  "notes": "Original verified snapshot10556cases; additions count only newly recovered cases (rigid0FF496,rigid0GRU626,rope2GRU784, and additional fields per subsequently certified group). Every listed group independently recomputed all1100val/testcases. This verifies numbers/artifacts, not visual baseline competence or H3. Increment numeric_increment_v1 rechecked all1100 cases in rigid_seed1_slots; only 851 newly recovered cases added. Whole E6/H3 remains incomplete; no baseline-quality or memory-capacity claim. Increment numeric_increment_v2 rechecked all1100 cases in rigid_seed2_ff; only 947 newly recovered cases added. Whole E6/H3 remains incomplete; no baseline-quality or memory-capacity claim.",
-  "unix": 1793194385.688349,
+  "notes": "Original verified snapshot10556cases; additions count only newly recovered cases (rigid0FF496,rigid0GRU626,rope2GRU784, and additional fields per subsequently certified group). Every listed group independently recomputed all1100val/testcases. This verifies numbers/artifacts, not visual baseline competence or H3. Increment numeric_increment_v1 rechecked all1100 cases in rigid_seed1_slots; only 851 newly recovered cases added. Whole E6/H3 remains incomplete; no baseline-quality or memory-capacity claim. Increment numeric_increment_v2 rechecked all1100 cases in rigid_seed2_ff; only 947 newly recovered cases added. Whole E6/H3 remains incomplete; no baseline-quality or memory-capacity claim. Increment numeric_increment_v3 rechecked all1100 cases in rope_seed2_slots; only 1100 newly recovered cases added. Whole E6/H3 remains incomplete; no baseline-quality or memory-capacity claim.",
+  "unix": 1793200369.8318295,
   "previous_delivery": {
-    "path": "docs/experiments/2026-10-27-world-memory/e6_recovery_20261028/numeric_increment_v2/PREVIOUS_E6_RECOVERY_AUDITS.json",
-    "sha256": "718885cb4d97a523865781881fac7521c1d3d97c0a9530e570184a7db57a5215",
-    "verified_cases": 15553
+    "path": "docs/experiments/2026-10-27-world-memory/e6_recovery_20261028/numeric_increment_v3/PREVIOUS_E6_RECOVERY_AUDITS.json",
+    "sha256": "e4942905bedca40e94bd4cc8f72a100cc080ae4dab90e6e86ed44c5a583005d5",
+    "verified_cases": 16500
   }
 }

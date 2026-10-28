@@ -85,3 +85,9 @@ Two English slides plus Chinese script. Correct the uncalibrated natural-scene b
 - 51slides/38movies. Addpage49:200validation sources,40,000frames/320,000ray pairs; L18eligible-source counts rigid45→100, rope35→42. Reference denominator QA, no GT overwrite/model rescoring or new memory claim.
 - Original50visible XML/notes,18native tables and83media parts unchanged. Personalblank50/51. All51Chinese/English notes mapped; approximate newpage preview inspected; nativeOffice unavailable.
 - E6 verifiedcount stays16,500/19,800; live rope group not counted. From-scratch survey awaits confirmation.
+
+## 2026-10-28 — V10 rope numeric certification + held-out reference QA
+
+- Same51slides/38movies. Onlypage26progress/notes andpage49referenceQAfigure/text/notes updated. E6dated+incremental17,600/19,800,2,200remaining after full1100-case rope seed2slots audit; no fresh all-array re-audit/H3 claim.
+- ReferenceQA400sources/80000frames/640000raypairs,3,600independentlyrecomputedeligibilityrecords; frozenvalrules appliedtoheldoutwithoutretuning/modeloutputselection. OriginalGT/labels/scoresretained.
+- Other49visibleXML/notes,18tables andalloriginalmediabytesexact; blank50/51. Full51Chinese/Englishscripts,source/proof/media/relationships/ZIPchecks,approxpage49previewreviewed; no nativeOffice.

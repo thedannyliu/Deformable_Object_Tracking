@@ -1,5 +1,13 @@
 # E6 既有評估續跑：2026-10-28
 
+**最新完成增量：**rope seed2 slots 的 producer `6653695`（1:33:09）與 CPU audit `6653696`（6:06）均 `COMPLETED 0:0`。全部1,100 cases（val200／test900）原始arrays／來源hashes／固定IDs／全部score windows獨立核對通過，共55,700個scalar comparisons，最大差異`1.12757e-17`；這一組原本0個完成，因此新增1,100。累積dated＋incremental數值驗證為 **17,600／19,800**，尚缺rigid seed2 GRU／slots共2,200；沒有重新核對全體17,600個arrays，也不是H3或clean native WM品質驗收。[完整數值readback](e6_recovery_20261028/numeric_increment_v3/NUMERIC_READBACK.json)・[增量發布與Slurm證據](e6_recovery_20261028/numeric_increment_v3/PUBLICATION_AUDIT.json)。
+
+**最後兩組的實際狀態：**既有2,000-step fits、backbone、E4/E5 stages、200個共用val/test來源hashes與2,200個互不重疊的missing輸出路徑已完成核對。沿用原worker bytes及獨立verifier，尚未提交GPU。Rope全組稽核完成後，兩次fresh quota採樣顯示：預留2,200×4.5MiB＋64MiB並維持8GiB餘裕，仍缺 **7,927,656,448 bytes≈7.38GiB** 可用空間。沒有刪唯一證據、放寬輸出規格或用home作overflow。[準備證明](e6_recovery_20261028/wave3/PREPARATION_CHECK.json)・[實際capacity gate](e6_recovery_20261028/wave3/CAPACITY_AFTER_ROPE_AUDIT.json)・[完整固定輸入計畫](e6_recovery_20261028/wave3/plan.json)。若儲存狀態變更，需重新核對容量才能提交；準備完畢不算實驗完成。
+
+**簡報更新：**[V10英文簡報與51頁中文講稿](../../presentations/weekly_20261027/v10/README.md)已合併17,600-case進度及400val＋test來源reference QA；原38支影片、數值表及個人demo空白50／51保留。其餘49頁未改。沒有新增memory-gain宣稱。
+
+下文保留原始啟動紀錄與當時snapshot；不能把歷史的「尚未完成」或當時未分配空間視為即時狀態。
+
 **這是執行紀錄，尚非新實驗結果。** 既有 18 個 memory fit artifacts 均已完成，但原始 census 只有 14,702／19,800 個 forecast cases；仍缺 5,098。本次恢復其中兩個已訓練模型的缺漏評估，沒有重新訓練，也沒有啟動待確認的 from-scratch 計畫。
 
 ## 為什麼先跑這兩組？
