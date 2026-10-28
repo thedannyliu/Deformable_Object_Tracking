@@ -1,4 +1,4 @@
-"""Development-only legacy render-state alignment and eligibility diagnosis.
+"""Legacy render-state alignment and eligibility reference QA.
 
 No new simulation, model scoring or reference overwrite. Inverse integration is
 privileged evaluator state reconstruction, never a model initialization/input.
@@ -43,10 +43,24 @@ def completion_counts(cases):
                 native_and_independent_analytic_rays=sum(case['frames']*case['points'] for case in cases))
 
 
+def select_reference_source(manifest, kind, seed, split):
+    """Keep validation/held-out GT checks distinct, with unambiguous identity."""
+    if split not in {'val', 'test'}:
+        raise ValueError('Reference QA supports val or test only')
+    selected = [s for s in manifest['sources']
+                if s['kind'] == kind and s['split'] == split and s['seed'] == seed]
+    if len(selected) != 1:
+        raise ValueError(f'Expected exactly one {split} reference source: {kind}/{seed}')
+    return selected[0]
+
+
 def audit(config_path, output):
     import mujoco
     config_path, output = Path(config_path), Path(output)
     config = read_json(config_path)
+    split = config.get('split', 'val')
+    if split not in {'val', 'test'}:
+        raise ValueError('Reference QA supports val or test only')
     if (not config['seeds'] or len(config['seeds']) != len(set(config['seeds']))
             or not config['cohorts']
             or len(config['cohorts']) != len({c['kind'] for c in config['cohorts']})):
@@ -54,15 +68,15 @@ def audit(config_path, output):
     if output.exists():
         raise FileExistsError(output)
     output.mkdir(parents=True)
-    report = dict(status='running', role='legacy_development_reference_diagnostic_only', config=config,
+    report = dict(status='running', role=f'legacy_{split}_reference_diagnostic_only', split=split, config=config,
                   config_sha256=sha256(config_path), code=code_version(), operator_sha256=sha256(__file__),
                   environment=dict(numpy=np.__version__, mujoco=mujoco.__version__), cases=[], **runtime())
     write_json(output/'report.json', report); rows = []
     for cohort in config['cohorts']:
         manifest_path = ROOT/cohort['manifest']; manifest = read_json(manifest_path)
         for seed in config['seeds']:
-            selected = [s for s in manifest['sources'] if s['kind'] == cohort['kind'] and s['split'] == 'val' and s['seed'] == seed]
-            assert len(selected) == 1; source = selected[0]; folder = ROOT/source['output']
+            source = select_reference_source(manifest, cohort['kind'], seed, split)
+            folder = ROOT/source['output']
             meta = read_json(folder/'metadata.json')
             assert sha256(folder/'episode.npz') == meta['episode_sha256']
             assert sha256(folder/'scene.xml') == meta['scene_sha256']
@@ -145,11 +159,12 @@ def audit(config_path, output):
                   'L18', next(row for row in eligibility if row['length'] == 18), flush=True)
     with (output/'eligibility.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n'); writer.writeheader(); writer.writerows(rows)
-    report.update(status='passed_development_alignment_and_visibility_diagnostic',
+    report.update(status=('passed_development_alignment_and_visibility_diagnostic' if split == 'val'
+                          else 'passed_test_alignment_and_visibility_diagnostic'),
         **completion_counts(report['cases']), eligibility_csv_sha256=sha256(output/'eligibility.csv'),
-        scope=f"{len(report['cases'])} validation sources only; each200frames exact render-state geometry, fixed IDs. "
+        scope=f"{len(report['cases'])} {split} sources only; each200frames exact render-state geometry, fixed IDs. "
               'Inverse-position integration is privileged evaluator reconstruction only. No reference/timestamps overwrite, '
-              'test-source claims, model rescoring or training.')
+              'model performance claims, model rescoring or training.')
     write_json(output/'report.json', report)
 
 

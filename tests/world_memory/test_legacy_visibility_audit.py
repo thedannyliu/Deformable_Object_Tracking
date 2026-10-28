@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from scripts.world_memory.legacy_visibility_audit import completion_counts, eligible_points
+from scripts.world_memory.legacy_visibility_audit import completion_counts, eligible_points, select_reference_source
 
 
 def test_eligibility_window_uses_fifteen_known_visible_frames_inclusive_endpoint():
@@ -28,3 +28,18 @@ def test_reference_accounting_rejects_duplicate_physical_sources_and_empty_audit
         completion_counts([case, case])
     with pytest.raises(ValueError, match='nonempty'):
         completion_counts([])
+
+
+def test_reference_selection_keeps_split_and_kind_identity_and_fails_closed():
+    val = dict(kind='rope', seed=7, split='val', output='validation')
+    test = dict(kind='rope', seed=7, split='test', output='held-out')
+    rigid = dict(kind='rigid', seed=7, split='test', output='other-object')
+    manifest = dict(sources=[val, test, rigid])
+    assert select_reference_source(manifest, 'rope', 7, 'val') is val
+    assert select_reference_source(manifest, 'rope', 7, 'test') is test
+    with pytest.raises(ValueError, match='exactly one'):
+        select_reference_source(manifest, 'rope', 8, 'test')
+    with pytest.raises(ValueError, match='exactly one'):
+        select_reference_source(dict(sources=[test, test]), 'rope', 7, 'test')
+    with pytest.raises(ValueError, match='val or test only'):
+        select_reference_source(manifest, 'rope', 7, 'train')
