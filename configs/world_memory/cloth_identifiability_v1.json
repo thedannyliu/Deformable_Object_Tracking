@@ -1,0 +1,13 @@
+{
+  "protocol": "existing-matched-cloth-observation-window-identifiability-v1",
+  "source": "results/world_memory/matched_cloth_render_v1",
+  "independent_GT_audit": "docs/experiments/2026-10-27-world-memory/matched_cloth_v1/audit.json",
+  "seeds": [41000, 41001, 41002],
+  "histories": [1, 4, 9, 18, 40, 80],
+  "shared_actions_from": 75,
+  "inputs": "Complete uint8 board-on RGB[t-H:t] and original16D actions[t-H:t+1], including action(t). No GT/board-off inputs.",
+  "targets": "Board-on RGB(t), privileged diagnostic board-off RGB(t), eight original fixed-ID materialXYZ(t).",
+  "role": "Posthoc development source-only analysis. Not inference, training, new simulation, model capacity evidence, or a changed acceptance gate.",
+  "assumptions": "Information bound only for equal-prior paired targets and a common output given identical inputs; no persistent state or side channel. Native autoregressive generated latents may retain earlier information.",
+  "storage_reservation_bytes": 2097152
+}
