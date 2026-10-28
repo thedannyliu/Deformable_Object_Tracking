@@ -2,11 +2,11 @@
 from pathlib import Path
 import csv
 import shutil
-import subprocess
 import numpy as np
 import cv2
 from .core import read_json,write_json,sha256,code_version,runtime
 from .visual_review import _tile
+from .slurm_audit import completed_accounting
 
 
 def _interval(flags):
@@ -24,16 +24,14 @@ def audit(input_path,output):
     assert sha256(physics_path)==report['source_report_sha256']
     assert physics['status']=='completed_development_measurements'
     assert len(report['rows'])==len(physics['rows'])
-    sid=report['slurm_job_id']+'.'+report['slurm_step_id']
-    command=['sacct','-n','-P','-j',sid,'--format=JobIDRaw,State,ExitCode,Elapsed']
-    completed=subprocess.run(command,text=True,capture_output=True,check=True)
-    assert any(line.startswith(sid+'|COMPLETED|0:0|') for line in completed.stdout.splitlines())
+    accounting=completed_accounting(report)
     output.mkdir(parents=True,exist_ok=False);(output/'media').mkdir()
     proof=dict(status='running',source_report_sha256=sha256(input_path/'report.json'),
                physics_report_sha256=sha256(physics_path),source_report=str(input_path/'report.json'),
                cases=[],scalar_checks=dict(pixel_fractions=0,point_visibility=0,point_knownness=0,material_coordinates=0,camera_depths=0),
                maximum_delta=dict(pixel_fractions=0.,material_xyz=0.,camera_depth=0.,projection_uv=0.),
-               actual_slurm_command=command,actual_slurm_stdout=completed.stdout,code=code_version(),**runtime())
+               actual_slurm_command=accounting['command'],actual_slurm_stdout=accounting['stdout'],
+               slurm_accounting=accounting,code=code_version(),**runtime())
     write_json(output/'report.json',proof);summaries=[]
     gate=physics.get('settings',{}).get('render_gate',{})
     for row in report['rows']:
