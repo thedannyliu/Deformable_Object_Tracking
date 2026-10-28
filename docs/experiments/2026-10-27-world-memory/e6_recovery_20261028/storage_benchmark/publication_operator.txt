@@ -1,0 +1,26 @@
+from pathlib import Path
+import csv,hashlib,json,os,statistics,time
+root=Path.cwd().resolve();work=root/'results/world_memory/e6_recovery_20261028/storage_benchmark';public=root/'docs/experiments/2026-10-27-world-memory/e6_recovery_20261028/storage_benchmark';public.mkdir(exist_ok=False);sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+a=json.loads((work/'report.json').read_text());b=json.loads((work/'png_report.json').read_text());assert a['source_cases']==b['source_cases']==12;assert b['baseline_report_sha256']==sha(work/'report.json');assert a['status']=='passed_lossless_storage_feasibility_only' and b['status']=='passed_exact_roundtrip_feasibility_only_not_adopted'
+assert len(a['records'])==len(b['records'])==12;source_checks=0;logical_arrays=0
+for left,right in zip(a['records'],b['records']):
+ assert left['input_path']==right['input_path'] and left['input_npz_sha256']==right['input_npz_sha256'] and sha(left['input_path'])==left['input_npz_sha256'];source_checks+=1
+ assert len(left['variants'])==4 and len(right['variants'])==2
+ assert all(v['all_arrays_dtype_shape_and_bytes_exact'] for v in left['variants']);assert all(v['all_arrays_shape_dtype_C_order_bytes_exact'] for v in right['variants']);logical_arrays+=len(left['schema'])*6
+summary=[]
+for kind in ['rigid','rope','both']:
+ x=[r for r in a['records'] if kind=='both' or r['kind']==kind];y=[r for r in b['records'] if kind=='both' or r['kind']==kind]
+ variants=[(name,[next(v for v in r['variants'] if v['format']==name) for r in x],False) for name in ['numpy_deflate_C','lzma_C','lzma_F','deflate_F']]+[(f'PNG_level{level}',[next(v for v in r['variants'] if v['PNG_compression_level']==level) for r in y],True) for level in [3,9]]
+ for name,values,reader in variants:
+  summary.append(dict(kind=kind,format=name,cases=len(values),mean_MiB=statistics.mean(v['bytes'] for v in values)/2**20,minimum_MiB=min(v['bytes'] for v in values)/2**20,maximum_MiB=max(v['bytes'] for v in values)/2**20,mean_ratio_to_original=statistics.mean(v['ratio_to_original_npz'] for v in values),mean_write_seconds=statistics.mean(v['write_seconds'] for v in values),mean_reload_and_byte_check_seconds=statistics.mean(v['reload_and_bitwise_check_seconds'] if 'reload_and_bitwise_check_seconds' in v else v['reload_and_all_array_byte_check_seconds'] for v in values),requires_new_reader_schema=reader))
+with (public/'SUMMARY.csv').open('w',newline='') as f:
+ writer=csv.DictWriter(f,fieldnames=list(summary[0]),lineterminator='\n');writer.writeheader();writer.writerows(summary)
+for name in ['report.json','png_report.json']:
+ os.link(work/name,public/name);assert sha(work/name)==sha(public/name)
+for name in ['benchmark.py','benchmark_png.py']:(public/(name.removesuffix('.py')+'_operator.txt')).write_bytes((work/name).read_bytes())
+proof=dict(status='passed_engineering_roundtrip_audit_not_adopted',source_cases=12,source_npz_hashes_unchanged=source_checks,roundtrips=72,original_logical_array_bitwise_comparisons=logical_arrays,RGB_frames_per_case=64,output_prediction_arrays_persisted=0,live_model_or_storage_code_changed=False,peak_RSS_measured=False,container_bytes_equal_to_original_required=False,baseline_archive_bytes_identical_cases=sum(r['input_npz_sha256']==r['variants'][0]['encoded_sha256'] for r in a['records']),scope='Exact logical-array bytes, dtype and shape; NPZ/PNG container bytes differ. Fixed12validation engineering samples, not a universal future-size bound, model quality or memory result.',decision='Retain current frozen format and pending jobs. NativeLZMA saves~20% but slower; bestPNG saves~22.5% and requires new reader. Neither justifies a full-grid capacity guarantee or old-artifact rewrite.',published_unix=time.time(),operator_sha256=sha(__file__),artifacts={p.name:sha(p) for p in public.iterdir() if p.is_file()})
+(public/'PUBLICATION_AUDIT.json').write_text(json.dumps(proof,indent=2)+'\n');(public/'publication_operator.txt').write_bytes(Path(__file__).read_bytes())
+main=public.parent;meta=json.loads((main/'PUBLICATION_CHECK.json').read_text())
+for p in public.iterdir():meta['files_sha256']['storage_benchmark/'+p.name]=sha(p)
+(main/'PUBLICATION_CHECK.json').write_text(json.dumps(meta,indent=2)+'\n')
+print(json.dumps(proof,indent=2));print('SUMMARY BOTH',json.dumps([r for r in summary if r['kind']=='both'],indent=2))

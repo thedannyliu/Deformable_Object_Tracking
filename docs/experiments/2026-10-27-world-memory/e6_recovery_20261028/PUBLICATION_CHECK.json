@@ -38,7 +38,14 @@
     "wave2/dispatcher_process_at_start.json": "4dfc31f0e1957a5fe3f5f02f3831c757e693a15f07a48d9ce2958bb3326bf191",
     "wave2/PREPARATION_VALIDATION.json": "f2e4afcb6c39f1d5d27efa9f35d73fceb6ab09b004337c05c8c32212bb538cec",
     "wave2/worker_operator.txt": "238431f5dda9a5c7c240b20450e78cf0708f9915445be1196fcb5a8a71bf4755",
-    "wave2/dependency_check.json": "a4338634ee5cb87c2e7d5e27f512f83ae84102274e0616016b247de09e7143df"
+    "wave2/dependency_check.json": "a4338634ee5cb87c2e7d5e27f512f83ae84102274e0616016b247de09e7143df",
+    "storage_benchmark/benchmark_operator.txt": "77db2f3261e15bbf5fa458679b28b8bc02e34e5e163dfcd6e3111dadd503dfdf",
+    "storage_benchmark/publication_operator.txt": "13f5f3eb5a13825a6428a9e58b2e69189b14004b6a6485ea22dedb8ff302945b",
+    "storage_benchmark/benchmark_png_operator.txt": "c8ad265582afb9d41cbc6501b502fc62353e21f79f33e5cb8108f892cba4a6cb",
+    "storage_benchmark/PUBLICATION_AUDIT.json": "12921baa960a0290418e602680756f4742b865c8875b013f860283dcc2e8fbed",
+    "storage_benchmark/report.json": "2fb42151ba300b480356a85f7f34e74f24dd4e8d7be4e1822fba6ae214bcd55e",
+    "storage_benchmark/png_report.json": "d45eb850876cca02f23d6fa7743aa5c473a7cc4a7ccaff30b41fbaca6d36f2ea",
+    "storage_benchmark/SUMMARY.csv": "ec01e4038b5f4087aeaa85ce80fbaa778e971b5287c2b61da117b5e66c8a9041"
   },
   "result_claim": false
 }

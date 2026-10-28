@@ -1,0 +1,24 @@
+{
+  "status": "passed_engineering_roundtrip_audit_not_adopted",
+  "source_cases": 12,
+  "source_npz_hashes_unchanged": 12,
+  "roundtrips": 72,
+  "original_logical_array_bitwise_comparisons": 432,
+  "RGB_frames_per_case": 64,
+  "output_prediction_arrays_persisted": 0,
+  "live_model_or_storage_code_changed": false,
+  "peak_RSS_measured": false,
+  "container_bytes_equal_to_original_required": false,
+  "baseline_archive_bytes_identical_cases": 0,
+  "scope": "Exact logical-array bytes, dtype and shape; NPZ/PNG container bytes differ. Fixed12validation engineering samples, not a universal future-size bound, model quality or memory result.",
+  "decision": "Retain current frozen format and pending jobs. NativeLZMA saves~20% but slower; bestPNG saves~22.5% and requires new reader. Neither justifies a full-grid capacity guarantee or old-artifact rewrite.",
+  "published_unix": 1793192703.5143785,
+  "operator_sha256": "13f5f3eb5a13825a6428a9e58b2e69189b14004b6a6485ea22dedb8ff302945b",
+  "artifacts": {
+    "benchmark_operator.txt": "77db2f3261e15bbf5fa458679b28b8bc02e34e5e163dfcd6e3111dadd503dfdf",
+    "benchmark_png_operator.txt": "c8ad265582afb9d41cbc6501b502fc62353e21f79f33e5cb8108f892cba4a6cb",
+    "report.json": "2fb42151ba300b480356a85f7f34e74f24dd4e8d7be4e1822fba6ae214bcd55e",
+    "png_report.json": "d45eb850876cca02f23d6fa7743aa5c473a7cc4a7ccaff30b41fbaca6d36f2ea",
+    "SUMMARY.csv": "ec01e4038b5f4087aeaa85ce80fbaa778e971b5287c2b61da117b5e66c8a9041"
+  }
+}

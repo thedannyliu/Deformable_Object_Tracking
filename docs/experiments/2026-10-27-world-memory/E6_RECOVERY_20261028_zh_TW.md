@@ -110,3 +110,22 @@ Artifact 版本採不可變目錄；closed inventory report／CSVs 在工作與�
 Wave2 的 worker 與 wave1 **逐 byte 相同**，沒有改模型或 scoring。Dispatcher 的 `--check-only` 已確認目前等待的確實是兩個 RUNNING producers 與尚未完成的 full readbacks，沒有送出 GPU 工作。[前置驗證](e6_recovery_20261028/wave2/PREPARATION_VALIDATION.json)・[固定計畫](e6_recovery_20261028/wave2/plan.json)・[實際 dependency 查核](e6_recovery_20261028/wave2/dependency_check.json)・[啟動當時的 dispatcher 狀態](e6_recovery_20261028/wave2/DISPATCH_AT_START.json)。這些是準備與排程證據，**不是通過容量驗收或完成實驗的證據**。
 
 工作入口位於 `results/world_memory/e6_recovery_20261028/wave2/`；有 live dispatcher 時不得另行送出相同 rope seed2 slots writer。即使前兩組及 wave2 未來全部通過，也仍有 rigid seed2 GRU／slots 共 **2,200 cases** 及其他研究要求未完成。官方環境／新資料／從零訓練仍等待 survey 確認。
+
+## 儲存格式可行性：保留負結果，沒有採用變更
+
+為確認能否在既有 quota 下完成剩餘評估，另做一個 **RAM-only、無損儲存測試**。固定使用兩個 kind、training seed0 slots、各 static／moving／contact regime 最小 numeric validation seed，以及 L0／L18，共 12 個已保存 cases；沒有依誤差或壓縮表現挑選來源。這不是新模型實驗。
+
+| 格式 | 平均大小（MiB/case） | 相對原始 NPZ | 平均寫入秒數 | 需新 reader schema？ |
+|---|---:|---:|---:|---|
+| 原始 NumPy DEFLATE／C order | 2.886 | 100.0% | 0.275 | 否 |
+| 原生 NPZ LZMA／C order | 2.297 | 79.6% | 2.029 | 否 |
+| 原生 NPZ LZMA／Fortran order | 2.364 | 81.9% | 1.983 | 否 |
+| 原生 NPZ DEFLATE／Fortran order | 2.979 | 103.2% | 0.330 | 否 |
+| RGB lossless PNG level3＋其他原樣 arrays | 2.387 | 82.7% | 0.368 | 是 |
+| RGB lossless PNG level9＋其他原樣 arrays | 2.238 | 77.5% | 0.936 | 是 |
+
+數值為 12 個固定 cases 的平均；寫入時間只涵蓋 CPU encoding／container writing，**不是 GPU inference latency**。原生 NPZ 使用標準 `numpy.load` 重新載入；PNG payload 另外 lossless decode RGB。總共 **72 次 roundtrips、432 個完整 array byte comparisons**，所有 field names／dtype／shape／canonical C-order bytes 都完全還原，包括原來的 uint8 RGB、FP32 latents／XYZ、visibility 與 IDs。原始 NPZ hashes 在測試前後不變；NPZ container metadata／壓縮 representation 不要求與原檔逐 byte 相同。沒有將候選 prediction arrays 另存到 disk，peak RSS 沒有獨立量測。
+
+**決定：保持現有 frozen storage interface、active workers 與 wave2 plan 不變。**原生 LZMA 約省 20%，但這批寫入時間約為原本 7.4 倍；最佳 PNG 候選約省 22.5%，還需要額外的 reader schema。這些樣本不能給未來每個 case 的大小上界，也不能據此保證整個剩餘 grid 都放得下，因此沒有為了省空間改寫舊 artifacts／hashes、丟棄 arrays 或改變精度。原本的容量驗收仍然有效。
+
+[全部格式明細](e6_recovery_20261028/storage_benchmark/SUMMARY.csv)・[原生 NPZ 原始測量](e6_recovery_20261028/storage_benchmark/report.json)・[PNG payload 原始測量](e6_recovery_20261028/storage_benchmark/png_report.json)・[獨立來源 hash／roundtrip accounting](e6_recovery_20261028/storage_benchmark/PUBLICATION_AUDIT.json)。這是儲存工程證據，沒有增加正式 E6 numeric certification，也沒有新的 world-memory 結論。剩餘容量問題會繼續以保留現有專案與原始結果為前提處理；home 不作大檔 overflow。
