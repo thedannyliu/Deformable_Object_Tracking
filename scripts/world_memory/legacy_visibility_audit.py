@@ -32,10 +32,25 @@ def eligible_points(visible, known, length):
     return (visible[32+length:32+length+15] & known[32+length:32+length+15]).all(0)
 
 
+def completion_counts(cases):
+    """Count observed reference units without duplicating physical sources."""
+    keys = [(case['kind'], case['seed']) for case in cases]
+    if not keys or len(keys) != len(set(keys)):
+        raise ValueError('Expected nonempty, unique kind/seed reference sources')
+    if any(case['frames'] <= 0 or case['points'] <= 0 for case in cases):
+        raise ValueError('Each reference source must have frames and points')
+    return dict(cases_total=len(cases), frames_total=sum(case['frames'] for case in cases),
+                native_and_independent_analytic_rays=sum(case['frames']*case['points'] for case in cases))
+
+
 def audit(config_path, output):
     import mujoco
     config_path, output = Path(config_path), Path(output)
     config = read_json(config_path)
+    if (not config['seeds'] or len(config['seeds']) != len(set(config['seeds']))
+            or not config['cohorts']
+            or len(config['cohorts']) != len({c['kind'] for c in config['cohorts']})):
+        raise ValueError('Expected unique nonempty validation seeds and cohorts')
     if output.exists():
         raise FileExistsError(output)
     output.mkdir(parents=True)
@@ -112,6 +127,7 @@ def audit(config_path, output):
                 rows.append(row); eligibility.append(row)
             scope = slice(32, 96); mask = arrays['inside'][scope]
             case = dict(kind=cohort['kind'], seed=seed, regime=source['regime'], source=str(folder),
+                frames=len(a['source_frame_ids']), points=len(meta['point_ids']),
                 manifest_sha256=sha256(manifest_path), episode_sha256=meta['episode_sha256'], scene_sha256=meta['scene_sha256'],
                 metadata_sha256=sha256(folder/'metadata.json'), point_ids=meta['point_ids'],
                 maximum_post_qpos_xyz_delta_m=float(arrays['post_qpos_max_xyz_delta_m'].max()),
@@ -129,9 +145,11 @@ def audit(config_path, output):
                   'L18', next(row for row in eligibility if row['length'] == 18), flush=True)
     with (output/'eligibility.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n'); writer.writeheader(); writer.writerows(rows)
-    report.update(status='passed_development_alignment_and_visibility_diagnostic', cases_total=len(report['cases']),
-        native_and_independent_analytic_rays=6*200*8, eligibility_csv_sha256=sha256(output/'eligibility.csv'),
-        scope='Six development sources only; all200frames exact render-state geometry, fixed IDs. Inverse-position integration is privileged evaluator reconstruction only. No reference/timestamps overwrite, test-source claims, model rescoring or training.')
+    report.update(status='passed_development_alignment_and_visibility_diagnostic',
+        **completion_counts(report['cases']), eligibility_csv_sha256=sha256(output/'eligibility.csv'),
+        scope=f"{len(report['cases'])} validation sources only; each200frames exact render-state geometry, fixed IDs. "
+              'Inverse-position integration is privileged evaluator reconstruction only. No reference/timestamps overwrite, '
+              'test-source claims, model rescoring or training.')
     write_json(output/'report.json', report)
 
 
