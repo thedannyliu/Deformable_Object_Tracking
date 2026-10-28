@@ -73,7 +73,17 @@
     "wave3/CAPACITY_AFTER_ROPE_AUDIT.json": "419b843fd941377be6bdf804b4381784e4076b51d903dea9acfd34d8e66bf4fd",
     "wave3/publisher_help.txt": "46e574a224bd788a0ee4df8462ad28a8bb299f58001ef4bfaa94982ae096ac68",
     "wave3/final_publisher_operator.txt": "655ce53554393c7e64ef3308b680bf9665a5b30274ec40f1bb3fecee9ed6c180",
-    "wave3/worker_operator.txt": "238431f5dda9a5c7c240b20450e78cf0708f9915445be1196fcb5a8a71bf4755"
+    "wave3/worker_operator.txt": "238431f5dda9a5c7c240b20450e78cf0708f9915445be1196fcb5a8a71bf4755",
+    "wave3/storage_inventory/metadata.json": "e54504e63c4fe9d0383aa63d42ce94a7c397d6dd089db2c132bbaa4272a6fb82",
+    "wave3/storage_inventory/du_interrupt.json": "4a4559c85e68debb9415e1aeea69154defc0921ea49d0d33e17f816c13f98aa2",
+    "wave3/storage_inventory/REMAINING_GATES.json": "8d2c74e6eb1ae0661a3bb8b3c68b1f627582ef5476ccd0fc85e7f12f229875bf",
+    "wave3/storage_inventory/hash_operator.txt": "c48cbe268627f9078fe3b5b115b94711aecbcae28f1a785d3966c44882c67553",
+    "wave3/storage_inventory/publication_operator.txt": "97c5193e9130db6b5b3af4afd87989b10b41cd97aac204eafbad47644977d1aa",
+    "wave3/storage_inventory/PUBLICATION_AUDIT.json": "a2804a179db9e249a6f2d5ad1b5a9e162faf72bf0426454165813e869ed13e23",
+    "wave3/storage_inventory/hash_report.json": "48b244ae5295026dba6686baaf11a3de798d2a26545c060c6b2bfa660d30b186",
+    "wave3/storage_inventory/queue_observation.txt": "84e1c7a895977bfef297b1ee909313bc1318dabc3e3952ce5b9bfaf07398cc92",
+    "wave3/storage_inventory/top_sizes_PARTIAL.txt": "c47ca06c6d9875cc555b7aa18b9551ee87d90babe8748fbeb1ee2bf724928bd1",
+    "wave3/storage_inventory/INDEPENDENT_CHECK.json": "89a013c154b09340f34c965756a260e4ce12dbf3c1ee90369611e5020460f78c"
   },
   "result_claim": false
 }

@@ -1,0 +1,17 @@
+{
+  "status": "terminated_own_readonly_optional_scan",
+  "unix_time": 1793201742.1464953,
+  "pid": 2015388,
+  "actual_argv": [
+    "du",
+    "-h",
+    "--max-depth=1",
+    "results/world_memory",
+    "data/world_memory"
+  ],
+  "reason": "More than9minutes in Lustre cl_sync_io_wait; checkpoint-byte inventory already completed, broad du totals are not needed for duplicate decision. Preserve partial output; do not claim complete directory totals.",
+  "signal": "SIGTERM",
+  "scientific_jobs_affected": false,
+  "actual_exit_code": 143,
+  "partial_output_only": true
+}

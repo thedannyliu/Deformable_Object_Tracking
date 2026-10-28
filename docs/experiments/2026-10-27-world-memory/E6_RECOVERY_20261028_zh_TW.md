@@ -4,6 +4,10 @@
 
 **最後兩組的實際狀態：**既有2,000-step fits、backbone、E4/E5 stages、200個共用val/test來源hashes與2,200個互不重疊的missing輸出路徑已完成核對。沿用原worker bytes及獨立verifier，尚未提交GPU。Rope全組稽核完成後，兩次fresh quota採樣顯示：預留2,200×4.5MiB＋64MiB並維持8GiB餘裕，仍缺 **7,927,656,448 bytes≈7.38GiB** 可用空間。沒有刪唯一證據、放寬輸出規格或用home作overflow。[準備證明](e6_recovery_20261028/wave3/PREPARATION_CHECK.json)・[實際capacity gate](e6_recovery_20261028/wave3/CAPACITY_AFTER_ROPE_AUDIT.json)・[完整固定輸入計畫](e6_recovery_20261028/wave3/plan.json)。若儲存狀態變更，需重新核對容量才能提交；準備完畢不算實驗完成。
 
+**後續安全空間排查：**只讀盤點本專案checkpoint與world-memory模型結果中的117個模型路徑。大型檔案（≥16MiB）有72個獨立inode，其中48個同大小候選共讀取約8.76GiB並計算SHA-256，沒有任何逐byte相同的重複群。其餘45個小檔即使全部可回收，allocated bytes上界也只有約128.84MiB，不能填補7.38GiB缺口；這不代表小檔可刪。沒有刪檔、替換inode、改動權重或安裝環境。[完整bounded inventory與hashes](e6_recovery_20261028/wave3/storage_inventory/hash_report.json)・[獨立核對](e6_recovery_20261028/wave3/storage_inventory/INDEPENDENT_CHECK.json)。另外一個廣域`du`在Lustre IO等待超過9分鐘後停止，保留[不完整輸出](e6_recovery_20261028/wave3/storage_inventory/top_sizes_PARTIAL.txt)，沒有將其當成完整目錄總量。此排查不宣稱整個檔案系統沒有其他重複內容；它只確認這批已核對模型檔案無法提供足夠的安全去重空間。
+
+**剩餘依賴：**舊E6最後2,200 cases需要額外持久容量與重新admission；正式自然遮擋A/B/C、合格clean baseline與H2/H3仍受新訓練／資料／環境線尚待人類survey確認的限制。當前queue只剩原有兩個VSCode IDE allocations，沒有model producer／numeric audit可繼續等待。原研究範圍與未完成條件保留，[逐項依賴核對](e6_recovery_20261028/wave3/storage_inventory/REMAINING_GATES.json)沒有把17,600、GT QA或候選模型當成完整研究完成。
+
 **簡報更新：**[V10英文簡報與51頁中文講稿](../../presentations/weekly_20261027/v10/README.md)已合併17,600-case進度及400val＋test來源reference QA；原38支影片、數值表及個人demo空白50／51保留。其餘49頁未改。沒有新增memory-gain宣稱。
 
 下文保留原始啟動紀錄與當時snapshot；不能把歷史的「尚未完成」或當時未分配空間視為即時狀態。
