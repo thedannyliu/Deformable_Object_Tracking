@@ -29,7 +29,16 @@
     "inventory_v1/PUBLICATION_AUDIT.json": "300e144334376c83b947a36897d69dd59c1b8d7a68c2ef2f720c9ac1f9f91db9",
     "inventory_v1/publication_operator.txt": "26ee8919f7b1c296813bd0aaf88bda73764694f3b7ba33fe0025b217d8e29db7",
     "inventory_v1/ORIGIN_CROSSCHECK.json": "6f9416d2678ebbd5d31dfac4c3d64e6583a9af25c4ec037037774232b1317a4d",
-    "inventory_v1/origin_crosscheck_operator.txt": "9c2cde5f948d777d14a5a0cb31c0b220db83a313e9b397174ad8cd110d4e94bc"
+    "inventory_v1/origin_crosscheck_operator.txt": "9c2cde5f948d777d14a5a0cb31c0b220db83a313e9b397174ad8cd110d4e94bc",
+    "wave2/DISPATCH_AT_START.json": "bf6c459c4995df9433e306b88a7b1724bb460e943dc77681d15318bfec9c26fa",
+    "wave2/PUBLICATION_CHECK.json": "50c9dfbe787f93d8f4ba1716a4c5cde025206eafa95b50ca718010690ce73ebb",
+    "wave2/prepare_operator.txt": "d47c9fb38f98c15a2dcb7a9d7975d76a1e4777e3f7472c3b42a5af27a2d7522b",
+    "wave2/dispatch_operator.txt": "d904f730e6e9fafd6f999dd3f0884ab61d99a56ca5895d6570fa841bf9baade7",
+    "wave2/plan.json": "2c9cdde49dbd41420485baa7039514b3cc8e073821fcfd6ba40a5e38cc61436a",
+    "wave2/dispatcher_process_at_start.json": "4dfc31f0e1957a5fe3f5f02f3831c757e693a15f07a48d9ce2958bb3326bf191",
+    "wave2/PREPARATION_VALIDATION.json": "f2e4afcb6c39f1d5d27efa9f35d73fceb6ab09b004337c05c8c32212bb538cec",
+    "wave2/worker_operator.txt": "238431f5dda9a5c7c240b20450e78cf0708f9915445be1196fcb5a8a71bf4755",
+    "wave2/dependency_check.json": "a4338634ee5cb87c2e7d5e27f512f83ae84102274e0616016b247de09e7143df"
   },
   "result_claim": false
 }

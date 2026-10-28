@@ -93,3 +93,20 @@ Producer 成功不等於驗收成功。兩組各須以獨立 CPU readback 檢查
 **這是逐案 metadata 觀測，不是全量 prediction-array hash／數值認證，也不是即時進度或 H3 結果。**兩個 producer 在掃描期間仍持續新增檔案，因此不能把 14,934 稱為掃描結束那一刻的所有現存 cases；較晚的 worker counter 較大是正常的。原正式結果的驗證 scope 與 dated snapshot 分開保留，完整 numeric readback 仍待各 producer 完成。
 
 Artifact 版本採不可變目錄；closed inventory report／CSVs 在工作與公開證據位置共用 inode，沒有額外複製 prediction arrays。後續觀測使用新 attempt／版本，不改寫此份歷史資料。
+
+## 接續 wave2：rope seed2 slots（目前只完成前置核對）
+
+下一組是原 E6 已訓練完成、尚缺全部 **1,100 個 forecasts** 的 rope seed2 slots。不是新架構或新訓練；沿用舊的 2,000-step memory fit、凍結 backbone、來源／lengths／sampling 協定與獨立 verifier。它仍是 legacy 模擬模型，不能稱為官方實拍 PushT pretrained 結果。
+
+已重新核對 frozen package、checkpoint、E4／E5／fit prerequisite stages、200 個 val／test 來源 episode／metadata hashes，以及 train／val／test 分隔。準備時原快取沒有這 1,100 個完成 cases，新的輸出位置也尚不存在。評估將寫入同一個 recovery forecasts root 的 `rope/seed2/slots/`，與目前兩組 rigid 完全分開；不改寫正在執行的兩組 plan／worker／輸出。
+
+接續的 CPU dispatcher 已啟動；以下記錄啟動當時的狀態：**沒有提交 wave2 GPU job、沒有開始這組 inference**。即時狀態見本機 `wave2/dispatch_execution.json`。它逐次查核既有 Slurm handles，依序要求：
+
+1. 現有兩個 producer 都確定 `COMPLETED 0:0`。
+2. 各自完整 1,100 cases 的獨立 numeric readback 報告為 passed、來源／模型／verifier hash 符合，且實際 CPU audit jobs 也為 `COMPLETED 0:0`。兩個 smoke cases 不足以通過這一關。
+3. 重新量測 quota，間隔 10 秒的兩次量測都足以預留 **4.896 GiB**（1,100 × 4.5 MiB＋64 MiB metadata），且仍保有 8 GiB planning floor；quota 不穩定或容量不足就不提交。
+4. 才提交**單一獨立 H200 batch**，並立刻附上 afterok CPU audit。兩個 batch 不依賴 IDE session 長期存活；既有 IDE allocation 不更動。新 worker 仍每 5 秒監控 8.25 GiB quota guard，只能終止自己的 forecast child。
+
+Wave2 的 worker 與 wave1 **逐 byte 相同**，沒有改模型或 scoring。Dispatcher 的 `--check-only` 已確認目前等待的確實是兩個 RUNNING producers 與尚未完成的 full readbacks，沒有送出 GPU 工作。[前置驗證](e6_recovery_20261028/wave2/PREPARATION_VALIDATION.json)・[固定計畫](e6_recovery_20261028/wave2/plan.json)・[實際 dependency 查核](e6_recovery_20261028/wave2/dependency_check.json)・[啟動當時的 dispatcher 狀態](e6_recovery_20261028/wave2/DISPATCH_AT_START.json)。這些是準備與排程證據，**不是通過容量驗收或完成實驗的證據**。
+
+工作入口位於 `results/world_memory/e6_recovery_20261028/wave2/`；有 live dispatcher 時不得另行送出相同 rope seed2 slots writer。即使前兩組及 wave2 未來全部通過，也仍有 rigid seed2 GRU／slots 共 **2,200 cases** 及其他研究要求未完成。官方環境／新資料／從零訓練仍等待 survey 確認。
