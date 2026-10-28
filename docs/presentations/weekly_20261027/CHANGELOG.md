@@ -66,3 +66,10 @@ Two English slides plus Chinese script. Correct the uncalibrated natural-scene b
 - Two-page addendum preserves V1 first-slide XML and notes exactly; adds a phase diagram and L18 eligibility table. V1 remains available; main V6 and blank pages44/45 are unchanged.
 - Six development sources: 1,200 frames reproduced after inverse5ms position integration; 9,600 native/analytic rays and54 eligibility windows checked.
 - No model rescoring, training or reference overwrite. Bounds, tables, source hashes, notes, ZIP and font-wrap checks pass; Pillow preview inspected, native Office rendering unavailable.
+
+## 2026-10-28 — V7 consolidated main deck
+
+- 50 slides / 38 embedded movies; five verified codec, cloth and visibility/phase supplemental pages integrated at44–48; personal blank pages49–50.
+- All16 historical numeric tables and83 media parts preserved exactly; explicit text corrections distinguish legacy no-board adaptation from natural-board readout calibration, GT-only diagnostics and incomplete E6 coverage.
+- Detailed Traditional Chinese manuscript covers all50 pages. Source/report hashes,413 internal relationship targets, notes mapping, ZIP/media and fallback-font checks passed; approximate previews inspected, native Office unavailable.
+- Two layout drafts and prior V6/addenda retained. No new scientific inference or training. From-scratch survey remains pending user confirmation.

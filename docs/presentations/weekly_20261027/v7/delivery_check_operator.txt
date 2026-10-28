@@ -1,0 +1,118 @@
+from pathlib import Path,PurePosixPath
+import hashlib,io,json,os,posixpath,re,zipfile
+from xml.etree import ElementTree as ET
+from PIL import Image,ImageDraw,ImageFont
+from pptx import Presentation
+from pptx.oxml.ns import qn
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
+from pptx.enum.shapes import MSO_AUTO_SHAPE_TYPE
+root=Path.cwd();out=root/'results/weekly_progress_20261027_v7';doc=root/'docs/presentations/weekly_20261027/v7';target=out/'Weekly_Progress_EN.pptx'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+manifest=json.loads((doc/'SOURCE_MANIFEST.json').read_text());meta=json.loads((doc/'VALIDATION.json').read_text());changes=json.loads((doc/'SLIDE_CORRECTIONS.json').read_text())
+assert sha(target)==meta['pptx_sha256']
+for path,digest in manifest['inputs'].items():assert sha(root/path)==digest,path
+base=root/manifest['main_base'];prs=Presentation(target);old=Presentation(base);assert len(prs.slides)==50 and len(old.slides)==45
+relationship_checks=0;relation_sets={}
+with zipfile.ZipFile(target) as z,zipfile.ZipFile(base) as oldzip:
+ assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()));names=set(z.namelist())
+ for path in names:
+  if not path.endswith('.rels'):continue
+  rels=list(ET.fromstring(z.read(path)));ids=[r.attrib['Id'] for r in rels];assert len(ids)==len(set(ids)),path
+  owner_dir='' if path=='_rels/.rels' else str(PurePosixPath(path).parent.parent)
+  owner=None if path=='_rels/.rels' else str(PurePosixPath(owner_dir)/PurePosixPath(path).name.removesuffix('.rels'))
+  if owner:relation_sets[owner]=set(ids)
+  for rel in rels:
+   if rel.attrib.get('TargetMode')=='External':continue
+   ref=rel.attrib['Target'];resolved=ref.lstrip('/') if ref.startswith('/') else posixpath.normpath(posixpath.join(owner_dir,ref));assert resolved in names,(path,ref,resolved);relationship_checks+=1
+ for path in names:
+  if not re.fullmatch(r'ppt/slides/slide\d+\.xml',path):continue
+  for element in ET.fromstring(z.read(path)).iter():
+   for attr,value in element.attrib.items():
+    if attr.startswith('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}') and value:assert value in relation_sets[path],(path,value)
+ oldmedia=[p for p in oldzip.namelist() if p.startswith('ppt/media/')]
+ for path in oldmedia:assert oldzip.read(path)==z.read(path),path
+ movies=[p for p in names if p.startswith('ppt/media/') and p.endswith('.mp4')];assert len(movies)==38
+numeric_tables=0
+for index in range(43):
+ a=[[[c.text for c in row.cells] for row in sh.table.rows] for sh in old.slides[index].shapes if sh.has_table];b=[[[c.text for c in row.cells] for row in sh.table.rows] for sh in prs.slides[index].shapes if sh.has_table];assert a==b;numeric_tables+=len(a)
+for number in [49,50]:assert not any(sh.has_table or sh.shape_type in [13,16] for sh in prs.slides[number-1].shapes)
+normal=lambda t:' '.join(t.split())
+zh=(doc/'SPEAKER_NOTES_zh_TW.md').read_text();parts=re.split(r'(?m)^## 第\s*(\d+)\s*頁｜([^\n]+)\n',zh);sections=[(int(parts[i]),parts[i+1],parts[i+2]) for i in range(1,len(parts),3)];assert [s[0] for s in sections]==list(range(1,51))
+for number,title,body in sections:assert sum(normal(sh.text)==normal(title) for sh in prs.slides[number-1].shapes if sh.has_text_frame)==1,(number,title);assert len(body.strip())>100
+for info in manifest['imported']:
+ source=Presentation(root/info['source']).slides[info['source_page']-1];destination=prs.slides[info['page']-1];assert len(source.shapes)==len(destination.shapes)
+ for a,b in zip(source.shapes,destination.shapes):
+  assert (a.left,a.top,a.width,a.height,a.rotation)==(b.left,b.top,b.width,b.height,b.rotation)
+  if a.has_table:assert [[c.text for c in row.cells] for row in a.table.rows]==[[c.text for c in row.cells] for row in b.table.rows]
+  for element in a._element.iter():
+   if element.tag==qn('a:blip') and element.get(qn('r:embed')):
+    matching=next(e for e in b._element.iter() if e.tag==qn('a:blip'));assert source.part.related_part(element.get(qn('r:embed'))).blob==destination.part.related_part(matching.get(qn('r:embed'))).blob
+links=0
+for _,_,body in sections:
+ for link in re.findall(r'\]\(([^)]+)\)',body):
+  if '://' in link or link.startswith('#'):continue
+  assert (doc/link.split('#')[0]).exists(),link;links+=1
+strict={(c['original_page'],c['shape_id']) for c in changes['visible_changes']};estimates=[];risks=[];previews=[]
+preview_dir=out/'previews';preview_dir.mkdir(exist_ok=False)
+def color(font,fallback='#16212D'):
+ try:return '#'+str(font.color.rgb)
+ except (AttributeError,TypeError,ValueError):return fallback
+def draw_text(frame,x,y,w,h,page,shape_id,strict_frame=False):
+ if not frame.text:return
+ available=(w-frame.margin_left-frame.margin_right)/914400*96;top=y+frame.margin_top/914400*96
+ for paragraph in frame.paragraphs:
+  size=paragraph.font.size or next((run.font.size for run in paragraph.runs if run.font.size),None);size_pt=size.pt if size else 18
+  bold=paragraph.font.bold if paragraph.font.bold is not None else any(run.font.bold for run in paragraph.runs)
+  font=ImageFont.truetype('/usr/share/fonts/dejavu-sans-fonts/DejaVuSans'+('-Bold' if bold else '')+'.ttf',max(1,round(size_pt*96/72)))
+  line='';lines=[]
+  for word in paragraph.text.replace('\v','\n').split():
+   candidate=(line+' '+word).strip()
+   if line and font.getlength(candidate)>available:lines.append(line);line=word
+   else:line=candidate
+  if line:lines.append(line)
+  for line in lines:draw.text((x+frame.margin_left/914400*96,top),line,font=font,fill=color(paragraph.font));top+=font.size*1.2
+ height=(h-frame.margin_top-frame.margin_bottom)/914400*96;estimate=top-(y+frame.margin_top/914400*96)
+ record=dict(page=page,shape_id=shape_id,text=frame.text,estimated_px=round(estimate,2),available_px=round(height,2),strict=strict_frame)
+ if strict_frame:estimates.append(record)
+ if strict_frame and estimate>height+5:risks.append(record)
+for page,slide in enumerate(prs.slides,1):
+ canvas=Image.new('RGB',(1280,720),'white');draw=ImageDraw.Draw(canvas)
+ for shape in slide.shapes:
+  x=shape.left/914400*96;y=shape.top/914400*96;w=shape.width/914400*96;h=shape.height/914400*96
+  critical=(page,shape.shape_id) in strict or 44<=page<=48
+  if critical:assert shape.left>=0 and shape.top>=0 and shape.left+shape.width<=prs.slide_width+100 and shape.top+shape.height<=prs.slide_height+100
+  blip=next((e for e in shape._element.iter() if e.tag==qn('a:blip') and e.get(qn('r:embed'))),None)
+  if blip is not None:
+   part=slide.part.related_part(blip.get(qn('r:embed')));im=Image.open(io.BytesIO(part.blob)).convert('RGB')
+   crop=next((e for e in shape._element.iter() if e.tag==qn('a:srcRect')),None)
+   if crop is not None:
+    l,t,r,b=[int(crop.get(k,'0'))/100000 for k in ['l','t','r','b']];im=im.crop((l*im.width,t*im.height,(1-r)*im.width,(1-b)*im.height))
+   canvas.paste(im.resize((max(1,round(w)),max(1,round(h)))),(round(x),round(y)))
+   if shape.shape_type==16:draw.rectangle((x+5,y+5,x+64,y+24),fill='#127F91');draw.text((x+9,y+6),'VIDEO',fill='white')
+  elif shape.shape_type==1:
+   try:fill='#'+str(shape.fill.fore_color.rgb)
+   except (AttributeError,TypeError,ValueError):fill=None
+   if fill:
+    if shape.auto_shape_type==MSO_AUTO_SHAPE_TYPE.RIGHT_ARROW:draw.polygon([(x,y+h*.3),(x+w*.65,y+h*.3),(x+w*.65,y),(x+w,y+h*.5),(x+w*.65,y+h),(x+w*.65,y+h*.7),(x,y+h*.7)],fill=fill)
+    else:draw.rounded_rectangle((x,y,x+w,y+h),radius=8,fill=fill,outline='#CFDBE0')
+  if shape.has_text_frame:draw_text(shape.text_frame,x,y,shape.width,shape.height,page,shape.shape_id,critical)
+  if shape.has_table:
+   table=shape.table;cy=y
+   for row in table.rows:
+    cx=x
+    for j,cell in enumerate(row.cells):
+     cw=table.columns[j].width;ch=row.height
+     if not cell.is_spanned:
+      try:fill='#'+str(cell.fill.fore_color.rgb)
+      except (AttributeError,TypeError,ValueError):fill='#FFFFFF'
+      draw.rectangle((cx,cy,cx+cw/914400*96,cy+ch/914400*96),fill=fill,outline='#CAD5DC');draw_text(cell.text_frame,cx,cy,cw,ch,page,shape.shape_id,critical)
+     cx+=cw/914400*96
+    cy+=row.height/914400*96
+ path=preview_dir/f'slide{page:02d}.png';canvas.save(path);previews.append(dict(page=page,path=str(path.relative_to(root)),sha256=sha(path)))
+contact=Image.new('RGB',(1280,10*210),'#E8EDF1');draw=ImageDraw.Draw(contact)
+for index,info in enumerate(previews):
+ page=info['page'];col=index%5;row=index//5;im=Image.open(root/info['path']);im.thumbnail((250,170));x=col*256;y=row*210;contact.paste(im,(x,y+24));draw.text((x+6,y+4),str(page)+' '+sections[index][1][:31],fill='#16212D')
+contact.save(out/'contact_sheet.png')
+result=dict(status='passed' if not risks else 'failed_font_wrap_review_required',slides=50,Chinese_sections=50,old_numeric_tables_exact=numeric_tables,old_media_files_exact=len(oldmedia),embedded_movie_parts=38,package_relationship_targets_checked=relationship_checks,local_notes_links=links,all_sources_unchanged=True,imported_shape_geometry_images_and_tables_match=True,strict_text_estimates=estimates,risks=risks,approximate_previews=previews,approximate_contact_sheet_sha256=sha(out/'contact_sheet.png'),rendering_scope='Pillow/DejaVu approximation; movies show posters only. NOT native Office rendering/playback.',operator_sha256=sha(__file__))
+(doc/'DELIVERY_CHECK.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n');(doc/'delivery_check_operator.txt').write_text(Path(__file__).read_text())
+print(json.dumps({k:v for k,v in result.items() if k not in ['strict_text_estimates','approximate_previews']},indent=2));raise SystemExit(0 if not risks else 2)

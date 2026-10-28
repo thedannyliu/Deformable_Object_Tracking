@@ -1,0 +1,125 @@
+{
+  "inputs": {
+    "results/weekly_progress_20261027_v6/Weekly_Progress_EN.pptx": "2a8090ba1003e7ab7f47f0745038b66e512533e392014a3e3af6f126efdaa1db",
+    "docs/presentations/weekly_20261027/v6/SPEAKER_NOTES_zh_TW.md": "d6b67e6111140e3bcb51af215b1188bc8d89a3fabb36b1fdb3d53e568f99b620",
+    "docs/presentations/weekly_20261027/v6/VALIDATION.json": "39bcd15d3dd7117c42445a287d7d6ec5a9cf45187cf2c462976e227c3c70a342",
+    "results/weekly_progress_20261028_codec_addendum/Codec_Calibration_Update_EN.pptx": "671dd67fcebc5aa784b1ca12ecebb839eb3cab862c3fc78df2d3137716b9eea2",
+    "docs/presentations/weekly_20261027/addenda/20261028-codec/VALIDATION.json": "59420b87d4a78a810ffe91b9ec807494f4dcece348ac40e51b069dccdf0b379b",
+    "docs/presentations/weekly_20261027/addenda/20261028-codec/SPEAKER_NOTES_zh_TW.md": "694348fc345ab7cd49ed33a6c66eeed3cd5d5dfceaa80b835b235d4a4639f6e8",
+    "results/weekly_progress_20261028_cloth_addendum/Cloth_Identifiability_Update_EN.pptx": "4400a0773474dc5fb0d294b21f275f3aeefaa73ff5d7755ef812f8bb78aff312",
+    "docs/presentations/weekly_20261027/addenda/20261028-cloth/VALIDATION.json": "4c7681e041124e7146bfb852dcd34b8136b6bcd446005e6d12ac6a8cd6ebffea",
+    "docs/presentations/weekly_20261027/addenda/20261028-cloth/SPEAKER_NOTES_zh_TW.md": "9460da53787e322eaf586dbdd0716d67e3515f8b4defd03d86b34cabcab4258f",
+    "results/weekly_progress_20261028_visibility_addendum_v2/Visibility_Calibration_Update_EN.pptx": "2e71b0c3641edcf0a6b5148557dd6bc67dcae696f18585602c9479334f724f5c",
+    "docs/presentations/weekly_20261027/addenda/20261028-visibility-v2/VALIDATION.json": "7eb335878d3a15b186ce74d0c2087bc03ca81428eb33099c3470b2f86075f1a4",
+    "docs/presentations/weekly_20261027/addenda/20261028-visibility-v2/SPEAKER_NOTES_zh_TW.md": "75003f4067317ac6395890b74070ba2fcf7a639a6ac39dbfd69067d1a8bb3f96",
+    "docs/experiments/2026-10-27-world-memory/acceptance_20261028/legacy_memory_census.json": "bc3b048274a5c0d14f208e8e21cae6508402a3e30cfce60f581b478c1db6f6ee"
+  },
+  "main_base": "results/weekly_progress_20261027_v6/Weekly_Progress_EN.pptx",
+  "imported": [
+    {
+      "page": 44,
+      "source": "results/weekly_progress_20261028_codec_addendum/Codec_Calibration_Update_EN.pptx",
+      "source_page": 1,
+      "title": "Calibrate the readout before rejecting the codec",
+      "source_image_hashes": [
+        "d70d5d476f38d1ed376d3bbb0f67f961df9c3e9625073e5955a0c7ce399319cf"
+      ]
+    },
+    {
+      "page": 45,
+      "source": "results/weekly_progress_20261028_codec_addendum/Codec_Calibration_Update_EN.pptx",
+      "source_page": 2,
+      "title": "Decoder adaptation improves reconstruction",
+      "source_image_hashes": [
+        "b41bdb4fd8590ec5197ac022ab890a6fb59ff3f7580bc14d0c1d4010234712e3"
+      ]
+    },
+    {
+      "page": 46,
+      "source": "results/weekly_progress_20261028_cloth_addendum/Cloth_Identifiability_Update_EN.pptx",
+      "source_page": 1,
+      "title": "Does reappearance require earlier memory?",
+      "source_image_hashes": [
+        "0ff665310205b12ac9766db71e271d5eaae4daee66e288c167064cb5244804fd",
+        "ce76e344ad9d718ab7d148d2e5b913df074e18ffc51155085ca94e14599e0995",
+        "44dcb94873d45d944341073e26f5be0216e06213586fa54c862c017ce26d540c",
+        "552b13376db289ffc82c0ba3406a52a2f076b26aad6600fb2800d58c490e2900",
+        "7e70a699adf1e1be15897b707868f6fdc20bede7ada56067751cf9216fdbcc6f"
+      ]
+    },
+    {
+      "page": 47,
+      "source": "results/weekly_progress_20261028_visibility_addendum_v2/Visibility_Calibration_Update_EN.pptx",
+      "source_page": 1,
+      "title": "Visibility errors can come from sampling",
+      "source_image_hashes": []
+    },
+    {
+      "page": 48,
+      "source": "results/weekly_progress_20261028_visibility_addendum_v2/Visibility_Calibration_Update_EN.pptx",
+      "source_page": 2,
+      "title": "Align render geometry before scoring",
+      "source_image_hashes": []
+    }
+  ],
+  "previous_latest": {
+    "version": "v6",
+    "slides": 45,
+    "embedded_videos": 38,
+    "pptx": "results/weekly_progress_20261027_v6/Weekly_Progress_EN.pptx",
+    "chinese_speaker_notes": "docs/presentations/weekly_20261027/v6/SPEAKER_NOTES_zh_TW.md",
+    "validation": "docs/presentations/weekly_20261027/v6/VALIDATION.json",
+    "experiment_report": "docs/experiments/2026-10-27-world-memory/PUSHT_PRETRAINED_OCCLUSION_V2_zh_TW.md",
+    "previous_delivery": {
+      "version": "v5",
+      "updated_utc": "2026-10-27T22:59:09.935273+00:00",
+      "slides": 42,
+      "embedded_videos": 36,
+      "pptx": "results/weekly_progress_20261027_v5/Weekly_Progress_EN.pptx",
+      "pdf_preview": "results/weekly_progress_20261027_v5/Weekly_Progress_Static_Preview.pdf",
+      "video_presentation": "results/weekly_progress_20261027_v5/review.html",
+      "package": "results/weekly_progress_20261027_v5/Weekly_Progress_Package.zip",
+      "speaker_notes": "docs/presentations/weekly_20261027/v5/SPEAKER_NOTES_EN.md",
+      "update_policy": "Only independently verified completed evidence; preserve prior deliveries and blank final two pages.",
+      "chinese_speaker_notes": "docs/presentations/weekly_20261027/v5/SPEAKER_NOTES_zh_TW.md",
+      "chinese_notes_pptx": "results/weekly_progress_20261027_v5/Weekly_Progress_ZH_Notes.pptx"
+    },
+    "update_policy": "Only independently verified completed evidence; historical deliveries preserved.",
+    "addenda": [
+      {
+        "date": "2026-10-28",
+        "name": "Codec calibration correction",
+        "slides": 2,
+        "pptx": "results/weekly_progress_20261028_codec_addendum/Codec_Calibration_Update_EN.pptx",
+        "chinese_speaker_notes": "docs/presentations/weekly_20261027/addenda/20261028-codec/SPEAKER_NOTES_zh_TW.md",
+        "validation": "docs/presentations/weekly_20261027/addenda/20261028-codec/VALIDATION.json"
+      },
+      {
+        "date": "2026-10-28",
+        "name": "Cloth observation-window identifiability",
+        "slides": 1,
+        "pptx": "results/weekly_progress_20261028_cloth_addendum/Cloth_Identifiability_Update_EN.pptx",
+        "chinese_speaker_notes": "docs/presentations/weekly_20261027/addenda/20261028-cloth/SPEAKER_NOTES_zh_TW.md",
+        "validation": "docs/presentations/weekly_20261027/addenda/20261028-cloth/VALIDATION.json"
+      },
+      {
+        "date": "2026-10-28",
+        "name": "Visibility / geometry alignment calibration",
+        "slides": 2,
+        "pptx": "results/weekly_progress_20261028_visibility_addendum_v2/Visibility_Calibration_Update_EN.pptx",
+        "chinese_speaker_notes": "docs/presentations/weekly_20261027/addenda/20261028-visibility-v2/SPEAKER_NOTES_zh_TW.md",
+        "validation": "docs/presentations/weekly_20261027/addenda/20261028-visibility-v2/VALIDATION.json",
+        "previous_delivery": {
+          "date": "2026-10-28",
+          "name": "Visibility / MSAA calibration",
+          "slides": 1,
+          "pptx": "results/weekly_progress_20261028_visibility_addendum/Visibility_Calibration_Update_EN.pptx",
+          "chinese_speaker_notes": "docs/presentations/weekly_20261027/addenda/20261028-visibility/SPEAKER_NOTES_zh_TW.md",
+          "validation": "docs/presentations/weekly_20261027/addenda/20261028-visibility/VALIDATION.json"
+        }
+      }
+    ]
+  },
+  "builder_sha256": "5289bc63b79dfc98efc28f942e4f33057d0caacc3a56c4726fa2ee0a0afc6702",
+  "no_model_execution": true
+}

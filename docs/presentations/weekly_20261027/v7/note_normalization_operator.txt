@@ -1,0 +1,14 @@
+from pathlib import Path
+import hashlib,json
+v=Path('docs/presentations/weekly_20261027/v7')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def save(p,d):p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+changes=[]
+for name in ['SPEAKER_NOTES_EN.md','SPEAKER_NOTES_zh_TW.md']:
+ p=v/name;old=p.read_text();new=old.rstrip()+'\n';assert old.rstrip()==new.rstrip();before=sha(p);p.write_text(new);changes.append(dict(file=name,before=before,after=sha(p),change='remove surplus final blank line only'))
+meta=json.loads((v/'VALIDATION.json').read_text())
+for item in changes:meta['artifacts'][item['file']]=item['after']
+meta['post_publication_note_whitespace_normalization']=changes;save(v/'VALIDATION.json',meta)
+check=json.loads((v/'PUBLICATION_CHECK.json').read_text());check['notes_sha256']=sha(v/'SPEAKER_NOTES_zh_TW.md');check['validation_sha256']=sha(v/'VALIDATION.json');check['note_whitespace_normalization']=changes;check['note_normalization_operator_sha256']=sha(Path(__file__));save(v/'PUBLICATION_CHECK.json',check)
+(v/'note_normalization_operator.txt').write_bytes(Path(__file__).read_bytes())
+print('Trimmed only surplus final blank lines; evidence hashes updated.')
