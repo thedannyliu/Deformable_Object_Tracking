@@ -1,0 +1,57 @@
+from pathlib import Path
+import collections,csv,hashlib,json,re,os,time
+root=Path.cwd().resolve();work=root/'results/world_memory/e6_recovery_20261028';source=work/'inventory_attempt01';public=root/'docs/experiments/2026-10-27-world-memory/e6_recovery_20261028';target=public/'inventory_v1'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def save(p,r):p.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
+def table(p):
+ with Path(p).open(newline='') as f:return list(csv.DictReader(f))
+report=read(source/'report.json');assert report['status']=='incomplete';assert report['raw_prediction_array_hashes_rechecked']==report['numerical_scores_recomputed']==0 and not report['hypothesis_results_computed'];assert not (source/'FAILED.json').exists()
+for name,digest in report['artifacts'].items():assert sha(source/name)==digest,name
+for path,digest in report['input_hashes'].items():assert sha(path)==digest,path
+assert sha(root/'scripts/world_memory/memory_cohort.py')==report['code']['package_sha256']['memory_cohort.py']
+config=read(root/'results/world_memory/formal_pipeline_code_v4/formal_pipeline.json');expected=set();group_expected=collections.Counter();expected_sources={}
+for kind in ['rigid','rope']:
+ manifest=read(root/config['cohorts'][kind]['dataset_manifest'])
+ for split,lengths in [('val',[0,18]),('test',config['test_lengths'])]:
+  sources=[s for s in manifest['sources'] if s['kind']==kind and s['split']==split];assert len(sources)==100 and len({s['seed'] for s in sources})==100
+  for seed in range(3):
+   for method in ['ff','gru','slots']:
+    for physical in sources:
+     for length in lengths:
+      key=(kind,seed,method,split,physical['regime'],physical['seed'],length);assert key not in expected;expected.add(key);expected_sources[key]=physical;group_expected[key[:4]]+=1
+assert len(expected)==19800
+keyof=lambda r:(r['kind'],int(r['training_seed']),r['method'],r['split'],r['regime'],int(r['physical_seed']),int(r['length']))
+cases=table(source/'cases.csv');missing=table(source/'missing.csv');index={};missing_keys=set();counts=collections.Counter();alias_total=0
+for row in cases:
+ key=keyof(row);assert key in expected and key not in index;index[key]=row;counts[key[:4]]+=1
+ rel=Path(key[0])/f'seed{key[1]}'/key[2]/key[3]/key[4]/f'seed{key[5]}'/f'L{key[6]}'
+ assert Path(row['path']) in [Path(p)/rel for p in report['forecast_roots']]
+ for name in ['completion_sha256','score_sha256','prediction_sha256_declared']:assert re.fullmatch('[0-9a-f]{64}',row[name])
+ assert int(row['aliases']) in [1,2];alias_total+=int(row['aliases'])-1
+for row in missing:
+ key=keyof(row);assert key in expected and key not in index and key not in missing_keys;missing_keys.add(key)
+assert set(index)|missing_keys==expected;assert len(cases)==report['present_unique_cases'] and len(missing)==report['missing_cases'];assert alias_total==report['identical_alias_copies_excluded']
+plan=read(work/'plan.json');links=[p for g in plan['groups'] for p in g['linked_cases']];assert len(links)==alias_total==402
+legacy=root/'results/world_memory/formal_pipeline_v1/e6/forecasts'
+for link in links:
+ old=Path(link['original']);new=Path(link['path']);parts=old.relative_to(legacy).parts;key=(parts[0],int(parts[1][4:]),parts[2],parts[3],parts[4],int(parts[5][4:]),int(parts[6][1:]));assert int(index[key]['aliases'])==2
+ assert new.is_symlink() and new.resolve()==old.resolve();assert sha(old/'completion.json')==link['completion_sha256']==index[key]['completion_sha256'];receipt=read(old/'completion.json');assert receipt['artifacts']['predictions.npz']==index[key]['prediction_sha256_declared'] and receipt['artifacts']['scores.json']==index[key]['score_sha256']
+summary=[]
+for group in report['groups']:
+ k,s,m=group['kind'],group['training_seed'],group['method'];row=dict(kind=k,training_seed=s,method=m)
+ for split in ['val','test']:
+  assert group['splits'][split]==dict(expected=group_expected[(k,s,m,split)],present=counts[(k,s,m,split)]);row[f'{split}_present']=counts[(k,s,m,split)]
+ row['total_present']=row['val_present']+row['test_present'];row['missing']=1100-row['total_present'];summary.append(row)
+assert len(summary)==18 and sum(r['total_present'] for r in summary)==len(cases)
+target.mkdir(exist_ok=False)
+for name in ['report.json','cases.csv','missing.csv']:
+ os.link(source/name,target/name);assert sha(source/name)==sha(target/name)
+with (target/'GROUP_COUNTS.csv').open('w',newline='') as f:
+ writer=csv.DictWriter(f,fieldnames=list(summary[0]),lineterminator='\n');writer.writeheader();writer.writerows(summary)
+proof=dict(status='passed_independent_key_and_alias_accounting_only',expected_case_keys=19800,present_unique_cases=len(cases),missing_cases=len(missing),identical_alias_copies_excluded=alias_total,old_linked_cases=402,new_cases_observed=len(cases)-14702,case_keys_unique=True,missing_keys_unique=True,disjoint_and_exhaustive=True,all_18_group_counts_match=True,source_config_checkpoint_hashes_rechecked=True,prediction_bytes_hashed_here=0,score_values_recomputed_here=0,whole_E6_complete=False,from_scratch_training_started=False,observation_started_unix=report['observation_started_unix'],observation_finished_unix=report['unix_time'],published_unix=time.time(),artifacts={n:sha(target/n) for n in ['report.json','cases.csv','missing.csv','GROUP_COUNTS.csv']},operator_sha256=sha(__file__),scope='Sequential metadata observation of live producers; no independent full-array/numeric recertification, quality admission or H3 result. Historical certified snapshot remains separate.')
+save(target/'PUBLICATION_AUDIT.json',proof);(target/'publication_operator.txt').write_bytes(Path(__file__).read_bytes())
+meta=read(public/'PUBLICATION_CHECK.json')
+for name in ['report.json','cases.csv','missing.csv','GROUP_COUNTS.csv','PUBLICATION_AUDIT.json','publication_operator.txt']:meta['files_sha256']['inventory_v1/'+name]=sha(target/name)
+save(public/'PUBLICATION_CHECK.json',meta)
+print(json.dumps({k:v for k,v in proof.items() if k not in ['artifacts']},indent=2))

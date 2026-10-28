@@ -73,6 +73,8 @@ E0–E2的權重／data-domain／時間介面是官方實拍線。E3後的舊mod
 
 18個fits各有2000step及64個independent training sources。部分fit位於最終FAILED的multi-phase Slurm pipeline中：單個fit有完成phase、weights與loss trace，**不把外層FAILED job寫成COMPLETED**。本次報告保留實際parent accounting全文。若要判定全部forecast完成，仍須對剩餘cases及原arrays／scores／reference做完整獨立數值核對。
 
+**後續 metadata 觀測：**[合併 inventory V1](e6_recovery_20261028/inventory_v1/report.json)在逐案掃描期間讀到 14,934 個唯一 cases，4,866 missing，402 個重複連結已排除；不等於全量 array／numeric 認證或即時 counter，亦未完成 E6。原表及 census 保留其歷史日期與 scope。
+
 [本次census JSON](acceptance_20261028/legacy_memory_census.json)・[先前18fits完整稽核](E6_TRAINING_COMPLETION.json)・[先前incremental numerical audits](E6_RECOVERY_AUDITS.json)。三者的驗證scope不同。
 
 ## 5. 哪些既有結論仍有效？

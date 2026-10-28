@@ -21,7 +21,15 @@
     "audit_first_missing_operator.txt": "cd8a8e64814812009f8489ceded841448ab3f59d163d64bfe3b5f0c7e949960d",
     "inventory_targeted_tests.log": "d47284b8d12702fddfbe3511288ddc91de24aef7200e1f484006fcd51efb124e",
     "inventory_full_tests.log": "2b40d39f690f05259a0c9b24117a9de7ef01d4568e024e3abf62f572561992b6",
-    "INVENTORY_CODE_VALIDATION.json": "faf9cdb59c91b3886d4d995dba8ccda304983232fcb7f8fea00d844df125ba93"
+    "INVENTORY_CODE_VALIDATION.json": "faf9cdb59c91b3886d4d995dba8ccda304983232fcb7f8fea00d844df125ba93",
+    "inventory_v1/report.json": "95673cfcd181b798928b1f69527e1c50ad9fbe2cb4fe448d616a9f9aa8aa3f93",
+    "inventory_v1/cases.csv": "9692c926bc24c9e879f2364dbf56079e0ea5ab68ec6791ead6e2796932e6e459",
+    "inventory_v1/missing.csv": "0396ee879f90e0ce1bc439123aa3cfdbc59f54e84b17f448f44761114daa1160",
+    "inventory_v1/GROUP_COUNTS.csv": "db1ec5fc02daf5baa1e8804a31c12c53b3bb20056789bad1d4879f27a645e072",
+    "inventory_v1/PUBLICATION_AUDIT.json": "300e144334376c83b947a36897d69dd59c1b8d7a68c2ef2f720c9ac1f9f91db9",
+    "inventory_v1/publication_operator.txt": "26ee8919f7b1c296813bd0aaf88bda73764694f3b7ba33fe0025b217d8e29db7",
+    "inventory_v1/ORIGIN_CROSSCHECK.json": "6f9416d2678ebbd5d31dfac4c3d64e6583a9af25c4ec037037774232b1317a4d",
+    "inventory_v1/origin_crosscheck_operator.txt": "9c2cde5f948d777d14a5a0cb31c0b220db83a313e9b397174ad8cd110d4e94bc"
   },
   "result_claim": false
 }

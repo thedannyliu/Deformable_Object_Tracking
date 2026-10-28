@@ -75,3 +75,21 @@ Producer 成功不等於驗收成功。兩組各須以獨立 CPU readback 檢查
 兩個 case 的 source／完整 prediction NPZ hash、point／frame IDs、FP32 latents／XYZ、visibility probability、uint8 RGB 與全部保存的 score windows 已核對，獨立重算 **112 個 scalar comparisons**，最大差異 `5.2042e-18`。[原始 readback 報告](e6_recovery_20261028/FIRST_MISSING_READBACK.json)保留來源、hashes、裝置與明確 scope。
 
 這是新輸出介面與數值格式的 smoke check，**沒有完成兩組共 2,200 cases 的認證，也不代表模型有好的物理預測品質**。兩個 producer 仍在跑時，H100 的 CPU audit 仍等待 afterok；H200 的完整 audit 將在 step 成功後提交。正式完成數維持歷史 snapshot，簡報尚不加入未驗證的效果量。
+
+## 全量 metadata 觀測 V1（08:12:19–08:26:07 EDT）
+
+19,800 個預期 case keys 的掃描已正常結束；獨立核對 `cases.csv` 與 `missing.csv` 的 unique／disjoint／exhaustive 性質及 18 個 group totals，結果如下：
+
+| 分類 | Cases |
+|---|---:|
+| 從原快取讀到的唯一 cases | 14,702 |
+| 在此次逐案掃描期間讀到的新 cases | 232 |
+| 合併後的唯一 cases | **14,934** |
+| 尚未讀到完成 receipt 的 cases | **4,866** |
+| 已排除的舊 case 重複連結 | **402** |
+
+[18 組明細](e6_recovery_20261028/inventory_v1/GROUP_COUNTS.csv)・[原始 inventory report](e6_recovery_20261028/inventory_v1/report.json)・[完整 case index](e6_recovery_20261028/inventory_v1/cases.csv)・[完整 missing index](e6_recovery_20261028/inventory_v1/missing.csv)・[獨立 key／alias 核對](e6_recovery_20261028/inventory_v1/PUBLICATION_AUDIT.json)・[原快取／續跑來源交叉核對](e6_recovery_20261028/inventory_v1/ORIGIN_CROSSCHECK.json)。
+
+**這是逐案 metadata 觀測，不是全量 prediction-array hash／數值認證，也不是即時進度或 H3 結果。**兩個 producer 在掃描期間仍持續新增檔案，因此不能把 14,934 稱為掃描結束那一刻的所有現存 cases；較晚的 worker counter 較大是正常的。原正式結果的驗證 scope 與 dated snapshot 分開保留，完整 numeric readback 仍待各 producer 完成。
+
+Artifact 版本採不可變目錄；closed inventory report／CSVs 在工作與公開證據位置共用 inode，沒有額外複製 prediction arrays。後續觀測使用新 attempt／版本，不改寫此份歷史資料。
