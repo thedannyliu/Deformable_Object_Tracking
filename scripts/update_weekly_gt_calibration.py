@@ -276,9 +276,9 @@ def main():
                 concise = {
                     'Original scores retained. New geometry-ROI errors are post-hoc diagnostics, not a replacement pass gate.':
                         'Original scores retained. ROI errors are post-hoc; no replacement pass gate.',
-                    'Frozen encoder + image normalizer': 'Frozen encoder and image stats',
+                    'Frozen encoder + image normalizer': 'Encoder stays frozen',
                     '2,560 latent frames: exact equality\n488 decoder tensors changed\nVisible-rope RGB error: 24.5x lower':
-                        '2,560 latent frames identical\n488 decoder tensors changed\nVisible-rope MSE: 24.5x lower',
+                        '2,560 latent frames identical\nImage normalization identical\n488 decoder tensors changed\nVisible-rope MSE: 24.5x lower',
                 }
                 for sh in target.shapes:
                     if not sh.has_text_frame:
