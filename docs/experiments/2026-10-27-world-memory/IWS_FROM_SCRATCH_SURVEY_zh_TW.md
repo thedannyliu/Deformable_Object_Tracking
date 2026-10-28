@@ -4,6 +4,8 @@
 
 **現有實驗補充（10/28）：**舊decoder-only fit的[獨立收尾](NATURAL_CODEC_VALIDATION_zh_TW.md)發現藍色IoU gate未校準；以可見geometry區域RGB評估則有重建改善。這修正舊負結果的解讀，但沒有完成clean native WM驗收，也不等於本文件的全模型scratch重現。新訓練線仍等待確認。
 
+**GT export 補充：**[自然 visibility／MSAA](NATURAL_VISIBILITY_CALIBRATION_zh_TW.md)與[legacy geometry phase](LEGACY_REFERENCE_ALIGNMENT_zh_TW.md)核對顯示，raster confidence 不可代替精確材料 visibility，且舊 exporter 的 render geometry 比保存 qpos 早 5 ms。未來自建 reference 必須在 physics step 後明確 forward，再於同一 phase 記錄 RGB／geometry／state，並分開 ray visibility、pixel confidence 與 object coverage；這是待確認計畫的資料驗收要求，尚未開始新收集或訓練。官方公開資料若不提供同相位 material GT，也不能假設這些欄位已存在。
+
 ## 1. 這次究竟想重現什麼？
 
 建議先重現 **官方 IWS 架構在官方 MuJoCo ALOHA T-pushing 資料上的訓練**，回答「完全不載入現成的 encoder、decoder、dynamics 權重，能否學到品質足夠的 action-conditioned RGB world model？」先把無遮擋生成品質做好，再加入遮擋與 memory。先前少量自建繩索資料、短時間 adaptation 的模糊結果，不能當成完整 IWS 重現的品質上限。

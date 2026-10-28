@@ -1,0 +1,61 @@
+from pathlib import Path
+import hashlib,json,os,shutil,zipfile
+from pptx import Presentation
+from pptx.util import Inches,Pt
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_AUTO_SHAPE_TYPE
+root=Path.cwd();e=root/'docs/experiments/2026-10-27-world-memory/legacy_visibility_audit_v1';r=json.loads((e/'report.json').read_text());a=json.loads((e/'publication_audit.json').read_text());assert r['status']=='passed_development_alignment_and_visibility_diagnostic' and a['independent_eligibility_windows']==54
+prior=root/'results/weekly_progress_20261028_visibility_addendum/Visibility_Calibration_Update_EN.pptx';prior_doc=root/'docs/presentations/weekly_20261027/addenda/20261028-visibility';out=root/'results/weekly_progress_20261028_visibility_addendum_v2';doc=root/'docs/presentations/weekly_20261027/addenda/20261028-visibility-v2';out.mkdir(exist_ok=False);doc.mkdir(parents=True,exist_ok=False)
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+main=root/'results/weekly_progress_20261027_v6/Weekly_Progress_EN.pptx';main_sha=sha(main);prior_sha=sha(prior);p=Presentation(prior);s=p.slides.add_slide(p.slide_layouts[6])
+def txt(t,x,y,w,h,size=20,bold=False,color='16212D'):
+ f=s.shapes.add_textbox(Inches(x),Inches(y),Inches(w),Inches(h)).text_frame;f.word_wrap=True
+ for i,line in enumerate(t.split('\n')):
+  q=f.paragraphs[0] if i==0 else f.add_paragraph();q.text=line;q.font.name='Aptos';q.font.size=Pt(size);q.font.bold=bold;q.font.color.rgb=RGBColor.from_string(color)
+title='Align render geometry before scoring'
+txt('REFERENCE APPLICABILITY / LEGACY DATA',.65,.2,12,.3,12,True,'127F91');txt(title,.65,.72,12,.7,30,True);txt('Six existing development sources | Fixed material IDs | No model rescoring',.65,1.5,12,.45,17,False,'64717D')
+txt('One frame, two export phases',.8,2.32,6.3,.7,22,True);txt('t − 5 ms',1.0,3.15,2,.5,22,True,'127F91');txt('t',5.0,3.15,1,.5,22,True,'EA580C')
+for x,w,color in [(.8,2.7,'E8F3F5'),(4.5,2.3,'FFF2E8')]:
+ sh=s.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.ROUNDED_RECTANGLE,Inches(x),Inches(3.8),Inches(w),Inches(1.12));sh.fill.solid();sh.fill.fore_color.rgb=RGBColor.from_string(color);sh.line.color.rgb=RGBColor.from_string('CFDBE0')
+txt('RGB + XYZ\n(rendered)',1.0,3.94,2.3,.85,18,True);txt('Saved\nqpos',4.65,3.94,2,.85,18,True)
+arrow=s.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.RIGHT_ARROW,Inches(3.65),Inches(4.15),Inches(.65),Inches(.32));arrow.fill.solid();arrow.fill.fore_color.rgb=RGBColor.from_string('64717D');arrow.line.fill.background()
+txt('Undo only position integration.\n1,200 frames: XYZ delta < 7e-16 m.',.8,5.3,6.4,1.0,20,True,'127F91');txt('Evaluator-only geometry reconstruction.\nPast velocities and dynamics are not restored.',.8,6.35,6.4,.65,16,False,'64717D')
+txt('L18: eligible fixed points / 8',7.55,2.32,5.05,.6,20,True)
+table=s.shapes.add_table(7,3,Inches(7.55),Inches(3.15),Inches(5.05),Inches(3.5)).table;headers=['Kind / regime','Old','Ray'];values=[]
+for c in r['cases']:
+ row=next(v for v in c['eligibility'] if v['length']==18);values.append([c['kind']+' '+c['regime'],str(row['original_eligible_points']),str(row['ray_eligible_points'])])
+for i,row in enumerate([headers]+values):
+ for j,value in enumerate(row):
+  cell=table.cell(i,j);cell.text=value;cell.fill.solid();cell.fill.fore_color.rgb=RGBColor.from_string('E8F3F5' if i==0 else 'FFFFFF')
+  for q in cell.text_frame.paragraphs:q.font.name='Aptos';q.font.size=Pt(16);q.font.bold=i==0;q.font.color.rgb=RGBColor.from_string('16212D')
+for j,w in enumerate([2.85,1.1,1.1]):table.columns[j].width=Inches(w)
+txt('Zero eligible events is not zero recovery accuracy. Original references and model scores retained.',.65,7.15,12,.25,12,False,'64717D')
+english='This development-only audit checks whether the natural-scene ray method applies to legacy E3-E6 data. The old implicitfast exporter saves post-integration qpos but renders derived geometry from one5ms substep earlier. Original RGB and XYZ are mutually aligned; do not shift video frames. Undoing only the last position integration with saved velocity reproduces original fixed material XYZ on all1200frames to less than7e-16m, with unchanged IDs and timestamps. This is privileged evaluator geometry reconstruction, not recovery of past velocities/forces or model initialization. Native and independent analytic intersections agree over9600rays. The L18 eligibility rule requires15consecutive known-clean-visible frames50through64. Original versus aligned-ray eligible point counts are8to8,0to0,0to0forrope and7to8,0to8,0to4forrigid. Zero eligible events is an undefined recovery accuracy, not a model failure. There is one development source per kind/regime; no test/generalization claim or model rescoring. Original GT, weights and predictions are unchanged. From-scratch training still awaits user confirmation.'
+s.notes_slide.notes_text_frame.text=english;target=out/'Visibility_Calibration_Update_EN.pptx';p.save(target);q=Presentation(target);assert len(q.slides)==2
+with zipfile.ZipFile(prior) as old,zipfile.ZipFile(target) as new:
+ assert new.testzip() is None
+ for name in ['ppt/slides/slide1.xml','ppt/notesSlides/notesSlide1.xml']:assert old.read(name)==new.read(name),name
+for slide in q.slides:
+ for sh in slide.shapes:assert sh.left>=0 and sh.top>=0 and sh.left+sh.width<=q.slide_width and sh.top+sh.height<=q.slide_height
+assert sha(main)==main_sha and sha(prior)==prior_sha
+first=(prior_doc/'SPEAKER_NOTES_zh_TW.md').read_text().split('## 第1頁｜',1)[1]
+notes='# Visibility與legacy geometry補充：兩頁繁體中文講稿\n\nV2保留原MSAA頁並新增legacy geometry／eligibility頁。主V6仍45頁、個人空白44／45不變。兩頁全為GT量測診斷，沒有新模型成績。\n\n## 第1頁｜'+first+'''
+
+## 第2頁｜Align render geometry before scoring
+
+前一頁發現raster depth和精確材料射線不同，接下來問：能不能把射線方法直接套到舊E3到E6資料？答案是先要對齊geometry phase。這六個舊開發來源在每幀最後一個5ms的implicitfast子步之後保存qpos，但當時derived geometry尚未重新forward。RGB和材料XYZ一起來自較早的geometry，所以兩者彼此一致；直接把保存qpos載回再forward，則會得到晚5ms的形狀。這不是整段影片錯一幀，也不改幀間0.1秒的間距。
+
+左圖畫同一個source frame內的兩個階段。只在evaluator用保存速度反向還原最後一次position integration，再forward，就能在全部1200幀重現原固定材料XYZ到7e-16m以內；UV也對上，點ID和frame mapping沒有變。這不是反向跑物理，也沒有恢復前一步速度或forces，不能拿來宣稱完整的過去動力學state已恢復；更沒有把這些privileged資訊給模型初始化。
+
+對齊後計算9600條固定材料ray，native MuJoCo與獨立plane、box、capsule、sphere和cylinder公式的交點符合凍結誤差門檻。接著只檢查參考資料的eligibility，不載入任何模型預測。原L18規則要求source50到64共15幀，每一幀都known且clean-visible，才能算某個點的recovery。右表列原raster規則和對齊ray的可用點數。
+
+Rope的static是8到8，moving和contact都是0到0；rigid則static7到8、moving0到8、contact0到4。尤其rigid moving原本沒有eligible events，不代表模型恢復率是0%，而是這項指標在該分母下沒有定義。改reference可能改變事件分母，但現在沒有重新算模型分數，也不是memory改善。
+
+每個regime只有一個開發來源，不能拿這六列比較一般rigid／deformable難度。差異也不能全部歸因於MSAA，還有最近像素、材料表面朝向、工具遮擋及15幀conjunction。本次保留原GT和原數字；正式採用新reference需要版本、phase、ray visibility和raster confidence分開定義，再驗證更多來源。
+
+最後提醒，舊native／memory rollout在第31幀後沒有真實RGB，因此mask flag消失後的預測準確不是讀到新觀測後的recovery。正式實驗要分開open-loop prediction和P1 reobservation。沒有新訓練，從零訓練仍等survey確認。
+'''
+(doc/'SPEAKER_NOTES_zh_TW.md').write_text(notes);shutil.copy2(Path(__file__),doc/'builder_operator.txt')
+meta=dict(status='passed_two_slide_visibility_v2',slides=2,pptx=str(target.relative_to(root)),pptx_sha256=sha(target),previous_pptx=str(prior.relative_to(root)),previous_pptx_sha256=prior_sha,first_slide_visible_XML_and_notes_exact=True,main_deck_unchanged=True,main_deck_sha256=main_sha,source_report_sha256=sha(e/'report.json'),source_publication_sha256=sha(e/'publication_audit.json'),operator_sha256=sha(__file__),scope='GT geometry/visibility diagnostics only; no model rescoring or training',native_office_rendering='unavailable; structural and source checks only')
+(doc/'VALIDATION.json').write_text(json.dumps(meta,indent=2)+'\n');(doc/'README.md').write_text('# Visibility calibration addendum V2\n\n[Two English slides]('+os.path.relpath(target,doc)+') · [兩頁繁體中文講稿](SPEAKER_NOTES_zh_TW.md) · [Legacy geometry／eligibility完整報告]('+os.path.relpath(root/'docs/experiments/2026-10-27-world-memory/LEGACY_REFERENCE_ALIGNMENT_zh_TW.md',doc)+')\n\nV1 first slide and notes preserved exactly; original V1 file remains available. GT diagnostics only; no learned-model result.\n')
+latest=root/'docs/presentations/weekly_20261027/LATEST.json';m=json.loads(latest.read_text());entry=next(v for v in m['addenda'] if v['name']=='Visibility / MSAA calibration');old=dict(entry);entry.update(name='Visibility / geometry alignment calibration',slides=2,pptx=meta['pptx'],chinese_speaker_notes=str((doc/'SPEAKER_NOTES_zh_TW.md').relative_to(root)),validation=str((doc/'VALIDATION.json').relative_to(root)),previous_delivery=old);latest.write_text(json.dumps(m,indent=2)+'\n');print(json.dumps(meta,indent=2))

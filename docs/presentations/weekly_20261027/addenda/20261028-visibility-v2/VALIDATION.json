@@ -1,0 +1,16 @@
+{
+  "status": "passed_two_slide_visibility_v2",
+  "slides": 2,
+  "pptx": "results/weekly_progress_20261028_visibility_addendum_v2/Visibility_Calibration_Update_EN.pptx",
+  "pptx_sha256": "2e71b0c3641edcf0a6b5148557dd6bc67dcae696f18585602c9479334f724f5c",
+  "previous_pptx": "results/weekly_progress_20261028_visibility_addendum/Visibility_Calibration_Update_EN.pptx",
+  "previous_pptx_sha256": "fa22517ae12a20faeec63419b9b8f4ac06e5af2542f8f58c36e12e8ad0f33438",
+  "first_slide_visible_XML_and_notes_exact": true,
+  "main_deck_unchanged": true,
+  "main_deck_sha256": "2a8090ba1003e7ab7f47f0745038b66e512533e392014a3e3af6f126efdaa1db",
+  "source_report_sha256": "1a1bf69a571e7305fc2c3c3ce7833afb73c73da036d80d94f2ebcc65835f4c8c",
+  "source_publication_sha256": "d9e0db795723e5a84d2bde7375bcbcc98e7eb30fca3953c316dd7e8b2ed91bc9",
+  "operator_sha256": "e0fb00e8ef183a34ea9fc542e54e951338931ec3492d9e04876b74152b7d2154",
+  "scope": "GT geometry/visibility diagnostics only; no model rescoring or training",
+  "native_office_rendering": "unavailable; structural and source checks only"
+}

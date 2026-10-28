@@ -1,5 +1,7 @@
 # Weekly Progress — English Deck
 
+**2026-10-28 visibility addendum V2: 2 slides.** [English PPTX](../../../results/weekly_progress_20261028_visibility_addendum_v2/Visibility_Calibration_Update_EN.pptx) · [兩頁中文講稿](addenda/20261028-visibility-v2/SPEAKER_NOTES_zh_TW.md) · [Legacy reference alignment](../../experiments/2026-10-27-world-memory/LEGACY_REFERENCE_ALIGNMENT_zh_TW.md). V1 first slide and notes are unchanged; second slide explains the5ms export phase and eligibility denominators. GT diagnostics only, no model rescoring.
+
 **2026-10-28 addendum: visibility / MSAA calibration.** [1 English slide](../../../results/weekly_progress_20261028_visibility_addendum/Visibility_Calibration_Update_EN.pptx) · [逐頁繁體中文講稿](addenda/20261028-visibility/SPEAKER_NOTES_zh_TW.md) · [完整控制實驗與圖表](../../experiments/2026-10-27-world-memory/NATURAL_VISIBILITY_CALIBRATION_zh_TW.md). Saved-state4x replay matches96 original depth values; MSAA-off removes most pixel-center depth bias. GT calibration only; original references/gate flags retained.
 
 **2026-10-28 addendum: cloth observation-window identifiability.** [1 English slide](../../../results/weekly_progress_20261028_cloth_addendum/Cloth_Identifiability_Update_EN.pptx) · [逐頁繁體中文講稿](addenda/20261028-cloth/SPEAKER_NOTES_zh_TW.md) · [完整來源分析與圖表](../../experiments/2026-10-27-world-memory/CLOTH_IDENTIFIABILITY_zh_TW.md). H9 observations/actions become identical during occlusion, but qualified reappearance already exposes new distinguishing cues. GT analysis only; no learned-model result.

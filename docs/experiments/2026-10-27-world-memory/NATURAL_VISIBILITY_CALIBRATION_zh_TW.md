@@ -2,6 +2,8 @@
 
 2026-10-28。這次找到並驗證了一個**量測設定問題**：原自然場景使用 4× MSAA 的 renderer depth，卻把保存的值當成投影後整數像素中心的深度。對這次測到的 NVIDIA／MuJoCo 3.3.0 管線，兩者約差 0.375 個垂直像素；再加上投影四捨五入，會把幾何上可見的材料點排入 ambiguous 區。
 
+**後續 legacy 適用性核對已完成：[舊資料幾何 phase／eligibility](LEGACY_REFERENCE_ALIGNMENT_zh_TW.md)。**六個舊 development sources 的 render geometry 比保存 qpos 早一個 5 ms position-integration 子步；evaluator-only 還原後，全部 1,200 幀固定材料 XYZ 可精確重現。L18 部分 rigid eligibility 分母改變；尚未改 GT 或重新評分模型，不能把自然資料的直接 replay 規則原樣套到 legacy。
+
 最直接的例子是 rigid 的 f93、f95：八個點都幾何可見，原規則卻只承認三個「確定可見」。**原分數、原 GT、原 FAIL 判定全部保留**；本頁是校準與原因定位，沒有把更換量測後的開發結果追認為正式通過。
 
 這不是 IWS 預測，也沒有使用模型、訓練或生成新物理軌跡。官方 pretrained PushT 的 [clean／partial／full 實驗](PUSHT_PRETRAINED_OCCLUSION_V2_zh_TW.md)是另一條線，沒有用到本頁這套 MuJoCo 深度標籤。

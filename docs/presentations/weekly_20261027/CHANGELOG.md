@@ -60,3 +60,9 @@ Two English slides plus Chinese script. Correct the uncalibrated natural-scene b
 - Existing-state controlled depth renders:96 original4x values reproduce exactly; changing MSAA to0 lowers pixel-center depth residual1.886mm to3.19µm (3-source macro,2frames/source).
 - Geometric visibility and raster confidence separated; no new learned-model inference/training, originalGT andFAIL gates unchanged.
 - One layout draft retained, final shape/table/font-wrap/ZIP/notes checks passed; Pillow preview viewed, native Office renderer unavailable.
+
+## 2026-10-28 — visibility addendum V2 / legacy reference applicability
+
+-2-pageaddendum preservesV1 first visible slideXML andnotes exactly, addsnativephase diagram/L18eligibilitytable. OldV1remainsavailable; mainV6unchanged45/38andblank44/45.
+-6development sources:1200frames rendergeometry reproducedafterinverse5mspositionintegration;9600native/analyticrayschecked;54eligibilitywindowsindependentlyreadback.
+-No newmodelscore/training/referenceoverwrite. Nativefont/bounds/table/source/notes/ZIPchecksandPillowapproximatepreviewpass;nativeOfficerenderunavailable.

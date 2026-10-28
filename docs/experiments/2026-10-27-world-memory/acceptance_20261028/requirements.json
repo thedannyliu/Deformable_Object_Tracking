@@ -61,7 +61,11 @@
         },
         {
           "path": "docs/experiments/2026-10-27-world-memory/NATURAL_VISIBILITY_CALIBRATION_zh_TW.md",
-          "sha256": "ba7f30d0e264b03d6359b6ccc5813de2e6b96f4a5cc452ca878a2f92dec2797d"
+          "sha256": "ba3d4fe0160732c1bbc5241659e77d2a6652a1a507edd8ee51ad8a8d7ad10929"
+        },
+        {
+          "path": "docs/experiments/2026-10-27-world-memory/LEGACY_REFERENCE_ALIGNMENT_zh_TW.md",
+          "sha256": "cb19608531f4069c088c46c61e0bb8e968b298c7b65422b0c30b45e3007a41ca"
         }
       ],
       "limits": "Original gate flags retained. Continuous-ray/raster visibility differ; MSAA depth bias verified on saved states. Revised reference/source validation and competent clean WM still missing."
@@ -113,7 +117,11 @@
         },
         {
           "path": "docs/experiments/2026-10-27-world-memory/NATURAL_VISIBILITY_CALIBRATION_zh_TW.md",
-          "sha256": "ba7f30d0e264b03d6359b6ccc5813de2e6b96f4a5cc452ca878a2f92dec2797d"
+          "sha256": "ba3d4fe0160732c1bbc5241659e77d2a6652a1a507edd8ee51ad8a8d7ad10929"
+        },
+        {
+          "path": "docs/experiments/2026-10-27-world-memory/LEGACY_REFERENCE_ALIGNMENT_zh_TW.md",
+          "sha256": "cb19608531f4069c088c46c61e0bb8e968b298c7b65422b0c30b45e3007a41ca"
         }
       ],
       "limits": "18fitsartifact-levelcomplete;14702/19800forecastmanifests;13/18completeproducergroups;largearrayfreshreadbacknotdone"
@@ -181,7 +189,7 @@
       "evidence": [
         {
           "path": "docs/experiments/2026-10-27-world-memory/IWS_FROM_SCRATCH_SURVEY_zh_TW.md",
-          "sha256": "a64262e04fec6f347ac97b7eb56e0b18866c828d8aa360d97ac4613f71359fcf"
+          "sha256": "82e22e9f110f95f18d63f77df512d15d4bbaab6b998d6135b178f1aaf360dd35"
         }
       ],
       "limits": "No new training/download/collection/install/W&Buploadforthislineuntiluserconfirms"

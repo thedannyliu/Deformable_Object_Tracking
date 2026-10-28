@@ -1,0 +1,15 @@
+{
+  "protocol": "legacy-development-render-state-visibility-applicability-v1",
+  "cohorts": [
+    {"kind": "rope", "manifest": "data/world_memory/sim_v1/manifest.json"},
+    {"kind": "rigid", "manifest": "data/world_memory/sim_rigid_v3/manifest.json"}
+  ],
+  "seeds": [10000, 10001, 10002],
+  "lengths": [0, 4, 5, 9, 10, 18, 20, 36, 40],
+  "maximum_aligned_xyz_delta_m": 0.000000000001,
+  "maximum_intersection_delta_m": 0.00000001,
+  "endpoint_tolerance_m": 0.000001,
+  "role": "Development reference diagnostics, no model rescoring or GT/timestamp revision. Fixed preselected sources; no held-out test.",
+  "state_reconstruction": "Undo ONE final implicitfast position integration with saved qvel and dt=.005; must reproduce original XYZ/UV on ALL200frames before interpreting rays. Privileged evaluator only, never model input.",
+  "eligibility": "Original evaluator: all15 source frames32+L..46+L are known clean-visible, eight fixed IDs, per-source denominator; diagnostic new mask kept separate."
+}

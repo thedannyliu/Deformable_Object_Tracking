@@ -2,6 +2,8 @@
 
 更新：2026-10-28。**E0–E6尚未全部驗收完成。**本文件先解釋研究，再列實驗與證據；排程、配額與各時間點的完成數放在第14節。
 
+**新增 legacy 參考適用性核對：**[舊資料 render geometry／eligibility](LEGACY_REFERENCE_ALIGNMENT_zh_TW.md)驗證六個 development sources 的 qpos 與 RGB-derived geometry 有 5 ms 積分階段差；只在 evaluator 還原後，1,200 幀材料座標可重現，且部分 recovery 分母明顯改變。沒有改寫 GT／timestamps 或重算模型分數，all-point XYZ 數值定義仍保留。
+
 **新增 GT 量測校準：**[自然 visibility／MSAA 控制實驗](NATURAL_VISIBILITY_CALIBRATION_zh_TW.md)核對 30,720 條射線，並以同一保存狀態的 4×／0× MSAA 重播，確認原深度取樣與像素中心的偏差會影響 known-visible 分母。Rigid f93／f95 的八點幾何可見，舊 confidence 僅保留三點；原 FAIL 仍保留。Visibility 分層／recovery eligibility 需重新校準；固定 XYZ、all-point position error 與官方實拍 PushT 結果未改。沒有新模型訓練或推論。
 
 **新增 A／B 設計核對：**[Cloth 歷史視窗與目標可辨識性](CLOTH_IDENTIFIABILITY_zh_TW.md)顯示，三組配對的 H9 真實 RGB＋actions 在目標 f136–152 完全相同，但 f152 的兩個 GT 影像只差 1 個像素；原充分重現段已重新讀到不同觀測。因此必須分開 hidden 物理狀態、首次露出與讀入 reveal 後的恢復，不把後段成功直接歸因於遮擋前 memory。這是既有來源分析，不是模型推論結果。

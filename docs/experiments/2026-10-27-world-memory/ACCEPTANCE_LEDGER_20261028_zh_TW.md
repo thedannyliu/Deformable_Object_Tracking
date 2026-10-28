@@ -4,6 +4,8 @@
 
 ## 1. 本次新增了哪些可靠證據？
 
+- Legacy 參考適用性：[六來源 geometry phase／eligibility](LEGACY_REFERENCE_ALIGNMENT_zh_TW.md)把保存 qpos 與 render geometry 的 5 ms 階段差分開，1,200 幀座標與9,600 rays核對通過；L18部分rigid分母改變，未重新評分或採用新GT。這是既有參考的診斷，不取代正式E4–E6結果。
+
 - 自然 visibility：[30,720-ray 幾何核對與 MSAA 因果控制](NATURAL_VISIBILITY_CALIBRATION_zh_TW.md)定位 rigid confidence gate 的取樣偏差；96 個 4× 重播深度值與原資料完全相同，關閉 MSAA 後 pixel-center residual 降至微米量級。未改 canonical GT／原 FAIL，visibility 分層與 eligibility 尚需校準。
 
 - 官方實拍PushT：clean／partial／full六組完成、所有pretrained參數與buffers不變、八支影片獨立解碼；這是合成P1影像干預，非自然物理橋或memory結論。
