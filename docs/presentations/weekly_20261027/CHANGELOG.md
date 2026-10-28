@@ -53,3 +53,10 @@ Two English slides plus Chinese script. Correct the uncalibrated natural-scene b
 - Existing3paired GT sources: H9 inputs equal for targets136–152; first revealed target differs by1pixel; later qualified reveal inputs no longer equal.
 - No model inference/training/simulation. Source-only finding refines memory attribution endpoints.
 - First layout draft retained after font-wrap risk check; shorter captions/body used in final. ZIP/media/notes/shape/font-wrap checks passed; native Office rendering unavailable.
+
+## 2026-10-28 — visibility / MSAA calibration addendum
+
+- One English slide with native numeric table, detailed Chinese script and source-hash validation; fullV6 stays45pages/38movies, blank44/45 preserved.
+- Existing-state controlled depth renders:96 original4x values reproduce exactly; changing MSAA to0 lowers pixel-center depth residual1.886mm to3.19µm (3-source macro,2frames/source).
+- Geometric visibility and raster confidence separated; no new learned-model inference/training, originalGT andFAIL gates unchanged.
+- One layout draft retained, final shape/table/font-wrap/ZIP/notes checks passed; Pillow preview viewed, native Office renderer unavailable.

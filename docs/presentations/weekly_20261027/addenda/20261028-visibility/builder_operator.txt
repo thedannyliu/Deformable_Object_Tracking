@@ -1,0 +1,63 @@
+from pathlib import Path
+import hashlib,json,os,shutil,zipfile
+from pptx import Presentation
+from pptx.util import Inches,Pt
+from pptx.dml.color import RGBColor
+root=Path.cwd();e=root/'docs/experiments/2026-10-27-world-memory/natural_ray_audit_v1';r=json.loads((e/'msaa_replay.json').read_text());a=json.loads((e/'publication_audit.json').read_text());assert r['status']=='passed_saved_state_MSAA_replay' and a['status']=='passed_independent_source_MSAA_readback'
+out=root/'results/weekly_progress_20261028_visibility_addendum';doc=root/'docs/presentations/weekly_20261027/addenda/20261028-visibility';out.mkdir(exist_ok=False);doc.mkdir(parents=True,exist_ok=False)
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+main=root/'results/weekly_progress_20261027_v6/Weekly_Progress_EN.pptx';original=sha(main)
+p=Presentation();p.slide_width=Inches(13.333333);p.slide_height=Inches(7.5);s=p.slides.add_slide(p.slide_layouts[6])
+def txt(t,x,y,w,h,size=20,bold=False,color='16212D'):
+ f=s.shapes.add_textbox(Inches(x),Inches(y),Inches(w),Inches(h)).text_frame;f.word_wrap=True
+ for i,line in enumerate(t.split('\n')):
+  q=f.paragraphs[0] if i==0 else f.add_paragraph();q.text=line;q.font.name='Aptos';q.font.size=Pt(size);q.font.bold=bold;q.font.color.rgb=RGBColor.from_string(color)
+title='Visibility errors can come from sampling'
+txt('GT CALIBRATION / VERIFIED SAVED-STATE CONTROL',.65,.2,12,.3,12,True,'127F91');txt(title,.65,.72,12,.7,30,True);txt('Same MuJoCo states and camera | Three development sources | No world-model inference',.65,1.5,12,.45,17,False,'64717D')
+mean4=sum(c['mode_summaries'][0]['pixel_ray_center_depth_mean_absolute_m'] for c in r['cases'])/3
+mean0=sum(c['mode_summaries'][1]['pixel_ray_center_depth_mean_absolute_m'] for c in r['cases'])/3
+assert a['total_original_4x_depth_values_exact']==96
+txt('Depth error vs pixel-center ray',.8,2.3,6.2,.5,22,True)
+txt('4x MSAA',.8,3.08,2.6,.4,20,True,'EA580C');txt(f'{mean4*1000:.3f} mm',.8,3.65,3.15,.7,34,True)
+txt('MSAA off',4.05,3.08,2.6,.4,20,True,'2563EB');txt(f'{mean0*1e6:.2f} µm',4.05,3.65,2.8,.7,34,True)
+txt('96 replay depth values match the original exactly.',.8,4.85,6.35,.85,19,True,'127F91');txt('Mean across 3 sources; 2 saved frames and\n2 views per source. Original GT labels retained.',.8,5.78,6.35,.9,17,False,'64717D')
+txt('Known-visible points at old boundaries',7.55,2.3,5.1,.9,21,True)
+table=s.shapes.add_table(4,4,Inches(7.55),Inches(3.25),Inches(5.05),Inches(2.25)).table
+headers=['Seed / frame','4x','Off','Ray']
+values=[]
+for c,check in zip(r['cases'],a['MSAA_checks']):values.append([f"{c['seed']} / {c['frames'][1]}",str(check['boundary_known_visible_4x']),str(check['boundary_known_visible_0x']),'8'])
+for i,row in enumerate([headers]+values):
+ for j,value in enumerate(row):
+  cell=table.cell(i,j);cell.text=value;cell.fill.solid();cell.fill.fore_color.rgb=RGBColor.from_string('E8F3F5' if i==0 else 'FFFFFF')
+  for q in cell.text_frame.paragraphs:q.font.name='Aptos';q.font.size=Pt(16);q.font.bold=i==0;q.font.color.rgb=RGBColor.from_string('16212D')
+for j,w in enumerate([2.35,.9,.9,.9]):table.columns[j].width=Inches(w)
+txt('Ray = continuous material visibility.\nPixel-center confidence is a different quantity.',7.55,5.78,5.05,1.05,17,False,'64717D')
+txt('Calibrate material visibility separately from raster confidence. No memory conclusion follows.',.65,7.02,12,.27,13,False,'64717D')
+english='This is a GT measurement calibration, not a learned model result. An independent CPU audit compares30,720 MuJoCo and analytic ray intersections on saved rope/rigid states, preserving all material identities. At rigid frames93 and95, all8 points are geometrically visible but old depth confidence retains only3. We causally test the sampling setting by replaying the same three rigid sources at frame0 and their original return boundary with4x MSAA and MSAA disabled. All96 original4x float32 query depths reproduce exactly. Mean error versus the same rounded-pixel-center rays falls from1.886mm to3.19micrometers. Known-visible counts at the boundaries change3to8,3to7,6to8. MSAA-off is still a raster proxy: at95 one point remains ambiguous, and125 still has an independent object-area threshold. We do not overwrite GT or retroactively mark V7 passed. Visibility-dependent metrics and recovery eligibility require calibration; fixedXYZ and all-point position errors retain their numerical definitions. Real pretrained PushT RGB interventions use a different pipeline. No new training, model inference or physics stepping; from-scratch survey approval is still pending.'
+s.notes_slide.notes_text_frame.text=english;target=out/'Visibility_Calibration_Update_EN.pptx';p.save(target);q=Presentation(target);assert len(q.slides)==1 and q.slides[0].notes_slide.notes_text_frame.text==english
+assert sha(main)==original
+for sh in q.slides[0].shapes:assert sh.left>=0 and sh.top>=0 and sh.left+sh.width<=q.slide_width and sh.top+sh.height<=q.slide_height
+actual=[[cell.text for cell in row.cells] for row in next(sh.table for sh in q.slides[0].shapes if sh.has_table).rows];assert actual==[headers]+values
+with zipfile.ZipFile(target) as z:assert z.testzip() is None
+notes='''# Visibility／MSAA補充：逐頁繁體中文講稿
+
+一頁英文補充搭配V6主簡報。原主簡報45頁、codec兩頁與cloth一頁補充都保留；本頁是GT量測校準，不是新模型結果。
+
+## 第1頁｜Visibility errors can come from sampling
+
+我們原先要求至少四個確定可見的固定材料點，才能把重現區間納入評分。但「確定可見」原本是用投影後最近像素的深度，和材料點的精確深度比較；兩者不是同一條視線。這頁先說明量測器本身的一個問題，避免把它誤讀成環境沒有讓物體重現，或模型缺乏記憶。
+
+先做不需要GPU的幾何核對：原有rope和rigid各三個開發來源，每段160幀、八個固定材料點、兩種board視圖，同時算材料精確射線與最近像素中心射線。MuJoCo native ray和獨立plane／box／capsule解析公式的30,720條交點距離都符合凍結容忍值；最大差約2.33e-11m。Rigid的第93和95幀，八個點其實都幾何可見，但原confidence只留下三個，其他五個落在ambiguous band。
+
+為了定位原因，我們只重播同一份已保存狀態，不重新跑物理、不施加新動作、不使用world model。每個rigid來源固定看第0幀，以及它原先有效return區間結束後的第一幀。相機、state、points、硬體和renderer版本全部相同，只改4x MSAA和關閉MSAA。先驗證原設定：96個float32深度值和先前資料逐值完全一致，避免比較到不同的環境重播。
+
+左邊是對同一整數像素中心射線的平均絕對深度差。原4x約1.886mm，關閉MSAA後約3.19微米。這是三個來源等權平均；每來源兩個固定幀、兩個board視圖、八個點，沒有把這些samples當成獨立場景做顯著性檢定。實際讀出的GL sample0位置是bottom-origin0.375、0.125，影像翻轉後，相對pixel center有正0.375個垂直像素位移，和保存深度反推的偏移一致。這個受控比較支持本管線的subpixel sampling會影響depth confidence，不能泛化到所有MuJoCo版本和硬體。
+
+右邊是原邊界幀的可用點數。三個來源在4x設定下分別3、3、6個；關閉MSAA變8、7、8個；精確材料ray都是8個。第95幀還有一點ambiguous，因為即使沒有MSAA，最近整數像素也不是材料點本身。第125幀另有原物體面積284小於門檻285的問題，所以不能把所有失敗都歸因於MSAA。
+
+結論是正式GT必須把連續材料visibility、raster confidence與object pixel coverage分開定義。這次原GT、原FAIL、原數值都保留，尚未追認rigid V7正式通過；需要新reference版本與來源驗證。Visibility分層、recovery eligibility與訓練使用的visibility auxiliary labels需要校準，但固定XYZ和舊all-point position error的數值定義沒變。官方實拍PushT的pretrained／partial／full RGB實驗沒有使用這套MuJoCo深度標籤，也沒有因本頁被改動。沒有新訓練，從零訓練仍等survey確認。
+'''
+(doc/'SPEAKER_NOTES_zh_TW.md').write_text(notes);shutil.copy2(Path(__file__),doc/'builder_operator.txt')
+meta=dict(status='passed_one_slide_visibility_calibration',slides=1,pptx=str(target.relative_to(root)),pptx_sha256=sha(target),source_MSAA_report_sha256=sha(e/'msaa_replay.json'),source_publication_sha256=sha(e/'publication_audit.json'),operator_sha256=sha(__file__),main_deck_unchanged=True,main_deck_sha256=original,table_exactly_matches_verified_source=True,native_office_rendering='unavailable; shape/table/notes/ZIP validated',scope='Saved-state GT calibration; no learned-model result')
+(doc/'VALIDATION.json').write_text(json.dumps(meta,indent=2)+'\n');(doc/'README.md').write_text('# Visibility calibration addendum\n\n[One English slide]('+os.path.relpath(target,doc)+') · [繁體中文逐頁講稿](SPEAKER_NOTES_zh_TW.md) · [完整方法／數據／圖表]('+os.path.relpath(root/'docs/experiments/2026-10-27-world-memory/NATURAL_VISIBILITY_CALIBRATION_zh_TW.md',doc)+')\n\nGT measurement calibration only. Original references and FAIL flags retained; no new model inference or training. FullV6 and blank demo pages unchanged.\n')
+latest=root/'docs/presentations/weekly_20261027/LATEST.json';m=json.loads(latest.read_text());m.setdefault('addenda',[]).append(dict(date='2026-10-28',name='Visibility / MSAA calibration',slides=1,pptx=meta['pptx'],chinese_speaker_notes=str((doc/'SPEAKER_NOTES_zh_TW.md').relative_to(root)),validation=str((doc/'VALIDATION.json').relative_to(root))));latest.write_text(json.dumps(m,indent=2)+'\n');print(json.dumps(meta,indent=2))

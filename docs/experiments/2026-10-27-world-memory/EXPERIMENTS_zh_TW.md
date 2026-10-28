@@ -2,6 +2,8 @@
 
 更新：2026-10-28。**E0–E6尚未全部驗收完成。**本文件先解釋研究，再列實驗與證據；排程、配額與各時間點的完成數放在第14節。
 
+**新增 GT 量測校準：**[自然 visibility／MSAA 控制實驗](NATURAL_VISIBILITY_CALIBRATION_zh_TW.md)核對 30,720 條射線，並以同一保存狀態的 4×／0× MSAA 重播，確認原深度取樣與像素中心的偏差會影響 known-visible 分母。Rigid f93／f95 的八點幾何可見，舊 confidence 僅保留三點；原 FAIL 仍保留。Visibility 分層／recovery eligibility 需重新校準；固定 XYZ、all-point position error 與官方實拍 PushT 結果未改。沒有新模型訓練或推論。
+
 **新增 A／B 設計核對：**[Cloth 歷史視窗與目標可辨識性](CLOTH_IDENTIFIABILITY_zh_TW.md)顯示，三組配對的 H9 真實 RGB＋actions 在目標 f136–152 完全相同，但 f152 的兩個 GT 影像只差 1 個像素；原充分重現段已重新讀到不同觀測。因此必須分開 hidden 物理狀態、首次露出與讀入 reveal 後的恢復，不把後段成功直接歸因於遮擋前 memory。這是既有來源分析，不是模型推論結果。
 
 **2026-10-28收尾：**[官方pretrained PushT clean／partial／full](PUSHT_PRETRAINED_OCCLUSION_V2_zh_TW.md)已完成六組A100推論與八支影片獨立核對；模型全部參數與buffers不變，兩來源各24幀full遮擋通過source影像檢視。這仍是合成定時影像遮擋與P1診斷，不能歸因於memory。另有[從零訓練完整survey](IWS_FROM_SCRATCH_SURVEY_zh_TW.md)，依你的要求等待確認，尚未啟動下載／訓練。

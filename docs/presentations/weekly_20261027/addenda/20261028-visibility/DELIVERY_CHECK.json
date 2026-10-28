@@ -1,0 +1,156 @@
+{
+  "status": "passed",
+  "local_markdown_links": 66,
+  "all_artifact_requirement_and_source_hashes_valid": true,
+  "slide_font_wrap_estimates": [
+    {
+      "text": "GT CALIBRATION / VERIFIED SAVED-STATE CONTROL",
+      "estimated_height_px": 19.2,
+      "available_height_px": 19.2
+    },
+    {
+      "text": "Visibility errors can come from sampling",
+      "estimated_height_px": 48.0,
+      "available_height_px": 57.6
+    },
+    {
+      "text": "Same MuJoCo states and camera | Three development sources | No world-model inference",
+      "estimated_height_px": 27.6,
+      "available_height_px": 33.6
+    },
+    {
+      "text": "Depth error vs pixel-center ray",
+      "estimated_height_px": 34.8,
+      "available_height_px": 38.4
+    },
+    {
+      "text": "4x MSAA",
+      "estimated_height_px": 32.4,
+      "available_height_px": 28.8
+    },
+    {
+      "text": "1.886 mm",
+      "estimated_height_px": 54.0,
+      "available_height_px": 57.6
+    },
+    {
+      "text": "MSAA off",
+      "estimated_height_px": 32.4,
+      "available_height_px": 28.8
+    },
+    {
+      "text": "3.19 µm",
+      "estimated_height_px": 54.0,
+      "available_height_px": 57.6
+    },
+    {
+      "text": "96 replay depth values match the original exactly.",
+      "estimated_height_px": 60.0,
+      "available_height_px": 72.0
+    },
+    {
+      "text": "Mean across 3 sources; 2 saved frames and\n2 views per source. Original GT labels retained.",
+      "estimated_height_px": 55.2,
+      "available_height_px": 76.8
+    },
+    {
+      "text": "Known-visible points at old boundaries",
+      "estimated_height_px": 67.2,
+      "available_height_px": 76.8
+    },
+    {
+      "text": "Seed / frame",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "4x",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "Off",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "Ray",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "40000 / 93",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "3",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "8",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "8",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "40001 / 95",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "3",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "7",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "8",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "40002 / 125",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "6",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "8",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "8",
+      "estimated_height_px": 25.2,
+      "available_height_px": 44.4
+    },
+    {
+      "text": "Ray = continuous material visibility.\nPixel-center confidence is a different quantity.",
+      "estimated_height_px": 82.8,
+      "available_height_px": 91.2
+    },
+    {
+      "text": "Calibrate material visibility separately from raster confidence. No memory conclusion follows.",
+      "estimated_height_px": 20.4,
+      "available_height_px": 16.32
+    }
+  ],
+  "approximate_preview": "results/weekly_progress_20261028_visibility_addendum/approximate_preview.png",
+  "approximate_preview_sha256": "96476ec19abad1c8343de7d379687f46640757a4a405b3917a1ad973be33ff02",
+  "rendering_scope": "Pillow approximation with DejaVu fallback; NOT native Office rendering",
+  "operator_sha256": "51ebd178b038a664e5efeb4fe895a023a4e4faf610e111f67e3a98dfad2e13fe"
+}

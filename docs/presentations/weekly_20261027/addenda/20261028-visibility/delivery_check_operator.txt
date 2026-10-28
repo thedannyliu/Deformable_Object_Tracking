@@ -1,0 +1,45 @@
+from pathlib import Path
+import hashlib,json,re
+from PIL import Image,ImageDraw,ImageFont
+from pptx import Presentation
+root=Path.cwd();base=root/'docs/experiments/2026-10-27-world-memory';e=base/'natural_ray_audit_v1';doc=root/'docs/presentations/weekly_20261027/addenda/20261028-visibility'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+a=json.loads((e/'publication_audit.json').read_text())
+for name,digest in a['artifacts'].items():assert sha(e/name)==digest,name
+assert a['total_original_4x_depth_values_exact']==96
+for q in json.loads((base/'acceptance_20261028/requirements.json').read_text())['requirements']:
+ for v in q['evidence']:assert sha(root/v['path'])==v['sha256'],v
+links=0
+for f in [base/'NATURAL_VISIBILITY_CALIBRATION_zh_TW.md',base/'NATURAL_RIGID_V7_CLOSURE_zh_TW.md',base/'NATURAL_DEVELOPMENT_zh_TW.md',base/'ACCEPTANCE_LEDGER_20261028_zh_TW.md',doc/'README.md']:
+ for target in re.findall(r'\]\(([^)]+)\)',f.read_text()):
+  if '://' in target or target.startswith('#'):continue
+  assert (f.parent/target.split('#')[0]).exists(),(f,target);links+=1
+m=json.loads((doc/'VALIDATION.json').read_text());target=root/m['pptx'];assert sha(target)==m['pptx_sha256'];assert sha(e/'publication_audit.json')==m['source_publication_sha256'];assert sha(e/'msaa_replay.json')==m['source_MSAA_report_sha256'];assert sha(root/'results/weekly_progress_20261027_v6/Weekly_Progress_EN.pptx')==m['main_deck_sha256']
+p=Presentation(target);canvas=Image.new('RGB',(1280,720),'white');draw=ImageDraw.Draw(canvas);measurements=[]
+def draw_frame(f,x,y,w,h):
+ available=(w-f.margin_left-f.margin_right)/914400*96;top=y+f.margin_top/914400*96
+ for q in f.paragraphs:
+  font=ImageFont.truetype('/usr/share/fonts/dejavu-sans-fonts/DejaVuSans'+('-Bold' if q.font.bold else '')+'.ttf',round(q.font.size.pt*96/72));line='';wrapped=[]
+  for word in q.text.split():
+   trial=(line+' '+word).strip()
+   if line and font.getlength(trial)>available:wrapped.append(line);line=word
+   else:line=trial
+  if line:wrapped.append(line)
+  for line in wrapped:draw.text((x+f.margin_left/914400*96,top),line,fill='#'+str(q.font.color.rgb),font=font);top+=font.size*1.2
+ height=(h-f.margin_top-f.margin_bottom)/914400*96;estimated=top-(y+f.margin_top/914400*96)
+ assert estimated<=height+5,(f.text,estimated,height)
+ measurements.append(dict(text=f.text,estimated_height_px=round(estimated,2),available_height_px=round(height,2)))
+for sh in p.slides[0].shapes:
+ x=sh.left/914400*96;y=sh.top/914400*96
+ if sh.has_text_frame:draw_frame(sh.text_frame,x,y,sh.width,sh.height)
+ if sh.has_table:
+  table=sh.table;cy=y
+  for i,row in enumerate(table.rows):
+   cx=x
+   for j,cell in enumerate(row.cells):
+    w=table.columns[j].width;h=row.height;draw.rectangle((cx,cy,cx+w/914400*96,cy+h/914400*96),fill='#'+str(cell.fill.fore_color.rgb),outline='#CAD5DC');draw_frame(cell.text_frame,cx,cy,w,h);cx+=w/914400*96
+   cy+=row.height/914400*96
+preview=target.parent/'approximate_preview.png';canvas.save(preview)
+notes=(doc/'SPEAKER_NOTES_zh_TW.md').read_text();assert notes.count('## 第1頁｜')==1 and 'Visibility errors can come from sampling' in notes
+result=dict(status='passed',local_markdown_links=links,all_artifact_requirement_and_source_hashes_valid=True,slide_font_wrap_estimates=measurements,approximate_preview=str(preview.relative_to(root)),approximate_preview_sha256=sha(preview),rendering_scope='Pillow approximation with DejaVu fallback; NOT native Office rendering',operator_sha256=sha(__file__))
+(doc/'DELIVERY_CHECK.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n');(doc/'delivery_check_operator.txt').write_text(Path(__file__).read_text());print(json.dumps({k:v for k,v in result.items() if k!='slide_font_wrap_estimates'},indent=2))

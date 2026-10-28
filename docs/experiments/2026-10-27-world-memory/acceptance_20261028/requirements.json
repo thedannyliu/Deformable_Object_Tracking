@@ -57,10 +57,14 @@
         },
         {
           "path": "docs/experiments/2026-10-27-world-memory/NATURAL_RIGID_V7_CLOSURE_zh_TW.md",
-          "sha256": "ff229be9a5a025d1ad74559c736e560181ebcdd6804d96a8cf6185f90c1e1e64"
+          "sha256": "aec4e85f0e54b736534deffd6fa98bf62c55ade85da2a2d7057e560795f23497"
+        },
+        {
+          "path": "docs/experiments/2026-10-27-world-memory/NATURAL_VISIBILITY_CALIBRATION_zh_TW.md",
+          "sha256": "ba7f30d0e264b03d6359b6ccc5813de2e6b96f4a5cc452ca878a2f92dec2797d"
         }
       ],
-      "limits": "NaturalropeGTandclothGTavailable;rigidcanonicalgatefails;codecdiagnosticsimprovebutcleannativedynamicsnotaccepted"
+      "limits": "Original gate flags retained. Continuous-ray/raster visibility differ; MSAA depth bias verified on saved states. Revised reference/source validation and competent clean WM still missing."
     },
     {
       "id": "E4",
@@ -106,6 +110,10 @@
         {
           "path": "docs/experiments/2026-10-27-world-memory/E6_RECOVERY_AUDITS.json",
           "sha256": "fcae0676227fa006656d1052b910cd2de2efe4336e8ceda3b6b1b2aa9cc730a5"
+        },
+        {
+          "path": "docs/experiments/2026-10-27-world-memory/NATURAL_VISIBILITY_CALIBRATION_zh_TW.md",
+          "sha256": "ba7f30d0e264b03d6359b6ccc5813de2e6b96f4a5cc452ca878a2f92dec2797d"
         }
       ],
       "limits": "18fitsartifact-levelcomplete;14702/19800forecastmanifests;13/18completeproducergroups;largearrayfreshreadbacknotdone"

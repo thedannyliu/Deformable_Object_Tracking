@@ -1,0 +1,2716 @@
+{
+  "status": "passed_independent_analytic_ray_diagnostic",
+  "role": "posthoc_development_geometry_diagnostic_no_reference_change",
+  "config": {
+    "protocol": "saved-natural-GT-continuous-ray-calibration-v1",
+    "cohorts": [
+      {
+        "input": "results/world_memory/natural_render_v5",
+        "kind": "rope",
+        "candidate": "paddle_legacy_bend"
+      },
+      {
+        "input": "results/world_memory/natural_rigid_render_v7",
+        "kind": "rigid",
+        "candidate": "paddle_legacy_bend"
+      }
+    ],
+    "seeds": [
+      40000,
+      40001,
+      40002
+    ],
+    "endpoint_tolerance_m": 1e-06,
+    "sensitivity_endpoint_tolerance_m": 0.0005,
+    "maximum_intersection_delta_m": 1e-08,
+    "input_scope": "Saved MuJoCo states; no mj_step, rendering or learned model. Fixed material IDs/offsets and source frame mapping unchanged.",
+    "pixel_convention": "Original focal=64/tan(fovy/2), center63.5, np.rint then clip0..127. Preserve original inside check0<=uv<128.",
+    "role": "Posthoc source-level development diagnostic only, not replacement GT or revised gate; rope/rigid scene settings differ.",
+    "storage_reservation_bytes": 1572864
+  },
+  "config_sha256": "2a38d35f1b513ce18b435d7840deef8b8f15aa2c1a94a9a160b1370d96cb200e",
+  "operator_sha256": "de7cd212dc581a29e63f380bbf0f0293d3455aa3773fda90a137fa40b0bd145d",
+  "code": {
+    "commit": "5d042a07473b0ad52f7895aa8e4d2c0610cbd675",
+    "package_sha256": {
+      "__init__.py": "558967a4cf2142fd77a68f9bc626fde9117ae1d78ab15ce4ea5df6efed9170aa",
+      "core.py": "18a25ef4f57cac6fcfd8ed6f5184dbfc1b4a1af7bbb7d4e3fa5c2ffc0863b03b",
+      "natural_ray_audit.py": "de7cd212dc581a29e63f380bbf0f0293d3455aa3773fda90a137fa40b0bd145d"
+    }
+  },
+  "environment": {
+    "mujoco": "3.3.0",
+    "numpy": "1.26.4"
+  },
+  "cases": [
+    {
+      "kind": "rope",
+      "seed": 40000,
+      "candidate": "paddle_legacy_bend",
+      "point_ids": [
+        "rope/ropeG0/surface0",
+        "rope/ropeG3/surface1",
+        "rope/ropeG7/surface2",
+        "rope/ropeG10/surface3",
+        "rope/ropeG13/surface4",
+        "rope/ropeG16/surface5",
+        "rope/ropeG20/surface6",
+        "rope/ropeG23/surface7"
+      ],
+      "source_report_sha256": "f16510db352bbe4c5e94790a8a1e5ce32260173947692bc2798ecd720044d57a",
+      "source_paths_and_hashes": [
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_development_v5/rope/paddle_legacy_bend/seed40000/trajectory.npz",
+          "sha256": "e95fc4d47e985bfe7c7c3bf437bb15a2e4727da85aa98fe27f552c7d47cb7130"
+        },
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_development_v5/rope/paddle_legacy_bend/seed40000/scene.xml",
+          "sha256": "77380845f76f0ef913f96ed86aab5c4d2210c592c8c9ab6d6503f53ddaafd5d4"
+        },
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_render_v5/rope/paddle_legacy_bend/seed40000/renders.npz",
+          "sha256": "49c1180c7f6b827e488d9fc834dc7760c68862ebe94166b2a53cfc3484dc5089"
+        }
+      ],
+      "original_render_gate_passed": true,
+      "original_full_interval": [
+        68,
+        85
+      ],
+      "original_return_interval": [
+        140,
+        160
+      ],
+      "geometry": [
+        {
+          "id": 0,
+          "name": "table",
+          "type": 0,
+          "group": 0,
+          "size": [
+            1.0,
+            1.0,
+            0.1
+          ]
+        },
+        {
+          "id": 1,
+          "name": "wall_left",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.02,
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": 2,
+          "name": "wall_right",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.02,
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": 3,
+          "name": "wall_back",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.5,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "id": 4,
+          "name": "wall_front",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.5,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "id": 5,
+          "name": "visual_baffle",
+          "type": 6,
+          "group": 5,
+          "size": [
+            0.4,
+            0.16,
+            0.01
+          ]
+        },
+        {
+          "id": 6,
+          "name": "left_tool",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.16,
+            0.025,
+            0.02
+          ]
+        },
+        {
+          "id": 7,
+          "name": "right_tool",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.16,
+            0.025,
+            0.02
+          ]
+        },
+        {
+          "id": 8,
+          "name": "ropeG0",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500000186264515,
+            0.0
+          ]
+        },
+        {
+          "id": 9,
+          "name": "ropeG1",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500000186264515,
+            0.0
+          ]
+        },
+        {
+          "id": 10,
+          "name": "ropeG2",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.01250000111758709,
+            0.0
+          ]
+        },
+        {
+          "id": 11,
+          "name": "ropeG3",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.01249999925494194,
+            0.0
+          ]
+        },
+        {
+          "id": 12,
+          "name": "ropeG4",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.01249999925494194,
+            0.0
+          ]
+        },
+        {
+          "id": 13,
+          "name": "ropeG5",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 14,
+          "name": "ropeG6",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499995529651642,
+            0.0
+          ]
+        },
+        {
+          "id": 15,
+          "name": "ropeG7",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 16,
+          "name": "ropeG8",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499995529651642,
+            0.0
+          ]
+        },
+        {
+          "id": 17,
+          "name": "ropeG9",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 18,
+          "name": "ropeG10",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 19,
+          "name": "ropeG11",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 20,
+          "name": "ropeG12",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499988079071045,
+            0.0
+          ]
+        },
+        {
+          "id": 21,
+          "name": "ropeG13",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 22,
+          "name": "ropeG14",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 23,
+          "name": "ropeG15",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 24,
+          "name": "ropeG16",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 25,
+          "name": "ropeG17",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499988079071045,
+            0.0
+          ]
+        },
+        {
+          "id": 26,
+          "name": "ropeG18",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 27,
+          "name": "ropeG19",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 28,
+          "name": "ropeG20",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499988079071045,
+            0.0
+          ]
+        },
+        {
+          "id": 29,
+          "name": "ropeG21",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500017881393433,
+            0.0
+          ]
+        },
+        {
+          "id": 30,
+          "name": "ropeG22",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499988079071045,
+            0.0
+          ]
+        },
+        {
+          "id": 31,
+          "name": "ropeG23",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500017881393433,
+            0.0
+          ]
+        }
+      ],
+      "views": [
+        {
+          "board": 0,
+          "all_inside_confusion": {
+            "old_False_ray_False": 443,
+            "old_False_ray_True": 191,
+            "old_True_ray_False": 19,
+            "old_True_ray_True": 627
+          },
+          "old_known_inside_confusion": {
+            "old_False_ray_False": 408,
+            "old_False_ray_True": 107,
+            "old_True_ray_False": 13,
+            "old_True_ray_True": 519
+          },
+          "old_ambiguous_inside": 233,
+          "known_false_hidden_pixel_hits_non_target": 56,
+          "known_false_hidden_pixel_hits_target": 51,
+          "endpoint_tolerance_changed_labels": 2,
+          "pixel_ray_vs_saved_raster_depth_mean_absolute_m": 0.003064387982587143,
+          "pixel_ray_vs_saved_raster_depth_max_absolute_m": 0.06104067461211371,
+          "alternate_return_interval_DIAGNOSTIC_ONLY": [
+            123,
+            160
+          ]
+        },
+        {
+          "board": 1,
+          "all_inside_confusion": {
+            "old_False_ray_False": 537,
+            "old_False_ray_True": 155,
+            "old_True_ray_False": 8,
+            "old_True_ray_True": 580
+          },
+          "old_known_inside_confusion": {
+            "old_False_ray_False": 520,
+            "old_False_ray_True": 80,
+            "old_True_ray_False": 6,
+            "old_True_ray_True": 493
+          },
+          "old_ambiguous_inside": 181,
+          "known_false_hidden_pixel_hits_non_target": 32,
+          "known_false_hidden_pixel_hits_target": 48,
+          "endpoint_tolerance_changed_labels": 1,
+          "pixel_ray_vs_saved_raster_depth_mean_absolute_m": 0.0028600462487342886,
+          "pixel_ray_vs_saved_raster_depth_max_absolute_m": 0.040755417806810135,
+          "alternate_return_interval_DIAGNOSTIC_ONLY": [
+            123,
+            160
+          ]
+        }
+      ],
+      "original_return_boundary_points": [],
+      "maximum_material_xyz_delta_m": 5.551115123125783e-17,
+      "maximum_uv_delta_px": 1.4210854715202004e-14,
+      "maximum_native_analytic_distance_delta_m": 9.020562075079397e-12,
+      "native_analytic_different_id_equal_distance_count": 4,
+      "diagnostic_arrays": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_ray_audit_v1/rope_seed40000.npz",
+      "diagnostic_arrays_sha256": "7f1445cd4526bef0c8436c19db39ad8ae4b2b2110f57406abde7dc11bbea45c9"
+    },
+    {
+      "kind": "rope",
+      "seed": 40001,
+      "candidate": "paddle_legacy_bend",
+      "point_ids": [
+        "rope/ropeG0/surface0",
+        "rope/ropeG3/surface1",
+        "rope/ropeG7/surface2",
+        "rope/ropeG10/surface3",
+        "rope/ropeG13/surface4",
+        "rope/ropeG16/surface5",
+        "rope/ropeG20/surface6",
+        "rope/ropeG23/surface7"
+      ],
+      "source_report_sha256": "f16510db352bbe4c5e94790a8a1e5ce32260173947692bc2798ecd720044d57a",
+      "source_paths_and_hashes": [
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_development_v5/rope/paddle_legacy_bend/seed40001/trajectory.npz",
+          "sha256": "1246e67a7d6f66d81e8f16b02d305de74d316cd9d4984c2b646b1a2163ca0734"
+        },
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_development_v5/rope/paddle_legacy_bend/seed40001/scene.xml",
+          "sha256": "4fa702bfc5d3b433c967239b1b8b006649eb5438bc80be1c61fc07ef7171d794"
+        },
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_render_v5/rope/paddle_legacy_bend/seed40001/renders.npz",
+          "sha256": "1840e233229a542d61927b676d8ec5849e510b788bac770a391a92ef4f802553"
+        }
+      ],
+      "original_render_gate_passed": true,
+      "original_full_interval": [
+        61,
+        87
+      ],
+      "original_return_interval": [
+        123,
+        136
+      ],
+      "geometry": [
+        {
+          "id": 0,
+          "name": "table",
+          "type": 0,
+          "group": 0,
+          "size": [
+            1.0,
+            1.0,
+            0.1
+          ]
+        },
+        {
+          "id": 1,
+          "name": "wall_left",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.02,
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": 2,
+          "name": "wall_right",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.02,
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": 3,
+          "name": "wall_back",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.5,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "id": 4,
+          "name": "wall_front",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.5,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "id": 5,
+          "name": "visual_baffle",
+          "type": 6,
+          "group": 5,
+          "size": [
+            0.4,
+            0.16,
+            0.01
+          ]
+        },
+        {
+          "id": 6,
+          "name": "left_tool",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.16,
+            0.025,
+            0.02
+          ]
+        },
+        {
+          "id": 7,
+          "name": "right_tool",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.16,
+            0.025,
+            0.02
+          ]
+        },
+        {
+          "id": 8,
+          "name": "ropeG0",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500000186264515,
+            0.0
+          ]
+        },
+        {
+          "id": 9,
+          "name": "ropeG1",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500000186264515,
+            0.0
+          ]
+        },
+        {
+          "id": 10,
+          "name": "ropeG2",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.01250000111758709,
+            0.0
+          ]
+        },
+        {
+          "id": 11,
+          "name": "ropeG3",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.01249999925494194,
+            0.0
+          ]
+        },
+        {
+          "id": 12,
+          "name": "ropeG4",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.01249999925494194,
+            0.0
+          ]
+        },
+        {
+          "id": 13,
+          "name": "ropeG5",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 14,
+          "name": "ropeG6",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499995529651642,
+            0.0
+          ]
+        },
+        {
+          "id": 15,
+          "name": "ropeG7",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 16,
+          "name": "ropeG8",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499995529651642,
+            0.0
+          ]
+        },
+        {
+          "id": 17,
+          "name": "ropeG9",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 18,
+          "name": "ropeG10",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 19,
+          "name": "ropeG11",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 20,
+          "name": "ropeG12",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499988079071045,
+            0.0
+          ]
+        },
+        {
+          "id": 21,
+          "name": "ropeG13",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 22,
+          "name": "ropeG14",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 23,
+          "name": "ropeG15",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 24,
+          "name": "ropeG16",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 25,
+          "name": "ropeG17",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499988079071045,
+            0.0
+          ]
+        },
+        {
+          "id": 26,
+          "name": "ropeG18",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 27,
+          "name": "ropeG19",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 28,
+          "name": "ropeG20",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499988079071045,
+            0.0
+          ]
+        },
+        {
+          "id": 29,
+          "name": "ropeG21",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500017881393433,
+            0.0
+          ]
+        },
+        {
+          "id": 30,
+          "name": "ropeG22",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499988079071045,
+            0.0
+          ]
+        },
+        {
+          "id": 31,
+          "name": "ropeG23",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500017881393433,
+            0.0
+          ]
+        }
+      ],
+      "views": [
+        {
+          "board": 0,
+          "all_inside_confusion": {
+            "old_False_ray_False": 437,
+            "old_False_ray_True": 132,
+            "old_True_ray_False": 22,
+            "old_True_ray_True": 689
+          },
+          "old_known_inside_confusion": {
+            "old_False_ray_False": 398,
+            "old_False_ray_True": 61,
+            "old_True_ray_False": 13,
+            "old_True_ray_True": 607
+          },
+          "old_ambiguous_inside": 201,
+          "known_false_hidden_pixel_hits_non_target": 54,
+          "known_false_hidden_pixel_hits_target": 7,
+          "endpoint_tolerance_changed_labels": 3,
+          "pixel_ray_vs_saved_raster_depth_mean_absolute_m": 0.0016536580106276256,
+          "pixel_ray_vs_saved_raster_depth_max_absolute_m": 0.04269514549331754,
+          "alternate_return_interval_DIAGNOSTIC_ONLY": [
+            123,
+            136
+          ]
+        },
+        {
+          "board": 1,
+          "all_inside_confusion": {
+            "old_False_ray_False": 528,
+            "old_False_ray_True": 90,
+            "old_True_ray_False": 10,
+            "old_True_ray_True": 652
+          },
+          "old_known_inside_confusion": {
+            "old_False_ray_False": 511,
+            "old_False_ray_True": 39,
+            "old_True_ray_False": 5,
+            "old_True_ray_True": 587
+          },
+          "old_ambiguous_inside": 138,
+          "known_false_hidden_pixel_hits_non_target": 35,
+          "known_false_hidden_pixel_hits_target": 4,
+          "endpoint_tolerance_changed_labels": 2,
+          "pixel_ray_vs_saved_raster_depth_mean_absolute_m": 0.0014764235382386478,
+          "pixel_ray_vs_saved_raster_depth_max_absolute_m": 0.04269514549331754,
+          "alternate_return_interval_DIAGNOSTIC_ONLY": [
+            123,
+            136
+          ]
+        }
+      ],
+      "original_return_boundary_points": [
+        {
+          "frame": 136,
+          "point_id": "rope/ropeG0/surface0",
+          "uv": [
+            49.63876274677926,
+            28.779611870465047
+          ],
+          "rounded_pixel": [
+            50,
+            29
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": -5.773159728050814e-15,
+          "ray_first_geom": "ropeG0",
+          "pixel_first_geom": "ropeG0",
+          "saved_depth_m": 1.6175967454910278,
+          "point_camera_depth_m": 1.6158578287594891,
+          "pixel_analytic_depth_m": 1.617342698194326
+        },
+        {
+          "frame": 136,
+          "point_id": "rope/ropeG3/surface1",
+          "uv": [
+            55.781715552618316,
+            25.910697813860537
+          ],
+          "rounded_pixel": [
+            56,
+            26
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 2.19824158875781e-14,
+          "ray_first_geom": "ropeG3",
+          "pixel_first_geom": "ropeG3",
+          "saved_depth_m": 1.633925437927246,
+          "point_camera_depth_m": 1.6332260925266502,
+          "pixel_analytic_depth_m": 1.6338105296465553
+        },
+        {
+          "frame": 136,
+          "point_id": "rope/ropeG7/surface2",
+          "uv": [
+            63.67835717867471,
+            27.10766239682608
+          ],
+          "rounded_pixel": [
+            64,
+            27
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 2.5757174171303632e-14,
+          "ray_first_geom": "ropeG7",
+          "pixel_first_geom": "ropeG7",
+          "saved_depth_m": 1.6253572702407837,
+          "point_camera_depth_m": 1.6272668206921677,
+          "pixel_analytic_depth_m": 1.625942574329236
+        },
+        {
+          "frame": 136,
+          "point_id": "rope/ropeG10/surface3",
+          "uv": [
+            65.71640641146315,
+            32.38266505388458
+          ],
+          "rounded_pixel": [
+            66,
+            32
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 1.8207657603852567e-14,
+          "ray_first_geom": "ropeG10",
+          "pixel_first_geom": "ropeG10",
+          "saved_depth_m": 1.5951659679412842,
+          "point_camera_depth_m": 1.5971933501437376,
+          "pixel_analytic_depth_m": 1.5966319128150557
+        },
+        {
+          "frame": 136,
+          "point_id": "rope/ropeG13/surface4",
+          "uv": [
+            70.64491706085705,
+            37.12068196001481
+          ],
+          "rounded_pixel": [
+            71,
+            37
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": -3.3306690738754696e-14,
+          "ray_first_geom": "ropeG13",
+          "pixel_first_geom": "ropeG13",
+          "saved_depth_m": 1.5718767642974854,
+          "point_camera_depth_m": 1.5714546594498675,
+          "pixel_analytic_depth_m": 1.570423651570193
+        },
+        {
+          "frame": 136,
+          "point_id": "rope/ropeG16/surface5",
+          "uv": [
+            77.86443370954514,
+            35.27649101308997
+          ],
+          "rounded_pixel": [
+            78,
+            35
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 9.325873406851315e-15,
+          "ray_first_geom": "ropeG16",
+          "pixel_first_geom": "ropeG16",
+          "saved_depth_m": 1.5837574005126953,
+          "point_camera_depth_m": 1.5832300905552648,
+          "pixel_analytic_depth_m": 1.5831515122105233
+        },
+        {
+          "frame": 136,
+          "point_id": "rope/ropeG20/surface6",
+          "uv": [
+            84.05803771996612,
+            29.615550568643776
+          ],
+          "rounded_pixel": [
+            84,
+            30
+          ],
+          "old_visible": false,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 1.1102230246251565e-15,
+          "ray_first_geom": "ropeG20",
+          "pixel_first_geom": "ropeG20",
+          "saved_depth_m": 1.6279610395431519,
+          "point_camera_depth_m": 1.6167552036049042,
+          "pixel_analytic_depth_m": 1.6211295865805808
+        },
+        {
+          "frame": 136,
+          "point_id": "rope/ropeG23/surface7",
+          "uv": [
+            89.18206650080333,
+            26.0958718728876
+          ],
+          "rounded_pixel": [
+            89,
+            26
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 3.9968028886505635e-15,
+          "ray_first_geom": "ropeG23",
+          "pixel_first_geom": "ropeG23",
+          "saved_depth_m": 1.6362218856811523,
+          "point_camera_depth_m": 1.6376771686822464,
+          "pixel_analytic_depth_m": 1.6358798571002198
+        }
+      ],
+      "maximum_material_xyz_delta_m": 5.551115123125783e-17,
+      "maximum_uv_delta_px": 7.105427357601002e-15,
+      "maximum_native_analytic_distance_delta_m": 2.3267832105489106e-11,
+      "native_analytic_different_id_equal_distance_count": 6,
+      "diagnostic_arrays": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_ray_audit_v1/rope_seed40001.npz",
+      "diagnostic_arrays_sha256": "519929a0cd7809166038801d0b5e1a3fe5eb90484b3e0014d86abfc0f5af8ed7"
+    },
+    {
+      "kind": "rope",
+      "seed": 40002,
+      "candidate": "paddle_legacy_bend",
+      "point_ids": [
+        "rope/ropeG0/surface0",
+        "rope/ropeG3/surface1",
+        "rope/ropeG7/surface2",
+        "rope/ropeG10/surface3",
+        "rope/ropeG13/surface4",
+        "rope/ropeG16/surface5",
+        "rope/ropeG20/surface6",
+        "rope/ropeG23/surface7"
+      ],
+      "source_report_sha256": "f16510db352bbe4c5e94790a8a1e5ce32260173947692bc2798ecd720044d57a",
+      "source_paths_and_hashes": [
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_development_v5/rope/paddle_legacy_bend/seed40002/trajectory.npz",
+          "sha256": "8e7e9d5590da2745f1b3ba94179198ac0514f4c06191f070de77138a878b1ca0"
+        },
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_development_v5/rope/paddle_legacy_bend/seed40002/scene.xml",
+          "sha256": "74790588e470febbef2a099b3c6e808309764599de1739af2e1619c185fe58a3"
+        },
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_render_v5/rope/paddle_legacy_bend/seed40002/renders.npz",
+          "sha256": "92cd46fb49684ff0a47c2433772019a8734e63c7df41192cc8b5738fcaca8240"
+        }
+      ],
+      "original_render_gate_passed": true,
+      "original_full_interval": [
+        62,
+        87
+      ],
+      "original_return_interval": [
+        137,
+        160
+      ],
+      "geometry": [
+        {
+          "id": 0,
+          "name": "table",
+          "type": 0,
+          "group": 0,
+          "size": [
+            1.0,
+            1.0,
+            0.1
+          ]
+        },
+        {
+          "id": 1,
+          "name": "wall_left",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.02,
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": 2,
+          "name": "wall_right",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.02,
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": 3,
+          "name": "wall_back",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.5,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "id": 4,
+          "name": "wall_front",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.5,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "id": 5,
+          "name": "visual_baffle",
+          "type": 6,
+          "group": 5,
+          "size": [
+            0.4,
+            0.16,
+            0.01
+          ]
+        },
+        {
+          "id": 6,
+          "name": "left_tool",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.16,
+            0.025,
+            0.02
+          ]
+        },
+        {
+          "id": 7,
+          "name": "right_tool",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.16,
+            0.025,
+            0.02
+          ]
+        },
+        {
+          "id": 8,
+          "name": "ropeG0",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500000186264515,
+            0.0
+          ]
+        },
+        {
+          "id": 9,
+          "name": "ropeG1",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500000186264515,
+            0.0
+          ]
+        },
+        {
+          "id": 10,
+          "name": "ropeG2",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.01250000111758709,
+            0.0
+          ]
+        },
+        {
+          "id": 11,
+          "name": "ropeG3",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.01249999925494194,
+            0.0
+          ]
+        },
+        {
+          "id": 12,
+          "name": "ropeG4",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.01249999925494194,
+            0.0
+          ]
+        },
+        {
+          "id": 13,
+          "name": "ropeG5",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 14,
+          "name": "ropeG6",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499995529651642,
+            0.0
+          ]
+        },
+        {
+          "id": 15,
+          "name": "ropeG7",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 16,
+          "name": "ropeG8",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499995529651642,
+            0.0
+          ]
+        },
+        {
+          "id": 17,
+          "name": "ropeG9",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 18,
+          "name": "ropeG10",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 19,
+          "name": "ropeG11",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 20,
+          "name": "ropeG12",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499988079071045,
+            0.0
+          ]
+        },
+        {
+          "id": 21,
+          "name": "ropeG13",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 22,
+          "name": "ropeG14",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 23,
+          "name": "ropeG15",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 24,
+          "name": "ropeG16",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 25,
+          "name": "ropeG17",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499988079071045,
+            0.0
+          ]
+        },
+        {
+          "id": 26,
+          "name": "ropeG18",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 27,
+          "name": "ropeG19",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500002980232239,
+            0.0
+          ]
+        },
+        {
+          "id": 28,
+          "name": "ropeG20",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499988079071045,
+            0.0
+          ]
+        },
+        {
+          "id": 29,
+          "name": "ropeG21",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500017881393433,
+            0.0
+          ]
+        },
+        {
+          "id": 30,
+          "name": "ropeG22",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012499988079071045,
+            0.0
+          ]
+        },
+        {
+          "id": 31,
+          "name": "ropeG23",
+          "type": 3,
+          "group": 0,
+          "size": [
+            0.009,
+            0.012500017881393433,
+            0.0
+          ]
+        }
+      ],
+      "views": [
+        {
+          "board": 0,
+          "all_inside_confusion": {
+            "old_False_ray_False": 437,
+            "old_False_ray_True": 162,
+            "old_True_ray_False": 23,
+            "old_True_ray_True": 658
+          },
+          "old_known_inside_confusion": {
+            "old_False_ray_False": 400,
+            "old_False_ray_True": 77,
+            "old_True_ray_False": 12,
+            "old_True_ray_True": 549
+          },
+          "old_ambiguous_inside": 242,
+          "known_false_hidden_pixel_hits_non_target": 54,
+          "known_false_hidden_pixel_hits_target": 23,
+          "endpoint_tolerance_changed_labels": 2,
+          "pixel_ray_vs_saved_raster_depth_mean_absolute_m": 0.0023431410935913872,
+          "pixel_ray_vs_saved_raster_depth_max_absolute_m": 0.05966928498583979,
+          "alternate_return_interval_DIAGNOSTIC_ONLY": [
+            131,
+            160
+          ]
+        },
+        {
+          "board": 1,
+          "all_inside_confusion": {
+            "old_False_ray_False": 528,
+            "old_False_ray_True": 118,
+            "old_True_ray_False": 13,
+            "old_True_ray_True": 621
+          },
+          "old_known_inside_confusion": {
+            "old_False_ray_False": 513,
+            "old_False_ray_True": 50,
+            "old_True_ray_False": 5,
+            "old_True_ray_True": 528
+          },
+          "old_ambiguous_inside": 184,
+          "known_false_hidden_pixel_hits_non_target": 28,
+          "known_false_hidden_pixel_hits_target": 22,
+          "endpoint_tolerance_changed_labels": 1,
+          "pixel_ray_vs_saved_raster_depth_mean_absolute_m": 0.0021553102339088625,
+          "pixel_ray_vs_saved_raster_depth_max_absolute_m": 0.05966928498583979,
+          "alternate_return_interval_DIAGNOSTIC_ONLY": [
+            131,
+            160
+          ]
+        }
+      ],
+      "original_return_boundary_points": [],
+      "maximum_material_xyz_delta_m": 5.551115123125783e-17,
+      "maximum_uv_delta_px": 1.4210854715202004e-14,
+      "maximum_native_analytic_distance_delta_m": 3.389510894180603e-12,
+      "native_analytic_different_id_equal_distance_count": 0,
+      "diagnostic_arrays": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_ray_audit_v1/rope_seed40002.npz",
+      "diagnostic_arrays_sha256": "399f3ce4c4a9bc7c4a5fc19ad7a01a23ceb8c1618fd91cd6e2d59bb265c0bcf2"
+    },
+    {
+      "kind": "rigid",
+      "seed": 40000,
+      "candidate": "paddle_legacy_bend",
+      "point_ids": [
+        "rigid/stem/surface0",
+        "rigid/stem/surface1",
+        "rigid/stem/surface2",
+        "rigid/stem/surface3",
+        "rigid/cap/surface4",
+        "rigid/cap/surface5",
+        "rigid/cap/surface6",
+        "rigid/cap/surface7"
+      ],
+      "source_report_sha256": "5fe56287e950c60ae17109f47474227038e9fa348856773607f4df0bdf739a1e",
+      "source_paths_and_hashes": [
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_rigid_development_v7/rigid/paddle_legacy_bend/seed40000/trajectory.npz",
+          "sha256": "70c6166985a5536158609d2adccf7e48ce22b9f0ce7b36e60702e386d4628933"
+        },
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_rigid_development_v7/rigid/paddle_legacy_bend/seed40000/scene.xml",
+          "sha256": "f3c0103e27741a06f88310f262c7a6f94f04231f31b31765031565653151e163"
+        },
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_rigid_render_v7/rigid/paddle_legacy_bend/seed40000/renders.npz",
+          "sha256": "4729293051366075e7aa0da06c28ebb08a10cb811fff7d3b3932e4bbf8d95b12"
+        }
+      ],
+      "original_render_gate_passed": false,
+      "original_full_interval": [
+        55,
+        68
+      ],
+      "original_return_interval": [
+        86,
+        93
+      ],
+      "geometry": [
+        {
+          "id": 0,
+          "name": "table",
+          "type": 0,
+          "group": 0,
+          "size": [
+            1.0,
+            1.0,
+            0.1
+          ]
+        },
+        {
+          "id": 1,
+          "name": "wall_left",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.02,
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": 2,
+          "name": "wall_right",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.02,
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": 3,
+          "name": "wall_back",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.5,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "id": 4,
+          "name": "wall_front",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.5,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "id": 5,
+          "name": "visual_baffle",
+          "type": 6,
+          "group": 5,
+          "size": [
+            0.4,
+            0.23,
+            0.01
+          ]
+        },
+        {
+          "id": 6,
+          "name": "left_tool",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.16,
+            0.025,
+            0.02
+          ]
+        },
+        {
+          "id": 7,
+          "name": "right_tool",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.16,
+            0.025,
+            0.02
+          ]
+        },
+        {
+          "id": 8,
+          "name": "stem",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.04,
+            0.13,
+            0.02
+          ]
+        },
+        {
+          "id": 9,
+          "name": "cap",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.13,
+            0.04,
+            0.02
+          ]
+        }
+      ],
+      "views": [
+        {
+          "board": 0,
+          "all_inside_confusion": {
+            "old_False_ray_False": 11,
+            "old_False_ray_True": 0,
+            "old_True_ray_False": 0,
+            "old_True_ray_True": 1269
+          },
+          "old_known_inside_confusion": {
+            "old_False_ray_False": 11,
+            "old_False_ray_True": 0,
+            "old_True_ray_False": 0,
+            "old_True_ray_True": 1051
+          },
+          "old_ambiguous_inside": 218,
+          "known_false_hidden_pixel_hits_non_target": 0,
+          "known_false_hidden_pixel_hits_target": 0,
+          "endpoint_tolerance_changed_labels": 0,
+          "pixel_ray_vs_saved_raster_depth_mean_absolute_m": 0.001993443718474442,
+          "pixel_ray_vs_saved_raster_depth_max_absolute_m": 0.004214626767981011,
+          "alternate_return_interval_DIAGNOSTIC_ONLY": [
+            85,
+            97
+          ]
+        },
+        {
+          "board": 1,
+          "all_inside_confusion": {
+            "old_False_ray_False": 252,
+            "old_False_ray_True": 0,
+            "old_True_ray_False": 2,
+            "old_True_ray_True": 1026
+          },
+          "old_known_inside_confusion": {
+            "old_False_ray_False": 252,
+            "old_False_ray_True": 0,
+            "old_True_ray_False": 2,
+            "old_True_ray_True": 851
+          },
+          "old_ambiguous_inside": 175,
+          "known_false_hidden_pixel_hits_non_target": 0,
+          "known_false_hidden_pixel_hits_target": 0,
+          "endpoint_tolerance_changed_labels": 0,
+          "pixel_ray_vs_saved_raster_depth_mean_absolute_m": 0.0019846548100411693,
+          "pixel_ray_vs_saved_raster_depth_max_absolute_m": 0.007859084720040377,
+          "alternate_return_interval_DIAGNOSTIC_ONLY": [
+            85,
+            97
+          ]
+        }
+      ],
+      "original_return_boundary_points": [
+        {
+          "frame": 93,
+          "point_id": "rigid/stem/surface0",
+          "uv": [
+            66.35207678610763,
+            24.533848793862028
+          ],
+          "rounded_pixel": [
+            66,
+            25
+          ],
+          "old_visible": true,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "stem",
+          "pixel_first_geom": "stem",
+          "saved_depth_m": 1.6057008504867554,
+          "point_camera_depth_m": 1.610709630749953,
+          "pixel_analytic_depth_m": 1.6079340982974908
+        },
+        {
+          "frame": 93,
+          "point_id": "rigid/stem/surface1",
+          "uv": [
+            61.83285011167947,
+            16.138937974393777
+          ],
+          "rounded_pixel": [
+            62,
+            16
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "stem",
+          "pixel_first_geom": "stem",
+          "saved_depth_m": 1.6608916521072388,
+          "point_camera_depth_m": 1.6623868865685063,
+          "pixel_analytic_depth_m": 1.6632700678099368
+        },
+        {
+          "frame": 93,
+          "point_id": "rigid/stem/surface2",
+          "uv": [
+            71.6211215870537,
+            22.829048548184538
+          ],
+          "rounded_pixel": [
+            72,
+            23
+          ],
+          "old_visible": true,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "stem",
+          "pixel_first_geom": "stem",
+          "saved_depth_m": 1.6176594495773315,
+          "point_camera_depth_m": 1.6209423799217384,
+          "pixel_analytic_depth_m": 1.6199104139790268
+        },
+        {
+          "frame": 93,
+          "point_id": "rigid/stem/surface3",
+          "uv": [
+            66.96675022207071,
+            14.538167605821904
+          ],
+          "rounded_pixel": [
+            67,
+            15
+          ],
+          "old_visible": true,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "stem",
+          "pixel_first_geom": "stem",
+          "saved_depth_m": 1.6672546863555908,
+          "point_camera_depth_m": 1.6726196357402916,
+          "pixel_analytic_depth_m": 1.669654516270611
+        },
+        {
+          "frame": 93,
+          "point_id": "rigid/cap/surface4",
+          "uv": [
+            52.90367019598886,
+            14.39385938620132
+          ],
+          "rounded_pixel": [
+            53,
+            14
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "cap",
+          "pixel_first_geom": "cap",
+          "saved_depth_m": 1.6736669540405273,
+          "point_camera_depth_m": 1.673548303799032,
+          "pixel_analytic_depth_m": 1.6760881668991006
+        },
+        {
+          "frame": 93,
+          "point_id": "rigid/cap/surface5",
+          "uv": [
+            51.29402573235937,
+            11.222703544027155
+          ],
+          "rounded_pixel": [
+            51,
+            11
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "cap",
+          "pixel_first_geom": "cap",
+          "saved_depth_m": 1.6932100057601929,
+          "point_camera_depth_m": 1.6942192061264532,
+          "pixel_analytic_depth_m": 1.6956900860049469
+        },
+        {
+          "frame": 93,
+          "point_id": "rigid/cap/surface6",
+          "uv": [
+            71.50077498109499,
+            8.694524930546699
+          ],
+          "rounded_pixel": [
+            72,
+            9
+          ],
+          "old_visible": true,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 2.220446049250313e-16,
+          "ray_first_geom": "cap",
+          "pixel_first_geom": "cap",
+          "saved_depth_m": 1.7064995765686035,
+          "point_camera_depth_m": 1.7110683840955776,
+          "pixel_analytic_depth_m": 1.7090147505633027
+        },
+        {
+          "frame": 93,
+          "point_id": "rigid/cap/surface7",
+          "uv": [
+            69.70402097412843,
+            5.660105841734804
+          ],
+          "rounded_pixel": [
+            70,
+            6
+          ],
+          "old_visible": true,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 2.220446049250313e-16,
+          "ray_first_geom": "cap",
+          "pixel_first_geom": "cap",
+          "saved_depth_m": 1.7268246412277222,
+          "point_camera_depth_m": 1.7317392864229992,
+          "pixel_analytic_depth_m": 1.7293990732011388
+        }
+      ],
+      "maximum_material_xyz_delta_m": 1.1102230246251565e-16,
+      "maximum_uv_delta_px": 2.1316282072803006e-14,
+      "maximum_native_analytic_distance_delta_m": 0.0,
+      "native_analytic_different_id_equal_distance_count": 0,
+      "diagnostic_arrays": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_ray_audit_v1/rigid_seed40000.npz",
+      "diagnostic_arrays_sha256": "cc95c7932ba2107740f8097f58de18c2dc449402d5b9c5b8a0bee698452ab88d"
+    },
+    {
+      "kind": "rigid",
+      "seed": 40001,
+      "candidate": "paddle_legacy_bend",
+      "point_ids": [
+        "rigid/stem/surface0",
+        "rigid/stem/surface1",
+        "rigid/stem/surface2",
+        "rigid/stem/surface3",
+        "rigid/cap/surface4",
+        "rigid/cap/surface5",
+        "rigid/cap/surface6",
+        "rigid/cap/surface7"
+      ],
+      "source_report_sha256": "5fe56287e950c60ae17109f47474227038e9fa348856773607f4df0bdf739a1e",
+      "source_paths_and_hashes": [
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_rigid_development_v7/rigid/paddle_legacy_bend/seed40001/trajectory.npz",
+          "sha256": "182c45ff8f95720e6a55cab7a86c6538bb722ce8a7ef1054bc9ebffcf7c92425"
+        },
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_rigid_development_v7/rigid/paddle_legacy_bend/seed40001/scene.xml",
+          "sha256": "9f1d475ac9843f8c43eb19831d49f851f2cd5171ba746bee692998128371cb1c"
+        },
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_rigid_render_v7/rigid/paddle_legacy_bend/seed40001/renders.npz",
+          "sha256": "98f41838d728d54341bd201e51eaa5162927d95bc48ad6de55cd4ab3dab670a4"
+        }
+      ],
+      "original_render_gate_passed": false,
+      "original_full_interval": [
+        55,
+        67
+      ],
+      "original_return_interval": [
+        89,
+        95
+      ],
+      "geometry": [
+        {
+          "id": 0,
+          "name": "table",
+          "type": 0,
+          "group": 0,
+          "size": [
+            1.0,
+            1.0,
+            0.1
+          ]
+        },
+        {
+          "id": 1,
+          "name": "wall_left",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.02,
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": 2,
+          "name": "wall_right",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.02,
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": 3,
+          "name": "wall_back",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.5,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "id": 4,
+          "name": "wall_front",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.5,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "id": 5,
+          "name": "visual_baffle",
+          "type": 6,
+          "group": 5,
+          "size": [
+            0.4,
+            0.23,
+            0.01
+          ]
+        },
+        {
+          "id": 6,
+          "name": "left_tool",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.16,
+            0.025,
+            0.02
+          ]
+        },
+        {
+          "id": 7,
+          "name": "right_tool",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.16,
+            0.025,
+            0.02
+          ]
+        },
+        {
+          "id": 8,
+          "name": "stem",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.04,
+            0.13,
+            0.02
+          ]
+        },
+        {
+          "id": 9,
+          "name": "cap",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.13,
+            0.04,
+            0.02
+          ]
+        }
+      ],
+      "views": [
+        {
+          "board": 0,
+          "all_inside_confusion": {
+            "old_False_ray_False": 7,
+            "old_False_ray_True": 0,
+            "old_True_ray_False": 0,
+            "old_True_ray_True": 1273
+          },
+          "old_known_inside_confusion": {
+            "old_False_ray_False": 7,
+            "old_False_ray_True": 0,
+            "old_True_ray_False": 0,
+            "old_True_ray_True": 1124
+          },
+          "old_ambiguous_inside": 149,
+          "known_false_hidden_pixel_hits_non_target": 0,
+          "known_false_hidden_pixel_hits_target": 0,
+          "endpoint_tolerance_changed_labels": 0,
+          "pixel_ray_vs_saved_raster_depth_mean_absolute_m": 0.001994125716022575,
+          "pixel_ray_vs_saved_raster_depth_max_absolute_m": 0.004121670286000745,
+          "alternate_return_interval_DIAGNOSTIC_ONLY": [
+            85,
+            96
+          ]
+        },
+        {
+          "board": 1,
+          "all_inside_confusion": {
+            "old_False_ray_False": 238,
+            "old_False_ray_True": 0,
+            "old_True_ray_False": 2,
+            "old_True_ray_True": 1040
+          },
+          "old_known_inside_confusion": {
+            "old_False_ray_False": 238,
+            "old_False_ray_True": 0,
+            "old_True_ray_False": 2,
+            "old_True_ray_True": 940
+          },
+          "old_ambiguous_inside": 100,
+          "known_false_hidden_pixel_hits_non_target": 0,
+          "known_false_hidden_pixel_hits_target": 0,
+          "endpoint_tolerance_changed_labels": 0,
+          "pixel_ray_vs_saved_raster_depth_mean_absolute_m": 0.0019765493414862687,
+          "pixel_ray_vs_saved_raster_depth_max_absolute_m": 0.007859084720040155,
+          "alternate_return_interval_DIAGNOSTIC_ONLY": [
+            85,
+            96
+          ]
+        }
+      ],
+      "original_return_boundary_points": [
+        {
+          "frame": 95,
+          "point_id": "rigid/stem/surface0",
+          "uv": [
+            56.921477422435935,
+            22.86850630451415
+          ],
+          "rounded_pixel": [
+            57,
+            23
+          ],
+          "old_visible": true,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "stem",
+          "pixel_first_geom": "stem",
+          "saved_depth_m": 1.6176453828811646,
+          "point_camera_depth_m": 1.6207040724364226,
+          "pixel_analytic_depth_m": 1.6199104139790268
+        },
+        {
+          "frame": 95,
+          "point_id": "rigid/stem/surface1",
+          "uv": [
+            59.23103024593126,
+            14.06387305608451
+          ],
+          "rounded_pixel": [
+            59,
+            14
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "stem",
+          "pixel_first_geom": "stem",
+          "saved_depth_m": 1.6736748218536377,
+          "point_camera_depth_m": 1.6756757480205027,
+          "pixel_analytic_depth_m": 1.6760881668991006
+        },
+        {
+          "frame": 95,
+          "point_id": "rigid/stem/surface2",
+          "uv": [
+            62.543526131584905,
+            23.678124695852972
+          ],
+          "rounded_pixel": [
+            63,
+            24
+          ],
+          "old_visible": true,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "stem",
+          "pixel_first_geom": "stem",
+          "saved_depth_m": 1.6116629838943481,
+          "point_camera_depth_m": 1.6158297563685977,
+          "pixel_analytic_depth_m": 1.6139000381942474
+        },
+        {
+          "frame": 95,
+          "point_id": "rigid/stem/surface3",
+          "uv": [
+            64.6748435635938,
+            14.821167668428537
+          ],
+          "rounded_pixel": [
+            65,
+            15
+          ],
+          "old_visible": true,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "stem",
+          "pixel_first_geom": "stem",
+          "saved_depth_m": 1.6672554016113281,
+          "point_camera_depth_m": 1.6708014319526776,
+          "pixel_analytic_depth_m": 1.669654516270611
+        },
+        {
+          "frame": 95,
+          "point_id": "rigid/cap/surface4",
+          "uv": [
+            53.184606074677355,
+            9.067557982955343
+          ],
+          "rounded_pixel": [
+            53,
+            9
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "cap",
+          "pixel_first_geom": "cap",
+          "saved_depth_m": 1.706508994102478,
+          "point_camera_depth_m": 1.7085612403912944,
+          "pixel_analytic_depth_m": 1.7090147505633024
+        },
+        {
+          "frame": 95,
+          "point_id": "rigid/cap/surface5",
+          "uv": [
+            54.1266150186575,
+            5.832736712606817
+          ],
+          "rounded_pixel": [
+            54,
+            6
+          ],
+          "old_visible": true,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 2.220446049250313e-16,
+          "ray_first_geom": "cap",
+          "pixel_first_geom": "cap",
+          "saved_depth_m": 1.72683846950531,
+          "point_camera_depth_m": 1.7305499106249265,
+          "pixel_analytic_depth_m": 1.7293990732011386
+        },
+        {
+          "frame": 95,
+          "point_id": "rigid/cap/surface6",
+          "uv": [
+            72.8465432689975,
+            11.758825739484621
+          ],
+          "rounded_pixel": [
+            73,
+            12
+          ],
+          "old_visible": true,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "cap",
+          "pixel_first_geom": "cap",
+          "saved_depth_m": 1.6866487264633179,
+          "point_camera_depth_m": 1.6906887481426032,
+          "pixel_analytic_depth_m": 1.6891053674069951
+        },
+        {
+          "frame": 95,
+          "point_id": "rigid/cap/surface7",
+          "uv": [
+            73.54594738785842,
+            8.455695214845896
+          ],
+          "rounded_pixel": [
+            74,
+            8
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "cap",
+          "pixel_first_geom": "cap",
+          "saved_depth_m": 1.713213324546814,
+          "point_camera_depth_m": 1.7126774183762352,
+          "pixel_analytic_depth_m": 1.7157559211054403
+        }
+      ],
+      "maximum_material_xyz_delta_m": 1.1102230246251565e-16,
+      "maximum_uv_delta_px": 2.842170943040401e-14,
+      "maximum_native_analytic_distance_delta_m": 0.0,
+      "native_analytic_different_id_equal_distance_count": 0,
+      "diagnostic_arrays": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_ray_audit_v1/rigid_seed40001.npz",
+      "diagnostic_arrays_sha256": "019aad326a88ab61f618acc433eb47859c5e6166ccdf4b5a648192a5329a9cc0"
+    },
+    {
+      "kind": "rigid",
+      "seed": 40002,
+      "candidate": "paddle_legacy_bend",
+      "point_ids": [
+        "rigid/stem/surface0",
+        "rigid/stem/surface1",
+        "rigid/stem/surface2",
+        "rigid/stem/surface3",
+        "rigid/cap/surface4",
+        "rigid/cap/surface5",
+        "rigid/cap/surface6",
+        "rigid/cap/surface7"
+      ],
+      "source_report_sha256": "5fe56287e950c60ae17109f47474227038e9fa348856773607f4df0bdf739a1e",
+      "source_paths_and_hashes": [
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_rigid_development_v7/rigid/paddle_legacy_bend/seed40002/trajectory.npz",
+          "sha256": "c37395b32063b64a6d03655c1c8c3da28d920a1f713c13677c597827a67656a4"
+        },
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_rigid_development_v7/rigid/paddle_legacy_bend/seed40002/scene.xml",
+          "sha256": "e0e8d5d5442860122f47cacab90a1248b2fa7f440b3bc88fcac0e63828c91ef0"
+        },
+        {
+          "path": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_rigid_render_v7/rigid/paddle_legacy_bend/seed40002/renders.npz",
+          "sha256": "20bd251b180779c0d807ac7bd814a465c8e9ea9ad6d60c2d22e2d19ff91ce00a"
+        }
+      ],
+      "original_render_gate_passed": false,
+      "original_full_interval": [
+        55,
+        67
+      ],
+      "original_return_interval": [
+        117,
+        125
+      ],
+      "geometry": [
+        {
+          "id": 0,
+          "name": "table",
+          "type": 0,
+          "group": 0,
+          "size": [
+            1.0,
+            1.0,
+            0.1
+          ]
+        },
+        {
+          "id": 1,
+          "name": "wall_left",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.02,
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": 2,
+          "name": "wall_right",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.02,
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": 3,
+          "name": "wall_back",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.5,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "id": 4,
+          "name": "wall_front",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.5,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "id": 5,
+          "name": "visual_baffle",
+          "type": 6,
+          "group": 5,
+          "size": [
+            0.4,
+            0.23,
+            0.01
+          ]
+        },
+        {
+          "id": 6,
+          "name": "left_tool",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.16,
+            0.025,
+            0.02
+          ]
+        },
+        {
+          "id": 7,
+          "name": "right_tool",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.16,
+            0.025,
+            0.02
+          ]
+        },
+        {
+          "id": 8,
+          "name": "stem",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.04,
+            0.13,
+            0.02
+          ]
+        },
+        {
+          "id": 9,
+          "name": "cap",
+          "type": 6,
+          "group": 0,
+          "size": [
+            0.13,
+            0.04,
+            0.02
+          ]
+        }
+      ],
+      "views": [
+        {
+          "board": 0,
+          "all_inside_confusion": {
+            "old_False_ray_False": 11,
+            "old_False_ray_True": 2,
+            "old_True_ray_False": 0,
+            "old_True_ray_True": 1267
+          },
+          "old_known_inside_confusion": {
+            "old_False_ray_False": 11,
+            "old_False_ray_True": 1,
+            "old_True_ray_False": 0,
+            "old_True_ray_True": 899
+          },
+          "old_ambiguous_inside": 369,
+          "known_false_hidden_pixel_hits_non_target": 1,
+          "known_false_hidden_pixel_hits_target": 0,
+          "endpoint_tolerance_changed_labels": 0,
+          "pixel_ray_vs_saved_raster_depth_mean_absolute_m": 0.0019944096444039737,
+          "pixel_ray_vs_saved_raster_depth_max_absolute_m": 0.0041881434315327315,
+          "alternate_return_interval_DIAGNOSTIC_ONLY": [
+            114,
+            125
+          ]
+        },
+        {
+          "board": 1,
+          "all_inside_confusion": {
+            "old_False_ray_False": 232,
+            "old_False_ray_True": 2,
+            "old_True_ray_False": 5,
+            "old_True_ray_True": 1041
+          },
+          "old_known_inside_confusion": {
+            "old_False_ray_False": 232,
+            "old_False_ray_True": 1,
+            "old_True_ray_False": 4,
+            "old_True_ray_True": 734
+          },
+          "old_ambiguous_inside": 309,
+          "known_false_hidden_pixel_hits_non_target": 1,
+          "known_false_hidden_pixel_hits_target": 0,
+          "endpoint_tolerance_changed_labels": 0,
+          "pixel_ray_vs_saved_raster_depth_mean_absolute_m": 0.0019833648152172015,
+          "pixel_ray_vs_saved_raster_depth_max_absolute_m": 0.007859084720040377,
+          "alternate_return_interval_DIAGNOSTIC_ONLY": [
+            114,
+            125
+          ]
+        }
+      ],
+      "original_return_boundary_points": [
+        {
+          "frame": 125,
+          "point_id": "rigid/stem/surface0",
+          "uv": [
+            61.80255121020542,
+            22.104994343615374
+          ],
+          "rounded_pixel": [
+            62,
+            22
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "stem",
+          "pixel_first_geom": "stem",
+          "saved_depth_m": 1.6236841678619385,
+          "point_camera_depth_m": 1.6253278244710248,
+          "pixel_analytic_depth_m": 1.625965723962861
+        },
+        {
+          "frame": 125,
+          "point_id": "rigid/stem/surface1",
+          "uv": [
+            61.519878249452994,
+            13.210107404400524
+          ],
+          "rounded_pixel": [
+            62,
+            13
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "stem",
+          "pixel_first_geom": "stem",
+          "saved_depth_m": 1.680136799812317,
+          "point_camera_depth_m": 1.6812052165211968,
+          "pixel_analytic_depth_m": 1.6825715906650784
+        },
+        {
+          "frame": 125,
+          "point_id": "rigid/stem/surface2",
+          "uv": [
+            67.50193748953315,
+            21.97464481769112
+          ],
+          "rounded_pixel": [
+            68,
+            22
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "stem",
+          "pixel_first_geom": "stem",
+          "saved_depth_m": 1.6236852407455444,
+          "point_camera_depth_m": 1.6261198459751913,
+          "pixel_analytic_depth_m": 1.625965723962861
+        },
+        {
+          "frame": 125,
+          "point_id": "rigid/stem/surface3",
+          "uv": [
+            67.03005912979599,
+            13.088276639965692
+          ],
+          "rounded_pixel": [
+            67,
+            13
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "stem",
+          "pixel_first_geom": "stem",
+          "saved_depth_m": 1.6801338195800781,
+          "point_camera_depth_m": 1.6819972380253632,
+          "pixel_analytic_depth_m": 1.6825715906650782
+        },
+        {
+          "frame": 125,
+          "point_id": "rigid/cap/surface4",
+          "uv": [
+            54.15126274409598,
+            9.304833840048033
+          ],
+          "rounded_pixel": [
+            54,
+            9
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "cap",
+          "pixel_first_geom": "cap",
+          "saved_depth_m": 1.7064985036849976,
+          "point_camera_depth_m": 1.7069703360330575,
+          "pixel_analytic_depth_m": 1.7090147505633024
+        },
+        {
+          "frame": 125,
+          "point_id": "rigid/cap/surface5",
+          "uv": [
+            54.14023015898323,
+            6.011312666242503
+          ],
+          "rounded_pixel": [
+            54,
+            6
+          ],
+          "old_visible": true,
+          "old_known": true,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "cap",
+          "pixel_first_geom": "cap",
+          "saved_depth_m": 1.7268224954605103,
+          "point_camera_depth_m": 1.729321292853126,
+          "pixel_analytic_depth_m": 1.7293990732011386
+        },
+        {
+          "frame": 125,
+          "point_id": "rigid/cap/surface6",
+          "uv": [
+            74.03837559729068,
+            8.872036862727384
+          ],
+          "rounded_pixel": [
+            74,
+            9
+          ],
+          "old_visible": true,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "cap",
+          "pixel_first_geom": "cap",
+          "saved_depth_m": 1.7064909934997559,
+          "point_camera_depth_m": 1.7098744148816674,
+          "pixel_analytic_depth_m": 1.7090147505633024
+        },
+        {
+          "frame": 125,
+          "point_id": "rigid/cap/surface7",
+          "uv": [
+            73.7707574844392,
+            5.58962167550105
+          ],
+          "rounded_pixel": [
+            74,
+            6
+          ],
+          "old_visible": true,
+          "old_known": false,
+          "ray_visible": true,
+          "ray_gap_m": 0.0,
+          "ray_first_geom": "cap",
+          "pixel_first_geom": "cap",
+          "saved_depth_m": 1.726824164390564,
+          "point_camera_depth_m": 1.7322253717017362,
+          "pixel_analytic_depth_m": 1.7293990732011386
+        }
+      ],
+      "maximum_material_xyz_delta_m": 5.551115123125783e-17,
+      "maximum_uv_delta_px": 2.842170943040401e-14,
+      "maximum_native_analytic_distance_delta_m": 0.0,
+      "native_analytic_different_id_equal_distance_count": 0,
+      "diagnostic_arrays": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_ray_audit_v1/rigid_seed40002.npz",
+      "diagnostic_arrays_sha256": "90177bf7c15664b621e54295360a1d918977b64c590369ef9542fcdea4d57e64"
+    }
+  ],
+  "host": "atl1-1-01-005-2-2.pace.gatech.edu",
+  "slurm_job_id": "6636604",
+  "slurm_step_id": "11",
+  "unix_time": 1793181399.2639236,
+  "exact_and_pixel_native_rays": 30720,
+  "frames_csv_sha256": "894e98ee4d265b07642137eaaa726bf389f0aecf43871e113d0a1ae0652c0a34",
+  "scope": "Saved states only. Continuous material rays and rounded-pixel depth measure different quantities. No reference/gate update, model inference, new simulation or memory claim."
+}

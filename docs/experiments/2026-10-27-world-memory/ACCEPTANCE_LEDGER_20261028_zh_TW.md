@@ -4,6 +4,8 @@
 
 ## 1. 本次新增了哪些可靠證據？
 
+- 自然 visibility：[30,720-ray 幾何核對與 MSAA 因果控制](NATURAL_VISIBILITY_CALIBRATION_zh_TW.md)定位 rigid confidence gate 的取樣偏差；96 個 4× 重播深度值與原資料完全相同，關閉 MSAA 後 pixel-center residual 降至微米量級。未改 canonical GT／原 FAIL，visibility 分層與 eligibility 尚需校準。
+
 - 官方實拍PushT：clean／partial／full六組完成、所有pretrained參數與buffers不變、八支影片獨立解碼；這是合成P1影像干預，非自然物理橋或memory結論。
 - 自然codec：原fit3000steps確實完成；32case分數與影片、2560張encoder latents獨立核對。發現原藍色readout把板子當繩子，GT自己IoU約0.03；因此更正先前品質失敗的解讀。Decoder適配的可見RGB重建有改善，但尚未驗收native dynamics。
 - Rigid V7：固定ID／狀態／投影／depth與像素遮擋可重算，但原return gate仍FAIL，只有7／6／8frames。敏感度診斷不能事後變更原判定。
@@ -17,7 +19,7 @@
 | E0 | 兩任務各兩次64step replay；時間/FK、upstream parity、RNG、完整model操作核對 | 已完成被測介面的工程驗收 | 不等於物理記憶正確或新環境泛化 |
 | E1a／b | 120 history branches＋36 fixed-slot branches已獨立核對 | 已完成官方real-data context／擾動診斷 | E1a同時截短action context；E1b只做單步，未取代自然遮擋長期A |
 | E2 | 84 injection branches；另有官方PushT partial/full補測 | 已完成指定P1/OOD診斷 | 未訓練過遮擋的模型不能直接拿來識別memory失敗 |
-| E3 | 舊sim physics與GT；自然rope三來源；cloth三配對；rigid V7負結果 | 部分GT與資料工程可重現 | 正式rigid return條件、校準過的品質驗收、合格clean native WM仍缺 |
+| E3 | 舊sim physics與GT；自然rope三來源；cloth三配對；rigid V7負結果與visibility／MSAA校準 | 部分GT與資料工程可重現，已定位confidence proxy問題 | 新版本visibility reference／來源驗證、正式rigid return條件、品質驗收、合格clean native WM仍缺 |
 | E4 | 兩類E4val/test及E5主要readback；100test sources/kind、3training seeds的H1條件式負結果 | 舊固定readout／模型／budget的數值診斷完成 | 尚非已驗收自然遮擋WM上的hidden-state retention結論 |
 | E5 | 舊40pairs/object的交換／sham／donor readback；cloth GT matched-current-observation驗收 | 舊介入數值與新GT場景分開成立 | 沒有learned cloth WM的正確／交換history預測與semantic rescue比較 |
 | E6 | 18個簡化FF／GRU／slots fits；13個完整producer forecast groups | Fit artifacts完整，forecast只部分完成 | 5098cases、完整array/numeric readback、合格baseline與正式H2/H3仍缺 |

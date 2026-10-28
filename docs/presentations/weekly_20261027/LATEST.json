@@ -37,6 +37,14 @@
       "pptx": "results/weekly_progress_20261028_cloth_addendum/Cloth_Identifiability_Update_EN.pptx",
       "chinese_speaker_notes": "docs/presentations/weekly_20261027/addenda/20261028-cloth/SPEAKER_NOTES_zh_TW.md",
       "validation": "docs/presentations/weekly_20261027/addenda/20261028-cloth/VALIDATION.json"
+    },
+    {
+      "date": "2026-10-28",
+      "name": "Visibility / MSAA calibration",
+      "slides": 1,
+      "pptx": "results/weekly_progress_20261028_visibility_addendum/Visibility_Calibration_Update_EN.pptx",
+      "chinese_speaker_notes": "docs/presentations/weekly_20261027/addenda/20261028-visibility/SPEAKER_NOTES_zh_TW.md",
+      "validation": "docs/presentations/weekly_20261027/addenda/20261028-visibility/VALIDATION.json"
     }
   ]
 }

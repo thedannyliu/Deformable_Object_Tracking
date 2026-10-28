@@ -2,6 +2,8 @@
 
 2026-10-28。這是**自建MuJoCo的物理GT場景**，沒有執行IWS encoder／dynamics／decoder，也沒有新訓練。它不能算成「使用官方pretrained模型的實驗」；官方實拍PushT另有[獨立收尾](PUSHT_PRETRAINED_OCCLUSION_V2_zh_TW.md)。
 
+**後續原因定位已完成：[Visibility／MSAA 校準](NATURAL_VISIBILITY_CALIBRATION_zh_TW.md)。**精確材料射線顯示 f93／f95 的八個點都可見；原 depth-confidence proxy 只保留三個。保存狀態的 4× MSAA 重播完全符合原深度，僅關閉 MSAA 就大幅降低 pixel-center 深度偏差。第三來源 f125 的面積邊界仍存在。此處原分數與 FAIL 保留；不能把後續診斷當成正式改分。
+
 ## 1. 這個實驗在整個研究中的位置
 
 若要比較有無遮擋前記憶，首先需要一段確實滿足「可見前史 → 自然遮擋 → hidden motion → 可量測重現」的物理軌跡。V7用同一MuJoCo engine，建立rigid T、兩個pusher與固定被動遮擋板。遮擋來自相機的3D幾何，而不是在模型輸出上貼色塊。

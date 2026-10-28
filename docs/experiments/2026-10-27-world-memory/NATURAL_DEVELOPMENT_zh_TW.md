@@ -2,6 +2,8 @@
 
 2026-10-27。這是 **GT 場景開發**，沒有執行 learned world model，不能解讀為 memory 已有效。V1–V4 的全部候選、失敗、固定 development seeds 與 snapshots 保留。正式 held-out 資料與 A／B／C memory 研究尚未開始。
 
+**2026-10-28量測校準：[連續材料射線／raster depth／MSAA](NATURAL_VISIBILITY_CALIBRATION_zh_TW.md)。**V5 原門檻與通過紀錄保持原定義，但 depth-based known-visible 不是精確幾何 visibility；已在三個 rope／三個 rigid 來源量到差異，並以固定 rigid state 的 MSAA 控制定位 pixel-center 深度偏差。正式資料須分開物體像素遮擋、材料視線與 raster confidence，不能把下方舊 gate 當成新定義的 reference 驗收。
+
 **最新：V5 rope 的第一個預先排序候選已在三個 development seeds 通過更強的 physics＋pixel＋材料點可見性驗收。** 有效重現期間至少 87–93 pixels、4–7 個 known-visible 材料點；不再是 V4 的 1–2 pixels。Rigid 仍沒有合格候選。完整數字與影片見下方 V5 段落。
 
 ## 場景與先前灰幕的差別

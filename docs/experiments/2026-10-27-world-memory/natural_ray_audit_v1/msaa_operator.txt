@@ -1,0 +1,59 @@
+from pathlib import Path
+import hashlib,json,os,subprocess,sys,time
+import numpy as np
+root=Path(os.environ['WORLD_MEMORY_ROOT']);base=root/'results/world_memory/natural_ray_audit_20261028_operator';out=root/'results/world_memory/natural_msaa_replay_v1'
+assert not out.exists()
+assert os.environ['SLURM_JOB_ID']=='6636590' and os.environ['CUDA_VISIBLE_DEVICES']=='0' and os.uname().nodename.split('.')[0]=='atl1-1-03-018-2-0'
+preflight={}
+for name,query in [('gpu','--query-gpu=index,uuid,name,driver_version,memory.used,utilization.gpu'),('apps','--query-compute-apps=gpu_uuid,pid,process_name,used_gpu_memory')]:
+ p=subprocess.run(['/usr/bin/nvidia-smi','-i','0',query,'--format=csv,noheader'],text=True,capture_output=True,check=True);preflight[name]=p.stdout
+assert 'GPU-e5abb615-ed66-528f-496a-6bcaf0ff5870' in preflight['gpu'] and ', 0 MiB, 0 %' in preflight['gpu'] and not preflight['apps'].strip(),preflight
+os.environ['MUJOCO_GL']='egl';os.environ['MUJOCO_EGL_DEVICE_ID']='0'
+import mujoco
+from mujoco import renderer as renderer_module
+from OpenGL import GL
+from scripts.world_memory.core import read_json,write_json,sha256,runtime
+source=read_json(root/'results/world_memory/natural_ray_audit_v1/report.json');assert source['status']=='passed_independent_analytic_ray_diagnostic'
+out.mkdir()
+r=dict(status='running',role='saved-state-MSAA-causal-renderer-diagnostic-no-model-or-physics-step',mujoco=mujoco.__version__,numpy=np.__version__,python=sys.version,preflight=preflight,operator_sha256=sha256(__file__),renderer_python_sha256=sha256(renderer_module.__file__),source_ray_report_sha256=sha256(root/'results/world_memory/natural_ray_audit_v1/report.json'),cases=[],**runtime())
+write_json(out/'report.json',r)
+for c in source['cases']:
+ if c['kind']!='rigid':continue
+ paths=c['source_paths_and_hashes']
+ for h in paths:assert sha256(h['path'])==h['sha256']
+ with np.load(paths[0]['path']) as d:state={k:d[k] for k in ['qpos','qvel','actions','xyz','uv','material_geom_ids','material_local_offsets']}
+ with np.load(paths[2]['path']) as d:saved={k:d[k] for k in ['sampled_render_depth','point_visible','point_visibility_known']}
+ with np.load(c['diagnostic_arrays']) as d:expected=d['pixel_ray_camera_depth_m']
+ frames=[0,c['original_return_interval'][1]];samples=[];contexts=[];visible=[];known=[];depth_residual=[]
+ for msaa in [4,0]:
+  model=mujoco.MjModel.from_xml_path(paths[1]['path']);assert model.vis.quality.offsamples==4;model.vis.quality.offsamples=msaa
+  data=mujoco.MjData(model);renderer=mujoco.Renderer(model,128,128);ctx=renderer._mjr_context
+  off_samples=int(ctx.offSamples);assert off_samples==msaa,(off_samples,msaa)
+  gl=dict(offsamples_requested=msaa,offsamples_actual=off_samples,vendor=GL.glGetString(GL.GL_VENDOR).decode(),renderer=GL.glGetString(GL.GL_RENDERER).decode(),version=GL.glGetString(GL.GL_VERSION).decode())
+  previous=int(GL.glGetIntegerv(GL.GL_FRAMEBUFFER_BINDING));GL.glBindFramebuffer(GL.GL_FRAMEBUFFER,int(ctx.offFBO));gl['bound_framebuffer_samples']=int(GL.glGetIntegerv(GL.GL_SAMPLES))
+  gl['sample_positions_GL_bottom_origin']=[np.asarray(GL.glGetMultisamplefv(GL.GL_SAMPLE_POSITION,i)).tolist() for i in range(gl['bound_framebuffer_samples'])]
+  GL.glBindFramebuffer(GL.GL_FRAMEBUFFER,previous);contexts.append(gl)
+  mode_samples=[];mode_vis=[];mode_known=[];mode_error=[]
+  for frame in frames:
+   data.qpos[:]=state['qpos'][frame];data.qvel[:]=state['qvel'][frame];data.mocap_pos[:]=state['actions'][frame].reshape(2,3);mujoco.mj_forward(model,data)
+   ids=state['material_geom_ids'];offsets=state['material_local_offsets'];xyz=data.geom_xpos[ids]+np.matmul(data.geom_xmat[ids].reshape(-1,3,3),offsets[:,:,None])[:,:,0]
+   np.testing.assert_allclose(xyz,state['xyz'][frame],rtol=0,atol=1e-12)
+   uv=state['uv'][frame];pixel=np.clip(np.rint(uv).astype(int),0,127);camera=data.cam_xpos[0];R=data.cam_xmat[0].reshape(3,3);depth=-((xyz-camera)@R)[:,2]
+   option=mujoco.MjvOption();frame_samples=[];frame_vis=[];frame_known=[];frame_error=[]
+   for board in [0,1]:
+    option.geomgroup[5]=board;renderer.enable_depth_rendering();renderer.update_scene(data,camera='view',scene_option=option);image=renderer.render().copy();renderer.disable_depth_rendering()
+    query=image[pixel[:,1],pixel[:,0]];frame_samples.append(query)
+    residual=np.abs(query-depth);inside=(uv>=0).all(1)&(uv<128).all(1)&(depth>0)
+    frame_vis.append(inside&(residual<.006));frame_known.append((~inside)|(residual<.003)|(residual>.012));frame_error.append(query-expected[frame,board])
+    if msaa==4:np.testing.assert_allclose(query,saved['sampled_render_depth'][frame,board],rtol=0,atol=1e-5)
+   mode_samples.append(frame_samples);mode_vis.append(frame_vis);mode_known.append(frame_known);mode_error.append(frame_error)
+  renderer.close();samples.append(mode_samples);visible.append(mode_vis);known.append(mode_known);depth_residual.append(mode_error)
+ arrays=dict(query_depth=np.asarray(samples),visible=np.asarray(visible),known=np.asarray(known),pixel_ray_center_residual_m=np.asarray(depth_residual),source_frame_ids=np.array(frames),requested_offsamples=np.array([4,0]))
+ for j,frame in enumerate(frames):
+  np.testing.assert_array_equal(arrays['visible'][0,j],saved['point_visible'][frame]);np.testing.assert_array_equal(arrays['known'][0,j],saved['point_visibility_known'][frame])
+ np.savez_compressed(out/f"rigid_seed{c['seed']}.npz",**arrays)
+ case=dict(seed=c['seed'],frames=frames,contexts=contexts,query_depth_4x_replay_max_delta_m=float(np.abs(arrays['query_depth'][0]-saved['sampled_render_depth'][frames]).max()),mode_summaries=[])
+ for index,msaa in enumerate([4,0]):
+  case['mode_summaries'].append(dict(offsamples=msaa,pixel_ray_center_depth_mean_absolute_m=float(np.abs(arrays['pixel_ray_center_residual_m'][index]).mean()),pixel_ray_center_depth_max_absolute_m=float(np.abs(arrays['pixel_ray_center_residual_m'][index]).max()),known_visible_counts_by_frame_and_board=(arrays['visible'][index]&arrays['known'][index]).sum(-1).tolist()))
+ case.update(arrays_sha256=sha256(out/f"rigid_seed{c['seed']}.npz"));r['cases'].append(case);write_json(out/'report.json',r);print('MSAA REPLAY',case,flush=True)
+r.update(status='passed_saved_state_MSAA_replay',scope='Three development rigid scenes, frames0 and originalreturnboundary only. Same states/camera, offsamples4vs0; no new physics, WM, training, GT correction or admission gate change.');write_json(out/'report.json',r)

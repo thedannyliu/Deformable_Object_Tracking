@@ -1,0 +1,67 @@
+from pathlib import Path
+import ast,csv,json,os,shutil
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from scripts.world_memory.core import sha256,write_json
+from scripts.world_memory.slurm_audit import completed_accounting
+root=Path.cwd();src=root/'results/world_memory/natural_ray_audit_v1';ms=root/'results/world_memory/natural_msaa_replay_v1';dest=root/'docs/experiments/2026-10-27-world-memory/natural_ray_audit_v1';assert not dest.exists()
+r=json.loads((src/'report.json').read_text());m=json.loads((ms/'report.json').read_text());assert r['status']=='passed_independent_analytic_ray_diagnostic' and m['status']=='passed_saved_state_MSAA_replay'
+accounting=[completed_accounting(x) for x in [r,m]]
+assert r['exact_and_pixel_native_rays']==30720 and len(r['cases'])==6 and len(m['cases'])==3
+for operator in [root/'results/world_memory/natural_ray_audit_20261028_operator/code/scripts/world_memory/natural_ray_audit.py',root/'results/world_memory/natural_ray_audit_20261028_operator/msaa_replay.py']:
+ tree=ast.parse(operator.read_text());assert not any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='mj_step' for n in ast.walk(tree))
+checks=[];summary=[]
+for c in r['cases']:
+ for h in c['source_paths_and_hashes']:assert sha256(h['path'])==h['sha256']
+ assert sha256(c['diagnostic_arrays'])==c['diagnostic_arrays_sha256']
+ with np.load(c['diagnostic_arrays']) as d:ray=d['ray_visible'];inside=d['inside']
+ with np.load(c['source_paths_and_hashes'][2]['path']) as d:old=d['point_visible'];known=d['point_visibility_known']
+ mask=inside & known[:,1];mismatch=int((mask & (old[:,1]!=ray[:,1])).sum());assert mismatch==c['views'][1]['old_known_inside_confusion']['old_False_ray_True']+c['views'][1]['old_known_inside_confusion']['old_True_ray_False']
+ summary.append(dict(kind=c['kind'],seed=c['seed'],board_on_point_frames=int(inside.sum()),old_known_point_frames=int(mask.sum()),old_ambiguous_point_frames=int((inside&~known[:,1]).sum()),old_known_ray_disagreements=mismatch,old_return_start=c['original_return_interval'][0],old_return_stop=c['original_return_interval'][1],ray_diagnostic_return_start=c['views'][1]['alternate_return_interval_DIAGNOSTIC_ONLY'][0],ray_diagnostic_return_stop=c['views'][1]['alternate_return_interval_DIAGNOSTIC_ONLY'][1],original_gate_passed=c['original_render_gate_passed']))
+for c in m['cases']:
+ case=next(x for x in r['cases'] if x['kind']=='rigid' and x['seed']==c['seed']);path=ms/f"rigid_seed{c['seed']}.npz";assert sha256(path)==c['arrays_sha256']
+ with np.load(path) as d:new={k:d[k] for k in d.files}
+ with np.load(case['source_paths_and_hashes'][2]['path']) as d:old={k:d[k] for k in ['sampled_render_depth','point_visible','point_visibility_known']}
+ np.testing.assert_array_equal(new['query_depth'][0],old['sampled_render_depth'][c['frames']]);np.testing.assert_array_equal(new['visible'][0],old['point_visible'][c['frames']]);np.testing.assert_array_equal(new['known'][0],old['point_visibility_known'][c['frames']])
+ with np.load(case['diagnostic_arrays']) as d:expected=d['pixel_ray_camera_depth_m'][c['frames']]
+ np.testing.assert_array_equal(new['pixel_ray_center_residual_m'],new['query_depth']-expected[None])
+ counts=(new['visible']&new['known']).sum(-1)
+ for i,mode in enumerate(c['mode_summaries']):
+  np.testing.assert_array_equal(counts[i],mode['known_visible_counts_by_frame_and_board'])
+  assert float(np.abs(new['pixel_ray_center_residual_m'][i]).mean())==mode['pixel_ray_center_depth_mean_absolute_m']
+ assert c['query_depth_4x_replay_max_delta_m']==0
+ assert c['contexts'][0]['offsamples_actual']==4 and c['contexts'][1]['offsamples_actual']==0
+ assert c['contexts'][0]['sample_positions_GL_bottom_origin'][0]==[.375,.125]
+ checks.append(dict(seed=c['seed'],frames=c['frames'],original_4x_query_depth_values_exact=int(new['query_depth'][0].size),boundary_known_visible_4x=int(counts[0,1,1]),boundary_known_visible_0x=int(counts[1,1,1])))
+dest.mkdir()
+for source,name in [(src/'report.json','report.json'),(src/'frames.csv','frames.csv'),(ms/'report.json','msaa_replay.json')]:
+ # Closed immutable artifacts, preserve every byte/path without a second allocation.
+ os.link(source,dest/name);assert sha256(source)==sha256(dest/name)
+for source,name in [(root/'results/world_memory/natural_ray_audit_20261028_operator/code/scripts/world_memory/natural_ray_audit.py','audit_operator.txt'),(root/'results/world_memory/natural_ray_audit_20261028_operator/msaa_replay.py','msaa_operator.txt'),(root/'configs/world_memory/natural_ray_audit_v1.json','config.json'),(Path(__file__),'publication_operator.txt')]:shutil.copy2(source,dest/name)
+with (dest/'summary.csv').open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=list(summary[0]),lineterminator='\n');w.writeheader();w.writerows(summary)
+frames=list(csv.DictReader((dest/'frames.csv').open()));assert len(frames)==1920
+fig,axes=plt.subplots(3,1,figsize=(9,6),sharex=True,constrained_layout=True)
+for ax,c in zip(axes,[c for c in r['cases'] if c['kind']=='rigid']):
+ rows=[v for v in frames if v['kind']=='rigid' and int(v['seed'])==c['seed'] and v['board']=='1'];assert len(rows)==160
+ t=np.arange(160);ax.plot(t,[int(v['ray_visible_points']) for v in rows],color='#2563EB',lw=1.8,label='Continuous material rays')
+ ax.plot(t,[int(v['old_known_visible_points']) for v in rows],color='#EA580C',lw=1.2,label='Original raster: known-visible')
+ ax.axhline(4,color='#64748B',ls='--',lw=.7);ax.axvspan(*c['original_full_interval'],color='#CBD5E1',alpha=.5);ax.axvspan(*c['original_return_interval'],color='#BBF7D0',alpha=.6);ax.axvline(c['original_return_interval'][1],color='#B91C1C',lw=.8,ls=':')
+ ax.set_ylabel(f"Seed {c['seed']}\nvisible points / 8");ax.set_ylim(-.3,8.6)
+axes[0].legend(loc='lower left',fontsize=9);axes[-1].set_xlabel('Original source frame');fig.suptitle('Rigid V7: visibility estimator changes the usable-point count\nGray: full occlusion | green: original valid return | red: its first excluded frame',fontsize=11)
+fig.savefig(dest/'rigid_visibility_timeline.png',dpi=130);plt.close(fig)
+fig,axes=plt.subplots(1,2,figsize=(9,3.8),constrained_layout=True)
+x=np.arange(3);width=.34
+for i,(samples,color,label) in enumerate([(4,'#EA580C','4 samples (original)'),(0,'#2563EB','0 samples')]):
+ values=[next(v for v in c['mode_summaries'] if v['offsamples']==samples)['pixel_ray_center_depth_mean_absolute_m']*1e6 for c in m['cases']]
+ axes[0].bar(x+(i-.5)*width,values,width,color=color,label=label)
+axes[0].set_yscale('log');axes[0].set_xticks(x,[str(c['seed']) for c in m['cases']]);axes[0].set_ylabel('Mean absolute depth error vs pixel-center ray (µm)');axes[0].set_title('Same states; only MSAA changes');axes[0].legend(fontsize=8)
+axes[1].set_xlim(0,1);axes[1].set_ylim(1,0);axes[1].set_aspect('equal');axes[1].set_xlabel('Subpixel x (image coordinates)');axes[1].set_ylabel('Subpixel y (top-origin image)')
+positions=m['cases'][0]['contexts'][0]['sample_positions_GL_bottom_origin']
+for i,(u,v) in enumerate(positions):
+ image_v=1-v;axes[1].scatter([u],[image_v],color='#EA580C' if i==0 else '#64748B');axes[1].annotate(str(i),(u+.03,image_v+.03))
+axes[1].scatter([.5],[.5],color='#2563EB',marker='+',s=80);axes[1].set_title('Measured NVIDIA 4x sample positions');axes[1].text(.04,.70,'Center: (0.5, 0.5)\nSample 0: v offset +0.375px',fontsize=9,va='top')
+fig.savefig(dest/'msaa_depth_calibration.png',dpi=140);plt.close(fig)
+write_json(dest/'publication_audit.json',dict(status='passed_independent_source_MSAA_readback',actual_accounting=accounting,ray_count=30720,csv_rows=1920,MSAA_checks=checks,total_original_4x_depth_values_exact=sum(c['original_4x_query_depth_values_exact'] for c in checks),source_only_arrays_remain_at_original_hashed_results_paths=True,scope='No reference/gate correction or learned-model conclusion. Both historical failed gates and source bytes preserved.',operator_sha256=sha256(__file__),artifacts={p.name:sha256(p) for p in dest.iterdir() if p.is_file()}))
+print(json.dumps(dict(status='published',summary=summary,MSAA_checks=checks),indent=2))
