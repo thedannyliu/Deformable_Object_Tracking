@@ -1,0 +1,59 @@
+from pathlib import Path
+import sys
+import hashlib
+import subprocess
+
+ROOT=Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(ROOT))
+from scripts.world_memory.core import read_json,write_json,sha256,runtime
+from scripts.world_memory.slurm_audit import completed_accounting
+
+directory=Path(__file__).parent
+public=ROOT/'docs/experiments/2026-10-27-world-memory'
+evidence=read_json(public/'E6_TRAINING_COMPLETION.json')
+assert sha256(evidence['local_full_audit_path'])==evidence['local_full_audit_sha256']
+rows=[]
+for spec in evidence['rows']:
+    kind,seed,method=spec['kind'],spec['seed'],spec['method']
+    folder=ROOT/f'results/world_memory/formal_pipeline_v1/e6/models/{kind}/seed{seed}/{method}'
+    assert sha256(folder/'status.json')==spec['status_sha256']
+    assert sha256(folder/'memory.pt')==spec['checkpoint_sha256']
+    status=read_json(folder/'status.json')
+    assert status['status']=='completed' and status['steps']==2000 and status['independent_train_sources']==64
+    phase_path=ROOT/f'results/world_memory/formal_pipeline_v1/stages/{kind}_seed{seed}_E6_train_{method}.json'
+    assert sha256(phase_path)==spec['stage_sha256'] and read_json(phase_path)['status']=='completed'
+    assert [r['step'] for r in status['loss_rows']]==list(range(100,2001,100))
+    job=str(status['slurm_job_id']);command=['sacct','-n','-P','-j',job,'--format=JobID,State,ExitCode,Elapsed']
+    observed=subprocess.run(command,text=True,capture_output=True,check=True)
+    accounting=dict(command=command,stdout=observed.stdout,fit_phase_status='completed',phase_sha256=sha256(phase_path),scope='Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success.')
+    counts={}
+    for split,expected in [('val',200),('test',900)]:
+        target=ROOT/f'results/world_memory/formal_pipeline_v1/e6/forecasts/{kind}/seed{seed}/{method}/{split}'
+        report_path=target/'report.json'
+        producer=read_json(report_path) if report_path.exists() else None
+        manifest_count=0;score_checked=0;array_files_present=0;digest=hashlib.sha256()
+        for completion in sorted(target.rglob('completion.json')):
+            data=read_json(completion);assert data['status']=='completed'
+            assert data['memory_sha256']==spec['checkpoint_sha256']
+            digest.update(str(completion.relative_to(target)).encode());digest.update(bytes.fromhex(sha256(completion)))
+            assert sha256(completion.parent/'scores.json')==data['artifacts']['scores.json']
+            prediction=completion.parent/'predictions.npz';assert prediction.is_file() and prediction.stat().st_size>0
+            manifest_count+=1;score_checked+=1;array_files_present+=1
+        assert manifest_count<=expected
+        counts[split]=dict(expected=expected,completed_manifests=manifest_count,score_hashes_checked=score_checked,
+            prediction_files_present=array_files_present,raw_prediction_array_hashes_rechecked=0,
+            inventory_sha256=digest.hexdigest(),producer_report_status=producer['status'] if producer else None,
+            producer_report_sha256=sha256(report_path) if producer else None)
+    row=dict(kind=kind,seed=seed,method=method,memory_checkpoint_sha256=spec['checkpoint_sha256'],
+             fit_steps=2000,fit_accounting=accounting,counts=counts)
+    rows.append(row)
+    write_json(directory/'legacy_memory_census.json',dict(status='running',rows=rows))
+    print('E6 INVENTORY',kind,seed,method,counts['val']['completed_manifests'],counts['test']['completed_manifests'],flush=True)
+total=sum(r['counts'][split]['completed_manifests'] for r in rows for split in ['val','test'])
+full=sum(all(r['counts'][s]['completed_manifests']==r['counts'][s]['expected'] and r['counts'][s]['producer_report_status']=='completed' for s in ['val','test']) for r in rows)
+result=dict(status='completed_legacy_memory_metadata_and_fit_census',rows=rows,models=len(rows),
+    complete_producer_groups=full,present_completed_cases=total,expected_cases=19800,missing_cases=19800-total,
+    operator_sha256=sha256(__file__),training_completion_sha256=sha256(public/'E6_TRAINING_COMPLETION.json'),
+    scope='All18fitcheckpoint/status/phasehashesand2000steplosstracesrechecked.ActualenclosingSlurmstatesrecordedincludingfailures;notallparentjobscompletedcleanly. Forecastcompletionmanifestsandscorehasheschecked;predictionfilesexistbutlargeNPZarrayhashesandnumericcontentsNOTre-audited.ThiscensusdoesnotturnpresentcasesintonewcertifiedforecastresultsorH3evidence.',**runtime())
+write_json(directory/'legacy_memory_census.json',result)
+print('E6 CENSUS',total,'present',19800-total,'missing',full,'complete producer groups',flush=True)

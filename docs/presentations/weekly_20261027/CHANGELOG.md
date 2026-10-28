@@ -41,3 +41,8 @@ See LATEST.json forcurrentdeliverypaths anddelivery_validation.json forevidencec
 ## 2026-10-28 — V6
 
 45slides/38movies; three new pages41–43 cover audited official pretrained real PushT clean/partial/full timed inputs, matched ROI quantification and two source videos. First40 V5 visible slides and all36 historical movies unchanged; blank demo pages44–45. Full45page Chinese manuscript. One PPTX only this increment to conserve storage; prior deliveries stable. No new from-scratch training.
+
+
+## 2026-10-28 — Codec calibration addendum
+
+Two English slides plus Chinese script. Correct the uncalibrated natural-scene blue IoU interpretation; show source self-control and16-source geometry-ROI reconstruction gains. Current-image AE only; no new inference/training, no memory claim. Main V6 bytes and blank pages unchanged.

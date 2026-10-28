@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "steps": 3000,
+  "elapsed_seconds": 1285.5994526949944,
+  "checkpoint_sha256": "d5b4a607aee1502ad38aa065e61acc67e98e729daab2526680164e360e48cf2b",
+  "sampled_parameter_max_change": 0.0034548044204711914,
+  "operation_counts": {
+    "encoder": 3000,
+    "attention": 96000,
+    "decoder": 6000
+  },
+  "peak_allocated_bytes": 36351075840,
+  "host": "atl1-1-03-012-18-0.pace.gatech.edu",
+  "slurm_job_id": "6626698",
+  "slurm_step_id": "24",
+  "unix_time": 1793144767.0193963,
+  "frozen_encoder_exact_verified": true
+}

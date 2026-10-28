@@ -1,5 +1,7 @@
 # 自然場景的 codec 前置診斷：舊 AE 未通過
 
+**2026-10-28更正：原object color gate未通過source self-calibration。** 原始RGB本身的藍色IoU也只有約0.03，灰藍板子被當成繩索，因此以下object IoU與false-positive數字不能直接證明物體重建失敗；原數字仍保留。新版[完整獨立核對與適配結果](NATURAL_CODEC_VALIDATION_zh_TW.md)顯示，固定encoder的decoder適配改善16/16來源的可見繩索RGB誤差。此更正沒有宣稱clean native dynamics或memory通過。
+
 2026-10-27。這裡只做 **current actual RGB → encoder → decoder reconstruction**，每一幀都看當前真實影像，是 privileged diagnostic。沒有執行 dynamics，不能解讀為 world-memory 預測或 encoder 沒有物理資訊。
 
 先前 [V5 rope GT](NATURAL_DEVELOPMENT_zh_TW.md) 已通過可見歷史、隱藏運動／形變與有效重現門檻。接下來先驗證原 simulation AE 能否在新的板子與低推板場景重建影像，避免在 decoder 已有明顯 domain shift 時就比較 memory。

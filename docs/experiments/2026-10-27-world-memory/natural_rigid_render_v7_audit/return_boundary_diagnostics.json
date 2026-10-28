@@ -1,0 +1,41 @@
+{
+  "scope": "Diagnostic at first frame after longest valid return. Does not infer a physical cause from the threshold failure alone.",
+  "rows": [
+    {
+      "seed": 40000,
+      "first_invalid_after_longest_return": 93,
+      "occluded_fraction": 0.0,
+      "reference_pixels": 298,
+      "minimum_reference_pixels": 281,
+      "known_visible_points": 3,
+      "minimum_known_visible_points": 4,
+      "failed_checks": [
+        "enough_known_visible_points"
+      ]
+    },
+    {
+      "seed": 40001,
+      "first_invalid_after_longest_return": 95,
+      "occluded_fraction": 0.0,
+      "reference_pixels": 285,
+      "minimum_reference_pixels": 284,
+      "known_visible_points": 3,
+      "minimum_known_visible_points": 4,
+      "failed_checks": [
+        "enough_known_visible_points"
+      ]
+    },
+    {
+      "seed": 40002,
+      "first_invalid_after_longest_return": 125,
+      "occluded_fraction": 0.0,
+      "reference_pixels": 284,
+      "minimum_reference_pixels": 285,
+      "known_visible_points": 6,
+      "minimum_known_visible_points": 4,
+      "failed_checks": [
+        "enough_object_pixels"
+      ]
+    }
+  ]
+}

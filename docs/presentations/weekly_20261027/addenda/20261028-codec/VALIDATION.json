@@ -1,0 +1,10 @@
+{
+  "status": "passed_two_slide_codec_addendum",
+  "slides": 2,
+  "pptx": "results/weekly_progress_20261028_codec_addendum/Codec_Calibration_Update_EN.pptx",
+  "pptx_sha256": "671dd67fcebc5aa784b1ca12ecebb839eb3cab862c3fc78df2d3137716b9eea2",
+  "source_report_sha256": "bcfaa4835c5808c10c81e15013a44576415d261ecaca803a2a242b719d0297c1",
+  "operator_sha256": "8c114853ccc370899328f15b0bfb7f1ba80789b278f8d49fce092636b0b24968",
+  "main_deck_unchanged": true,
+  "scope": "Current-image reconstruction/calibration only; no new model training or inference"
+}

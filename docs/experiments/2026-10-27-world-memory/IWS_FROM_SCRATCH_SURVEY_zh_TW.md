@@ -2,6 +2,8 @@
 
 查核日期：2026-10-28。**本文件是 survey／待確認計畫；尚未啟動本計畫的資料下載、環境安裝、資料收集、模型訓練或 W&B 上傳。**目前優先收尾既有官方 pretrained PushT 的 clean／partial／full 遮擋診斷。
 
+**現有實驗補充（10/28）：**舊decoder-only fit的[獨立收尾](NATURAL_CODEC_VALIDATION_zh_TW.md)發現藍色IoU gate未校準；以可見geometry區域RGB評估則有重建改善。這修正舊負結果的解讀，但沒有完成clean native WM驗收，也不等於本文件的全模型scratch重現。新訓練線仍等待確認。
+
 ## 1. 這次究竟想重現什麼？
 
 建議先重現 **官方 IWS 架構在官方 MuJoCo ALOHA T-pushing 資料上的訓練**，回答「完全不載入現成的 encoder、decoder、dynamics 權重，能否學到品質足夠的 action-conditioned RGB world model？」先把無遮擋生成品質做好，再加入遮擋與 memory。先前少量自建繩索資料、短時間 adaptation 的模糊結果，不能當成完整 IWS 重現的品質上限。

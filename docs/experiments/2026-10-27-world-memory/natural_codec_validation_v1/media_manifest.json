@@ -1,0 +1,54 @@
+{
+  "source_report_sha256": "bcfaa4835c5808c10c81e15013a44576415d261ecaca803a2a242b719d0297c1",
+  "movies": [
+    {
+      "seed": 43000,
+      "label": "baseline",
+      "path": "media/seed43000_baseline.mp4",
+      "sha256": "b04b41e2478efcb73ec5dd6c7c20e4e597dde803e275250e15a90c0f3250559f",
+      "source": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_codec_validation_v1/seed43000/baseline/comparison.mp4",
+      "scope": "Exact existing completed movie; hardlink preserves bytes and both paths"
+    },
+    {
+      "seed": 43000,
+      "label": "decoder_only",
+      "path": "media/seed43000_decoder_only.mp4",
+      "sha256": "ca3a338a84e97144c7084adcbe68d2042b048fc706e3844c666501b8538c8ad0",
+      "source": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_codec_validation_v1/seed43000/decoder_only/comparison.mp4",
+      "scope": "Exact existing completed movie; hardlink preserves bytes and both paths"
+    },
+    {
+      "seed": 43007,
+      "label": "baseline",
+      "path": "media/seed43007_baseline.mp4",
+      "sha256": "82fff02e4f8f3ff78c6316f24d9f04dab634d64a23a3461c6e90e52cc99208ec",
+      "source": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_codec_validation_v1/seed43007/baseline/comparison.mp4",
+      "scope": "Exact existing completed movie; hardlink preserves bytes and both paths"
+    },
+    {
+      "seed": 43007,
+      "label": "decoder_only",
+      "path": "media/seed43007_decoder_only.mp4",
+      "sha256": "c958fd6bc19fdb4eb0ab68a075bf1cf5c3a5970d359f140efdaa0999e43af7cc",
+      "source": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_codec_validation_v1/seed43007/decoder_only/comparison.mp4",
+      "scope": "Exact existing completed movie; hardlink preserves bytes and both paths"
+    },
+    {
+      "seed": 43015,
+      "label": "baseline",
+      "path": "media/seed43015_baseline.mp4",
+      "sha256": "e0721eb06b31d9d3d450c904ba5e3a6ef9905e8d507ef20de6dfc7565fed8a71",
+      "source": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_codec_validation_v1/seed43015/baseline/comparison.mp4",
+      "scope": "Exact existing completed movie; hardlink preserves bytes and both paths"
+    },
+    {
+      "seed": 43015,
+      "label": "decoder_only",
+      "path": "media/seed43015_decoder_only.mp4",
+      "sha256": "16a4dee1e566ba73370543a9737a3d265c6ba6bf8612917a318557f4a081bed9",
+      "source": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/natural_codec_validation_v1/seed43015/decoder_only/comparison.mp4",
+      "scope": "Exact existing completed movie; hardlink preserves bytes and both paths"
+    }
+  ],
+  "selection": "Fixed first/middle/last source indices for display; all16sources scored and all32movies decoded. Display selection is not a preregistered endpoint."
+}

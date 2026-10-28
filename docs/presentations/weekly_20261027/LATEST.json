@@ -20,5 +20,15 @@
     "chinese_speaker_notes": "docs/presentations/weekly_20261027/v5/SPEAKER_NOTES_zh_TW.md",
     "chinese_notes_pptx": "results/weekly_progress_20261027_v5/Weekly_Progress_ZH_Notes.pptx"
   },
-  "update_policy": "Only independently verified completed evidence; historical deliveries preserved."
+  "update_policy": "Only independently verified completed evidence; historical deliveries preserved.",
+  "addenda": [
+    {
+      "date": "2026-10-28",
+      "name": "Codec calibration correction",
+      "slides": 2,
+      "pptx": "results/weekly_progress_20261028_codec_addendum/Codec_Calibration_Update_EN.pptx",
+      "chinese_speaker_notes": "docs/presentations/weekly_20261027/addenda/20261028-codec/SPEAKER_NOTES_zh_TW.md",
+      "validation": "docs/presentations/weekly_20261027/addenda/20261028-codec/VALIDATION.json"
+    }
+  ]
 }

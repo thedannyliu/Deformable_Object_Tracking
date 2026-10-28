@@ -1,0 +1,791 @@
+{
+  "status": "completed_legacy_memory_metadata_and_fit_census",
+  "rows": [
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "method": "ff",
+      "memory_checkpoint_sha256": "af1e7692c71ef1fadb92dbf58eef3cb6863de94254d7fe25b9410fbe93b3a627",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625654",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625654|FAILED|120:0|01:09:59\n6625654.batch|FAILED|120:0|01:09:59\n6625654.extern|COMPLETED|0:0|01:09:59\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "41b7d8f67cb517ac3a3cb747a4099da12f03deb6c7cc629c7fdef29c63daa854",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "86156d7dac73c99fa8a2f0b7b100a3c68737be83ec9cfb30d68bbc1b715983ea",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "6739971c00673f1bb586d157150a9980fa00b8b1a7467291761d249105974cd8"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "54330094baf59f37a923466f4e1cef70bf2fdc0912815b177cc8ddc9de60737c",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "1ef7d2ff38c3f43136159ce730349b06c1c548a252fbd0a5b40f3422643e44b1"
+        }
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "method": "gru",
+      "memory_checkpoint_sha256": "0ff7fa86db2a60360106da60a7c8fdfdfdb3611f1b7470d4d53d57813b26e50a",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625655",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625655|FAILED|1:0|00:40:27\n6625655.batch|FAILED|1:0|00:40:27\n6625655.extern|COMPLETED|0:0|00:40:27\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "a80fbc66320727cdcc31edd2262ca3e58ae1cf637f08ef799139a28d267c0e0d",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "9889f2b8af2d0d837077463f2fc4eab422ecfb3e89c9f5f3842beed6da216917",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "4b4def5f8f024015c6366d91b8d489cf425bb0d5c7919725ad5f090c63059653"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "292267135ac7fe5cc9dc3024dc9e5ee0b03df1d8a4c0ddcaa0db5ab2f4e61119",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "72f2e1f4c3e9f32fc46784f94fbcb892174f373bf4e991c838695c032dfc01e6"
+        }
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "method": "slots",
+      "memory_checkpoint_sha256": "d4a645ce019b41ce916f7138b19a9b15818f9a388ecc2725c92a3cd85944d4bb",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625656",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625656|FAILED|1:0|00:37:57\n6625656.batch|FAILED|1:0|00:37:57\n6625656.extern|COMPLETED|0:0|00:37:57\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "d7f2a29547cc209c62df10f4d7aed072206031d4ee6cb373279b63bfa64cb8b5",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "9a021ab3f95fc97ce156d6a3f1a91078b0e0a8a2c97f6cd8ff1158d529491020",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "e339e1ea2838aa997e8d141d16f2fb9fed5ebe400bf025c753f2e3c017879424"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "f03982041c8338288d892a3cce709e8b027eda82b324448264f3af4c94774b00",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "0d834f22124d0e3a5dc60334879e42a14ef5c586e5c7d29399c2948bcaba0470"
+        }
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 1,
+      "method": "ff",
+      "memory_checkpoint_sha256": "18d582252c6e66dbda6141d7dc1311fde7efbfdaadb9f9a7b26c26394c23ffab",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625660",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625660|FAILED|1:0|00:30:43\n6625660.batch|FAILED|1:0|00:30:43\n6625660.extern|COMPLETED|0:0|00:30:43\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "6785f2cf23e6b59500c3e212e08c873b96ba576923cb5f47ceac9090c858d7d9",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "90f8fcd877b399f86514b97ca27e9bcd632bef4fa17c4d7b56bd9e8e202e6a39",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "a4bf7a9ad9ce9256021ab1b2c807270c1a5db13a4af9a2ce35e3a1c81b8f0237"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "39833ab68a56193fe9ffea1fded3aadce98366f2257e46b8520f8b2826fe4b9a",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "cf8a1da8951bc31baf922e9c67b23a2fe719ee7a3a82604f9693d67ae59e13b5"
+        }
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 1,
+      "method": "gru",
+      "memory_checkpoint_sha256": "cdbf1d62e8839452c2a0876e689e0822b235ce21df5f8fce74c84d14144c2d39",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625661",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625661|FAILED|1:0|00:21:56\n6625661.batch|FAILED|1:0|00:21:56\n6625661.extern|COMPLETED|0:0|00:21:56\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "816da9e992abd3fba8e003c09177dbf469910a02c83850faa1889554ff89ce4c",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "6f2ac44c056a9700aa00a625256d4a21b46fcaae46df7fcdbff43477143763df",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "66652c21e315d68b88d98d7f000d5487c9a1ac73156db047798461ebf227a8bc"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "4efa0ac3b9fa86ffb2e340c2325983481f0a1b35d0798318c14746f891fa17f7",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "5ace39f664b3d3271327e238636df9489d7e5727499688035f4f78c2c1ac88d4"
+        }
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 1,
+      "method": "slots",
+      "memory_checkpoint_sha256": "f339bfea55c1eb6f7204406dc915847fe107b55e8f955857949b5ffebb5542ac",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625662",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625662|FAILED|1:0|00:20:26\n6625662.batch|FAILED|1:0|00:20:26\n6625662.extern|COMPLETED|0:0|00:20:26\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "3c5d4f7eee1cd7f84b15f05029e74e1ff28d524d9b586a9e077ba98441bd99cf",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "2f7e3d8ff502cf428131925b78b2f71307b2cb16f21b50963f98ea431dc19bdd",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "653778b7ed91610831632b3b7c6cbe7a8debac57558b09f0c51d59d87cf39d6e"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 49,
+          "score_hashes_checked": 49,
+          "prediction_files_present": 49,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "b24f88d6dafcb2b8b3d163bfc2bce2b8bca4649fcd9b1f960c91bc462655a184",
+          "producer_report_status": null,
+          "producer_report_sha256": null
+        }
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 2,
+      "method": "ff",
+      "memory_checkpoint_sha256": "68b2b2e93a81f4f1ae23ef5eaf7801299a1fbc7a2dde3b90045c4b6940593f56",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625666",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625666|FAILED|120:0|00:12:56\n6625666.batch|FAILED|120:0|00:12:56\n6625666.extern|COMPLETED|0:0|00:12:56\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "fd3bcbb6ffea1c5af3a28f8faab592d2690add281462a4cac6349b0d7d8ec08b",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 153,
+          "score_hashes_checked": 153,
+          "prediction_files_present": 153,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "407bf28e2ddc9ff00543f0a57cf3dd3210a1ba6b483d0d6d35133e7aeedc8790",
+          "producer_report_status": null,
+          "producer_report_sha256": null
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 0,
+          "score_hashes_checked": 0,
+          "prediction_files_present": 0,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "producer_report_status": null,
+          "producer_report_sha256": null
+        }
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 2,
+      "method": "gru",
+      "memory_checkpoint_sha256": "ea31807ed80257dcc4dc413c15ed04d50928a3cf704ffc644890b60b90cbdc29",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6626706",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6626706|TIMEOUT|0:0|10:00:17\n6626706.batch|CANCELLED|0:15|10:00:18\n6626706.extern|COMPLETED|0:0|10:00:18\n6626706.0|COMPLETED|0:0|00:00:00\n6626706.1|FAILED|2:0|00:00:00\n6626706.2|COMPLETED|0:0|00:00:00\n6626706.3|COMPLETED|0:0|00:00:01\n6626706.4|COMPLETED|0:0|00:03:40\n6626706.5|COMPLETED|0:0|00:01:20\n6626706.6|COMPLETED|0:0|00:00:00\n6626706.7|COMPLETED|0:0|00:02:11\n6626706.8|COMPLETED|0:0|00:01:06\n6626706.9|COMPLETED|0:0|00:00:01\n6626706.10|COMPLETED|0:0|00:05:04\n6626706.11|COMPLETED|0:0|00:00:00\n6626706.12|COMPLETED|0:0|00:00:00\n6626706.13|COMPLETED|0:0|00:02:50\n6626706.14|COMPLETED|0:0|00:00:00\n6626706.15|COMPLETED|0:0|00:00:00\n6626706.16|CANCELLED|0:11|00:04:56\n6626706.17|COMPLETED|0:0|00:00:00\n6626706.18|COMPLETED|0:0|00:16:34\n6626706.19|COMPLETED|0:0|00:16:06\n6626706.20|COMPLETED|0:0|00:00:00\n6626706.21|COMPLETED|0:0|00:02:40\n6626706.22|COMPLETED|0:0|00:00:48\n6626706.23|COMPLETED|0:0|00:00:01\n6626706.24|COMPLETED|0:0|00:03:08\n6626706.25|COMPLETED|0:0|00:00:00\n6626706.26|COMPLETED|0:0|00:00:01\n6626706.27|COMPLETED|0:0|00:04:04\n6626706.28|COMPLETED|0:0|00:00:00\n6626706.29|COMPLETED|0:0|00:00:00\n6626706.30|COMPLETED|0:0|00:03:37\n6626706.31|COMPLETED|0:0|00:00:00\n6626706.32|COMPLETED|0:0|00:00:11\n6626706.33|COMPLETED|0:0|00:00:07\n6626706.34|COMPLETED|0:0|00:00:03\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "a27afd63deb067460755dbafc73fe6ae9e6ed4003a68ca0d2d44b25f8fbb8d5d",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 0,
+          "score_hashes_checked": 0,
+          "prediction_files_present": 0,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "producer_report_status": null,
+          "producer_report_sha256": null
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 0,
+          "score_hashes_checked": 0,
+          "prediction_files_present": 0,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "producer_report_status": null,
+          "producer_report_sha256": null
+        }
+      }
+    },
+    {
+      "kind": "rigid",
+      "seed": 2,
+      "method": "slots",
+      "memory_checkpoint_sha256": "0c583390a9aea491ab1c89178fad4c368eb74c6ccab1d636e0cd2d4c059e605f",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6626706",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6626706|TIMEOUT|0:0|10:00:17\n6626706.batch|CANCELLED|0:15|10:00:18\n6626706.extern|COMPLETED|0:0|10:00:18\n6626706.0|COMPLETED|0:0|00:00:00\n6626706.1|FAILED|2:0|00:00:00\n6626706.2|COMPLETED|0:0|00:00:00\n6626706.3|COMPLETED|0:0|00:00:01\n6626706.4|COMPLETED|0:0|00:03:40\n6626706.5|COMPLETED|0:0|00:01:20\n6626706.6|COMPLETED|0:0|00:00:00\n6626706.7|COMPLETED|0:0|00:02:11\n6626706.8|COMPLETED|0:0|00:01:06\n6626706.9|COMPLETED|0:0|00:00:01\n6626706.10|COMPLETED|0:0|00:05:04\n6626706.11|COMPLETED|0:0|00:00:00\n6626706.12|COMPLETED|0:0|00:00:00\n6626706.13|COMPLETED|0:0|00:02:50\n6626706.14|COMPLETED|0:0|00:00:00\n6626706.15|COMPLETED|0:0|00:00:00\n6626706.16|CANCELLED|0:11|00:04:56\n6626706.17|COMPLETED|0:0|00:00:00\n6626706.18|COMPLETED|0:0|00:16:34\n6626706.19|COMPLETED|0:0|00:16:06\n6626706.20|COMPLETED|0:0|00:00:00\n6626706.21|COMPLETED|0:0|00:02:40\n6626706.22|COMPLETED|0:0|00:00:48\n6626706.23|COMPLETED|0:0|00:00:01\n6626706.24|COMPLETED|0:0|00:03:08\n6626706.25|COMPLETED|0:0|00:00:00\n6626706.26|COMPLETED|0:0|00:00:01\n6626706.27|COMPLETED|0:0|00:04:04\n6626706.28|COMPLETED|0:0|00:00:00\n6626706.29|COMPLETED|0:0|00:00:00\n6626706.30|COMPLETED|0:0|00:03:37\n6626706.31|COMPLETED|0:0|00:00:00\n6626706.32|COMPLETED|0:0|00:00:11\n6626706.33|COMPLETED|0:0|00:00:07\n6626706.34|COMPLETED|0:0|00:00:03\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "529c1872d977137f88ec9378ac78ae1792f58dcbbfeac92483bf7ada24be68c6",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 0,
+          "score_hashes_checked": 0,
+          "prediction_files_present": 0,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "producer_report_status": null,
+          "producer_report_sha256": null
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 0,
+          "score_hashes_checked": 0,
+          "prediction_files_present": 0,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "producer_report_status": null,
+          "producer_report_sha256": null
+        }
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 0,
+      "method": "ff",
+      "memory_checkpoint_sha256": "f60f59144673fdfcd101da1a30fd74a09fcb65528d2b01423be42d276780968c",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625642",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625642|COMPLETED|0:0|01:29:25\n6625642.batch|COMPLETED|0:0|01:29:25\n6625642.extern|COMPLETED|0:0|01:29:25\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "7f182666b8b51e129a60cc43293883a8f3f7bf6243554d02769501fc8b8f5490",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "18b0124739c30e6659dc2858f3a1228ea645b92765282c181f2b65b09ecb9363",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "94c3fc52bb74413c4db125748701d8a7c8bda5edb895f8897dc048ccb4b286f9"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "20ac60580b83be57ed9b16f85992fa9bb884b61a4b6a5dd1fc6376fd7eebed6c",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "af8076ee4b1ab142b00e011d267c2d411e16aee52aef70ede2c7d14de3a33633"
+        }
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 0,
+      "method": "gru",
+      "memory_checkpoint_sha256": "5de004ddd44df53e02229cc43f0761d4016985c810eb71a4ebb582ad33884e80",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625643",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625643|COMPLETED|0:0|01:33:49\n6625643.batch|COMPLETED|0:0|01:33:49\n6625643.extern|COMPLETED|0:0|01:33:49\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "72370dca780e6868cace6920d4c2db1d4c4300624d94c97f287bdc368f4b9cef",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "c639cf13ea0edc05b0fe9b4279ae13834bc5e425d6dccee824bf3b916033b0e8",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "49e09e6dc329093e1377eabc8accb140ee088b447f4405d411152ff08f11d066"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "6b259e8d6603622f98d0f70d664cc7bf752882083738a5346dd24726e8ec2124",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "09c4aae58a54e92a626577b374b085066637b8c155517ca1a3dbdfb79f4e695a"
+        }
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 0,
+      "method": "slots",
+      "memory_checkpoint_sha256": "70ac19be1e9bd44fbd433f5aa6105eede9c6a9a39ab705657d07d505d8e7b7b6",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625644",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625644|COMPLETED|0:0|01:36:18\n6625644.batch|COMPLETED|0:0|01:36:18\n6625644.extern|COMPLETED|0:0|01:36:18\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "f926243523a689e5da8b261f280459f35a9dd425d9dec8acf2a41f8e1862d887",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "bea5fb8e45f5c139195f44d7f711deba6afd5776b72b8a7bed466ed92ba33b21",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "3454c5bbed7e33f43c2c7d8a5092595c6c6f8b13f5b26b9bcf1c140867560852"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "c669d284d9bdf9158d825ed33eb185bc897b8d7249beaaf5767f92df76338023",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "fcd5705230cc952c296a3975943159a3eaf20c5dde33c30696a62103b9065584"
+        }
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 1,
+      "method": "ff",
+      "memory_checkpoint_sha256": "c7066f7412ea0e4cd71376931e2a7d7befc5bec19824d34d90ab05262e219fb5",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625648",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625648|COMPLETED|0:0|01:28:25\n6625648.batch|COMPLETED|0:0|01:28:25\n6625648.extern|COMPLETED|0:0|01:28:25\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "a8475006c67a79e4db631933593ddc35cbdf2a44c167284606754ab2f7059165",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "69f7923bc5861d6d67b3c3a6fffd5e8308022030f342d1d0380c44a54f97815f",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "d49aa363f4bf79f2516e64a48aa167f5ee9235f91327aa529043a58e54af5392"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "93e1970eb8ab239732a0825f629fc635dd325c22113e9d9813fb6e03add3169e",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "023e6a0ed35b2a8d2a15c57f8dcd50dd9f4d96f70f26099a2145ee9636fb94ba"
+        }
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 1,
+      "method": "gru",
+      "memory_checkpoint_sha256": "13d5a4a23bf1d3a55c001783b4ade64aff676b551b34d8ed6717852be2f9977b",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625649",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625649|COMPLETED|0:0|01:29:58\n6625649.batch|COMPLETED|0:0|01:29:58\n6625649.extern|COMPLETED|0:0|01:29:58\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "3278dfcd531e1a3a85f58bc5c1074871ca18e241d5d9f86de2d5b98ca21ce3e2",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "280f6d6809eb39970ab1bab5ac94a3be3967b78a53f5162f8435162961b16765",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "2c9dfd6eb3a082b6e461843354b54b16cf58c58d6691f15630c580f4317eef97"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "c95fbb76fbee5c7f6b14201f3e71cc86cfdc6182904e597857ce9fa9f3e7e763",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "278b4aa7dadad6f7e12e6aff1f5ae7c5d8a633b559ffa374147cc78cb6290f12"
+        }
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 1,
+      "method": "slots",
+      "memory_checkpoint_sha256": "56b147318fbf9166b5dbf9bdf998d670cb4ab479f01c703bab81dc78e6401779",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625650",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625650|FAILED|120:0|01:23:16\n6625650.batch|FAILED|120:0|01:23:16\n6625650.extern|COMPLETED|0:0|01:23:16\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "d3d7e71b5690b7020ff3287f259f329b230f4155df9c4bcd0c62a52edbbc368e",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "2a8ce82181a8513dd01c35535c3068c4f7ab30412de8a181cad469329ddfbdd5",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "48073aad0aa62c029ec04309abf75e5988c78447fa3e1ccf8ff107ff15e39e7a"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "9fea2df4cbc154035aea128120e46cec9de353393bbe65c74ec6f645c3207c6d",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "7edac195b614799217507a1d33379f527390e7ce14c746a427fee89baf643cf3"
+        }
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 2,
+      "method": "ff",
+      "memory_checkpoint_sha256": "1612e397f26f832ec5efdf03a987d64a8d54414e4af2f981a41085b1e006c2e2",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625453",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625453|FAILED|1:0|05:35:51\n6625453.batch|FAILED|1:0|05:35:51\n6625453.extern|COMPLETED|0:0|05:35:51\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "1d968be7a9c758d0ed9e6d8da959c8ea9e77a49630a74fdb1ecafca360678281",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "f9a88b577d08927b75286d31a028e983f3fb7bc4b760bde8a6252f413e6bbfd5",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "d44a977fe36a95e422facc5d0490e2b58ebed4e10dd68f010a344ef917c3bf73"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "b408cb611e21ef8f764ff51ca8664b3f4450980ffae01c0e4bb9d70b172fb781",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "b87ac6f26efa4b3752e252811014ebe972c060780f9aed9a6b8989e736fbab34"
+        }
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 2,
+      "method": "gru",
+      "memory_checkpoint_sha256": "60b5efa15d7036fa2e9ccdc9f64259fc9fbb43a7a08a5e847b6ea2f2d43011f4",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6625453",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6625453|FAILED|1:0|05:35:51\n6625453.batch|FAILED|1:0|05:35:51\n6625453.extern|COMPLETED|0:0|05:35:51\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "5d441df82fe4d0ab36918600077849ec1956e5e9472beb75785a50037e18715e",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 200,
+          "score_hashes_checked": 200,
+          "prediction_files_present": 200,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "a3919472f9c087793b2c6031e983199400660bee3d44dcd545e0836aeefaa903",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "30d649c8d322480101c4df8095d6c39870101902b63f76cf3da8db076edcafad"
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 900,
+          "score_hashes_checked": 900,
+          "prediction_files_present": 900,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "0fe3d4905bdb266266bd179f31edd6f5c551a353fcd1cde0e11b00be11708488",
+          "producer_report_status": "completed",
+          "producer_report_sha256": "17aab33a3fd9e648482a51bdfa70525451f0862346b98a1225492b1eff8fa9ea"
+        }
+      }
+    },
+    {
+      "kind": "rope",
+      "seed": 2,
+      "method": "slots",
+      "memory_checkpoint_sha256": "8ad433a82ddadd3e3ae33bf6ddbd6b8526ea03db7c2bfdb791fbc8b5fc98aa9f",
+      "fit_steps": 2000,
+      "fit_accounting": {
+        "command": [
+          "sacct",
+          "-n",
+          "-P",
+          "-j",
+          "6628821",
+          "--format=JobID,State,ExitCode,Elapsed"
+        ],
+        "stdout": "6628821|COMPLETED|0:0|00:01:50\n6628821.batch|COMPLETED|0:0|00:01:50\n6628821.extern|COMPLETED|0:0|00:01:50\n",
+        "fit_phase_status": "completed",
+        "phase_sha256": "24d7dd8e302d4d5e939c691f3c0841c7142f62661e002b421fd890901b9c8d33",
+        "scope": "Actual enclosing job state retained, including failures; phase completion is separately supported by checkpoint/status/stage/loss-step artifacts, not claimed as Slurm success."
+      },
+      "counts": {
+        "val": {
+          "expected": 200,
+          "completed_manifests": 0,
+          "score_hashes_checked": 0,
+          "prediction_files_present": 0,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "producer_report_status": null,
+          "producer_report_sha256": null
+        },
+        "test": {
+          "expected": 900,
+          "completed_manifests": 0,
+          "score_hashes_checked": 0,
+          "prediction_files_present": 0,
+          "raw_prediction_array_hashes_rechecked": 0,
+          "inventory_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "producer_report_status": null,
+          "producer_report_sha256": null
+        }
+      }
+    }
+  ],
+  "models": 18,
+  "complete_producer_groups": 13,
+  "present_completed_cases": 14702,
+  "expected_cases": 19800,
+  "missing_cases": 5098,
+  "operator_sha256": "8f2dc3a6ae30feeac0f209910940e72cb41b0cdd41f9885f693ea1dbecaa3569",
+  "training_completion_sha256": "3151b262c7908ce0db122de1609745c780fd5c93e8962eec609db287ea29161f",
+  "scope": "All18fitcheckpoint/status/phasehashesand2000steplosstracesrechecked.ActualenclosingSlurmstatesrecordedincludingfailures;notallparentjobscompletedcleanly. Forecastcompletionmanifestsandscorehasheschecked;predictionfilesexistbutlargeNPZarrayhashesandnumericcontentsNOTre-audited.ThiscensusdoesnotturnpresentcasesintonewcertifiedforecastresultsorH3evidence.",
+  "host": "atl1-1-01-005-2-2.pace.gatech.edu",
+  "slurm_job_id": "6636604",
+  "slurm_step_id": "7",
+  "unix_time": 1793174752.6922333
+}

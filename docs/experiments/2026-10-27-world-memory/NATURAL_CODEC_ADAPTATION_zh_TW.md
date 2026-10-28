@@ -1,5 +1,7 @@
 # 自然遮擋場景：凍結 encoder、只適配 decoder
 
+**2026-10-28狀態：原定3000updates已實際完成，16-source驗證及32支影片已獨立核對。** Encoder及2560張圖的latents完全相同；RGB重建改善，但原藍色IoU gate被發現未經有效source校準，不能用它判定適配失敗。完整[結果、指標更正與影片](NATURAL_CODEC_VALIDATION_zh_TW.md)。下列訓練設計保留原先登記設定，沒有事後調參。
+
 這是 E0–E6／自然遮擋研究的前置品質修復。先前自然 rope 的[當前 RGB codec 診斷](NATURAL_CODEC_RESULTS_zh_TW.md)未過關：物體與工具顏色／輪廓重建不足，不能直接在這個基礎上把後續失敗歸因於 memory。本實驗先處理 codec，不執行新的 dynamics 預測。
 
 ## 固定設計（訓練前登記）

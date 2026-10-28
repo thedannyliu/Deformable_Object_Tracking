@@ -1,0 +1,21 @@
+{
+  "status": "passed_publication_artifact_readback",
+  "kind": "rigid",
+  "files": {
+    "summary.csv": "060692d29365adc979f1f7d00a3bc8a0bf9fc712bd762fb67a9515c7673a88fe",
+    "return_gate_sensitivity.csv": "adb6e06222a701ef1a7ed9554813cec3a247b7e6dbe5380175f4199ef6bb1ff2",
+    "return_boundary_diagnostics.json": "adb2b5ae0e0d854d01ac93afb9f876c7b1bca36ab9520a2e94086ce1d195dc08",
+    "report.json": "d9ae5acdf7f2f0670e5284abbd8e033d4cc3d65d346430df77a60683d99d1289",
+    "return_boundary_frames.png": "2e5934cbb44db6250b04c4f307d3288f0930ec7ded88da4757cb04fb5da43ae8",
+    "primary_report.json": "5fe56287e950c60ae17109f47474227038e9fa348856773607f4df0bdf739a1e",
+    "media/rigid_paddle_legacy_bend_seed40002.png": "92b0026789fa1f89aa7980c88254f09878f4e4164512ea36e26d27c3b10fc5b2",
+    "media/rigid_paddle_legacy_bend_seed40002.mp4": "e469fce3a170e957b99d31e11bf50fdc960d5fca5846a67ea1f31d6f707f20bf",
+    "media/rigid_paddle_legacy_bend_seed40000.png": "3eb71edbd537d24408512e00e3811ced52c5352d4718b3ac4ee4918271981bc5",
+    "media/rigid_paddle_legacy_bend_seed40001.png": "f308ae846a42da8364a08fd5ee1232bd20b0e2694f70a3269043265aa3f5da7f",
+    "media/rigid_paddle_legacy_bend_seed40000.mp4": "5f61d9c1b767ae3a74a2bbc93668ba1c89fbfb315665b9290a6f700cfe604e3b",
+    "media/rigid_paddle_legacy_bend_seed40001.mp4": "88b40b85817584dca79aecb8197a9b930e8ddedf947b3e35dd51778c90be46ae"
+  },
+  "scope": "Artifact and numerical readback; not a model-quality or scene-gate pass.",
+  "model_quality_admission": false,
+  "source_audit_sha256": "d9ae5acdf7f2f0670e5284abbd8e033d4cc3d65d346430df77a60683d99d1289"
+}

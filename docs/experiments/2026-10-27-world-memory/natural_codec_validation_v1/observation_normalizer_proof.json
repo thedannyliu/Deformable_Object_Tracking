@@ -1,0 +1,15 @@
+{
+  "status": "passed_exact_observation_normalizer_comparison",
+  "keys": [
+    "normalizer.params_dict.camera_0_color.input_stats.max",
+    "normalizer.params_dict.camera_0_color.input_stats.mean",
+    "normalizer.params_dict.camera_0_color.input_stats.min",
+    "normalizer.params_dict.camera_0_color.input_stats.std",
+    "normalizer.params_dict.camera_0_color.offset",
+    "normalizer.params_dict.camera_0_color.scale"
+  ],
+  "baseline_digest": "71ac10c0736aaf142fb681c36bcd98695d635f09c596db3a7c230f080c8481f4",
+  "adapted_digest": "71ac10c0736aaf142fb681c36bcd98695d635f09c596db3a7c230f080c8481f4",
+  "scope": "Image normalization buffers only; actions are unused in current-image AE. No forward, training or inference.",
+  "operator_sha256": "8fce4e4bf4ede1859b8fbc82180ce491cbb8afe856cf0d72e9261d57e57d927e"
+}

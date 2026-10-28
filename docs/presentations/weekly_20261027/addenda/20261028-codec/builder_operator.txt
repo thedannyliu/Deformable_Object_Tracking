@@ -1,0 +1,54 @@
+from pathlib import Path
+import json,hashlib,zipfile,os
+from pptx import Presentation
+from pptx.util import Inches,Pt
+from pptx.dml.color import RGBColor
+ROOT=Path(__file__).resolve().parents[3];e=ROOT/'docs/experiments/2026-10-27-world-memory/natural_codec_validation_v1';a=json.loads((e/'report.json').read_text());assert a['status']=='completed_independent_codec_readback' and not a['original_blue_gate_calibrated_on_source']
+out=ROOT/'results/weekly_progress_20261028_codec_addendum';out.mkdir(exist_ok=False);doc=ROOT/'docs/presentations/weekly_20261027/addenda/20261028-codec';doc.mkdir(parents=True,exist_ok=False)
+p=Presentation();p.slide_width=Inches(13.333333);p.slide_height=Inches(7.5)
+def text(s,t,x,y,w,h,size=20,bold=False,color='16212D'):
+ f=s.shapes.add_textbox(Inches(x),Inches(y),Inches(w),Inches(h)).text_frame;f.word_wrap=True
+ for i,line in enumerate(t.split('\n')):
+  q=f.paragraphs[0] if i==0 else f.add_paragraph();q.text=line;q.font.name='Aptos';q.font.size=Pt(size);q.font.bold=bold;q.font.color.rgb=RGBColor.from_string(color)
+def new(title,subtitle,notes):
+ s=p.slides.add_slide(p.slide_layouts[6]);text(s,'CODEC CALIBRATION / VERIFIED UPDATE',.65,.2,12,.3,12,True,'127F91');text(s,title,.65,.72,12,.7,30,True);text(s,subtitle,.65,1.5,12,.5,17,False,'64717D');text(s,'28 OCT 2026 | CURRENT-IMAGE AE ONLY | 16 VALIDATION SOURCES',.65,7.15,11.5,.2,10,False,'64717D');text(s,str(len(p.slides)),12.1,7.15,.4,.2,10);s.notes_slide.notes_text_frame.text=notes;return s
+s=new('Calibrate the readout before rejecting the codec','The original blue threshold also selects the gray-blue occluder; source RGB is the calibration control.', 'This corrects interpretation of the old natural-scene codec gate. The original source image itself obtains blue IoU0.0309. The baseline obtains0.1183 and adapted decoder0.0436, so this readout can reward incorrect board color. Original scores and failed gate flags are retained. Separately, geometry-mask RGB diagnostics improve after decoder-only adaptation across all16 validation sources, while current encoder latents are identical. These are post-hoc diagnostics, not a replacement preregistered pass criterion. No dynamics or memory claim follows.')
+plot=e/'source_calibration_and_rgb_errors.png';s.shapes.add_picture(str(plot),Inches(.65),Inches(2.17),width=Inches(12),height=Inches(12*3.8/10.5));text(s,'Original scores retained. New geometry-ROI errors are post-hoc diagnostics, not a replacement pass gate.',.65,6.64,12,.4,16,True,'127F91')
+s=new('Decoder adaptation improves reconstruction','Source RGB / baseline AE / adapted AE | Seed43000 shown; every validation source is scored.', 'The left montage compares source RGB, baseline AE and decoder-adapted AE at identical source frames0,52,120,159. This is a simple MuJoCo scene, not photorealistic released PushT and not a native WM forecast. The3000-update decoder-only fit preserves10 encoder state tensors, all2560 validation encoder latent frames and6 observation-normalizer tensors;488 decoder tensors change. Visible-object geometry-ROI MSE improves24.5-fold in source macro and improves in16of16 sources. Image-reconstruction gains do not establish clean native dynamics or hidden-state retention. We have not started the proposed from-scratch training line.')
+image=e/'seed43000_codec.png';s.shapes.add_picture(str(image),Inches(.65),Inches(2.12),width=Inches(5.5),height=Inches(5.5*864/1024));text(s,'Frozen encoder + image normalizer',6.65,2.3,5.9,.8,24,True,'127F91');text(s,'2,560 latent frames: exact equality\n488 decoder tensors changed\nVisible-rope RGB error: 24.5x lower',6.65,3.35,5.9,1.8,22,True);text(s,'Every frame sees current RGB.\nClean native dynamics and memory\nremain unvalidated.',6.65,5.65,5.9,1.1,18,False,'64717D')
+target=out/'Codec_Calibration_Update_EN.pptx';p.save(target)
+check=Presentation(target);assert len(check.slides)==2
+from PIL import ImageFont
+font=ImageFont.truetype('/usr/share/fonts/dejavu-sans-fonts/DejaVuSans-Bold.ttf',40)
+for slide in check.slides:
+ title=[shape.text for shape in slide.shapes if shape.has_text_frame][1]
+ assert font.getlength(title)<1132, title
+for s in check.slides:
+ for shape in s.shapes:assert shape.left>=0 and shape.top>=0 and shape.left+shape.width<=check.slide_width and shape.top+shape.height<=check.slide_height
+with zipfile.ZipFile(target) as z:assert z.testzip() is None;embedded={hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist() if n.startswith('ppt/media/')}
+for f in [plot,image]:assert hashlib.sha256(f.read_bytes()).hexdigest() in embedded
+notes='''# Codec補充投影片：兩頁繁體中文講稿
+
+此補充搭配V6主簡報；主簡報仍為45頁，最後兩頁44／45留給你的demo failure cases。本次使用小型addendum避免在接近quota底線時再複製整份PPTX。
+
+## 第1頁｜Calibrate the readout before rejecting the codec
+
+這頁更正原先對自然遮擋場景codec的判讀。左圖的source RGB完全沒有經過模型，是最直接的校準控制；但它的藍色IoU只有0.0309。原因是舊規則同時把灰藍色遮擋板也判成繩子。結果很反直覺：baseline把板子重建成錯誤的灰紫色，反而取得更高的0.1183；adapted更接近GT時，這個讀出分數變成0.0436。因此不能把低IoU直接解讀成繩索重建或encoder資訊失敗。
+
+右圖改列新增的photometric診斷。全圖背景占比很大，單看全圖MSE不夠；所以用evaluator-only的真實geometry mask，把可見繩索與工具區域分開計算。每個eligible frame先平均，再對source平均，最後16個來源等權macro。可見rope MSE約從0.0600降至0.00245，工具從0.0960降至0.000505，全圖從0.00455降至0.000180。這些新診斷是看到資料後才增加的，原始gate與原始分數都保留，不能說原來的整體品質門檻已通過。這裡也沒有任何dynamics或memory新結果。
+
+## 第2頁｜Decoder adaptation improves reconstruction
+
+左圖按列看：原始RGB、baseline AE、decoder-adapted AE；按欄看相同source的0、52、120、159幀。這是自建MuJoCo簡單場景，不是官方實拍PushT。圖中橘色是pusher，細藍線是rope，灰藍是被動遮擋板。Baseline有明顯紫色色偏，adapted更接近原始顏色與可見rope彎曲。展示seed43000，但數值包含全部16個sources，沒有挑最好幀或最好source來計分；其他展示與全部影片在結果文件。
+
+右邊列出能把改善定位到decoder的證據：10個encoder state tensors不變、全部2560張驗證RGB的encoder latents逐值相同、6個image-normalizer tensors相同；488個decoder tensors改變。模型比較的precision、GPU、sampling streams與decoder推論設定一致。可見繩索RGB誤差在16/16sources改善，macro約24.5倍。
+
+最後要強調：每一幀重建時都直接讀到當前真實RGB，這是privileged current-image diagnostic。它沒有預測未來，也沒有證明遮擋期間保留hidden state；Stage1 checkpoint的dynamics未經本次訓練，不能拿它當WM baseline。新from-scratch計畫仍只是survey，等你確認後才啟動。
+'''
+(doc/'SPEAKER_NOTES_zh_TW.md').write_text(notes)
+meta=dict(status='passed_two_slide_codec_addendum',slides=2,pptx=str(target.relative_to(ROOT)),pptx_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),source_report_sha256=hashlib.sha256((e/'report.json').read_bytes()).hexdigest(),operator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),main_deck_unchanged=True,scope='Current-image reconstruction/calibration only; no new model training or inference')
+(doc/'VALIDATION.json').write_text(json.dumps(meta,indent=2)+'\n')
+link=lambda t:os.path.relpath(t,doc)
+(doc/'README.md').write_text(f'# Codec calibration addendum\n\n2Englishslides. [PPTX]({link(target)}) · [中文講稿](SPEAKER_NOTES_zh_TW.md) · [完整結果]({link(ROOT/"docs/experiments/2026-10-27-world-memory/NATURAL_CODEC_VALIDATION_zh_TW.md")})\n\nThis is current-image AE reconstruction, not a WM memory result. Original IoU scores retained; source self-calibration invalidates their use as a quality gate. Native Office rendering is untested.\n')
+latest=ROOT/'docs/presentations/weekly_20261027/LATEST.json';a=json.loads(latest.read_text());a.setdefault('addenda',[]).append(dict(date='2026-10-28',name='Codec calibration correction',slides=2,pptx=meta['pptx'],chinese_speaker_notes=str((doc/'SPEAKER_NOTES_zh_TW.md').relative_to(ROOT)),validation=str((doc/'VALIDATION.json').relative_to(ROOT))));latest.write_text(json.dumps(a,indent=2)+'\n')
+print(json.dumps(meta,indent=2))

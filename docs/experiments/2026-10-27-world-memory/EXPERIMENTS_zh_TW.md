@@ -8,7 +8,7 @@
 
 **後續定位已完成：**[PushT AE／persistence 對照](PUSHT_CODEC_CONTROLS_zh_TW.md)顯示，不執行 dynamics 的當前 masked-image AE 也有黑條外失真，六條件約為對應 clean AE 的 4.98–7.83 倍；這進一步限制了 memory 歸因。[Cloth 左右摺疊配對 GT](MATCHED_CLOTH_GT_zh_TW.md)的三個開發來源則通過獨立核對：完全遮擋時整張 RGB 相同 25 幀，重現 45 幀且材料點配置／摺疊順序仍不同。這是 Experiment B 的場景驗收，尚無 learned cloth model 的記憶預測結果。
 
-**其他舊線的收尾狀態（2026-10-28）：**自然繩索decoder-only適配後的[16-source驗證報告](../../../results/world_memory/natural_codec_validation_v1/report.json)已實際完成，但baseline與adapted兩者皆未通過預定codec gate；[rigid V7 renderer報告](../../../results/world_memory/natural_rigid_render_v7/report.json)也未通過足夠長的影像級reappearance gate。它們保留為負結果，不能混稱已通過官方pretrained PushT驗收，更不能據此宣稱memory失敗。E0–E6整體仍未完成。
+**2026-10-28舊線獨立收尾與更正：**[自然codec適配結果](NATURAL_CODEC_VALIDATION_zh_TW.md)證實encoder不變、16/16來源的可見繩索RGB誤差改善；原始GT RGB的藍色IoU卻僅0.0309，先前以低object IoU判定品質不足的讀出器未校準，該解讀需撤回，原數字保留。這仍不是新的WM／memory結果。[Rigid V7 GT收尾](NATURAL_RIGID_V7_CLOSURE_zh_TW.md)的數值／幾何可重算，但原return gate仍全未通過，部分邊界由known-visible點數及像素數閾值中斷。[E0–E6逐項驗收清單](ACCEPTANCE_LEDGER_20261028_zh_TW.md)區分已完成診斷與尚缺正式實驗，整體仍未完成。
 
 **研究有效性修正：**使用者指出GT互動過弱，且Rope與Rigid兩支影片的L0生成均不合格；目前兩類結果均不能把生成失敗歸因於memory failure。灰幕／已知occluder-bit診斷也不等於自然遮擋。自然partial/full對照、cloth左右fold matched counterfactual及完整p/v/f/c memory尚未完成。現有數字保留為診斷證據，主研究路徑須先補足資料與clean-dynamics gate；見[研究有效性檢討與缺項](RESEARCH_VALIDITY_REVIEW_zh_TW.md)。
 
