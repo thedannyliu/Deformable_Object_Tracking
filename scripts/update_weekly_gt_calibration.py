@@ -94,7 +94,7 @@ CHANGES = {
     12: {'Simulation dynamics were trained from scratch; baseline visual competence did not pass review.':
          'Legacy models use scratch or pretrained-init + FT; clean native quality remains unvalidated.'},
     15: {'Reliable negative evidence for these checkpoints and readouts.':
-         'Checkpoint-specific negative result; clean visual competence remains unvalidated.'},
+         'Negative for these checkpoints; clean quality unvalidated.'},
     17: {'GT → AE → One-step → Open-loop. Fix basic dynamics before attributing failure to memory.':
          'GT → AE → One-step → Open-loop. Check codec and clean dynamics before memory.'},
     18: {'GT → AE → One-step → Open-loop. Fix basic dynamics before attributing failure to memory.':
@@ -104,7 +104,7 @@ CHANGES = {
     26: {'18/18 modules trained; full evaluation unfinished. One source/kind, 3 timing repeats, H200; decoder dominates.':
          '18 fits; 14,702/19,800 cases saved. Evaluation incomplete. Cost: one source/kind, 3 repeats, H200.'},
     27: {'Rigid improves on these sources; rope object IoU declines in all three.':
-         'Legacy color IoU rises for rigid and falls for rope in these three sources.',
+         'Legacy color IoU rises for rigid and falls for rope on three sources per kind.',
          'Color IoU; higher is better. Tool: GT-present frames only; N/A = no orange GT. One source/regime, one seed.':
          'Legacy color-overlap diagnostic, not photorealism or a clean-generation pass. Tool: GT-present only; N/A = no GT.'},
     30: {'Query-ray coverage still requires pixel/depth rendering verification.':
@@ -257,7 +257,7 @@ def main():
         original = slide.notes_slide.notes_text_frame.text
         slide.notes_slide.notes_text_frame.text = REWRITE_EN.get(number, original+'\n\nVerified calibration scope update: '+scope)
     blank_ids = list(prs.slides._sldIdLst)[-2:]
-    imported = []
+    imported = []; imported_layout_updates = []
     for entry, presentation, entries in sources:
         for index, source in enumerate(presentation.slides):
             target = clone_slide(prs, source)
@@ -272,6 +272,25 @@ def main():
                 matches = [sh for sh in target.shapes if sh.has_text_frame and sh.text == previous]
                 assert len(matches) == 1; replace_text(matches[0], current)
                 body = '本頁使用natural rope／gray-blue board資料，和第27–29頁legacy無板的color-IoU比較分開。\n\n'+body
+            if number in [44, 45]:
+                concise = {
+                    'Original scores retained. New geometry-ROI errors are post-hoc diagnostics, not a replacement pass gate.':
+                        'Original scores retained. ROI errors are post-hoc; no replacement pass gate.',
+                    'Frozen encoder + image normalizer': 'Frozen encoder and image stats',
+                    '2,560 latent frames: exact equality\n488 decoder tensors changed\nVisible-rope RGB error: 24.5x lower':
+                        '2,560 latent frames identical\n488 decoder tensors changed\nVisible-rope MSE: 24.5x lower',
+                }
+                for sh in target.shapes:
+                    if not sh.has_text_frame:
+                        continue
+                    if sh.text in concise:
+                        previous = sh.text; replace_text(sh, concise[previous])
+                        imported_layout_updates.append(dict(page=number, shape_id=sh.shape_id,
+                            previous=previous, current=sh.text, reason='Shorter wording avoids wrapping; same data/claim'))
+                    if sh.top > 7*914400 and sh.height < .25*914400:
+                        sh.text_frame.margin_top = 0; sh.text_frame.margin_bottom = 0
+                        imported_layout_updates.append(dict(page=number, shape_id=sh.shape_id,
+                            reason='Remove internal vertical footer margins; outer geometry and font size unchanged'))
             # Resolve any source-document relative links at the new destination.
             def relink(match):
                 link = match.group(1)
@@ -325,6 +344,7 @@ def main():
     write_json(DOC/'SOURCE_MANIFEST.json', dict(inputs=before, main_base=latest['pptx'], imported=imported,
         previous_latest=latest, builder_sha256=sha(__file__), no_model_execution=True))
     write_json(DOC/'SLIDE_CORRECTIONS.json', dict(visible_changes=corrections,
+        imported_layout_updates=imported_layout_updates,
         Chinese_rewritten_pages=sorted(REWRITE_ZH), Chinese_scope_added_pages=sorted(EXTRA_ZH),
         English_scope_added_pages=sorted(EN_SCOPE), English_rewritten_pages=sorted(REWRITE_EN), numeric_tables_preserved=True,
         scope='Original observations/numbers retained; corrected interpretation and pending status, not rescoring.'))
