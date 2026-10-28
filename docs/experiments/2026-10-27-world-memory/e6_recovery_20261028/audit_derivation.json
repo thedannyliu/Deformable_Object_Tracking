@@ -1,0 +1,11 @@
+{
+  "source": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/storage_recovery_20261027/verify_memory_group_v2.py",
+  "source_sha256": "277eb3831efd47f1fb67d7f94f801ee3633064e40c7d6571c90ae71ec5d99df8",
+  "derived": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/e6_recovery_20261028/verify_memory_group.py",
+  "derived_sha256": "02c947f5e3eb4923128611c6e999c85ff6a828e093b58ad2239f290d47ebab1e",
+  "only_change": {
+    "before": "group=root/'e6/forecasts'/args.kind/f'seed{args.seed}/{args.method}'/split",
+    "after": "group=repo/'results/world_memory/e6_recovery_20261028/forecasts'/args.kind/f'seed{args.seed}/{args.method}'/split"
+  },
+  "all_numeric_arithmetic_and_checks_exact": true
+}

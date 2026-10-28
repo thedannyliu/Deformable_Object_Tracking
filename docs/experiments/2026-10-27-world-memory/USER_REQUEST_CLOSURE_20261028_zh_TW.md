@@ -2,6 +2,8 @@
 
 2026-10-28。這份文件對應「先完成 survey，確認後再從零訓練；先收尾舊實驗」的要求。**官方實拍 PushT 六組遮擋診斷已完成驗證；整體 E0–E6 與自然遮擋 memory 研究尚未全部完成。**
 
+**後續執行：**[E6 既有評估續跑](E6_RECOVERY_20261028_zh_TW.md)已安排補齊兩組共 1,798 個缺漏 cases。這是沿用已訓練模型的評估，尚待 producer 完成與獨立 numeric readback；下文完成數維持原本已查核的 snapshot，沒有把提交當成結果。
+
 | 要求 | 已查核的內容 | 範圍與尚缺項目 |
 |---|---|---|
 | 1. 環境正確 | 官方固定 commit、實拍 camera1 資料及其 crop／resize、原始時間、官方 FK 轉換的 4D robot 條件、官方 Hydra/checkpoint；完整 attention 執行 | 驗證的是該官方**實拍資料域的推論介面**。沒有將自建 MuJoCo 場景稱為官方環境；官方 gym-aloha submodule 尚未完整建立，不能說官方模擬環境已 ready |

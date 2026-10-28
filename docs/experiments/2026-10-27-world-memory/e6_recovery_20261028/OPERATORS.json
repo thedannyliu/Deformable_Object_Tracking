@@ -1,0 +1,50 @@
+{
+  "status": "historical_execution_record_not_results",
+  "files": [
+    {
+      "path": "plan.json",
+      "sha256": "7b1be481f7900581b32876bce0bbe56b885fd4a9a1108e586a21c26666dea3ab"
+    },
+    {
+      "path": "jobs.json",
+      "sha256": "5d814189c30126802184f2931a3a7a8ec27eca6ca79c816c37e4adb665e7aebd"
+    },
+    {
+      "path": "audit_jobs.json",
+      "sha256": "cff78674853082ed07cce89eb7c32cd6e5e1d02300c013f6924123e4fe173204"
+    },
+    {
+      "path": "audit_derivation.json",
+      "sha256": "f29a380bd269d71841e85882db20d3cdedaaa5cea04fc72fdf4521e88a05f76d"
+    },
+    {
+      "path": "prepare_operator.txt",
+      "sha256": "aead1615f081ce7f090a86a31841e7020268bb30e46e1b63f0303f2d80943e0a"
+    },
+    {
+      "path": "worker_operator.txt",
+      "sha256": "238431f5dda9a5c7c240b20450e78cf0708f9915445be1196fcb5a8a71bf4755"
+    },
+    {
+      "path": "submit_operator.txt",
+      "sha256": "6167bc4aa63f3e17f1b798679fb91cc4f702dd44f36bcd2434400a816c58fd56"
+    },
+    {
+      "path": "prepare_audit_operator.txt",
+      "sha256": "61b52b1eb29514144775f94d5de611934aff5e32c0b6a2932c40ba53a6ec5aac"
+    },
+    {
+      "path": "verify_memory_group_operator.txt",
+      "sha256": "02c947f5e3eb4923128611c6e999c85ff6a828e093b58ad2239f290d47ebab1e"
+    },
+    {
+      "path": "launch_h200_operator.txt",
+      "sha256": "ddf9d618050313244f2c7e807f26de7b6279f67c787eb7946fc10817bbd743ee"
+    },
+    {
+      "path": "status_operator.txt",
+      "sha256": "3101154a7c01f4bae0742a4c2ba620e51a063eb67562561e558593c80c2692b0"
+    }
+  ],
+  "notes": "Exact executed operators and frozen inputs; do not resubmit blindly. Source package/numerics unchanged."
+}

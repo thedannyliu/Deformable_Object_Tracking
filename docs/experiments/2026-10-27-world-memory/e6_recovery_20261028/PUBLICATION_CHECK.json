@@ -1,0 +1,22 @@
+{
+  "status": "passed_documentation_and_hashes_only",
+  "local_links": 10,
+  "files_sha256": {
+    "prepare_operator.txt": "aead1615f081ce7f090a86a31841e7020268bb30e46e1b63f0303f2d80943e0a",
+    "status_operator.txt": "3101154a7c01f4bae0742a4c2ba620e51a063eb67562561e558593c80c2692b0",
+    "OPERATORS.json": "754474778766550417d357d57a8df42a64bc704e1c359393b8704c561435a706",
+    "verify_memory_group_operator.txt": "02c947f5e3eb4923128611c6e999c85ff6a828e093b58ad2239f290d47ebab1e",
+    "submit_operator.txt": "6167bc4aa63f3e17f1b798679fb91cc4f702dd44f36bcd2434400a816c58fd56",
+    "jobs.json": "5d814189c30126802184f2931a3a7a8ec27eca6ca79c816c37e4adb665e7aebd",
+    "audit_jobs.json": "cff78674853082ed07cce89eb7c32cd6e5e1d02300c013f6924123e4fe173204",
+    "plan.json": "7b1be481f7900581b32876bce0bbe56b885fd4a9a1108e586a21c26666dea3ab",
+    "launch_h200_operator.txt": "ddf9d618050313244f2c7e807f26de7b6279f67c787eb7946fc10817bbd743ee",
+    "STATUS_AT_SUBMISSION.json": "0d16e0b8234ac03a8b09c18a02b3599b83972d3c80ace7e352f9c31c19bcccce",
+    "worker_operator.txt": "238431f5dda9a5c7c240b20450e78cf0708f9915445be1196fcb5a8a71bf4755",
+    "prepare_audit_operator.txt": "61b52b1eb29514144775f94d5de611934aff5e32c0b6a2932c40ba53a6ec5aac",
+    "audit_derivation.json": "f29a380bd269d71841e85882db20d3cdedaaa5cea04fc72fdf4521e88a05f76d",
+    "H200_REPLACEMENT_AT_SUBMISSION.json": "6944c7040d9abb1707058058ea75aa3eb56135f8028400e47d15e48d6866a266",
+    "OPERATOR_FAILURES.json": "52bfaf1e006a96d8bae7dbfa0323c4b899766f162158be819dd09302092e2783"
+  },
+  "result_claim": false
+}

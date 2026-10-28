@@ -1,0 +1,17 @@
+{
+  "status": "retained_operator_failures_not_scientific_failures",
+  "items": [
+    {
+      "command": "command -v lfs && command -v nvidia-smi && cat > .../launch_h200.py ...",
+      "exit_code": 2,
+      "reason": "CPU host has no nvidia-smi; command chain stopped before writing launcher; subsequent Python could not find script.",
+      "evidence": "launch_h200_attempt01.log",
+      "mutation": "none: no job was cancelled or started by this failed attempt"
+    },
+    {
+      "command": "squeue --steps -j 6636590 -o '%.20i %.9T %.10M %.24j'",
+      "reason": "T is not a valid step format specifier; actual step appeared in output, but its state was subsequently checked with sacct.",
+      "mutation": "read only"
+    }
+  ]
+}

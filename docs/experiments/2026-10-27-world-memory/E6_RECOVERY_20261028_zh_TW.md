@@ -1,0 +1,56 @@
+# E6 既有評估續跑：2026-10-28
+
+**這是執行紀錄，尚非新實驗結果。** 既有 18 個 memory fit artifacts 均已完成，但原始 census 只有 14,702／19,800 個 forecast cases；仍缺 5,098。本次恢復其中兩個已訓練模型的缺漏評估，沒有重新訓練，也沒有啟動待確認的 from-scratch 計畫。
+
+## 為什麼先跑這兩組？
+
+| 組別 | 既有完整 cases | 本次補跑 | 合併後應驗收 |
+|---|---:|---:|---:|
+| Rigid / training seed1 / slots | 249 | 851 | 1,100 |
+| Rigid / training seed2 / FF | 153 | 947 | 1,100 |
+| 本次合計 | 402 | 1,798 | 2,200 |
+
+這兩組是原設定中較接近完成的缺漏組，續跑順序由完成度與儲存預算決定，沒有依模型分數挑選。其餘 rigid seed2 GRU、rigid seed2 slots、rope seed2 slots 共 3,300 個 cases 仍在完整研究範圍內；目前未為它們分配新的輸出空間。即使本次兩組全部通過，也只會成為 16,500／19,800，不是 E6 全部完成。
+
+## 沿用什麼實驗設定？
+
+- 使用原來訓練完成的 memory 與 occlusion-trained IWS backbone checkpoint，固定 hash，不做 gradient update。這裡的 backbone 是 legacy 模擬訓練模型，**不是官方實拍 PushT released checkpoint**。
+- 使用原來的 frozen package `phased_pipeline_code_v1`，其 `memory_evaluate.py` 與目前程式逐 byte 相同，SHA256 為 `76d7eeb0f899c1963aa6e619b18eee0e1ddcb261273431bf42899229a2fc0de0`。模型架構、張量運算與 scoring 都沒有修改。
+- 每組 validation：100 個來源 × L0／L18；test：100 個來源 × L0／4／5／9／10／18／20／36／40。Train／val／test physical seeds 不重疊。
+- 真實 RGB0–31 作 burn-in；之後預測 frame32–95，沒有注入未來 RGB 或物理 GT。原設定的 occluder bit 仍存在，不能將此當成未知自然遮擋測試。
+- FP32、TF32 關閉、完整 MATH SDPA；每個新 case 必須執行 encoder32、dynamics64、attention704、decoder192、memory updates96。
+- 原設定見 [memory config](../../../configs/world_memory/memory.json)。[原始驗收狀態](ACCEPTANCE_LEDGER_20261028_zh_TW.md)與[品質限制](USER_REQUEST_CLOSURE_20261028_zh_TW.md)仍適用。
+
+## 怎麼避免改壞舊結果或填滿空間？
+
+所有新輸出放在 `results/world_memory/e6_recovery_20261028/forecasts/`。已完成的 402 個舊 cases 經 checkpoint／completion／artifact hashes 核對後，只在新目錄建立指向原位置的 symlink。原始 forecasts、reports、stages、失敗 worker 記錄不覆寫、不搬移。新 evaluator 再驗一次舊 cases，並只產生缺漏 cases；不能重跑已完成 cases 後選較好的版本。
+
+準備程序也核對 frozen package、設定、training status、原 E4／E5／fit prerequisite stages，以及所有來源 episode／metadata hashes。兩組的完整輸入與 link 清單保存在 [固定計畫](e6_recovery_20261028/plan.json)。
+
+規劃時 scratch 約 18.78 GiB 可用。本次保守預留每個新 case 4.5 MiB，外加 64 MiB metadata，共約 7.964 GiB；預期保留約 10.82 GiB 可用，超過 8 GiB planning floor。每個 worker 每 5 秒查 quota；低於 8.25 GiB、或連續 30 秒無法觀測 quota，會終止自己的直接 forecast child，保留 partial artifacts。Home 不作實驗 overflow。
+
+## 排程與驗收
+
+起初提交 H100 jobs `6650892`／`6650893`，皆為 PENDING。確認 `6650892` 尚未執行後取消，並取消其仍在等 dependency 的 CPU audit `6650898`；原始提交記錄保留。重複核對現有 H200 allocation `6636590` 的 GPU0 為 0 MiB／0% 後，rigid seed1 slots 改在 **step `6636590.10`** 執行。Rigid seed2 FF 仍由 H100 job `6650893` 排隊，CPU audit `6650899` 以 afterok dependency 等待。沒有取消或更動使用者 IDE allocation。
+
+H200 與 H100 的實際裝置及版本由各 case 的 runtime metadata 記錄；不假定跨裝置輸出逐 bit 相等，也不把不同裝置 wall time 當作公平速度比較。
+
+Producer 成功不等於驗收成功。兩組各須以獨立 CPU readback 檢查全部 1,100 cases（包含沿用的舊 cases）：
+
+1. Slurm producer 為 COMPLETED 0:0，report 來源數／lengths／rows 完整。
+2. 每個 checkpoint、source、completion、score 與完整 prediction NPZ hash 正確；point IDs 與 source frame IDs 相同。
+3. 從保存的 arrays 獨立重算全部位置、coverage、PCK、visibility、RGB MSE／color IoU windows，並與 group report 逐項對應。
+4. 不以預測 visibility 排除位置錯誤；缺失／非有限位置照原協定作失敗處理，無有效分母時維持 undefined。
+
+獨立 verifier 沿用先前已使用的 readback arithmetic，唯一修改是 forecast 查找路徑；[衍生證明](e6_recovery_20261028/audit_derivation.json)記錄原始／新 operator hashes 及唯一一行更動。只有通過後，才增加正式完成數或更新簡報結果。
+
+即使指標驗證通過，結論仍只屬於這些 legacy checkpoints 與 readouts 的條件式結果。它們沒有通過新的 clean-generation competence gate，不能由此宣稱 memory limitation、structured-memory 泛化改善，或完整 p／v／feature／confidence memory 已完成。
+
+## 實際入口與目前狀態
+
+- [提交當時的狀態快照](e6_recovery_20261028/STATUS_AT_SUBMISSION.json)：區分 RUNNING／PENDING、producer completion 與 numeric readback；時間以 JSON 內欄位為準。
+- [原始 GPU jobs](e6_recovery_20261028/jobs.json)／[原始 CPU audit jobs](e6_recovery_20261028/audit_jobs.json)：保留被替換的 pending jobs。
+- [Operator 與來源 hashes](e6_recovery_20261028/OPERATORS.json)：完整 operator copies 同目錄，內容為歷史執行紀錄，不應直接重送造成重複 writer。
+- 即時本機狀態：`PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 results/world_memory/e6_recovery_20261028/status.py`。歷史觀測追加在 `status_history.jsonl`，不以 observation timeout 判定 job 結束。
+
+本次沒有修改 ML 運算程式，因此沿用最近的全專案測試 **165 passed、2 skipped**；新 operator 已解析檢查，科學輸出仍須上述獨立 readback。從零訓練仍等使用者確認 [survey](IWS_FROM_SCRATCH_SURVEY_zh_TW.md)。

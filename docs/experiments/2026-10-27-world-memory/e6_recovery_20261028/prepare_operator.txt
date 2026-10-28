@@ -1,0 +1,38 @@
+from pathlib import Path
+import hashlib,json,os,subprocess,time
+root=Path.cwd().resolve();out=root/'results/world_memory/e6_recovery_20261028';old=root/'results/world_memory/formal_pipeline_v1';code=root/'results/world_memory/phased_pipeline_code_v1'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(p):return json.loads(p.read_text())
+def save(p,v):p.write_text(json.dumps(v,indent=2)+'\n')
+assert not (out/'plan.json').exists()
+configpath=root/'results/world_memory/formal_pipeline_code_v4/formal_pipeline.json';cfg=read(configpath);spec=hashlib.sha256(json.dumps(cfg,sort_keys=True,allow_nan=False).encode()).hexdigest();snap=read(code/'snapshot.json')
+for name,digest in snap['package_sha256'].items():assert sha(code/'scripts/world_memory'/name)==digest,name
+plan=dict(status='prepared_not_submitted',created_unix=time.time(),git_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),legacy_scientific_scope='Complete prescribed legacy conditional diagnostic evaluation only; clean-generation and natural-memory admission NOT established.',root=str(root),frozen_code=str(code),frozen_snapshot_sha256=sha(code/'snapshot.json'),config=str(configpath),config_sha256=sha(configpath),specification_sha256=spec,output=str(out/'forecasts'),reserve_metadata_bytes=64*2**20,planning_floor_bytes=8*2**30,guard_floor_bytes=int(8.25*2**30),case_bound_bytes=int(4.5*2**20),groups=[])
+for seed,method,expected_missing in [(1,'slots',851),(2,'ff',947)]:
+ kind='rigid';setting=cfg['cohorts'][kind];manifestpath=root/setting['dataset_manifest'];manifest=read(manifestpath);modelroot=old/'e6/models'/kind/f'seed{seed}'/method;fit=read(modelroot/'status.json');assert fit['status']=='completed' and fit['steps']==2000
+ memory=modelroot/'memory.pt';assert sha(memory)==fit['checkpoint_sha256']
+ ckpt=root/Path(setting['training_manifest']).parent/kind/f'seed{seed}/occlusion/attempt01/final.ckpt';basefit=read(ckpt.parent/'status.json');assert basefit['status']=='completed' and basefit['steps']==3000 and sha(ckpt)==basefit['checkpoint_sha256']
+ required=['E4_development_forecasts','E4_fit_generated_probe_clean','E4_fit_generated_probe_occlusion','E4_validation','E4_test_forecasts','E4_test']+[f'E5_{c}_L{l}' for c in ['clean','occlusion'] for l in [40,0]]+[f'E6_train_{method}']
+ stage_hashes={}
+ for name in required:
+  p=old/'stages'/f'{kind}_seed{seed}_{name}.json';s=read(p);assert s['status']=='completed' and s['specification_sha256']==spec;stage_hashes[str(p)]=sha(p)
+ splitsets={split:{s['seed'] for s in manifest['sources'] if s['kind']==kind and s['split']==split} for split in ['train','val','test']};assert all(not splitsets[a]&splitsets[b] for a,b in [('train','val'),('train','test'),('val','test')])
+ group=dict(kind=kind,seed=seed,method=method,manifest=str(manifestpath),manifest_sha256=sha(manifestpath),checkpoint=str(ckpt),checkpoint_sha256=sha(ckpt),memory_checkpoint=str(memory),memory_sha256=sha(memory),training_status_sha256=sha(modelroot/'status.json'),prerequisite_hashes=stage_hashes,linked_cases=[],missing_cases=[],source_hashes={})
+ for split,lengths in [('val',[0,18]),('test',cfg['test_lengths'])]:
+  sources=[s for s in manifest['sources'] if s['kind']==kind and s['split']==split];assert len(sources)==100
+  for source in sources:
+   folder=Path(source['output']);metadata=read(folder/'metadata.json');ep=folder/'episode.npz';assert sha(ep)==metadata['episode_sha256'];group['source_hashes'][str(ep)]=metadata['episode_sha256'];group['source_hashes'][str(folder/'metadata.json')]=sha(folder/'metadata.json')
+   for length in lengths:
+    rel=Path(kind)/f'seed{seed}'/method/split/source['regime']/f'seed{source["seed"]}'/f'L{length}';previous=old/'e6/forecasts'/rel;target=out/'forecasts'/rel
+    if (previous/'completion.json').exists():
+     record=read(previous/'completion.json');assert record['status']=='completed' and record['model_sha256']==group['checkpoint_sha256'] and record['memory_sha256']==group['memory_sha256']
+     assert all(name==Path(name).name and sha(previous/name)==digest for name,digest in record['artifacts'].items())
+     target.parent.mkdir(parents=True,exist_ok=True);target.symlink_to(previous,target_is_directory=True);group['linked_cases'].append(dict(path=str(target),original=str(previous),completion_sha256=sha(previous/'completion.json')))
+    else:
+     # Never overwrite/move a failed historical folder; recovery writes only to a new root.
+     group['missing_cases'].append(dict(path=str(target),original_path_exists=previous.exists()))
+ assert len(group['missing_cases'])==expected_missing
+ group['reserved_bytes']=expected_missing*plan['case_bound_bytes'];plan['groups'].append(group);print('PREPARED',seed,method,len(group['linked_cases']),expected_missing,flush=True)
+raw=subprocess.check_output(['lfs','quota','-u','eliu354',str(root)],text=True);row=next(x.split() for x in raw.splitlines() if x.strip().startswith(str(root)));free=(int(row[3].rstrip('*'))-int(row[1].rstrip('*')))*1024
+plan['quota_before']=raw;plan['free_bytes_before']=free;plan['reserved_bytes']=sum(g['reserved_bytes'] for g in plan['groups'])+plan['reserve_metadata_bytes'];assert free-plan['reserved_bytes']>=plan['planning_floor_bytes']
+plan['prepare_operator_sha256']=sha(Path(__file__));save(out/'plan.json',plan);print('PLAN',len(plan['groups']),'newcases',sum(len(g['missing_cases']) for g in plan['groups']),'reservedGiB',plan['reserved_bytes']/2**30,'remainingGiB',(free-plan['reserved_bytes'])/2**30,flush=True)
