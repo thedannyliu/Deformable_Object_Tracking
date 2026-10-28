@@ -1,0 +1,72 @@
+{
+  "status": "producer_and_afterok_audit_submitted_not_results",
+  "started_unix": 1793191321.5865057,
+  "plan_sha256": "2c9cdde49dbd41420485baa7039514b3cc8e073821fcfd6ba40a5e38cc61436a",
+  "dispatcher_sha256": "d904f730e6e9fafd6f999dd3f0884ab61d99a56ca5895d6570fa841bf9baade7",
+  "command_receipts": [],
+  "required_audit_jobs": {
+    "rigid_seed2_ff": {
+      "job": "6650899",
+      "state": [
+        "COMPLETED",
+        "0:0"
+      ],
+      "report_sha256": "4300a35d4cc097a586c451cff06be6ca28458ac6397c26c04f58783928469acd"
+    },
+    "rigid_seed1_slots": {
+      "job": "6653356",
+      "state": [
+        "COMPLETED",
+        "0:0"
+      ],
+      "report_sha256": "61c277ea63e0814293d90c444b76af315af85df942f871fa9b38d66cf817b71b"
+    }
+  },
+  "last_prerequisite_states": {
+    "6636590.10": [
+      "COMPLETED",
+      "0:0"
+    ],
+    "6650893": [
+      "COMPLETED",
+      "0:0"
+    ],
+    "6650893.batch": [
+      "COMPLETED",
+      "0:0"
+    ],
+    "6650893.extern": [
+      "COMPLETED",
+      "0:0"
+    ]
+  },
+  "pending_gates": [],
+  "capacity_samples_bytes": [
+    14669103104,
+    14669099008
+  ],
+  "reserved_bytes": 5257560064,
+  "free_after_reserve_bytes": 9411538944,
+  "admitted_unix": 1793194338.7575874,
+  "producer_command": [
+    "sbatch",
+    "--parsable",
+    "--job-name=wm-e6close-rope2-slots",
+    "--account=coc",
+    "--qos=coc-ice",
+    "--partition=ice-gpu",
+    "--gres=gpu:h200:1",
+    "--ntasks=1",
+    "--cpus-per-task=4",
+    "--mem=32G",
+    "--time=03:00:00",
+    "--chdir=/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit",
+    "--output=/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/e6_recovery_20261028/wave2/producer-%j.log",
+    "--export=ALL,PYTHONDONTWRITEBYTECODE=1",
+    "--wrap=/usr/bin/env PATH=/opt/slurm/current/bin:/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 WORLD_MEMORY_ROOT=/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit /usr/bin/python3 /storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/e6_recovery_20261028/wave2/worker.py 0"
+  ],
+  "literal_command": "sbatch --parsable --job-name=wm-e6close-rope2-slots --account=coc --qos=coc-ice --partition=ice-gpu --gres=gpu:h200:1 --ntasks=1 --cpus-per-task=4 --mem=32G --time=03:00:00 --chdir=/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit --output=/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/e6_recovery_20261028/wave2/producer-%j.log --export=ALL,PYTHONDONTWRITEBYTECODE=1 '--wrap=/usr/bin/env PATH=/opt/slurm/current/bin:/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 WORLD_MEMORY_ROOT=/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit /usr/bin/python3 /storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/e6_recovery_20261028/wave2/worker.py 0'",
+  "actual_producer_handle": "6653695",
+  "audit_job": "6653696",
+  "finished_unix": 1793194338.8378642
+}

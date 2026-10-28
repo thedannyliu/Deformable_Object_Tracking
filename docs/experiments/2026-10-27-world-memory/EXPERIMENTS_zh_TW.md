@@ -2,6 +2,8 @@
 
 更新：2026-10-28。**E0–E6尚未全部驗收完成。**本文件先解釋研究，再列實驗與證據；排程、配額與各時間點的完成數放在第14節。
 
+**E6 新增正式數值核對：**rigid seed1 slots／rigid seed2 FF兩組各1,100 cases，已完成獨立array／source hashes、固定IDs與全部score windows核對（合計120,400 scalar comparisons），producer與CPU audits均 `COMPLETED 0:0`。扣除402個舊cases，只新增1,798，累積dated＋incremental驗證為 **16,500／19,800**；其他舊arrays沒有因此被宣稱重新驗證，完整H3與baseline品質驗收仍缺。Rope seed2 slots正在H200續跑。[增量證據與目前續跑條件](E6_RECOVERY_20261028_zh_TW.md)保留原數字、failed attempts與科學限制。
+
 **新增 legacy 參考適用性核對：**[舊資料 render geometry／eligibility](LEGACY_REFERENCE_ALIGNMENT_zh_TW.md)驗證六個 development sources 的 qpos 與 RGB-derived geometry 有 5 ms 積分階段差；只在 evaluator 還原後，1,200 幀材料座標可重現，且部分 recovery 分母明顯改變。沒有改寫 GT／timestamps 或重算模型分數，all-point XYZ 數值定義仍保留。
 
 **新增 GT 量測校準：**[自然 visibility／MSAA 控制實驗](NATURAL_VISIBILITY_CALIBRATION_zh_TW.md)核對 30,720 條射線，並以同一保存狀態的 4×／0× MSAA 重播，確認原深度取樣與像素中心的偏差會影響 known-visible 分母。Rigid f93／f95 的八點幾何可見，舊 confidence 僅保留三點；原 FAIL 仍保留。Visibility 分層／recovery eligibility 需重新校準；固定 XYZ、all-point position error 與官方實拍 PushT 結果未改。沒有新模型訓練或推論。

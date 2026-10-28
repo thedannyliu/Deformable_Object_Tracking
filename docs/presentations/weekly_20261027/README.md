@@ -1,6 +1,8 @@
 # Weekly Progress — English Deck
 
-**Latest: V7 — 50 slides, 38 embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v7/Weekly_Progress_EN.pptx) · [50 頁詳細繁體中文講稿](v7/SPEAKER_NOTES_zh_TW.md) · [版本與證據索引](v7/README.md) · [獨立驗證](v7/DELIVERY_CHECK.json). Consolidates all five audited supplemental pages, corrects scientific scope in existing pages, and preserves all old numeric tables and media bytes. Personal demo pages remain blank at49–50. Approximate static previews are not native Office renders. No new training/inference in this consolidation.
+**Latest: V8 — 50 slides, 38 embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v8/Weekly_Progress_EN.pptx) · [50頁詳細繁體中文講稿](v8/SPEAKER_NOTES_zh_TW.md) · [驗證與版本說明](v8/README.md). Page26 now records16,500/19,800 dated+incremental verified E6 cases after two complete numeric readbacks; all old tables/media and49 other visible pages remain exact. Personal blanks49/50 retained. No new H3 or baseline-quality claim.
+
+**Historical V7 — 50 slides, 38 embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v7/Weekly_Progress_EN.pptx) · [50 頁詳細繁體中文講稿](v7/SPEAKER_NOTES_zh_TW.md) · [版本與證據索引](v7/README.md) · [獨立驗證](v7/DELIVERY_CHECK.json). Consolidates all five audited supplemental pages, corrects scientific scope in existing pages, and preserves all old numeric tables and media bytes. Personal demo pages remain blank at49–50. Approximate static previews are not native Office renders. No new training/inference in this consolidation.
 
 Historical releases and now-integrated sidecars follow.
 

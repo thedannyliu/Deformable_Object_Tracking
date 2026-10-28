@@ -1,0 +1,46 @@
+{
+  "status": "passed_incremental_full_group_numeric_readback_not_complete_H3",
+  "group": "rigid_seed2_ff",
+  "raw_readback_path": "docs/experiments/2026-10-27-world-memory/e6_recovery_20261028/numeric_increment_v2/NUMERIC_READBACK.json",
+  "raw_readback_sha256": "4300a35d4cc097a586c451cff06be6ca28458ac6397c26c04f58783928469acd",
+  "prior_verified_cases": 15553,
+  "newly_verified_cases": 947,
+  "previously_completed_cases_rechecked": 153,
+  "full_group_cases_recomputed": 1100,
+  "currently_verified_cases": 16500,
+  "expected_cases": 19800,
+  "remaining_to_complete_cohort": 3300,
+  "scalar_checks": 60200,
+  "maximum_scalar_delta": 1.734723475976807e-17,
+  "accounting": "6650893|COMPLETED|0:0|01:15:15\n6650893.batch|COMPLETED|0:0|01:15:15\n6650893.extern|COMPLETED|0:0|01:15:15\n6650899|COMPLETED|0:0|00:05:32\n6650899.batch|COMPLETED|0:0|00:05:32\n6650899.extern|COMPLETED|0:0|00:05:32\n",
+  "plan_sha256": "7b1be481f7900581b32876bce0bbe56b885fd4a9a1108e586a21c26666dea3ab",
+  "legacy_missing_increment_fields_resolved": [
+    {
+      "kind": "rope",
+      "seed": 2,
+      "method": "gru",
+      "new_cases": 784,
+      "source_snapshot_sha256": "13681813307ff12c6e9f0c6181fa6abe5a4ccc145638cf73aff7a44d7933cef6"
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "method": "gru",
+      "new_cases": 626,
+      "source_snapshot_sha256": "13681813307ff12c6e9f0c6181fa6abe5a4ccc145638cf73aff7a44d7933cef6"
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "method": "ff",
+      "new_cases": 496,
+      "source_snapshot_sha256": "13681813307ff12c6e9f0c6181fa6abe5a4ccc145638cf73aff7a44d7933cef6"
+    }
+  ],
+  "verifier_sha256": "02c947f5e3eb4923128611c6e999c85ff6a828e093b58ad2239f290d47ebab1e",
+  "publisher_sha256": "26b8250570645ccd6dfb448f0f9830083c6fdf058b895002d861102a7e176928",
+  "canonical_receipt_sha256": "e4942905bedca40e94bd4cc8f72a100cc080ae4dab90e6e86ed44c5a583005d5",
+  "requirements_sha256": "049101522ffae2c461bb53ddb9ebfad858a185b1885e548e274c4a68a6ef8205",
+  "scope": "One complete legacy group numerically certified with fixed IDs and all saved windows; not clean-model competence, whole E6 completion or H3. Prior dated audits remain separate, not freshly re-read here.",
+  "published_unix": 1793194385.7101572
+}

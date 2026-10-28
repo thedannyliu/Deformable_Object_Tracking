@@ -22,7 +22,7 @@
 
 ## 哪些還不能說完成？
 
-- E6 已有 18 個 fit artifacts，但只保存 14,702／19,800 個 forecast cases，還缺 5,098；不是完整評估。
+- E6 已有18個fit artifacts；rigid seed1 slots／rigid seed2 FF兩組各1,100-case readback已通過，只增加851＋947＝1,798個缺漏cases。累積dated＋incremental驗證為 **16,500／19,800**，尚有3,300未完成全組數值驗收。Rope seed2 slots正在續跑；原14,702-case census保留為歷史快照，不能與live producer輸出直接相加。不是完整評估。
 - 自然遮擋下具有合格 clean dynamics 的 baseline、完整 history ablation，以及 learned cloth history／memory swap 尚未完成。
 - 現有 slots 候選不等於已實作完整 material-point position／velocity／feature／confidence memory。
 - 兩個 PushT 來源是 development sources，不代表新 held-out test 或對所有任務的泛化。

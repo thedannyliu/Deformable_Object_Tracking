@@ -1,0 +1,43 @@
+from pathlib import Path
+import argparse,hashlib,json,os,re,shutil,subprocess,sys,time
+root=Path.cwd().resolve();work=root/'results/world_memory/e6_recovery_20261028';science=root/'docs/experiments/2026-10-27-world-memory';public=science/'e6_recovery_20261028';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();read=lambda p:json.loads(Path(p).read_text())
+sys.path.insert(0,str(root))
+parser=argparse.ArgumentParser();parser.add_argument('--group',choices=['rigid_seed1_slots','rigid_seed2_ff','rope_seed2_slots'],required=True);parser.add_argument('--audit-job',required=True);parser.add_argument('--version',required=True);args=parser.parse_args();reportpath=work/'verified_groups'/args.group/'report.json';assert reportpath.exists();report=read(reportpath);assert report['status']=='passed' and report['cases']==1100 and report['split_counts']==dict(val=200,test=900);assert report['slurm_job_id']==args.audit_job
+accounting=subprocess.check_output(['sacct','-n','-P','-j',','.join([report['recovery_job'],args.audit_job]),'--format=JobID,State,ExitCode,Elapsed'],text=True)
+for job in [report['recovery_job'],args.audit_job]:assert any(line.split('|')[:3]==[job,'COMPLETED','0:0'] for line in accounting.splitlines()),(job,accounting)
+planpath=work/('wave2/plan.json' if args.group=='rope_seed2_slots' else 'plan.json');plan=read(planpath);group=next(g for g in plan['groups'] if f"{g['kind']}_seed{g['seed']}_{g['method']}"==args.group);assert report['memory_sha256']==group['memory_sha256'] and report['model_sha256']==group['checkpoint_sha256'];assert sha(group['memory_checkpoint'])==group['memory_sha256'] and sha(group['checkpoint'])==group['checkpoint_sha256'];assert report['input_hashes'][str(work/'verify_memory_group.py')]==sha(work/'verify_memory_group.py')
+for case in group['missing_cases']:
+ folder=Path(case['path']);receipt=read(folder/'completion.json');assert receipt['status']=='completed' and sha(folder/'completion.json')==report['input_hashes'][str(folder/'completion.json')]
+ for name,digest in receipt['artifacts'].items():assert report['input_hashes'][str(folder/name)]==digest
+for link in group['linked_cases']:
+ p=Path(link['path'])/'completion.json';assert sha(p)==link['completion_sha256']==report['input_hashes'][str(p)]
+canonical=science/'E6_RECOVERY_AUDITS.json';before=read(canonical);before_hash=sha(canonical);old_keys={(g['kind'],g['seed'],g['method']) for g in before['groups']};key=(group['kind'],group['seed'],group['method']);assert key not in old_keys
+legacy_path=root/'results/world_memory/storage_recovery_20261027/e6_recovery_audit.json';legacy=read(legacy_path);resolved_legacy_fields=[]
+def prior_increment(entry):
+ if 'new_cases_since_original_snapshot' in entry:return entry['new_cases_since_original_snapshot']
+ old=next(g for g in legacy['groups'] if (g['kind'],g['seed'],g['method'])==(entry['kind'],entry['seed'],entry['method']))
+ value=entry['cases']-sum(v['completed_valid_cases'] for v in old['splits'].values());assert value>=0
+ resolved_legacy_fields.append(dict(kind=entry['kind'],seed=entry['seed'],method=entry['method'],new_cases=value,source_snapshot_sha256=sha(legacy_path)))
+ return value
+assert before['currently_verified_cases']==before['previous_verified_snapshot_cases']+sum(prior_increment(g) for g in before['groups'])
+new_count=len(group['missing_cases']);assert new_count+len(group['linked_cases'])==1100
+reqpath=science/'acceptance_20261028/requirements.json';req=read(reqpath);assert req['overall_status']=='incomplete';req_hash=sha(reqpath);dest=public/args.version;dest.mkdir(exist_ok=False);shutil.copyfile(canonical,dest/'PREVIOUS_E6_RECOVERY_AUDITS.json');shutil.copyfile(reqpath,dest/'PREVIOUS_requirements.json');assert sha(dest/'PREVIOUS_E6_RECOVERY_AUDITS.json')==before_hash
+os.link(reportpath,dest/'NUMERIC_READBACK.json');assert sha(reportpath)==sha(dest/'NUMERIC_READBACK.json')
+new_entry=dict(kind=group['kind'],seed=group['seed'],method=group['method'],cases=1100,split_counts=report['split_counts'],scalar_checks=report['scalar_checks'],maximum_scalar_delta=report['maximum_scalar_delta'],recovery_job=report['recovery_job'],memory_sha256=report['memory_sha256'],report_path=str((dest/'NUMERIC_READBACK.json').relative_to(root)),report_sha256=sha(dest/'NUMERIC_READBACK.json'),new_cases_since_original_snapshot=new_count,audit_job=args.audit_job,previously_completed_cases_rechecked=len(group['linked_cases']))
+updated={**before,'groups':before['groups']+[new_entry],'currently_verified_cases':before['currently_verified_cases']+new_count,'unix':time.time(),'previous_delivery':dict(path=str((dest/'PREVIOUS_E6_RECOVERY_AUDITS.json').relative_to(root)),sha256=before_hash,verified_cases=before['currently_verified_cases']),'notes':before['notes']+' Increment '+args.version+' rechecked all1100 cases in '+args.group+'; only '+str(new_count)+' newly recovered cases added. Whole E6/H3 remains incomplete; no baseline-quality or memory-capacity claim.'}
+assert updated['currently_verified_cases']<updated['expected_cases'];assert sha(canonical)==before_hash
+from scripts.world_memory.core import write_json
+write_json(canonical,updated)
+for requirement in req['requirements']:
+ for evidence in requirement['evidence']:
+  if evidence['path']==str(canonical.relative_to(root)):evidence['sha256']=sha(canonical)
+ if requirement['id']=='E6':
+  requirement['evidence'].append(dict(path=str((dest/'NUMERIC_READBACK.json').relative_to(root)),sha256=sha(dest/'NUMERIC_READBACK.json')));requirement['limits']=str(updated['currently_verified_cases'])+'/19800 incrementally numerically verified cases; all18 fits complete but remaining forecasts, clean-quality admission and complete H2/H3 still required.'
+assert sha(reqpath)==req_hash;write_json(reqpath,req)
+proof=dict(status='passed_incremental_full_group_numeric_readback_not_complete_H3',group=args.group,raw_readback_path=new_entry['report_path'],raw_readback_sha256=new_entry['report_sha256'],prior_verified_cases=before['currently_verified_cases'],newly_verified_cases=new_count,previously_completed_cases_rechecked=len(group['linked_cases']),full_group_cases_recomputed=1100,currently_verified_cases=updated['currently_verified_cases'],expected_cases=19800,remaining_to_complete_cohort=19800-updated['currently_verified_cases'],scalar_checks=report['scalar_checks'],maximum_scalar_delta=report['maximum_scalar_delta'],accounting=accounting,plan_sha256=sha(planpath),legacy_missing_increment_fields_resolved=resolved_legacy_fields,verifier_sha256=sha(work/'verify_memory_group.py'),publisher_sha256=sha(__file__),canonical_receipt_sha256=sha(canonical),requirements_sha256=sha(reqpath),scope='One complete legacy group numerically certified with fixed IDs and all saved windows; not clean-model competence, whole E6 completion or H3. Prior dated audits remain separate, not freshly re-read here.',published_unix=time.time())
+write_json(dest/'PUBLICATION_AUDIT.json',proof);(dest/'publication_operator.txt').write_bytes(Path(__file__).read_bytes())
+meta=read(public/'PUBLICATION_CHECK.json')
+for p in dest.iterdir():
+ if p.is_file():meta['files_sha256'][args.version+'/'+p.name]=sha(p)
+write_json(public/'PUBLICATION_CHECK.json',meta)
+print(json.dumps(proof,indent=2))

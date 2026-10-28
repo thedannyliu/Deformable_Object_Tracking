@@ -1,0 +1,109 @@
+{
+  "status": "incremental_group_audits_not_complete_H3",
+  "groups": [
+    {
+      "kind": "rope",
+      "seed": 2,
+      "method": "gru",
+      "cases": 1100,
+      "split_counts": {
+        "val": 200,
+        "test": 900
+      },
+      "scalar_checks": 55700,
+      "maximum_scalar_delta": 9.540979117872439e-18,
+      "recovery_job": "6628110",
+      "memory_sha256": "60b5efa15d7036fa2e9ccdc9f64259fc9fbb43a7a08a5e847b6ea2f2d43011f4",
+      "report_path": "results/world_memory/storage_recovery_20261027/verified_groups/rope_seed2_gru/report.json",
+      "report_sha256": "a3a03b936e97b392c8c35b5692cf62b55d1ba3f8b06b55e1f4c18841fe0ae812"
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "method": "gru",
+      "cases": 1100,
+      "split_counts": {
+        "val": 200,
+        "test": 900
+      },
+      "scalar_checks": 60200,
+      "maximum_scalar_delta": 2.42861286636753e-17,
+      "recovery_job": "6628181",
+      "memory_sha256": "0ff7fa86db2a60360106da60a7c8fdfdfdb3611f1b7470d4d53d57813b26e50a",
+      "report_path": "results/world_memory/storage_recovery_20261027/verified_groups/rigid_seed0_gru/report.json",
+      "report_sha256": "6501ec8edb302a3e3a9b3b5db72e850417fbe425c863800d45a12d1e6fb0aa70"
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "method": "ff",
+      "cases": 1100,
+      "split_counts": {
+        "val": 200,
+        "test": 900
+      },
+      "scalar_checks": 60200,
+      "maximum_scalar_delta": 2.7755575615628914e-17,
+      "recovery_job": "6628109",
+      "memory_sha256": "af1e7692c71ef1fadb92dbf58eef3cb6863de94254d7fe25b9410fbe93b3a627",
+      "report_path": "results/world_memory/storage_recovery_20261027/verified_groups/rigid_seed0_ff/report.json",
+      "report_sha256": "915c9c024e427a00dca57e17e1f578f32ef4b64b59f3e610bb737cec6eefcc0e"
+    },
+    {
+      "kind": "rigid",
+      "seed": 1,
+      "method": "ff",
+      "cases": 1100,
+      "split_counts": {
+        "val": 200,
+        "test": 900
+      },
+      "scalar_checks": 60200,
+      "maximum_scalar_delta": 2.42861286636753e-17,
+      "recovery_job": "6628326",
+      "memory_sha256": "18d582252c6e66dbda6141d7dc1311fde7efbfdaadb9f9a7b26c26394c23ffab",
+      "report_path": "results/world_memory/storage_recovery_20261027/verified_groups/rigid_seed1_ff/report.json",
+      "report_sha256": "677722e86d4b3f8f17f7f24a15b727416d10e13c336e750fb995e5dd6ab1d309",
+      "new_cases_since_original_snapshot": 742
+    },
+    {
+      "kind": "rigid",
+      "seed": 0,
+      "method": "slots",
+      "cases": 1100,
+      "split_counts": {
+        "val": 200,
+        "test": 900
+      },
+      "scalar_checks": 60200,
+      "maximum_scalar_delta": 1.5612511283791264e-17,
+      "recovery_job": "6628182",
+      "memory_sha256": "d4a645ce019b41ce916f7138b19a9b15818f9a388ecc2725c92a3cd85944d4bb",
+      "report_path": "results/world_memory/storage_recovery_20261027/verified_groups/rigid_seed0_slots/report.json",
+      "report_sha256": "cf19173df08448c7d22859072bcb99dccbb637eb5b99e4ef92dbd337f37be1b6",
+      "new_cases_since_original_snapshot": 651
+    },
+    {
+      "kind": "rigid",
+      "seed": 1,
+      "method": "gru",
+      "cases": 1100,
+      "split_counts": {
+        "val": 200,
+        "test": 900
+      },
+      "scalar_checks": 60200,
+      "maximum_scalar_delta": 2.42861286636753e-17,
+      "recovery_job": "6626698.4",
+      "memory_sha256": "cdbf1d62e8839452c2a0876e689e0822b235ce21df5f8fce74c84d14144c2d39",
+      "report_path": "results/world_memory/storage_recovery_20261027/verified_groups/rigid_seed1_gru/report.json",
+      "report_sha256": "825d942f2abbf6b6849c2f83aa97e861e92aa3e92122ad753fd9d68a973b6fcc",
+      "new_cases_since_original_snapshot": 847
+    }
+  ],
+  "previous_verified_snapshot_cases": 10556,
+  "currently_verified_cases": 14702,
+  "expected_cases": 19800,
+  "notes": "Original verified snapshot10556cases; additions count only newly recovered cases (rigid0FF496,rigid0GRU626,rope2GRU784, and additional fields per subsequently certified group). Every listed group independently recomputed all1100val/testcases. This verifies numbers/artifacts, not visual baseline competence or H3.",
+  "unix": 1793133635.9799392
+}

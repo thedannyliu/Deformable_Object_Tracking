@@ -129,3 +129,40 @@ Wave2 的 worker 與 wave1 **逐 byte 相同**，沒有改模型或 scoring。Di
 **決定：保持現有 frozen storage interface、active workers 與 wave2 plan 不變。**原生 LZMA 約省 20%，但這批寫入時間約為原本 7.4 倍；最佳 PNG 候選約省 22.5%，還需要額外的 reader schema。這些樣本不能給未來每個 case 的大小上界，也不能據此保證整個剩餘 grid 都放得下，因此沒有為了省空間改寫舊 artifacts／hashes、丟棄 arrays 或改變精度。原本的容量驗收仍然有效。
 
 [全部格式明細](e6_recovery_20261028/storage_benchmark/SUMMARY.csv)・[原生 NPZ 原始測量](e6_recovery_20261028/storage_benchmark/report.json)・[PNG payload 原始測量](e6_recovery_20261028/storage_benchmark/png_report.json)・[獨立來源 hash／roundtrip accounting](e6_recovery_20261028/storage_benchmark/PUBLICATION_AUDIT.json)。這是儲存工程證據，沒有增加正式 E6 numeric certification，也沒有新的 world-memory 結論。剩餘容量問題會繼續以保留現有專案與原始結果為前提處理；home 不作大檔 overflow。
+
+## Numeric increment V1：rigid seed1 slots 已完成全組驗收
+
+Producer `6636590.10` 為 `COMPLETED 0:0`，耗時1:10:45；其後 CPU audit **`6653356` 亦為 `COMPLETED 0:0`**，耗時7:28。原先851個缺漏cases全部產生，與249個舊cases合成整組1,100（val200、test900）。獨立 verifier 對完整 NPZ／source hashes、fixed point／frame IDs、全部保存的 position／coverage／PCK／visibility／RGB MSE／IoU windows 核對，**60,200 scalar comparisons，最大差異 `2.7755575615628914e-17`**。
+
+| 驗收項目 | 數量 |
+|---|---:|
+| 本組完整重算 cases | 1,100 |
+| 其中既有、再次核對的 cases | 249 |
+| 本次新增驗證 cases | **851** |
+| 原累積 dated 驗證紀錄 | 14,702 |
+| 新累積 dated＋incremental 驗證紀錄 | **15,553／19,800** |
+| 尚未完成全組驗收 | **4,247** |
+
+[原始 full readback](e6_recovery_20261028/numeric_increment_v1/NUMERIC_READBACK.json)・[增量發布核對](e6_recovery_20261028/numeric_increment_v1/PUBLICATION_AUDIT.json)・[更新前原始 audit JSON](e6_recovery_20261028/numeric_increment_v1/PREVIOUS_E6_RECOVERY_AUDITS.json)・[canonical incremental audits](E6_RECOVERY_AUDITS.json)。舊記錄原 bytes／hash 保留；新增只計851，沒有把所有1,100都當作新case。
+
+這裡的 case 是 source×length×method×training seed，**不是1,100個獨立物理場景**；此組只有一個 training seed，val／test各100個物理來源。驗證的是舊模型數值與 artifacts，沒有通過新的 clean-generation competence gate，也不支持單憑此組宣稱 explicit memory 改善或 H3 成立。其餘舊紀錄沿用原 dated 驗證範圍，沒有聲稱這次重新讀取全體15,553個 arrays。
+
+發布 operator 的第一次嘗試因舊 JSON 最早三個 entries 缺少 increment-count 欄位而停止，尚未寫入 canonical 檔或建立發布目錄；log／operator保留在 working directory。第二次只補足 accounting compatibility：從原 hash-audited snapshot 核對該三組的增量為784／626／496，連同已存在欄位合計，與原14,702總數一致。沒有把較早的10,458-case observation取代原dated 10,556 verified base，也沒有重算或改寫舊模型結果；欄位來源 hashes 記錄於增量 proof。
+
+H200 step 結束後已確認 allocated GPU0 回到0 MiB／0%；IDE allocation 保留。FF 與其完整 readback 尚未完成時，rope dispatcher 會繼續等待。這份數值增量將與接下來通過的 FF 驗收一併更新英文簡報及中文講稿；未完成的 H3 效果量仍不填入。
+
+## Numeric increment V2：FF 驗收通過，合計16,500／19,800
+
+Rigid seed2 FF 的 producer **`6650893` 與 CPU audit `6650899` 均 `COMPLETED 0:0`**，分別耗時1:15:15與5:32。全組1,100 cases（val200、test900）獨立重算60,200 scalar comparisons，最大差異 `1.734723475976807e-17`；153個舊cases再次核對，只新增 **947**。
+
+[原始 full readback](e6_recovery_20261028/numeric_increment_v2/NUMERIC_READBACK.json)・[發布核對](e6_recovery_20261028/numeric_increment_v2/PUBLICATION_AUDIT.json)・[更新前15,553-case紀錄](e6_recovery_20261028/numeric_increment_v2/PREVIOUS_E6_RECOVERY_AUDITS.json)。兩組合計重新核對2,200 cases，其中402個舊cases不重複計算：14,702＋851＋947＝**16,500／19,800**，尚有 **3,300** 未完成全組驗收。這些是兩個training seeds在同一批rigid來源上的source×length條件，不是2,200個獨立物理場景。
+
+完整數值驗證不代表baseline的clean生成品質或H3已成立。現有fits、labels、geometry、supervision、source splits與實際clock範圍都維持原定義；舊failed jobs與原始結果不改寫。更新後[英文簡報V8](../../../results/weekly_progress_20261027_v8/Weekly_Progress_EN.pptx)與[50頁繁體中文講稿](../../presentations/weekly_20261027/v8/SPEAKER_NOTES_zh_TW.md)只更新完成數與驗證範圍；原38支影片及數值成本表不變。
+
+## Wave2 已通過前置條件並開始既有 rope 評估
+
+兩組完整readbacks與實際Slurm狀態均通過後，dispatcher重新量測scratch可用bytes為14,669,103,104與14,669,099,008。扣除4.896 GiB預留後仍有 **8.765 GiB**，超過8 GiB planning floor，才提交H200 producer **`6653695`** 與afterok CPU audit **`6653696`**。這是已訓練rope seed2 slots的1,100-case評估，沒有新訓練、環境安裝或data collection。
+
+[Capacity／submission原始紀錄](e6_recovery_20261028/wave2/DISPATCH_AFTER_ADMISSION.json)保留兩個已完成prior audits的hashes、quota與完整sbatch指令。GPU工作開始後仍有5秒quota guard，CPU audit只有afterok才會執行。Live進度仍不直接加入16,500-case驗證紀錄。原有CPU與H200 IDE allocations保留；新H200是獨立Slurm batch。
+
+本機 `results/world_memory/e6_recovery_20261028/status.py` 已支援三組，分開顯示producer completion manifests、numeric report是否passed，以及實際CPU job是否COMPLETED；每次仍查同一批真實handles。較早的status snapshots與operator copies保留原版，沒有回寫歷史數字。

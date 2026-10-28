@@ -73,3 +73,9 @@ Two English slides plus Chinese script. Correct the uncalibrated natural-scene b
 - All16 historical numeric tables and83 media parts preserved exactly; explicit text corrections distinguish legacy no-board adaptation from natural-board readout calibration, GT-only diagnostics and incomplete E6 coverage.
 - Detailed Traditional Chinese manuscript covers all50 pages. Source/report hashes,413 internal relationship targets, notes mapping, ZIP/media and fallback-font checks passed; approximate previews inspected, native Office unavailable.
 - Two layout drafts and prior V6/addenda retained. No new scientific inference or training. From-scratch survey remains pending user confirmation.
+
+## 2026-10-28 — V8 verified E6 progress
+
+- Same50slides/38movies, personalblank49/50. Onlypage26footerandcorrespondingEnglish/Chinese notes change:16,500/19,800 dated+incrementalverifiedcases,3,300pending;2fullgroups×1100rechecked,only1798newcasesadded.
+- All18numeric tables,83media parts and49other visible XML unchanged. Actualvisible-ordermappingusedafter internalpart renumbering; initialvalidatorfailure/log retained, samePPTXbytesacceptedaftercorrectcheck.
+- Full50pageChinese script, frozenauditreceipt,413relationshiptargets/notes/source/media/ZIPchecks andapproxpage26preview; nativeOfficeunavailable. NoH3/qualityclaim.

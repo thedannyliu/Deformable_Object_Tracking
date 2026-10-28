@@ -2,6 +2,8 @@
 
 2026-10-28。**整體仍未完成。**此清單對照[原計畫](PLAN_zh_TW.md)、[原始idea](../../idea_20261027.md)與[後來的A/B/C重設](REDESIGN_AND_VALID_CLAIMS_zh_TW.md)，區分工程完成、條件式診斷、正式科學驗收與尚未執行；不把新PushT展示或一次job完成替代整個研究。
 
+**新增完整 numeric readbacks：**rigid seed1 slots／rigid seed2 FF 各1,100 cases，已由 CPU jobs `6653356`／`6650899` 獨立重算通過，共120,400 scalar comparisons；最大差異 `2.7756e-17`，兩個producer／audit均 `COMPLETED 0:0`。只新增851＋947＝1,798個先前缺漏cases，累積 dated＋incremental驗證紀錄為 **16,500／19,800**；沒有重新驗證所有舊arrays，也不是H3或clean-quality admission。下方原census表維持其歷史內容。[Slots完整增量證據](e6_recovery_20261028/numeric_increment_v1/PUBLICATION_AUDIT.json)・[FF完整增量證據](e6_recovery_20261028/numeric_increment_v2/PUBLICATION_AUDIT.json)。Rope seed2 slots已在H200 job `6653695`續跑，CPU `6653696`等待afterok，尚不增加驗證數。
+
 ## 1. 本次新增了哪些可靠證據？
 
 - Legacy 參考適用性：[六來源 geometry phase／eligibility](LEGACY_REFERENCE_ALIGNMENT_zh_TW.md)把保存 qpos 與 render geometry 的 5 ms 階段差分開，1,200 幀座標與9,600 rays核對通過；L18部分rigid分母改變，未重新評分或採用新GT。這是既有參考的診斷，不取代正式E4–E6結果。
@@ -24,7 +26,7 @@
 | E3 | 舊sim physics與GT；自然rope三來源；cloth三配對；rigid V7負結果與visibility／MSAA校準 | 部分GT與資料工程可重現，已定位confidence proxy問題 | 新版本visibility reference／來源驗證、正式rigid return條件、品質驗收、合格clean native WM仍缺 |
 | E4 | 兩類E4val/test及E5主要readback；100test sources/kind、3training seeds的H1條件式負結果 | 舊固定readout／模型／budget的數值診斷完成 | 尚非已驗收自然遮擋WM上的hidden-state retention結論 |
 | E5 | 舊40pairs/object的交換／sham／donor readback；cloth GT matched-current-observation驗收 | 舊介入數值與新GT場景分開成立 | 沒有learned cloth WM的正確／交換history預測與semantic rescue比較 |
-| E6 | 18個簡化FF／GRU／slots fits；13個完整producer forecast groups | Fit artifacts完整，forecast只部分完成 | 5098cases、完整array/numeric readback、合格baseline與正式H2/H3仍缺 |
+| E6 | 18個簡化FF／GRU／slots fits；15個完整producer forecast groups；新增兩組各1,100-case readback | Fit artifacts完整；累積dated＋incremental數值驗證16,500／19,800，未全體重新驗證 | 3,300 cases尚未完成全組數值驗收；合格baseline、完整array/numeric readback及正式H2/H3仍缺 |
 
 E0–E2的權重／data-domain／時間介面是官方實拍線。E3後的舊model是自建資料上的IWS架構及適配／scratch dynamics，不能一律標成「官方pretrained結果」。不同task模型的RGB誤差不能驗證deformable比rigid更需要memory。
 

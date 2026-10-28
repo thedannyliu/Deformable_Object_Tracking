@@ -113,7 +113,7 @@
         },
         {
           "path": "docs/experiments/2026-10-27-world-memory/E6_RECOVERY_AUDITS.json",
-          "sha256": "fcae0676227fa006656d1052b910cd2de2efe4336e8ceda3b6b1b2aa9cc730a5"
+          "sha256": "e4942905bedca40e94bd4cc8f72a100cc080ae4dab90e6e86ed44c5a583005d5"
         },
         {
           "path": "docs/experiments/2026-10-27-world-memory/NATURAL_VISIBILITY_CALIBRATION_zh_TW.md",
@@ -122,9 +122,17 @@
         {
           "path": "docs/experiments/2026-10-27-world-memory/LEGACY_REFERENCE_ALIGNMENT_zh_TW.md",
           "sha256": "cb19608531f4069c088c46c61e0bb8e968b298c7b65422b0c30b45e3007a41ca"
+        },
+        {
+          "path": "docs/experiments/2026-10-27-world-memory/e6_recovery_20261028/numeric_increment_v1/NUMERIC_READBACK.json",
+          "sha256": "61c277ea63e0814293d90c444b76af315af85df942f871fa9b38d66cf817b71b"
+        },
+        {
+          "path": "docs/experiments/2026-10-27-world-memory/e6_recovery_20261028/numeric_increment_v2/NUMERIC_READBACK.json",
+          "sha256": "4300a35d4cc097a586c451cff06be6ca28458ac6397c26c04f58783928469acd"
         }
       ],
-      "limits": "18fitsartifact-levelcomplete;14702/19800forecastmanifests;13/18completeproducergroups;largearrayfreshreadbacknotdone"
+      "limits": "16500/19800 incrementally numerically verified cases; all18 fits complete but remaining forecasts, clean-quality admission and complete H2/H3 still required."
     },
     {
       "id": "A",

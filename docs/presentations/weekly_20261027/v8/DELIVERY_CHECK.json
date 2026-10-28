@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "slides": 50,
+  "movies": 38,
+  "relationships_checked": 413,
+  "local_links_checked": 53,
+  "pptx_sha256": "78a0a6d85f9da7687444cbe239e43f6bc4e1924fde7ab247ee888ce126f9de86",
+  "validation_sha256": "fab86aae01ef74f0123340711d8c55f2bc308431ddae8f6a19394384fb1808af",
+  "English_notes_sha256": "2b680c747a7d3eaa112c09d36feb0b03796eaa73c5f9fccba0b51423dd84b7d8",
+  "Chinese_notes_sha256": "400a374afadecbfabace8ab53bf630c8afe749b6cef6f36aeabd5e298374d2f7",
+  "frozen_receipt_sha256": "e4942905bedca40e94bd4cc8f72a100cc080ae4dab90e6e86ed44c5a583005d5",
+  "operator_sha256": "96a932fb414a2f1dee9aa9f8909cc1af0779bddfe27b57a6f4f05a511d324eea",
+  "native_Office": false,
+  "full_goal_complete": false
+}

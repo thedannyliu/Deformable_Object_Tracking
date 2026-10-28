@@ -1,0 +1,60 @@
+from pathlib import Path,PurePosixPath
+import datetime,hashlib,json,posixpath,re,zipfile
+from xml.etree import ElementTree as ET
+from pptx import Presentation
+root=Path.cwd().resolve();docs=root/'docs/presentations/weekly_20261027';v=docs/'v8';work=root/'results/world_memory/e6_recovery_20261028';pptx=root/'results/weekly_progress_20261027_v8/Weekly_Progress_EN.pptx';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();read=lambda p:json.loads(Path(p).read_text())
+meta=read(v/'VALIDATION.json');assert sha(pptx)==meta['pptx_sha256'];frozen=read(v/'FROZEN_E6_RECOVERY_AUDITS.json');assert frozen['currently_verified_cases']==16500
+prs=Presentation(pptx);old=Presentation(root/meta['source_pptx']);assert len(prs.slides)==len(old.slides)==50
+checked=0;relids={}
+with zipfile.ZipFile(pptx) as z:
+ assert z.testzip() is None;names=set(z.namelist());assert len(names)==len(z.namelist())
+ for path in names:
+  if not path.endswith('.rels'):continue
+  entries=list(ET.fromstring(z.read(path)));ids=[r.attrib['Id'] for r in entries];assert len(ids)==len(set(ids));owner_dir='' if path=='_rels/.rels' else str(PurePosixPath(path).parent.parent);owner=None if path=='_rels/.rels' else str(PurePosixPath(owner_dir)/PurePosixPath(path).name.removesuffix('.rels'))
+  if owner:relids[owner]=set(ids)
+  for r in entries:
+   if r.attrib.get('TargetMode')=='External':continue
+   target=r.attrib['Target'];resolved=target.lstrip('/') if target.startswith('/') else posixpath.normpath(posixpath.join(owner_dir,target));assert resolved in names,(path,target);checked+=1
+ for path in names:
+  if not re.fullmatch(r'ppt/slides/slide\d+\.xml',path):continue
+  for e in ET.fromstring(z.read(path)).iter():
+   for key,value in e.attrib.items():
+    if key.startswith('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}') and value:assert value in relids[path],(path,value)
+# Internal part renumbering must not change other visible content or notes.
+for i in range(50):
+ if i!=25:assert prs.slides[i].notes_slide.notes_text_frame.text==old.slides[i].notes_slide.notes_text_frame.text
+sections=re.split(r'(?m)^## Slide (\d+) \| ([^\n]+)\n', (v/'SPEAKER_NOTES_EN.md').read_text());assert len(sections)==151
+for j in range(1,len(sections),3):assert prs.slides[int(sections[j])-1].notes_slide.notes_text_frame.text.strip()==sections[j+2].strip()
+for entry in frozen['groups']:
+ assert sha(root/entry['report_path'])==entry['report_sha256']
+links=0
+for file in ['SPEAKER_NOTES_zh_TW.md','SPEAKER_NOTES_EN.md']:
+ for link in re.findall(r'\]\(([^)]+)\)',(v/file).read_text()):
+  if '://' in link or link.startswith('#'):continue
+  assert (v/link.split('#')[0]).exists(),link;links+=1
+latest=read(docs/'LATEST.json');assert latest['version']=='v7';now=datetime.datetime.now(datetime.timezone.utc).isoformat();meta.update(status='passed',independent_relationship_targets_checked=checked,notes_unchanged_except26=True,English_notes_MD_match_all50=True,local_notes_links_checked=links,approximate_preview_assistant_viewed=True,reviewed_utc=now,scope='Only verified completion progress updated; dated+incremental16500, not a new full-array re-audit or H3. Source49other visible XML and all38movies remain exact; internal part names can renumber.')
+meta['speaker_notes_sha256']={name:sha(v/name) for name in ['SPEAKER_NOTES_zh_TW.md','SPEAKER_NOTES_EN.md']};(v/'VALIDATION.json').write_text(json.dumps(meta,indent=2)+'\n')
+(v/'closing_operator.txt').write_bytes(Path(__file__).read_bytes());(v/'INTERNAL_PART_MAPPING_DIAGNOSIS.json').write_bytes((work/'v8_mapping_diagnosis.json').read_bytes())
+readme='''# Weekly Progress V8 — 50 slides / 38 movies
+
+[English PPTX](../../../../results/weekly_progress_20261027_v8/Weekly_Progress_EN.pptx) · [50頁詳細繁體中文講稿](SPEAKER_NOTES_zh_TW.md) · [English notes](SPEAKER_NOTES_EN.md) · [第26頁近似預覽](../../../../results/weekly_progress_20261027_v8/slide26_approx.png)
+
+本版僅更新第26頁 E6 完成數及對應中英文講稿。兩組新增 full readbacks 共重新核對2,200 cases，其中402個原有cases不重複計算，只增加1,798，累積 dated＋incremental驗證為16,500／19,800，尚有3,300未完成。沒有重新讀取全體16,500個arrays，也沒有新增H3／memory-quality結論。
+
+50頁、38支影片、所有原數值表與最後49／50個人demo空白頁均保留。其餘49頁visible XML及所有83個media parts與V7完全一致。V7與更早版本仍可用。
+
+[完整驗證](VALIDATION.json) · [凍結的E6增量紀錄](FROZEN_E6_RECOVERY_AUDITS.json) · [V7來源及科學證據索引](../v7/EVIDENCE_MAP.md) · [目前實驗收尾紀錄](../../../experiments/2026-10-27-world-memory/E6_RECOVERY_20261028_zh_TW.md)
+
+預覽為Pillow／DejaVu近似排版；沒有原生Office render／影片播放驗證。影片沿用原本已完整解碼的同一批bytes。初次檢查誤把ZIP內部slide part編號當成顯示頁序而失敗；依presentation relationships映射後，確認只改第26頁進度文字。草稿PPTX本身沒有重寫，[診斷](INTERNAL_PART_MAPPING_DIAGNOSIS.json)與working operator/logs保留。
+'''
+(v/'README.md').write_text(readme)
+updated=dict(version='v8',updated_utc=now,slides=50,embedded_videos=38,pptx=str(pptx.relative_to(root)),speaker_notes=str((v/'SPEAKER_NOTES_EN.md').relative_to(root)),chinese_speaker_notes=str((v/'SPEAKER_NOTES_zh_TW.md').relative_to(root)),validation=str((v/'VALIDATION.json').relative_to(root)),approximate_updated_page_preview='results/weekly_progress_20261027_v8/slide26_approx.png',experiment_report='docs/experiments/2026-10-27-world-memory/E6_RECOVERY_20261028_zh_TW.md',blank_demo_pages=[49,50],verified_E6_cases=16500,full_E6_complete=False,previous_delivery=latest,addenda=[],update_policy='Only independently verified completed evidence; prior deliveries retained. Completion progress is not H3 or clean-generation competence.')
+(docs/'LATEST.json').write_text(json.dumps(updated,ensure_ascii=False,indent=2)+'\n')
+p=docs/'README.md';s=p.read_text().replace('**Latest: V7 —','**Historical V7 —');intro='**Latest: V8 — 50 slides, 38 embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v8/Weekly_Progress_EN.pptx) · [50頁詳細繁體中文講稿](v8/SPEAKER_NOTES_zh_TW.md) · [驗證與版本說明](v8/README.md). Page26 now records16,500/19,800 dated+incremental verified E6 cases after two complete numeric readbacks; all old tables/media and49 other visible pages remain exact. Personal blanks49/50 retained. No new H3 or baseline-quality claim.\n\n';p.write_text(s.replace('# Weekly Progress — English Deck\n\n','# Weekly Progress — English Deck\n\n'+intro,1))
+p=docs/'CHANGELOG.md';p.write_text(p.read_text()+'\n## 2026-10-28 — V8 verified E6 progress\n\n- Same50slides/38movies, personalblank49/50. Onlypage26footerandcorrespondingEnglish/Chinese notes change:16,500/19,800 dated+incrementalverifiedcases,3,300pending;2fullgroups×1100rechecked,only1798newcasesadded.\n- All18numeric tables,83media parts and49other visible XML unchanged. Actualvisible-ordermappingusedafter internalpart renumbering; initialvalidatorfailure/log retained, samePPTXbytesacceptedaftercorrectcheck.\n- Full50pageChinese script, frozenauditreceipt,413relationshiptargets/notes/source/media/ZIPchecks andapproxpage26preview; nativeOfficeunavailable. NoH3/qualityclaim.\n')
+for p in [v/'README.md',docs/'README.md']:
+ for link in re.findall(r'\]\(([^)]+)\)',p.read_text()):
+  if '://' in link or link.startswith('#'):continue
+  assert (p.parent/link.split('#')[0]).exists(),link;links+=1
+proof=dict(status='passed',slides=50,movies=38,relationships_checked=checked,local_links_checked=links,pptx_sha256=sha(pptx),validation_sha256=sha(v/'VALIDATION.json'),English_notes_sha256=sha(v/'SPEAKER_NOTES_EN.md'),Chinese_notes_sha256=sha(v/'SPEAKER_NOTES_zh_TW.md'),frozen_receipt_sha256=sha(v/'FROZEN_E6_RECOVERY_AUDITS.json'),operator_sha256=sha(__file__),native_Office=False,full_goal_complete=False)
+(v/'DELIVERY_CHECK.json').write_text(json.dumps(proof,indent=2)+'\n');print(json.dumps(proof,indent=2))
