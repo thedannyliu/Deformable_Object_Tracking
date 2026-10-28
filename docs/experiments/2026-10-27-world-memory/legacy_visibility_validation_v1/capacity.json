@@ -1,0 +1,8 @@
+{
+  "quota": "Disk quotas for usr eliu354 (uid 3509929):\n      Filesystem  kbytes   bquota  blimit  bgrace   files   iquota  ilimit  igrace\n/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit 301525372  314572800 314572800       -  640112  1000000 1000000       -\n",
+  "rope_uncompleted_cases": 691,
+  "rope_remaining_worst_case_bytes": 3327655936,
+  "new_reference_max_bytes": 16777216,
+  "expected_free_after_all_reservations_bytes": 10016133120,
+  "minimum_floor_bytes": 8589934592
+}

@@ -2,7 +2,9 @@
 
 2026-10-28。這份文件對應「先完成 survey，確認後再從零訓練；先收尾舊實驗」的要求。**官方實拍 PushT 六組遮擋診斷已完成驗證；整體 E0–E6 與自然遮擋 memory 研究尚未全部完成。**
 
-**後續執行：**[E6 既有評估續跑](E6_RECOVERY_20261028_zh_TW.md)已安排補齊兩組共 1,798 個缺漏 cases。這是沿用已訓練模型的評估，尚待 producer 完成與獨立 numeric readback；下文完成數維持原本已查核的 snapshot，沒有把提交當成結果。
+**後續執行：**[E6 既有評估續跑](E6_RECOVERY_20261028_zh_TW.md)的兩組 producer 與獨立 numeric readback 已完成，兩組各核對1,100 cases，只增加1,798個原本缺漏cases，累積dated＋incremental驗證16,500／19,800。另有rope seed2 slots正在續跑，未完成全組稽核前不增加正式數字。這些沿用既有fit，沒有啟動待確認的新訓練線。
+
+**本次新增收尾：**[完整200來源validation reference QA](LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md)通過40,000幀幾何與320,000-ray交點比對，獨立重算全部1,800個eligibility條件。L18有可評分點的rigid來源45→100／100、rope35→42／100；rope contact仍0／33。這是舊評分分母的診斷，沒有改GT／分數或宣稱memory改善。
 
 | 要求 | 已查核的內容 | 範圍與尚缺項目 |
 |---|---|---|
@@ -35,4 +37,4 @@
 
 [儲存空間收尾](STORAGE_CLOSURE_20261028_zh_TW.md)記錄安全清理後約 18.96 GiB scratch 可用的當時 quota；仍不足 survey 所列 60–80 GiB 的工作預算，不能直接啟動完整訓練。
 
-已核對的內容整合於 [V7 英文簡報與 50 頁中文講稿](../../presentations/weekly_20261027/v7/README.md)。最新程式測試為 165 passed、2 skipped；原生 Office 播放未在本機驗證。
+已核對的內容整合於[目前簡報入口](../../presentations/weekly_20261027/README.md)。最新程式測試為 **176 passed、2 skipped**；原生Office播放未在本機驗證。歷史版本與其當時的驗證範圍保留。

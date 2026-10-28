@@ -79,3 +79,9 @@ Two English slides plus Chinese script. Correct the uncalibrated natural-scene b
 - Same50slides/38movies, personalblank49/50. Onlypage26footerandcorrespondingEnglish/Chinese notes change:16,500/19,800 dated+incrementalverifiedcases,3,300pending;2fullgroups×1100rechecked,only1798newcasesadded.
 - All18numeric tables,83media parts and49other visible XML unchanged. Actualvisible-ordermappingusedafter internalpart renumbering; initialvalidatorfailure/log retained, samePPTXbytesacceptedaftercorrectcheck.
 - Full50pageChinese script, frozenauditreceipt,413relationshiptargets/notes/source/media/ZIPchecks andapproxpage26preview; nativeOfficeunavailable. NoH3/qualityclaim.
+
+## 2026-10-28 — V9 full-validation reference QA
+
+- 51slides/38movies. Addpage49:200validation sources,40,000frames/320,000ray pairs; L18eligible-source counts rigid45→100, rope35→42. Reference denominator QA, no GT overwrite/model rescoring or new memory claim.
+- Original50visible XML/notes,18native tables and83media parts unchanged. Personalblank50/51. All51Chinese/English notes mapped; approximate newpage preview inspected; nativeOffice unavailable.
+- E6 verifiedcount stays16,500/19,800; live rope group not counted. From-scratch survey awaits confirmation.

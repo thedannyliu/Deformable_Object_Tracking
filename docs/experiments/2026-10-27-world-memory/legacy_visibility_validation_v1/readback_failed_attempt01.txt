@@ -1,0 +1,94 @@
+"""Independent saved-array readback; no geometry operator import or rescoring."""
+import csv
+import hashlib
+import json
+import subprocess
+from collections import Counter
+from pathlib import Path
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[3]
+OP = Path(__file__).resolve().parent
+OUT = ROOT/'results/world_memory/legacy_visibility_validation_v1'
+def sha(p):
+    h = hashlib.sha256()
+    with Path(p).open('rb') as f:
+        for b in iter(lambda: f.read(1024*1024), b''): h.update(b)
+    return h.hexdigest()
+def read(p): return json.loads(Path(p).read_text())
+def write(p, v): Path(p).write_text(json.dumps(v, indent=2)+'\n')
+
+r = read(OUT/'report.json')
+assert r['status'] == 'passed_development_alignment_and_visibility_diagnostic'
+assert (r['cases_total'],r['frames_total'],r['native_and_independent_analytic_rays']) == (200,40000,320000)
+accounting = subprocess.check_output(['sacct','-n','-P','-j','6636604.16','--format=JobID,State,ExitCode,Elapsed'],text=True)
+assert any(x.startswith('6636604.16|COMPLETED|0:0|') for x in accounting.splitlines())
+assert read(OP/'audit_execution.json')['exit_code'] == 0
+assert sha(OUT/'eligibility.csv') == r['eligibility_csv_sha256']
+rows = list(csv.DictReader((OUT/'eligibility.csv').open()))
+assert len(rows) == 1800
+bykey = {(x['kind'],int(x['seed']),int(x['length'])):x for x in rows}
+assert len(bykey)==1800
+expected = {(k,s) for k in ['rope','rigid'] for s in range(10000,10100)}
+assert {(c['kind'],c['seed']) for c in r['cases']} == expected
+manifests = {k:ROOT/f'data/world_memory/{v}/manifest.json' for k,v in [('rope','sim_v1'),('rigid','sim_rigid_v3')]}
+for k,p in manifests.items():
+    assert {s['seed'] for s in read(p)['sources'] if s['kind']==k and s['split']=='val'} == set(range(10000,10100))
+summary = []; overlaps = []; comparisons = 0
+for c in r['cases']:
+    k,s = c['kind'],c['seed']; folder=Path(c['source']); p=Path(c['arrays_path'])
+    assert sha(manifests[k]) == c['manifest_sha256']
+    for file,key in [('episode.npz','episode_sha256'),('scene.xml','scene_sha256'),('metadata.json','metadata_sha256')]:
+        assert sha(folder/file)==c[key]
+    assert sha(p)==c['arrays_sha256']
+    meta=read(folder/'metadata.json'); assert meta['point_ids']==c['point_ids'] and len(set(c['point_ids']))==8
+    with np.load(p) as d: a={key:d[key] for key in d.files}
+    with np.load(folder/'episode.npz') as d:
+        old=d['point_visible_clean']; known=d['visibility_known']
+        np.testing.assert_array_equal(d['source_frame_ids'],np.arange(200))
+        np.testing.assert_allclose(d['timestamps'],np.arange(1,201)*.1,rtol=0,atol=1e-12)
+    np.testing.assert_array_equal(a['source_frame_ids'],np.arange(200))
+    gap,inside=a['ray_gap_m'],a['inside']
+    ray=inside & np.isfinite(gap) & (np.abs(gap)<=1e-6)
+    rk=(~inside)|(np.isfinite(gap)&(gap>=-1e-6))
+    np.testing.assert_array_equal(ray,a['ray_visible']);np.testing.assert_array_equal(rk,a['ray_known']);assert rk.all()
+    for array,field,tol in [('post_qpos_max_xyz_delta_m','maximum_post_qpos_xyz_delta_m',None),('aligned_max_xyz_delta_m','maximum_aligned_xyz_delta_m',1e-12),('aligned_max_uv_delta_px','maximum_aligned_uv_delta_px',1e-10),('native_analytic_delta_m','maximum_native_analytic_distance_delta_m',1e-8)]:
+        assert float(a[array].max())==c[field]
+        if tol is not None: assert a[array].max()<=tol
+    assert c['render_geometry_time_offset_vs_saved_qpos_s']==-.005
+    for length in r['config']['lengths']:
+        window=slice(32+length,47+length)
+        oe=(old[window]&known[window]).all(axis=0); re=(ray[window]&rk[window]).all(axis=0)
+        row=dict(kind=k,seed=s,regime=c['regime'],length=length,
+                 original_eligible_points=int(oe.sum()),ray_eligible_points=int(re.sum()),
+                 added_points=int((~oe&re).sum()),removed_points=int((oe&~re).sum()),
+                 original_eligible_point_indices=','.join(map(str,np.flatnonzero(oe))),
+                 ray_eligible_point_indices=','.join(map(str,np.flatnonzero(re))))
+        assert next(x for x in c['eligibility'] if x['length']==length)==row
+        assert bykey[k,s,length]=={key:str(v) for key,v in row.items()};comparisons+=1
+    z=slice(32,96); masks=[('evaluated32_95_all_inside_confusion',inside[z]),('evaluated32_95_old_known_confusion',inside[z]&known[z])]
+    for field,mask in masks:
+        measured={f'old_{o}_ray_{v}':int((mask&(old[z]==o)&(ray[z]==v)).sum()) for o in [False,True] for v in [False,True]}
+        assert measured==c[field]
+    assert int((inside[z]&~known[z]).sum())==c['evaluated32_95_old_ambiguous']
+    if s<=10002:
+        prior=ROOT/f'results/world_memory/legacy_visibility_audit_v1/{k}_seed{s}.npz'
+        with np.load(prior) as d:
+            assert set(d.files)==set(a)
+            for key in d.files:
+                assert d[key].dtype==a[key].dtype and d[key].shape==a[key].shape
+                assert d[key].tobytes()==a[key].tobytes(),(k,s,key)
+        overlaps.append(dict(kind=k,seed=s,prior_sha256=sha(prior),logical_arrays_bitwise_exact=True))
+    l18=next(x for x in c['eligibility'] if x['length']==18)
+    summary.append(dict(kind=k,seed=s,regime=c['regime'],old_L18=l18['original_eligible_points'],ray_L18=l18['ray_eligible_points'],added_L18=l18['added_points'],removed_L18=l18['removed_points'],known_old_hidden_ray_visible=c['evaluated32_95_old_known_confusion']['old_False_ray_True'],known_old_visible_ray_hidden=c['evaluated32_95_old_known_confusion']['old_True_ray_False'],old_ambiguous=c['evaluated32_95_old_ambiguous'],**{key:c[key] for key in ['maximum_post_qpos_xyz_delta_m','maximum_aligned_xyz_delta_m','maximum_aligned_uv_delta_px','maximum_native_analytic_distance_delta_m']}))
+    print(k,s,'verified',flush=True)
+
+aggregates=[]
+for k in ['rope','rigid']:
+    for regime in ['all','static','moving','contact']:
+        selected=[x for x in summary if x['kind']==k and (regime=='all' or x['regime']==regime)]
+        aggregates.append(dict(kind=k,regime=regime,sources=len(selected),old_L18_total=sum(x['old_L18'] for x in selected),ray_L18_total=sum(x['ray_L18'] for x in selected),old_L18_nonzero_sources=sum(x['old_L18']>0 for x in selected),ray_L18_nonzero_sources=sum(x['ray_L18']>0 for x in selected),changed_sources=sum((x['added_L18']+x['removed_L18'])>0 for x in selected),**{field:sum(x[field] for x in selected) for field in ['added_L18','removed_L18','known_old_hidden_ray_visible','known_old_visible_ray_hidden','old_ambiguous']}))
+with (OUT/'source_summary.csv').open('w') as f:
+    w=csv.DictWriter(f,fieldnames=list(summary[0]));w.writeheader();w.writerows(summary)
+write(OUT/'independent_readback.json',dict(status='passed',scope='Validation GT diagnostics only; no reference overwrite or model rescoring.',operator_sha256=sha(__file__),report_sha256=sha(OUT/'report.json'),cases_verified=200,frames_verified=40000,saved_ray_pair_comparisons=320000,eligibility_rows_recomputed=comparisons,source_and_output_hashes_verified=True,six_prior_sources_logical_arrays_bitwise_exact=overlaps,accounting=accounting,aggregates=aggregates,maximum_errors={field:max(x[field] for x in summary) for field in summary[0] if field.startswith('maximum_')},limitation='Readback checks recorded native/analytic arrays, not a second independent geometry execution. Original geometry job compared the two intersection implementations.'))
+print(json.dumps(aggregates,indent=2))

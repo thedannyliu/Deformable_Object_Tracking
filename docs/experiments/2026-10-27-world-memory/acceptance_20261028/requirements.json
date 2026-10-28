@@ -66,9 +66,13 @@
         {
           "path": "docs/experiments/2026-10-27-world-memory/LEGACY_REFERENCE_ALIGNMENT_zh_TW.md",
           "sha256": "cb19608531f4069c088c46c61e0bb8e968b298c7b65422b0c30b45e3007a41ca"
+        },
+        {
+          "path": "docs/experiments/2026-10-27-world-memory/LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md",
+          "sha256": "fdb303a887612559354d7d9110435705a8aff8f4b24efc6833e8cbb1892183e2"
         }
       ],
-      "limits": "Original gate flags retained. Continuous-ray/raster visibility differ; MSAA depth bias verified on saved states. Revised reference/source validation and competent clean WM still missing."
+      "limits": "Original gates/GT/scores retained. Full200-source validation geometry and denominator QA passed; new reference adoption/rescoring, formal rigid return criterion and competent clean WM remain missing."
     },
     {
       "id": "E4",

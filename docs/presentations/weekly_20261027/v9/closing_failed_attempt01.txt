@@ -1,0 +1,55 @@
+from pathlib import Path
+import datetime,hashlib,json,re,shutil
+from pptx import Presentation
+
+ROOT=Path(__file__).resolve().parents[3];OP=Path(__file__).resolve().parent
+DOC=ROOT/'docs/presentations/weekly_20261027';V=DOC/'v9';OUT=ROOT/'results/weekly_progress_20261027_v9'
+SCI=ROOT/'docs/experiments/2026-10-27-world-memory';QA=SCI/'legacy_visibility_validation_v1'
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+read=lambda p:json.loads(Path(p).read_text())
+def save(p,v):p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+meta=read(V/'VALIDATION.json');assert meta['status']=='built_checks_passed_pending_visual_review'
+pptx=OUT/'Weekly_Progress_EN.pptx';assert sha(pptx)==meta['pptx_sha256']
+source=ROOT/meta['source_pptx'];assert sha(source)==meta['source_pptx_sha256']
+prs=Presentation(pptx);assert len(prs.slides)==51
+en=re.split(r'(?m)^## Slide (\d+) \| ([^\n]+)\n',(V/'SPEAKER_NOTES_EN.md').read_text());assert len(en)==154
+for i in range(1,len(en),3):assert en[i+2].strip()==prs.slides[int(en[i])-1].notes_slide.notes_text_frame.text.strip()
+for file in ['FROZEN_REFERENCE_PUBLICATION_AUDIT.json','FROZEN_REFERENCE_READBACK.json']:
+    target=QA/('PUBLICATION_AUDIT.json' if 'PUBLICATION' in file else 'independent_readback.json')
+    assert sha(V/file)==sha(target)
+receipt=read(QA/'PUBLICATION_AUDIT.json')
+for name,digest in receipt['files_sha256'].items():assert sha(QA/name)==digest,name
+assert sha(SCI/'LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md')==receipt['report_sha256']
+assert sha(SCI/'acceptance_20261028/requirements.json')==receipt['requirements_sha256']
+for x in read(SCI/'acceptance_20261028/requirements.json')['requirements']:
+    for e in x['evidence']:assert sha(ROOT/e['path'])==e['sha256']
+latest=read(DOC/'LATEST.json');assert latest['version']=='v8'
+now=datetime.datetime.now(datetime.timezone.utc).isoformat()
+meta.update(status='passed',reviewed_utc=now,approximate_new_page_preview_assistant_viewed=True,native_Office_rendering=False,native_Office_playback=False,speaker_notes_sha256={f:sha(V/f) for f in ['SPEAKER_NOTES_zh_TW.md','SPEAKER_NOTES_EN.md']})
+save(V/'VALIDATION.json',meta)
+(V/'README.md').write_text('''# Weekly Progress V9 — 51 slides / 38 movies
+
+[English PPTX](../../../../results/weekly_progress_20261027_v9/Weekly_Progress_EN.pptx) · [51頁詳細繁體中文講稿](SPEAKER_NOTES_zh_TW.md) · [English notes](SPEAKER_NOTES_EN.md) · [新增第49頁近似預覽](../../../../results/weekly_progress_20261027_v9/slide49_approx.png)
+
+本版在V8的48頁研究內容之後，新增1頁完整validation reference QA，最後個人PushT／Rope Routing demo空白頁移到50／51。原50頁的visible XML、notes與所有原數值表、83個media parts完全一致，38支原影片保留；V8與更早版本仍可用。
+
+新增第49頁：200個validation sources，40,000幀幾何與320,000-ray pairs核對通過；L18有eligible點的來源rigid45→100／100、rope35→42／100。這是GT／評分分母診斷，沒有更新模型、GT或舊模型分數，不能稱為memory gain。E6完成數仍是V8已驗證的16,500／19,800；進行中的rope group未加入。
+
+[完整繁體中文研究報告](../../../experiments/2026-10-27-world-memory/LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md) · [驗證](VALIDATION.json) · [凍結讀回證據](FROZEN_REFERENCE_READBACK.json) · [凍結發布receipt](FROZEN_REFERENCE_PUBLICATION_AUDIT.json) · [交付核對](DELIVERY_CHECK.json) · [V8](../v8/README.md)
+
+新增頁的Pillow／DejaVu近似預覽已檢視；沒有原生Office render／影片播放驗證。原影片bytes與已獨立解碼的歷史版本相同。本次無新訓練；from-scratch計畫仍等待survey確認。
+''')
+updated=dict(version='v9',updated_utc=now,slides=51,embedded_videos=38,pptx=str(pptx.relative_to(ROOT)),speaker_notes=str((V/'SPEAKER_NOTES_EN.md').relative_to(ROOT)),chinese_speaker_notes=str((V/'SPEAKER_NOTES_zh_TW.md').relative_to(ROOT)),validation=str((V/'VALIDATION.json').relative_to(ROOT)),approximate_updated_page_preview=str((OUT/'slide49_approx.png').relative_to(ROOT)),experiment_report=str((SCI/'LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md').relative_to(ROOT)),blank_demo_pages=[50,51],verified_E6_cases=16500,full_E6_complete=False,previous_delivery=latest,addenda=[],update_policy='Only independently verified evidence. Full-validation reference QA is not model improvement; from-scratch survey awaits user confirmation.')
+save(DOC/'LATEST.json',updated)
+p=DOC/'README.md';s=p.read_text().replace('**Latest: V8 —','**Historical V8 —')
+intro='**Latest: V9 — 51 slides, 38 embedded videos.** [English PPTX](../../../results/weekly_progress_20261027_v9/Weekly_Progress_EN.pptx) · [51頁詳細繁體中文講稿](v9/SPEAKER_NOTES_zh_TW.md) · [版本與驗證](v9/README.md). Newpage49 covers full200-source validation reference QA; all original50visible pages/notes/tables/media preserved. Personal blank pages50/51. No new memory-performance claim; E6 remains16,500/19,800 verified.\n\n'
+p.write_text(s.replace('# Weekly Progress — English Deck\n\n','# Weekly Progress — English Deck\n\n'+intro,1))
+p=DOC/'CHANGELOG.md';p.write_text(p.read_text()+'\n## 2026-10-28 — V9 full-validation reference QA\n\n- 51slides/38movies. Addpage49:200validation sources,40,000frames/320,000ray pairs; L18eligible-source counts rigid45→100, rope35→42. Reference denominator QA, no GT overwrite/model rescoring or new memory claim.\n- Original50visible XML/notes,18native tables and83media parts unchanged. Personalblank50/51. All51Chinese/English notes mapped; approximate newpage preview inspected; nativeOffice unavailable.\n- E6 verifiedcount stays16,500/19,800; live rope group not counted. From-scratch survey awaits confirmation.\n')
+shutil.copyfile(__file__,V/'closing_operator.txt')
+links=0
+for p in [V/'README.md',DOC/'README.md',V/'SPEAKER_NOTES_zh_TW.md',V/'SPEAKER_NOTES_EN.md',SCI/'LEGACY_VALIDATION_REFERENCE_QA_zh_TW.md',SCI/'USER_REQUEST_CLOSURE_20261028_zh_TW.md',SCI/'ACCEPTANCE_LEDGER_20261028_zh_TW.md',SCI/'EXPERIMENTS_zh_TW.md']:
+    for target in re.findall(r'\]\(([^)]+)\)',p.read_text()):
+        if '://' in target or target.startswith('#'):continue
+        assert (p.parent/target.split('#')[0]).exists(),(p,target);links+=1
+save(V/'DELIVERY_CHECK.json',dict(status='passed',slides=51,movies=38,local_markdown_links_checked=links,pptx_sha256=sha(pptx),source_pptx_sha256=sha(source),validation_sha256=sha(V/'VALIDATION.json'),Chinese_notes_sha256=sha(V/'SPEAKER_NOTES_zh_TW.md'),English_notes_sha256=sha(V/'SPEAKER_NOTES_EN.md'),all_50_original_notes_exact=True,all_50_original_visible_XML_exact=True,all_original_media_bytes_exact=True,closing_operator_sha256=sha(__file__),native_Office=False,whole_goal_complete=False))
+print(json.dumps(read(V/'DELIVERY_CHECK.json'),indent=2))
