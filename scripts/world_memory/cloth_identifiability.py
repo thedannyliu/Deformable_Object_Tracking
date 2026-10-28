@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .core import code_version, read_json, runtime, sha256, write_json
+from .core import ROOT, code_version, read_json, runtime, sha256, write_json
 
 
 def exact_frames(a, b):
@@ -63,14 +63,14 @@ def audit(config_path, output):
     config = read_json(config_path)
     if output.exists():
         raise FileExistsError(output)
-    source = Path(config['source'])
+    source = ROOT/config['source']
     primary = read_json(source/'report.json')
-    previous_path = Path(config['independent_GT_audit'])
+    previous_path = ROOT/config['independent_GT_audit']
     previous = read_json(previous_path)
     assert primary['status'] == 'completed_render_measurements'
     assert previous['status'] == 'passed_independent_matched_cloth_GT_audit'
     assert previous['source_report_sha256'] == sha256(source/'report.json')
-    physics_path = Path(primary['source_report'])
+    physics_path = ROOT/primary['source_report']
     assert sha256(physics_path) == primary['source_report_sha256']
     physics = read_json(physics_path)
     assert [p['seed'] for p in primary['pairs']] == config['seeds']
@@ -92,9 +92,9 @@ def audit(config_path, output):
         worlds = []
         hashes = []
         for rendered, variant in zip(pair['variants'], physical['variants']):
-            trajectory = Path(variant['path'])/'trajectory.npz'
-            scene = Path(variant['path'])/'scene.xml'
-            images_path = Path(rendered['renders'])
+            trajectory = ROOT/variant['path']/'trajectory.npz'
+            scene = ROOT/variant['path']/'scene.xml'
+            images_path = ROOT/rendered['renders']
             assert sha256(trajectory) == variant['trajectory_sha256'] == rendered['source_sha256']
             assert sha256(scene) == variant['scene_sha256'] == rendered['scene_sha256']
             assert sha256(images_path) == rendered['renders_sha256']
