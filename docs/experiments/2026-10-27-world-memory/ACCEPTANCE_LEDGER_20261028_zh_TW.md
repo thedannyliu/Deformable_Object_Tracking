@@ -69,7 +69,7 @@ E0–E2的權重／data-domain／時間介面是官方實拍線。E3後的舊mod
 | rope | 2 | gru | 200 | 900 | 0 |
 | rope | 2 | slots | 0 | 0 | 1100 |
 
-總數14,702／19,800；尚缺5,098。這與前次已公開的dated snapshot相符，不代表其餘cases已在背景跑完。目前沒有這批experiment GPU工作在執行。
+總數14,702／19,800；尚缺5,098。這與前次已公開的dated snapshot相符，不代表其餘cases已在背景跑完。**此 census 盤點當時**沒有這批 experiment GPU 工作在執行；後續 [10/28 的兩組續跑](E6_RECOVERY_20261028_zh_TW.md)已開始，完成數待獨立 readback 後再更新，不能將這張歷史表視為即時進度。
 
 18個fits各有2000step及64個independent training sources。部分fit位於最終FAILED的multi-phase Slurm pipeline中：單個fit有完成phase、weights與loss trace，**不把外層FAILED job寫成COMPLETED**。本次報告保留實際parent accounting全文。若要判定全部forecast完成，仍須對剩餘cases及原arrays／scores／reference做完整獨立數值核對。
 

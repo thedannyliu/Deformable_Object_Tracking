@@ -16,7 +16,12 @@
     "prepare_audit_operator.txt": "61b52b1eb29514144775f94d5de611934aff5e32c0b6a2932c40ba53a6ec5aac",
     "audit_derivation.json": "f29a380bd269d71841e85882db20d3cdedaaa5cea04fc72fdf4521e88a05f76d",
     "H200_REPLACEMENT_AT_SUBMISSION.json": "6944c7040d9abb1707058058ea75aa3eb56135f8028400e47d15e48d6866a266",
-    "OPERATOR_FAILURES.json": "52bfaf1e006a96d8bae7dbfa0323c4b899766f162158be819dd09302092e2783"
+    "OPERATOR_FAILURES.json": "52bfaf1e006a96d8bae7dbfa0323c4b899766f162158be819dd09302092e2783",
+    "FIRST_MISSING_READBACK.json": "33da79286d4a7948bfcfc1d7f2a686235434392acbad379abf961821abfae8a7",
+    "audit_first_missing_operator.txt": "cd8a8e64814812009f8489ceded841448ab3f59d163d64bfe3b5f0c7e949960d",
+    "inventory_targeted_tests.log": "d47284b8d12702fddfbe3511288ddc91de24aef7200e1f484006fcd51efb124e",
+    "inventory_full_tests.log": "2b40d39f690f05259a0c9b24117a9de7ef01d4568e024e3abf62f572561992b6",
+    "INVENTORY_CODE_VALIDATION.json": "faf9cdb59c91b3886d4d995dba8ccda304983232fcb7f8fea00d844df125ba93"
   },
   "result_claim": false
 }

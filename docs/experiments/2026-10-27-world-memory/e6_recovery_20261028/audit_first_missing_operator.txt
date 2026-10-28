@@ -1,0 +1,25 @@
+from pathlib import Path
+import hashlib,json,os,sys,time
+import numpy as np
+repo=Path.cwd().resolve();out=repo/'results/world_memory/e6_recovery_20261028';os.environ['WORLD_MEMORY_ROOT']=str(repo);sys.path.insert(0,str(repo/'results/world_memory/readout_audit_code_v1'))
+from scripts.world_memory.readout_audit import Audit,measure,windows
+from scripts.world_memory.core import read_json,write_json,runtime
+plan=read_json(out/'plan.json');target=out/'first_missing_readback';target.mkdir(exist_ok=False);audit=Audit();audit.hash(out/'plan.json');audit.hash(__file__);rows=[]
+try:
+ for g in plan['groups']:
+  folder=Path(g['missing_cases'][0]['path']);receipt=audit.completion(folder);assert receipt['model_sha256']==g['checkpoint_sha256'] and receipt['memory_sha256']==g['memory_sha256']
+  score=read_json(folder/'scores.json');source=score['source'];assert source['kind']==g['kind'];meta=read_json(Path(source['output'])/'metadata.json');audit.hash(Path(source['output'])/'metadata.json');audit.hash(Path(source['output'])/'episode.npz',meta['episode_sha256'])
+  with np.load(folder/'predictions.npz') as data:
+   np.testing.assert_array_equal(data['source_frame_ids'],np.arange(32,96));assert data['point_ids'].tolist()==meta['point_ids'];z=data['latents'];xyz=data['xyz'];prob=data['visible_probability'];rgb=data['rgb']
+  assert z.shape==(64,4,32,32) and z.dtype==np.float32 and np.isfinite(z).all();assert xyz.shape==(64,8,3) and xyz.dtype==np.float32 and np.isfinite(xyz).all();assert prob.shape==(64,8) and np.isfinite(prob).all() and ((prob>=0)&(prob<=1)).all();assert rgb.shape==(64,128,128,3) and rgb.dtype==np.uint8
+  with np.load(Path(source['output'])/'episode.npz') as data:truth=data['material_positions_3d'][32:96];visible=data['point_visible_clean'][32:96];known=data['visibility_known'][32:96];uv=data['projected_points_2d'][32:96];actual=data['rgb_clean'][32:96].copy();mask=data['object_mask'][32:96].copy()
+  length=score['length'];actual[:length,8:120,8:120]=127;mask[:length,8:120,8:120]=False;r,gc,b=np.moveaxis(rgb.astype(float)/255,-1,0);foreground=((r-gc>.12)&(b-gc>.12)) if g['kind']=='rigid' else ((b-r>.10)&(b-gc>.08));intersection=(foreground&mask).sum((1,2));union=(foreground|mask).sum((1,2));iou=np.divide(intersection,union,out=np.ones(64),where=union>0)
+  assert score['native_operation_counts']==dict(encoder=32,dynamics=64,attention=704,decoder=192) and score['memory_updates']==96;assert len(score['rows'])==len(windows(length)) and {r['window'] for r in score['rows']}==set(windows(length))
+  prediction=np.c_[xyz.reshape(64,24),prob]
+  before=audit.scalar_checks
+  for row in score['rows']:
+   assert row['kind']==g['kind'] and row['method']==g['method'] and row['training_seed']==g['seed'] and row['physical_seed']==source['seed'] and row['regime']==source['regime'] and row['split']==source['split'] and row['length']==length and row['source_id']==f"{g['kind']}/{source['regime']}/{source['seed']}"
+   selection=windows(length)[row['window']];computed=measure(prediction,truth,visible,known,uv,length,meta['scale_m'],selection);computed={k:v for k,v in computed.items() if k in row};computed.update(rgb_mse=float((((rgb.astype(float)-actual)/255)**2)[selection].mean()),object_iou=float(iou[selection].mean()));audit.matches(row,computed)
+  rows.append(dict(kind=g['kind'],seed=g['seed'],method=g['method'],source=source,length=length,path=str(folder),producer_job=score['slurm_job_id'],producer_step=score.get('slurm_step_id'),gpu=score['model']['gpu'],scalar_checks=audit.scalar_checks-before));print('FIRST MISSING VERIFIED',g['kind'],g['seed'],g['method'],source['seed'],length,flush=True)
+ write_json(target/'report.json',dict(status='passed_two_first_prespecified_missing_cases_only',cases=rows,scalar_checks=audit.scalar_checks,maximum_scalar_delta=audit.maximum_delta,input_hashes=audit.inputs,**runtime(),scope='2-case runtime/numeric smoke only; not all-source/group certification or hypothesis evidence. Full independent1100case/group audits remain required.'))
+except Exception as error:write_json(target/'FAILED.json',dict(status='failed',error=repr(error),cases_checked=len(rows)));raise

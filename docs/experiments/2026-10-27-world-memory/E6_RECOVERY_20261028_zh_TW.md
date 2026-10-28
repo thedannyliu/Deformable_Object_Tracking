@@ -53,4 +53,25 @@ Producer 成功不等於驗收成功。兩組各須以獨立 CPU readback 檢查
 - [Operator 與來源 hashes](e6_recovery_20261028/OPERATORS.json)：完整 operator copies 同目錄，內容為歷史執行紀錄，不應直接重送造成重複 writer。
 - 即時本機狀態：`PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 results/world_memory/e6_recovery_20261028/status.py`。歷史觀測追加在 `status_history.jsonl`，不以 observation timeout 判定 job 結束。
 
-本次沒有修改 ML 運算程式，因此沿用最近的全專案測試 **165 passed、2 skipped**；新 operator 已解析檢查，科學輸出仍須上述獨立 readback。從零訓練仍等使用者確認 [survey](IWS_FROM_SCRATCH_SURVEY_zh_TW.md)。
+續跑本身沒有修改 ML 運算程式；原先執行前的測試為 165 passed、2 skipped。後續新增 inventory 後已重新執行完整測試，結果為 **174 passed、2 skipped（128.44 秒）**；科學輸出仍須上述獨立 readback。從零訓練仍等使用者確認 [survey](IWS_FROM_SCRATCH_SURVEY_zh_TW.md)。
+
+## 後續合併 inventory
+
+後續新增 [memory_cohort.py](../../../scripts/world_memory/memory_cohort.py)，不修改正在跑的 frozen evaluator 或舊 `final-report` 的驗收條件。它依原設定枚舉全部 19,800 個 case keys，合併原快取與續跑目錄；同一份完成輸出的 symlink 不重複計數，不同完成內容則直接失敗，沒有任意選新版或較好分數。
+
+它檢查 checkpoint、scores hashes、來源／training seed／window／實際操作次數，保留所有 missing／partial cases。Prediction NPZ 只確認存在與非空，保留 receipt 宣告的 digest，**不把 metadata inventory 當成 prediction array hash 或數值重算驗證**。即使將來 metadata 齊全，仍標示需要 numeric readback，不會輸出 H3 結論。Producer 還在執行時，coverage 是起訖期間逐案讀取的觀測，不能視為單一時間點的原子快照。
+
+九個 regression tests 涵蓋完整固定 grid 的計數、symlink 去重、衝突 attempts、hash 變更、缺失 prediction、錯誤來源／seed／未執行 attention 與重複 windows。可執行入口見 [package README](../../../scripts/world_memory/README.md)。[程式與測試驗證](e6_recovery_20261028/INVENTORY_CODE_VALIDATION.json)不代表實際全量 inventory 或 numeric readback 已完成。
+
+## 新輸出的兩個固定 case smoke readback
+
+從準備時凍結的 missing list，各取第一個 case，沒有按分數挑選：
+
+| 組別 | 實際新 producer | 固定 case | Readback |
+|---|---|---|---|
+| Rigid seed1 slots | H200，`6636590.10` | Test physical seed20005，L10 | 通過 |
+| Rigid seed2 FF | H100，`6650893` | Val physical seed10076，L18 | 通過 |
+
+兩個 case 的 source／完整 prediction NPZ hash、point／frame IDs、FP32 latents／XYZ、visibility probability、uint8 RGB 與全部保存的 score windows 已核對，獨立重算 **112 個 scalar comparisons**，最大差異 `5.2042e-18`。[原始 readback 報告](e6_recovery_20261028/FIRST_MISSING_READBACK.json)保留來源、hashes、裝置與明確 scope。
+
+這是新輸出介面與數值格式的 smoke check，**沒有完成兩組共 2,200 cases 的認證，也不代表模型有好的物理預測品質**。兩個 producer 仍在跑時，H100 的 CPU audit 仍等待 afterok；H200 的完整 audit 將在 step 成功後提交。正式完成數維持歷史 snapshot，簡報尚不加入未驗證的效果量。

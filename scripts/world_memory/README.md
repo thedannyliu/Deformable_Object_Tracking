@@ -49,6 +49,23 @@ Rigid V1 and cylindrical V2 failed physical checks and are retained as negative
 evidence; historical configuration files are retired from new live-code plans.
 Original snapshots/commits reproduce historical attempts without renaming paths.
 
+The E6 metadata inventory accepts multiple forecast roots without changing old
+cache paths or historical `final-report` completion gates:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m scripts.world_memory.memory_cohort --config results/world_memory/formal_pipeline_code_v4/formal_pipeline.json --forecast-root results/world_memory/formal_pipeline_v1/e6/forecasts --forecast-root results/world_memory/e6_recovery_20261028/forecasts --output results/world_memory/e6_inventory_new_attempt
+```
+
+It checks the full 19,800-case grid, checkpoint and score hashes, identities,
+window coverage and operation receipts; identical aliases count once and
+conflicting completed copies fail. `cases.csv` records selected paths and
+declared prediction hashes, while `missing.csv` retains every missing case.
+**This does not hash/recompute prediction arrays or certify numerical results.**
+Independent readback is still required. Incomplete coverage produces an
+`incomplete` report, and an active producer makes this a sequential observation,
+not an atomic point-in-time snapshot. Existing output directories are never
+overwritten. See the [dated recovery record](../../docs/experiments/2026-10-27-world-memory/E6_RECOVERY_20261028_zh_TW.md).
+
 | Layer | Modules | Responsibility |
 |---|---|---|
 | Provenance and acquisition | `core`, `acquire`, `data`, `iws` | Hashes, immutable snapshots, pinned artifacts, native model and input boundaries |

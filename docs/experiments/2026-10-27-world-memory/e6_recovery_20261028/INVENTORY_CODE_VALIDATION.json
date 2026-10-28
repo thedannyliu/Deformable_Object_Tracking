@@ -1,0 +1,31 @@
+{
+  "status": "passed_code_and_two_case_smoke_only",
+  "unix_time": 1793189829.078038,
+  "code": {
+    "scripts/world_memory/memory_cohort.py": "7fd413d7f5dfe39aaa3e2b547295e48cbfd204e473b6a8570b99dbc0c24660bd",
+    "tests/world_memory/test_memory_cohort.py": "437f4fa5c73650c1497ea1ae7ff090851a8a61adee1632f2d0241ca6f853989b"
+  },
+  "targeted_tests": {
+    "passed": 9,
+    "log": "inventory_targeted_tests.log",
+    "sha256": "d47284b8d12702fddfbe3511288ddc91de24aef7200e1f484006fcd51efb124e"
+  },
+  "full_project_tests": {
+    "passed": 174,
+    "skipped": 2,
+    "seconds": 128.44,
+    "command": "PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 .venv/bin/python -m pytest -q tests",
+    "log": "inventory_full_tests.log",
+    "sha256": "2b40d39f690f05259a0c9b24117a9de7ef01d4568e024e3abf62f572561992b6"
+  },
+  "two_case_readback": {
+    "report": "FIRST_MISSING_READBACK.json",
+    "sha256": "33da79286d4a7948bfcfc1d7f2a686235434392acbad379abf961821abfae8a7",
+    "cases": 2,
+    "scalar_checks": 112,
+    "maximum_scalar_delta": 5.204170427930421e-18
+  },
+  "full_group_numeric_certification": false,
+  "whole_E6_complete": false,
+  "full_inventory_execution_status": "running separately; do not infer success from these tests"
+}
