@@ -1,14 +1,24 @@
 {
-  "version": "v5",
-  "updated_utc": "2026-10-27T22:59:09.935273+00:00",
-  "slides": 42,
-  "embedded_videos": 36,
-  "pptx": "results/weekly_progress_20261027_v5/Weekly_Progress_EN.pptx",
-  "pdf_preview": "results/weekly_progress_20261027_v5/Weekly_Progress_Static_Preview.pdf",
-  "video_presentation": "results/weekly_progress_20261027_v5/review.html",
-  "package": "results/weekly_progress_20261027_v5/Weekly_Progress_Package.zip",
-  "speaker_notes": "docs/presentations/weekly_20261027/v5/SPEAKER_NOTES_EN.md",
-  "update_policy": "Only independently verified completed evidence; preserve prior deliveries and blank final two pages.",
-  "chinese_speaker_notes": "docs/presentations/weekly_20261027/v5/SPEAKER_NOTES_zh_TW.md",
-  "chinese_notes_pptx": "results/weekly_progress_20261027_v5/Weekly_Progress_ZH_Notes.pptx"
+  "version": "v6",
+  "slides": 45,
+  "embedded_videos": 38,
+  "pptx": "results/weekly_progress_20261027_v6/Weekly_Progress_EN.pptx",
+  "chinese_speaker_notes": "docs/presentations/weekly_20261027/v6/SPEAKER_NOTES_zh_TW.md",
+  "validation": "docs/presentations/weekly_20261027/v6/VALIDATION.json",
+  "experiment_report": "docs/experiments/2026-10-27-world-memory/PUSHT_PRETRAINED_OCCLUSION_V2_zh_TW.md",
+  "previous_delivery": {
+    "version": "v5",
+    "updated_utc": "2026-10-27T22:59:09.935273+00:00",
+    "slides": 42,
+    "embedded_videos": 36,
+    "pptx": "results/weekly_progress_20261027_v5/Weekly_Progress_EN.pptx",
+    "pdf_preview": "results/weekly_progress_20261027_v5/Weekly_Progress_Static_Preview.pdf",
+    "video_presentation": "results/weekly_progress_20261027_v5/review.html",
+    "package": "results/weekly_progress_20261027_v5/Weekly_Progress_Package.zip",
+    "speaker_notes": "docs/presentations/weekly_20261027/v5/SPEAKER_NOTES_EN.md",
+    "update_policy": "Only independently verified completed evidence; preserve prior deliveries and blank final two pages.",
+    "chinese_speaker_notes": "docs/presentations/weekly_20261027/v5/SPEAKER_NOTES_zh_TW.md",
+    "chinese_notes_pptx": "results/weekly_progress_20261027_v5/Weekly_Progress_ZH_Notes.pptx"
+  },
+  "update_policy": "Only independently verified completed evidence; historical deliveries preserved."
 }

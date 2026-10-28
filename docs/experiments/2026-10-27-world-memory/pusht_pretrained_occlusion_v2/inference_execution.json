@@ -1,0 +1,325 @@
+{
+  "status": "completed",
+  "slurm_job_id": "6638957",
+  "started_unix": 1793170307.257567,
+  "command": [
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv-iws/bin/python",
+    "-m",
+    "scripts.world_memory.pretrained_occlusion",
+    "run",
+    "--manifest",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/manifest.json"
+  ],
+  "quota_samples": [
+    {
+      "unix_time": 1793170307.282533,
+      "free_bytes": 8634904576
+    },
+    {
+      "unix_time": 1793170312.296462,
+      "free_bytes": 8634880000
+    },
+    {
+      "unix_time": 1793170317.3103738,
+      "free_bytes": 8634834944
+    },
+    {
+      "unix_time": 1793170322.3245842,
+      "free_bytes": 8634159104
+    },
+    {
+      "unix_time": 1793170327.3387904,
+      "free_bytes": 8634163200
+    },
+    {
+      "unix_time": 1793170332.3527281,
+      "free_bytes": 8634167296
+    },
+    {
+      "unix_time": 1793170337.376774,
+      "free_bytes": 8634163200
+    },
+    {
+      "unix_time": 1793170342.3926384,
+      "free_bytes": 8634163200
+    },
+    {
+      "unix_time": 1793170347.4077141,
+      "free_bytes": 8634159104
+    },
+    {
+      "unix_time": 1793170352.422428,
+      "free_bytes": 8634159104
+    },
+    {
+      "unix_time": 1793170357.4533446,
+      "free_bytes": 8634159104
+    },
+    {
+      "unix_time": 1793170362.4705274,
+      "free_bytes": 8634159104
+    },
+    {
+      "unix_time": 1793170367.4932017,
+      "free_bytes": 8634159104
+    },
+    {
+      "unix_time": 1793170372.5068076,
+      "free_bytes": 8634159104
+    },
+    {
+      "unix_time": 1793170377.5216784,
+      "free_bytes": 8634159104
+    },
+    {
+      "unix_time": 1793170382.5419645,
+      "free_bytes": 8634159104
+    },
+    {
+      "unix_time": 1793170387.5801616,
+      "free_bytes": 8634159104
+    },
+    {
+      "unix_time": 1793170392.5953891,
+      "free_bytes": 8634114048
+    },
+    {
+      "unix_time": 1793170397.6163998,
+      "free_bytes": 8634118144
+    },
+    {
+      "unix_time": 1793170402.6304207,
+      "free_bytes": 8634118144
+    },
+    {
+      "unix_time": 1793170407.6464038,
+      "free_bytes": 8634118144
+    },
+    {
+      "unix_time": 1793170412.660461,
+      "free_bytes": 8634118144
+    },
+    {
+      "unix_time": 1793170417.6779504,
+      "free_bytes": 8634118144
+    },
+    {
+      "unix_time": 1793170422.694656,
+      "free_bytes": 8634118144
+    },
+    {
+      "unix_time": 1793170427.7155993,
+      "free_bytes": 8634114048
+    },
+    {
+      "unix_time": 1793170432.729811,
+      "free_bytes": 8634118144
+    },
+    {
+      "unix_time": 1793170437.7448018,
+      "free_bytes": 8634118144
+    },
+    {
+      "unix_time": 1793170442.758395,
+      "free_bytes": 8634097664
+    },
+    {
+      "unix_time": 1793170447.7747495,
+      "free_bytes": 8634101760
+    },
+    {
+      "unix_time": 1793170452.7924101,
+      "free_bytes": 8634101760
+    },
+    {
+      "unix_time": 1793170457.816417,
+      "free_bytes": 8634101760
+    },
+    {
+      "unix_time": 1793170462.8309557,
+      "free_bytes": 8634118144
+    },
+    {
+      "unix_time": 1793170467.8443284,
+      "free_bytes": 8634101760
+    },
+    {
+      "unix_time": 1793170472.8588524,
+      "free_bytes": 8634114048
+    },
+    {
+      "unix_time": 1793170477.8727748,
+      "free_bytes": 8634097664
+    },
+    {
+      "unix_time": 1793170482.8872132,
+      "free_bytes": 8634093568
+    },
+    {
+      "unix_time": 1793170487.9101715,
+      "free_bytes": 8634081280
+    },
+    {
+      "unix_time": 1793170492.9271088,
+      "free_bytes": 8634085376
+    },
+    {
+      "unix_time": 1793170497.9449189,
+      "free_bytes": 8634085376
+    },
+    {
+      "unix_time": 1793170502.9636793,
+      "free_bytes": 8634085376
+    },
+    {
+      "unix_time": 1793170507.9802814,
+      "free_bytes": 8634085376
+    },
+    {
+      "unix_time": 1793170512.994397,
+      "free_bytes": 8634085376
+    },
+    {
+      "unix_time": 1793170518.0193076,
+      "free_bytes": 8634085376
+    },
+    {
+      "unix_time": 1793170523.0307035,
+      "free_bytes": 8634085376
+    },
+    {
+      "unix_time": 1793170528.0632882,
+      "free_bytes": 8634085376
+    },
+    {
+      "unix_time": 1793170533.0776906,
+      "free_bytes": 8634081280
+    },
+    {
+      "unix_time": 1793170538.0928357,
+      "free_bytes": 8634081280
+    },
+    {
+      "unix_time": 1793170543.1249034,
+      "free_bytes": 8634081280
+    },
+    {
+      "unix_time": 1793170548.1557138,
+      "free_bytes": 8617312256
+    },
+    {
+      "unix_time": 1793170553.1699362,
+      "free_bytes": 8617312256
+    },
+    {
+      "unix_time": 1793170558.1841822,
+      "free_bytes": 8617312256
+    },
+    {
+      "unix_time": 1793170563.198205,
+      "free_bytes": 8617312256
+    },
+    {
+      "unix_time": 1793170568.2138627,
+      "free_bytes": 8616103936
+    },
+    {
+      "unix_time": 1793170573.2280788,
+      "free_bytes": 8616116224
+    },
+    {
+      "unix_time": 1793170578.2500715,
+      "free_bytes": 8615948288
+    },
+    {
+      "unix_time": 1793170583.266162,
+      "free_bytes": 8615956480
+    },
+    {
+      "unix_time": 1793170588.2801983,
+      "free_bytes": 8615948288
+    },
+    {
+      "unix_time": 1793170593.293892,
+      "free_bytes": 8613240832
+    },
+    {
+      "unix_time": 1793170598.3086693,
+      "free_bytes": 8613249024
+    },
+    {
+      "unix_time": 1793170603.3226523,
+      "free_bytes": 8613240832
+    },
+    {
+      "unix_time": 1793170608.3447797,
+      "free_bytes": 8613240832
+    },
+    {
+      "unix_time": 1793170613.3589027,
+      "free_bytes": 8613240832
+    },
+    {
+      "unix_time": 1793170618.3914697,
+      "free_bytes": 8613240832
+    },
+    {
+      "unix_time": 1793170623.4074535,
+      "free_bytes": 8613240832
+    },
+    {
+      "unix_time": 1793170628.4385984,
+      "free_bytes": 8610545664
+    },
+    {
+      "unix_time": 1793170633.4524963,
+      "free_bytes": 8610557952
+    },
+    {
+      "unix_time": 1793170638.474052,
+      "free_bytes": 8610533376
+    },
+    {
+      "unix_time": 1793170643.49058,
+      "free_bytes": 8602140672
+    },
+    {
+      "unix_time": 1793170648.506318,
+      "free_bytes": 8601976832
+    },
+    {
+      "unix_time": 1793170653.5219598,
+      "free_bytes": 8601964544
+    },
+    {
+      "unix_time": 1793170658.536146,
+      "free_bytes": 8601964544
+    },
+    {
+      "unix_time": 1793170663.5508847,
+      "free_bytes": 8601632768
+    },
+    {
+      "unix_time": 1793170668.572387,
+      "free_bytes": 8598953984
+    },
+    {
+      "unix_time": 1793170673.5872684,
+      "free_bytes": 8598962176
+    },
+    {
+      "unix_time": 1793170678.6014566,
+      "free_bytes": 8598962176
+    },
+    {
+      "unix_time": 1793170683.616474,
+      "free_bytes": 8596299776
+    },
+    {
+      "unix_time": 1793170688.632015,
+      "free_bytes": 8596312064
+    }
+  ],
+  "exit_code": 0,
+  "finished_unix": 1793170693.6392317
+}

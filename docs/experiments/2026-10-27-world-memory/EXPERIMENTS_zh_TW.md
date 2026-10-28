@@ -1,10 +1,14 @@
 # IWS 遮擋記憶研究：從模型、程式與影片理解 E0–E6
 
-更新：2026-10-27。**E0–E6尚未全部驗收完成。**本文件先解釋研究，再列實驗與證據；排程、配額與各時間點的完成數放在第14節。
+更新：2026-10-28。**E0–E6尚未全部驗收完成。**本文件先解釋研究，再列實驗與證據；排程、配額與各時間點的完成數放在第14節。
+
+**2026-10-28收尾：**[官方pretrained PushT clean／partial／full](PUSHT_PRETRAINED_OCCLUSION_V2_zh_TW.md)已完成六組A100推論與八支影片獨立核對；模型全部參數與buffers不變，兩來源各24幀full遮擋通過source影像檢視。這仍是合成定時影像遮擋與P1診斷，不能歸因於memory。另有[從零訓練完整survey](IWS_FROM_SCRATCH_SURVEY_zh_TW.md)，依你的要求等待確認，尚未啟動下載／訓練。
 
 **新增官方權重部分遮擋展示：**[PushT 從下往上穿過黑條：設定、10 個完成條件與影片](PUSHT_PARTIAL_OCCLUSION_zh_TW.md)。使用未訓練修改的官方 `pusht_cam1` 權重與官方實拍片段，兩個場景各比較 native clean、P1 clean、窄／中／寬黑條。此處 P1 是先預測、再寫入當前真實觀測的額外流程；不是官方 native rollout，也不是物理橋。六個黑條條件皆為部分遮擋，不能當成 full-occlusion 或 memory-capacity 證據。
 
 **後續定位已完成：**[PushT AE／persistence 對照](PUSHT_CODEC_CONTROLS_zh_TW.md)顯示，不執行 dynamics 的當前 masked-image AE 也有黑條外失真，六條件約為對應 clean AE 的 4.98–7.83 倍；這進一步限制了 memory 歸因。[Cloth 左右摺疊配對 GT](MATCHED_CLOTH_GT_zh_TW.md)的三個開發來源則通過獨立核對：完全遮擋時整張 RGB 相同 25 幀，重現 45 幀且材料點配置／摺疊順序仍不同。這是 Experiment B 的場景驗收，尚無 learned cloth model 的記憶預測結果。
+
+**其他舊線的收尾狀態（2026-10-28）：**自然繩索decoder-only適配後的[16-source驗證報告](../../../results/world_memory/natural_codec_validation_v1/report.json)已實際完成，但baseline與adapted兩者皆未通過預定codec gate；[rigid V7 renderer報告](../../../results/world_memory/natural_rigid_render_v7/report.json)也未通過足夠長的影像級reappearance gate。它們保留為負結果，不能混稱已通過官方pretrained PushT驗收，更不能據此宣稱memory失敗。E0–E6整體仍未完成。
 
 **研究有效性修正：**使用者指出GT互動過弱，且Rope與Rigid兩支影片的L0生成均不合格；目前兩類結果均不能把生成失敗歸因於memory failure。灰幕／已知occluder-bit診斷也不等於自然遮擋。自然partial/full對照、cloth左右fold matched counterfactual及完整p/v/f/c memory尚未完成。現有數字保留為診斷證據，主研究路徑須先補足資料與clean-dynamics gate；見[研究有效性檢討與缺項](RESEARCH_VALIDITY_REVIEW_zh_TW.md)。
 

@@ -1,0 +1,9 @@
+{
+  "url": "https://huggingface.co/yixuan1999/interactive-world-sim-checkpoints/resolve/6705a00b8366d2399e41154c60bf6bb5c1e42a60/pusht_cam1/.hydra/config.yaml",
+  "destination": "checkpoints/iws/pusht_cam1/.hydra/config.yaml",
+  "revision": "6705a00b8366d2399e41154c60bf6bb5c1e42a60",
+  "sha256": "56ed49011460baa9af86f99bb238883774c8f4e39ff592d9b4c30ac0bb09f894",
+  "bytes": 7412,
+  "elapsed_seconds": 0.1551225185394287,
+  "attempts": 1
+}

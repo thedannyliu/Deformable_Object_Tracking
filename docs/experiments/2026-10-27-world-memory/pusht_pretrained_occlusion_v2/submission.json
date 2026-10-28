@@ -1,0 +1,22 @@
+{
+  "job_id": "6638957",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=coc",
+    "--qos=coc-ice",
+    "--partition=coc-gpu,ice-gpu",
+    "--constraint=nvidia-gpu&cuda13",
+    "--gres=gpu:1",
+    "--cpus-per-task=4",
+    "--mem=24G",
+    "--time=00:40:00",
+    "--job-name=wm-pusht-full",
+    "--output=/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/inference-%j.log",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/inference.sbatch"
+  ],
+  "literal_command": "sbatch --parsable --account=coc --qos=coc-ice --partition=coc-gpu,ice-gpu '--constraint=nvidia-gpu&cuda13' --gres=gpu:1 --cpus-per-task=4 --mem=24G --time=00:40:00 --job-name=wm-pusht-full --output=/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/inference-%j.log /storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/inference.sbatch",
+  "submitted_unix": 1793170302.9266973,
+  "status": "submitted_not_result",
+  "code_commit": "c8e0fd8"
+}
