@@ -1,0 +1,13 @@
+{
+  "observed_unix": 1793169947.1245365,
+  "api_url": "https://huggingface.co/api/datasets/yixuan1999/interactive-world-sim-mujoco-data",
+  "revision": "3597fbcd63b6a4dd36a7a580279bfc31f5491352",
+  "private": false,
+  "gated": false,
+  "usedStorage": 148746106177,
+  "sibling_count": 10101,
+  "train_hdf5": 10000,
+  "val_hdf5": 100,
+  "data_files_downloaded": 0,
+  "note": "usedStorage is API repository storage accounting, not a measured local processed-cache footprint"
+}

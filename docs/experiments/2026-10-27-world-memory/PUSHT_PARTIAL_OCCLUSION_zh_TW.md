@@ -148,3 +148,10 @@ P1 是我們加的測試介面，不能稱為官方原始 rollout。正式比較
 
 
 **後續已完成：**[黑條 AE／previous-frame persistence 對照](PUSHT_CODEC_CONTROLS_zh_TW.md)。六個黑條條件即使不經 dynamics，當前 AE 的黑條外 MSE 也增加約 4.98–7.83 倍；請搭配此結果解讀上面的生成失真，不能直接稱為 memory failure。
+
+
+## 2026-10-28：看清楚輸入／輸出時序
+
+新增[四欄因果時間線影片](pusht_partial_timeline_v2/episode4_p1_medium_causal.mp4)：左欄顯示實際輸入的最多9張過去RGB，第二欄為預測t，第三欄是僅供比較的GT(t)，第四欄才是預測後注入的觀測(t)。重用本輪已保存的同一組預測，沒有重新跑模型，也沒有改原始輸出。[clean版本](pusht_partial_timeline_v2/episode4_p1_clean_causal.mp4)與[產生紀錄](pusht_partial_timeline_v2/report.json)一併保留。
+
+此處v1固定黑條**全部只有partial occlusion**。另行補做clean／定時partial／定時full的v2，不覆寫或重新命名舊結果；詳見[v2收尾與驗收文件](PUSHT_PRETRAINED_OCCLUSION_V2_zh_TW.md)。

@@ -1,0 +1,18 @@
+{
+  "protocol": "released-real-pusht-timed-occlusion-development-v2",
+  "seed": 0,
+  "history": 9,
+  "conditions": ["clean", "partial", "full"],
+  "sources": [
+    {"episode": 4, "frames": 200, "window": [40, 64], "partial": [42, 50, 89, 56], "full": [42, 27, 89, 87]},
+    {"episode": 2, "frames": 96, "window": [40, 64], "partial": [41, 28, 96, 34], "full": [41, 9, 96, 57]}
+  ],
+  "fps": 10,
+  "mask_rgb": [0, 0, 0],
+  "roi_convention": "[x0,y0,x1,y1), fixed in image coordinates; source frames [40,64) only",
+  "selection": "Previously used real development sources; ROIs fixed from source-only conservative T-color segmentation, not model outcomes. Not held-out test.",
+  "hypothesis": "Timed partial/full input changes affect one-step predictions relative to paired clean and current-image AE; quantify input/codec versus additional forecast sensitivity without identifying memory capacity.",
+  "checks": "All released tensors unchanged; official camera1/4D measured FK; exact pre-occlusion and post-H9-washout equality; real model encoder/dynamics/decoder/attention executions; all cases and failures retained.",
+  "scope": "Synthetic timed camera masks, not natural occlusion or a physical bridge. P1 observes RGB(t) after predicting t. All pre-occlusion RGB leaves the nine-frame context by prediction49. Current-image AE is a privileged diagnostic. No material-point/3D accuracy or memory-capacity claim.",
+  "rgb_protocol": "Explicit uint8 output and MSE on uint8/255; float32 latent storage with exact lossless branch patches; never merge with historical float-output MSE."
+}
