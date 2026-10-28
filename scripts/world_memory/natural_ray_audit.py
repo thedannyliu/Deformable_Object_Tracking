@@ -11,7 +11,7 @@ from .core import ROOT, code_version, read_json, runtime, sha256, write_json
 
 
 def primitive_hits(kind, origins, directions, size):
-    """Independent local-space plane/box/capsule intersections, unit rays.
+    """Independent local-space analytic primitive intersections, unit rays.
 
     Returns nonnegative first surface distances, infinity for a miss. Capsule
     axis is local z; size[0] is radius and size[1] segment half-length.
@@ -34,7 +34,14 @@ def primitive_hits(kind, origins, directions, size):
         far = np.where(parallel, np.inf, np.maximum(lo, hi)).min(1)
         candidate = np.where(near >= 0, near, far)
         return np.where((~outside) & (near <= far) & (candidate >= 0), candidate, np.inf)
-    if kind != 'capsule':
+    if kind == 'sphere':
+        bb = 2*(o*d).sum(1); cc = (o**2).sum(1)-size[0]**2
+        disc = bb**2-4*cc
+        for sign in [-1, 1]:
+            t = (-bb+sign*np.sqrt(np.maximum(disc, 0)))/2
+            out = np.minimum(out, np.where((disc >= 0) & (t >= 0), t, np.inf))
+        return out
+    if kind not in ['capsule', 'cylinder']:
         raise ValueError(f'Unsupported primitive {kind}')
     radius, half = size[:2]
     aa = (d[:, :2]**2).sum(1); bb = 2*(o[:, :2]*d[:, :2]).sum(1)
@@ -47,6 +54,14 @@ def primitive_hits(kind, origins, directions, size):
         z = o[:, 2]+np.where(np.isfinite(t), t, 0)*d[:, 2]
         valid = (aa > 1e-20) & (disc >= 0) & (t >= 0) & (np.abs(z) <= half+1e-12)
         out = np.minimum(out, np.where(valid, t, np.inf))
+    if kind == 'cylinder':
+        for end in [-1, 1]:
+            t = np.divide(end*half-o[:, 2], d[:, 2], out=np.full(len(o), np.inf),
+                          where=np.abs(d[:, 2]) > 1e-14)
+            xy = o[:, :2]+np.where(np.isfinite(t), t, 0)[:, None]*d[:, :2]
+            valid = (np.abs(d[:, 2]) > 1e-14) & (t >= 0) & ((xy**2).sum(1) <= radius**2+1e-14)
+            out = np.minimum(out, np.where(valid, t, np.inf))
+        return out
     for end in [-1, 1]:
         offset = o.copy(); offset[:, 2] -= end*half
         bb = 2*(offset*d).sum(1); cc = (offset**2).sum(1)-radius**2
@@ -62,7 +77,8 @@ def primitive_hits(kind, origins, directions, size):
 def analytic_scene_hits(model, data, camera, directions, groups):
     import mujoco
     kinds = {int(mujoco.mjtGeom.mjGEOM_PLANE): 'plane', int(mujoco.mjtGeom.mjGEOM_BOX): 'box',
-             int(mujoco.mjtGeom.mjGEOM_CAPSULE): 'capsule'}
+             int(mujoco.mjtGeom.mjGEOM_CAPSULE): 'capsule', int(mujoco.mjtGeom.mjGEOM_SPHERE): 'sphere',
+             int(mujoco.mjtGeom.mjGEOM_CYLINDER): 'cylinder'}
     best = np.full(len(directions), np.inf); indices = np.full(len(directions), -1, dtype=np.int32)
     for geom in range(model.ngeom):
         if not groups[model.geom_group[geom]] or model.geom_rgba[geom, 3] == 0:

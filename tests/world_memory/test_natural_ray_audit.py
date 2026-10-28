@@ -24,6 +24,18 @@ def test_plane_and_ray_direction_validation():
         primitive_hits('plane', o, d*2, [1, 1, .1])
 
 
+def test_sphere_near_far_inside_and_miss():
+    o = np.array([[0, 0, 2], [0, 0, 0], [2, 0, 2]], float)
+    d = np.array([[0, 0, -1], [1, 0, 0], [0, 0, -1]], float)
+    np.testing.assert_allclose(primitive_hits('sphere', o, d, [.1, 0, 0]), [1.9, .1, np.inf], atol=1e-13)
+
+
+def test_cylinder_flat_end_distinct_from_capsule():
+    o = np.array([[2, 0, 0], [0, 0, 2], [0, 0, 0], [2, 2, 2]], float)
+    d = np.array([[-1, 0, 0], [0, 0, -1], [1, 0, 0], [0, 0, -1]], float)
+    np.testing.assert_allclose(primitive_hits('cylinder', o, d, [.1, .4, 0]), [1.9, 1.6, .1, np.inf], atol=1e-13)
+
+
 def test_exact_surface_hidden_unknown_and_out_of_frame_distinct():
     gap = np.array([0, .01, -.01, np.inf, 0.])
     inside = np.array([True, True, True, True, False])
