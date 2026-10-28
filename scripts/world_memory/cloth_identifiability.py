@@ -222,7 +222,7 @@ def _plot(cases, output):
     fig.savefig(output/'history_collisions.png', dpi=140); plt.close(fig)
     case = cases[0]
     frames = [126, 127, 151, 152, 185]
-    canvas = Image.new('RGB', (1320, 650), 'white'); draw = ImageDraw.Draw(canvas)
+    canvas = Image.new('RGB', (1320, 680), 'white'); draw = ImageDraw.Draw(canvas)
     font = ImageFont.truetype('/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf', 17)
     draw.text((16, 8), 'GT inputs only: A = left-over-right; B = right-over-left (no WM prediction)', fill='#111827', font=font)
     for column, frame in enumerate(frames):
@@ -233,7 +233,7 @@ def _plot(cases, output):
             y = 105+row*274
             draw.text((x, y-27), label, fill='#111827', font=font)
             canvas.paste(Image.fromarray(case[key][frame]).resize((248, 248), Image.Resampling.NEAREST), (x, y))
-    draw.text((20, 620), 'Full interval [127,152); first post-full target 152; qualified reveal starts 185.', fill='#111827', font=font)
+    draw.text((20, 650), 'Full interval [127,152); first post-full target 152; qualified reveal starts 185.', fill='#111827', font=font)
     canvas.save(output/'seed41000_input_contact_sheet.png')
 
 

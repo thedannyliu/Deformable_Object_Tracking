@@ -46,3 +46,10 @@ See LATEST.json forcurrentdeliverypaths anddelivery_validation.json forevidencec
 ## 2026-10-28 — Codec calibration addendum
 
 Two English slides plus Chinese script. Correct the uncalibrated natural-scene blue IoU interpretation; show source self-control and16-source geometry-ROI reconstruction gains. Current-image AE only; no new inference/training, no memory claim. Main V6 bytes and blank pages unchanged.
+
+## 2026-10-28 — cloth source-identifiability addendum
+
+- One English slide plus detailed Traditional Chinese notes; V6 remains45slides, personal blank pages44/45 unchanged.
+- Existing3paired GT sources: H9 inputs equal for targets136–152; first revealed target differs by1pixel; later qualified reveal inputs no longer equal.
+- No model inference/training/simulation. Source-only finding refines memory attribution endpoints.
+- First layout draft retained after font-wrap risk check; shorter captions/body used in final. ZIP/media/notes/shape/font-wrap checks passed; native Office rendering unavailable.

@@ -8,6 +8,7 @@
 - 自然codec：原fit3000steps確實完成；32case分數與影片、2560張encoder latents獨立核對。發現原藍色readout把板子當繩子，GT自己IoU約0.03；因此更正先前品質失敗的解讀。Decoder適配的可見RGB重建有改善，但尚未驗收native dynamics。
 - Rigid V7：固定ID／狀態／投影／depth與像素遮擋可重算，但原return gate仍FAIL，只有7／6／8frames。敏感度診斷不能事後變更原判定。
 - Legacy E6：重新核對18個fit checkpoint/status/stage hashes與step-loss紀錄；重新盤點forecast completion manifests及scores hashes。**未重新讀取大型prediction arrays的全部hash／數值**，不能把這次盤點稱為新的完整預測驗證。
+- Cloth A／B：[來源可辨識性核對](CLOTH_IDENTIFIABILITY_zh_TW.md)驗證H9在f136–152輸入相同、hidden材料不同；首次露出只有1pixel差異，原qualified reappearance已讀到區分兩世界的新影像。補足endpoint限制，但沒有完成learned-model反事實測試。
 
 ## 2. E0–E6各自到哪裡？
 
@@ -31,7 +32,7 @@ E0–E2的權重／data-domain／時間介面是官方實拍線。E3後的舊mod
 | 原H2：deformable memory需求更高 | 未成立 | 同engine／camera／actions／compute／難度與visible/hidden/reappearance可比，paired occlusion penalties |
 | 原H3：explicit memory改善 | 未完成 | 完整E6、matched capacity/supervision/compute、跨source結果及baseline品質通過 |
 | A：full／short／corrupted／pre-occlusion history | 尚未在自然場景正式四條件完成 | 相同initial state/actions/physical與sampling seed，只改history admission；保留舊資訊的介面明確 |
-| B：left-over-right／right-over-left fold | 3paired GT已驗收 | 相同masked-current RGB與actions、不同hidden GT；learned model各自預測、交換memory、sham及donor一致性 |
+| B：left-over-right／right-over-left fold | 3paired GT與不同H視窗可辨識性已核對 | Learned model各自預測、交換memory、sham及donor一致性；分開hidden／首次露出／重新讀到區分影像後的恢復 |
 | C：recurrent／object-centric memory | 簡化FF/GRU/slots已有fits；完整p/v/f/c仍是候選 | 先識別memory瓶頸，再比較持久狀態更新、可得的visibility/confidence及公平控制 |
 | 靜止／hidden motion／hidden contact／self-occlusion | 有部分舊regimes／GT，不是完整WM factorial | 檢查真實位移／contact／形變與可見性，不能只用資料夾叫contact就當通過 |
 | L=0/5/10/20/40、partial/full比例 | Legacy E6預定長度涵蓋但未跑完；PushT已有合成partial/full | 完整source×condition、真實coverage分母、P1/native/P2分開；不能拿workspace比例當object coverage |

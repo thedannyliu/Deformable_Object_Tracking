@@ -85,7 +85,11 @@
         },
         {
           "path": "docs/experiments/2026-10-27-world-memory/MATCHED_CLOTH_GT_zh_TW.md",
-          "sha256": "7734e09e466e6cefe34c67f6f4c541e4671eac9f188f43906c79dc9facdb17e0"
+          "sha256": "8b775fee71a0f1eb1b5a75de920c5291c2cf414d804a288cd300c4e9f78a577f"
+        },
+        {
+          "path": "docs/experiments/2026-10-27-world-memory/CLOTH_IDENTIFIABILITY_zh_TW.md",
+          "sha256": "45f8113f87713cd03361d625e9da89699cd03c2701eb6f02626077773f066572"
         }
       ],
       "limits": "Legacy40pairs/kindprotocolaudited;cloth3pairedGTonly;nolearnedclothWMcounterfactual"
@@ -114,6 +118,10 @@
         {
           "path": "docs/experiments/2026-10-27-world-memory/REDESIGN_AND_VALID_CLAIMS_zh_TW.md",
           "sha256": "480c6be9cc3c2e19a1788d7465f4f0b7d5c5bb76bffd11c3a25ea25562cef647"
+        },
+        {
+          "path": "docs/experiments/2026-10-27-world-memory/CLOTH_IDENTIFIABILITY_zh_TW.md",
+          "sha256": "45f8113f87713cd03361d625e9da89699cd03c2701eb6f02626077773f066572"
         }
       ],
       "limits": "E1/E5andP1arepartialdiagnostics,notthenaturalhistoryfactorial"
@@ -125,10 +133,14 @@
       "evidence": [
         {
           "path": "docs/experiments/2026-10-27-world-memory/MATCHED_CLOTH_GT_zh_TW.md",
-          "sha256": "7734e09e466e6cefe34c67f6f4c541e4671eac9f188f43906c79dc9facdb17e0"
+          "sha256": "8b775fee71a0f1eb1b5a75de920c5291c2cf414d804a288cd300c4e9f78a577f"
+        },
+        {
+          "path": "docs/experiments/2026-10-27-world-memory/CLOTH_IDENTIFIABILITY_zh_TW.md",
+          "sha256": "45f8113f87713cd03361d625e9da89699cd03c2701eb6f02626077773f066572"
         }
       ],
-      "limits": "3developmentpairedGT;25identicalfullRGBframesand45reveals;noWMpredictions"
+      "limits": "GT and observation-window identifiability only; H9 aliases hidden states, first reveal only1pixel; qualified reappearance has different recent inputs. Learned model/history swaps still missing."
     },
     {
       "id": "C",

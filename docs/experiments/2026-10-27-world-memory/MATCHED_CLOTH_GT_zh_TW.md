@@ -2,6 +2,8 @@
 
 這一頁只報告 **MuJoCo 物理 GT 場景與獨立核對**，沒有 learned world model 的預測。三組開發來源皆已完成並通過預定的配對門檻。它把 Experiment B 的「相同遮擋影像下，隱藏摺疊配置不同」做成可重現的測試素材，但還不能說模型能分辨或記住它們。
 
+**2026-10-28補充：[歷史視窗與目標可辨識性核對](CLOTH_IDENTIFIABILITY_zh_TW.md)。**三來源的 H9 過去真實 RGB＋actions 在目標 f136–152 完全相同；f152 只有 1 個目標像素不同。原充分重現段 f185–229 的近期觀測已不同，因此後段恢復不能單獨證明遮擋前記憶。此補充只有既有 GT 分析，沒有模型新結果。
+
 ## 先看影片
 
 四欄依序是 **A 移除板子的參考／B 移除板子的參考／A 有板子的觀測／B 有板子的觀測**。四欄全是 GT；board-off 是分析者看 hidden state 的 privileged reference，未來模型的正常輸入應使用 board-on，不能把 board-off 偷餵入 memory。

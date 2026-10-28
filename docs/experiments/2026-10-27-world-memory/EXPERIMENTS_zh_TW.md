@@ -2,6 +2,8 @@
 
 更新：2026-10-28。**E0–E6尚未全部驗收完成。**本文件先解釋研究，再列實驗與證據；排程、配額與各時間點的完成數放在第14節。
 
+**新增 A／B 設計核對：**[Cloth 歷史視窗與目標可辨識性](CLOTH_IDENTIFIABILITY_zh_TW.md)顯示，三組配對的 H9 真實 RGB＋actions 在目標 f136–152 完全相同，但 f152 的兩個 GT 影像只差 1 個像素；原充分重現段已重新讀到不同觀測。因此必須分開 hidden 物理狀態、首次露出與讀入 reveal 後的恢復，不把後段成功直接歸因於遮擋前 memory。這是既有來源分析，不是模型推論結果。
+
 **2026-10-28收尾：**[官方pretrained PushT clean／partial／full](PUSHT_PRETRAINED_OCCLUSION_V2_zh_TW.md)已完成六組A100推論與八支影片獨立核對；模型全部參數與buffers不變，兩來源各24幀full遮擋通過source影像檢視。這仍是合成定時影像遮擋與P1診斷，不能歸因於memory。另有[從零訓練完整survey](IWS_FROM_SCRATCH_SURVEY_zh_TW.md)，依你的要求等待確認，尚未啟動下載／訓練。
 
 **新增官方權重部分遮擋展示：**[PushT 從下往上穿過黑條：設定、10 個完成條件與影片](PUSHT_PARTIAL_OCCLUSION_zh_TW.md)。使用未訓練修改的官方 `pusht_cam1` 權重與官方實拍片段，兩個場景各比較 native clean、P1 clean、窄／中／寬黑條。此處 P1 是先預測、再寫入當前真實觀測的額外流程；不是官方 native rollout，也不是物理橋。六個黑條條件皆為部分遮擋，不能當成 full-occlusion 或 memory-capacity 證據。

@@ -1,0 +1,47 @@
+from pathlib import Path
+import csv,json,os,shutil,sys
+import numpy as np
+from scripts.world_memory.core import sha256,write_json
+from scripts.world_memory.slurm_audit import completed_accounting
+from scripts.world_memory.cloth_identifiability import _plot,collision_targets
+root=Path.cwd();src=root/'results/world_memory/cloth_identifiability_v1';dest=root/'docs/experiments/2026-10-27-world-memory/cloth_identifiability_v1'
+assert not dest.exists();r=json.loads((src/'report.json').read_text());assert r['status']=='passed_source_only_identifiability_audit'
+account=completed_accounting(r['provenance'])
+assert json.loads((root/'results/world_memory/cloth_identifiability_20261028_operator_attempt02/launch.json').read_text())['exit_code']==0
+rows=list(csv.DictReader((src/'frames.csv').open()));assert len(rows)==690
+proof=[];display=[]
+for c in r['cases']:
+ imgs=[];states=[]
+ for h in c['source_hashes']:
+  assert sha256(h['renders'])==h['renders_sha256'];assert sha256(h['trajectory'])==h['trajectory_sha256']
+  with np.load(h['renders']) as d:imgs.append(d['rgb'][:,1])
+  with np.load(h['trajectory']) as d:states.append(dict(xyz=d['xyz'],actions=d['actions']))
+ rgb_equal=np.array([a.tobytes()==b.tobytes() for a,b in zip(*imgs)])
+ action_equal=np.array([np.array_equal(a,b) for a,b in zip(states[0]['actions'],states[1]['actions'])])
+ selected=[v for v in rows if int(v['seed'])==c['seed']];assert len(selected)==230
+ checks=[]
+ for t in [136,151,152,153,185]:
+  equal=imgs[0][t-9:t].tobytes()==imgs[1][t-9:t].tobytes() and np.array_equal(states[0]['actions'][t-9:t+1],states[1]['actions'][t-9:t+1])
+  assert equal == (selected[t]['collision_H9']=='True')
+  dp=int(np.sum(np.any(imgs[0][t]!=imgs[1][t],axis=2)));assert dp==int(selected[t]['different_board_on_RGB_pixels'])
+  material=float(np.sqrt(np.sum((states[0]['xyz'][t]-states[1]['xyz'][t])**2,axis=-1)).sum()/8)
+  assert abs(material-float(selected[t]['material_pair_mean_distance_m']))<1e-14
+  checks.append(dict(t=t,H9_inputs_equal=equal,target_different_pixels=dp,material_pair_distance_m=material))
+ assert checks[2]['target_different_pixels']==1 and checks[2]['H9_inputs_equal']
+ assert not checks[-1]['H9_inputs_equal']
+ for row in selected:
+  t=int(row['target_frame']);assert (row['board_on_RGB_equal']=='True')==bool(rgb_equal[t])
+  assert (row['action_equal']=='True')==bool(action_equal[t])
+ # Figure-only redraw: preserve the original drafts in src; add footer clearance.
+ display.append(dict(seed=c['seed'],frames=np.arange(230),rgb_mse=np.array([float(v['board_on_pair_RGB_MSE']) for v in selected]),distance_mm=np.array([float(v['material_pair_mean_distance_m'])*1000 for v in selected]),collisions={h:collision_targets(rgb_equal,action_equal,h) for h in [1,4,9,18,40,80]},full=c['full_interval'],reveal=c['qualified_reveal_interval'],rgb_a=imgs[0],rgb_b=imgs[1]))
+ proof.append(dict(seed=c['seed'],selected_direct_source_checks=checks))
+dest.mkdir()
+for name in ['report.json','frames.csv']:shutil.copy2(src/name,dest/name)
+_plot(display,dest)
+operator=root/'results/world_memory/cloth_identifiability_20261028_operator_attempt02/code/scripts/world_memory/cloth_identifiability.py'
+shutil.copy2(operator,dest/'audit_operator.txt')
+shutil.copy2(root/'scripts/world_memory/cloth_identifiability.py',dest/'figure_operator.txt')
+shutil.copy2(root/'configs/world_memory/cloth_identifiability_v1.json',dest/'config.json')
+shutil.copy2(Path(__file__),dest/'publication_operator.txt')
+write_json(dest/'publication_audit.json',dict(status='passed_source_readback_and_publication',accounting=account,csv_rows=len(rows),numeric_scope='Direct source RGB/action/material checks at136,151,152,153,185; complete230-frame byte-equality timelines x3 independently checked. Full1228windows/source direct checks recorded in primary audit.',sources=proof,environment=dict(python=sys.version,numpy=np.__version__,environment='.venv Py3.10 CPU, CUDA_VISIBLE_DEVICES empty',precision='Original uint8 RGB; float64 source comparisons; no learned model'),audit_operator_sha256=sha256(operator),figure_operator_sha256=sha256(root/'scripts/world_memory/cloth_identifiability.py'),publication_operator_sha256=sha256(__file__),figure_revision='Footer clearance only; original drafts retained under results/world_memory/cloth_identifiability_v1; no numerical changes',artifacts={p.name:sha256(p) for p in dest.iterdir() if p.is_file()}))
+print(json.dumps(dict(status='published',path=str(dest),sources=proof),indent=2))
