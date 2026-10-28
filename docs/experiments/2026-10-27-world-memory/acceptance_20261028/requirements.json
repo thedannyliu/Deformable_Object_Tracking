@@ -189,7 +189,11 @@
       "evidence": [
         {
           "path": "docs/experiments/2026-10-27-world-memory/IWS_FROM_SCRATCH_SURVEY_zh_TW.md",
-          "sha256": "82e22e9f110f95f18d63f77df512d15d4bbaab6b998d6135b178f1aaf360dd35"
+          "sha256": "fec9c08f44d716b73b3fbd4c2274d48a397aa891bdb817fe95a1833dd48117af"
+        },
+        {
+          "path": "docs/experiments/2026-10-27-world-memory/STORAGE_CLOSURE_20261028_zh_TW.md",
+          "sha256": "f7fcfc05dee5dc6df29e10994ed03333c735318bf66a013a3b8e2407013a013d"
         }
       ],
       "limits": "No new training/download/collection/install/W&Buploadforthislineuntiluserconfirms"

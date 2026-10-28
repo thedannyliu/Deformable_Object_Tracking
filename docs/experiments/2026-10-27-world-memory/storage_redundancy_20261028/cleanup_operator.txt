@@ -1,0 +1,57 @@
+from pathlib import Path
+import argparse,hashlib,json,os,shutil,stat,subprocess,time
+from scripts.world_memory.slurm_audit import completed_accounting
+root=Path.cwd();work=root/'results/world_memory/reference_closure_20261028';proof=work/'flow_archive_verification.json';r=json.loads(proof.read_text());archive=Path('/storage/ice1/2/9/eliu354/Archives/Flow-MBPO-PWM-20260904/results.tar.gz');base=archive.parent;project=Path('/storage/ice1/2/9/eliu354/Projects/Flow-MBPO-PWM')
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def write(p,v):
+ q=p.with_name(p.name+'.tmp');q.write_text(json.dumps(v,indent=2)+'\n');q.replace(p)
+assert r['status']=='passed_all_archived_content_present_in_current_source' and not r['errors'] and not r['missing_inventory_paths'] and r['all_preserved_paths_seen']
+assert r['counts']==dict(members=29158,regular_files=28412,symlinks=746)
+assert Path(r['archive'])==archive and Path(r['project'])==project and archive.resolve()==archive
+assert sha(base/'inventory.json')==r['inventory_sha256']
+assert r['compressed_sha256']==json.loads((base/'VERIFIED.json').read_text())['sha256']==(base/'results.tar.gz.sha256').read_text().split()[0]
+accounting=completed_accounting(r)
+for name in ['flow_runtime_archive_callers.txt','all_projects_archive_callers.txt']:assert not (work/name).read_text().strip()
+consumers=[]
+for name in ['consumers_current_fresh.json','consumers_gpu_fresh.log']:
+ p=work/name;text=p.read_text();entry=json.loads(text[text.index('{'):]);assert not entry['hits'] and not entry['errors'];assert time.time()-p.stat().st_mtime<90,name;consumers.append(entry)
+assert len({x['host'].split('.')[0] for x in consumers})==2
+st=archive.lstat();assert stat.S_ISREG(st.st_mode) and not archive.is_symlink() and st.st_nlink==1 and st.st_uid==os.getuid() and st.st_size==r['archive_bytes'] and st.st_blocks*512==r['archive_allocated_bytes']
+assert st.st_ctime_ns<r['started_unix']*1e9 and st.st_mtime_ns<r['started_unix']*1e9
+inventory=json.loads((base/'inventory.json').read_text());checked=0;changes=[];dependent=[]
+for item in inventory:
+ if item['action']!='preserve':continue
+ p=project/item['path'];current=p.lstat();checked+=1
+ if current.st_ctime_ns>r['started_unix']*1e9 or current.st_mtime_ns>r['started_unix']*1e9:changes.append(item['path'])
+ if 'link' in item:
+  assert stat.S_ISLNK(current.st_mode) and os.readlink(p)==item['link']
+  if p.resolve(strict=False)==archive:dependent.append(item['path'])
+ else:assert stat.S_ISREG(current.st_mode) and current.st_size==item['size']
+assert checked==29158 and not changes and not dependent
+command=['git','-c','core.fsmonitor=false','-c','core.untrackedCache=false','-C',str(project),'status','--porcelain'];env=dict(os.environ,GIT_OPTIONAL_LOCKS='0')
+pre=subprocess.run(command,text=True,capture_output=True,check=True,env=env).stdout
+quota=subprocess.run(['lfs','quota','-u','eliu354',str(root)],text=True,capture_output=True,check=True).stdout
+plan=dict(status='verified_plan_no_mutation',authorization='User explicitly authorized safe scratch cleanup beyond cleanup-hold/Qwen provided existing projects remain unaffected. Only fully byte-verified redundant compressed copy is removed; original project/scientific result paths retained.',target=str(archive),target_inode=st.st_ino,target_device=st.st_dev,target_bytes=st.st_size,target_allocated_bytes=st.st_blocks*512,target_sha256=r['compressed_sha256'],retained_project=str(project),retained_preserved_paths=29158,retained_regular_bytes=r['regular_bytes_compared'],verification_report_sha256=sha(proof),inventory_sha256=sha(base/'inventory.json'),accounting=accounting,consumer_checks=consumers,source_metadata_unchanged_since_verification_start=True,runtime_archive_callers=[],source_links_to_archive=[],project_git_status_sha256=hashlib.sha256(pre.encode()).hexdigest(),quota_before=quota,operator_sha256=sha(__file__),created_unix=time.time())
+args=argparse.ArgumentParser();args.add_argument('--execute',action='store_true');option=args.parse_args()
+if not option.execute:
+ assert not (work/'cleanup_plan.json').exists();write(work/'cleanup_plan.json',plan);print(json.dumps(plan,indent=2));raise SystemExit(0)
+previous=json.loads((work/'cleanup_plan.json').read_text())
+for key in ['target','target_inode','target_device','target_bytes','target_sha256','verification_report_sha256','inventory_sha256','project_git_status_sha256','operator_sha256']:assert previous[key]==plan[key],key
+receipt=work/'cleanup_execution.json';assert not receipt.exists()
+plan.update(status='prepared',started_unix=time.time());write(receipt,plan)
+backup=base/'README.before-cleanup-20261028.md';assert not backup.exists();assert (base/'README.md').is_file() and not (base/'README.md').is_symlink() and (base/'README.md').stat().st_nlink==1
+shutil.copy2(base/'README.md',backup);shutil.copy2(proof,base/'REDUNDANCY_VERIFIED_20261028.json');shutil.copy2(work/'verify_flow_archive.py',base/'redundancy_verify_20261028.py');shutil.copy2(Path(__file__),base/'cleanup_redundant_archive_20261028.py')
+archive.unlink()
+assert not archive.exists()
+post=subprocess.run(command,text=True,capture_output=True,check=True,env=env).stdout;assert pre==post,'Original project Git status changed'
+notice='''# Flow archive storage cleanup — 2026-10-28
+
+The redundant `results.tar.gz` compressed copy was intentionally removed after full verification against BOTH the original inventory and the retained project. All28,412 regular files (36,480,288,563 bytes) and746 symbolic links remain at their original paths under `/storage/ice1/2/9/eliu354/Projects/Flow-MBPO-PWM`. No original project files, Git data, raw results, or unique scientific artifacts were deleted.
+
+`REDUNDANCY_VERIFIED_20261028.json` records complete archive/member/current-source verification. `CLEANUP_20261028.json` records the deletion, retained paths, consumer checks and quota. The original README is preserved in `README.before-cleanup-20261028.md`; its commands that require the compressed blob are historical and no longer apply. The old checksum file is retained as historical provenance, not a claim that the compressed file still exists. Archived model/dataset deletions predating this cleanup are unchanged.
+
+Use the retained original project files and inventory for access to preserved results. This cleanup does not assert that all historical training checkpoints/datasets exist, or that an independent external backup exists.
+'''
+(base/'README.md').write_text(notice)
+quota_after=subprocess.run(['lfs','quota','-u','eliu354',str(root)],text=True,capture_output=True,check=True).stdout
+plan.update(status='completed_deleted_only_verified_redundant_compressed_copy',finished_unix=time.time(),deleted_paths=[str(archive)],original_project_git_status_exact=True,quota_after=quota_after,archive_exists_after=False,original_README_backup_sha256=sha(backup));write(receipt,plan);shutil.copy2(receipt,base/'CLEANUP_20261028.json');print(json.dumps(plan,indent=2))

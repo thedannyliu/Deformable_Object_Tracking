@@ -1,0 +1,17 @@
+{
+  "status": "passed_full_verification_and_post_cleanup_reconciliation",
+  "retained_paths": 29158,
+  "deleted_compressed_copy_count": 1,
+  "retained_archive_metadata_receipt_sha256": "125d8f4cd65120054704db14c311d4cfd0cfd9bc6bf2eb3bcfab42a7145f9241",
+  "archived_blob_intentionally_absent": true,
+  "scope": "Only redundant external Flow compressed backup removed. Original projects/GT/results/checkpoints and source paths retained; no from-scratch training or dataset acquisition.",
+  "artifacts": {
+    "cleanup_operator.txt": "c83b695da780e39f822d68ab5a01d1ca083c098eb53e2c0b6665534631805383",
+    "cleanup_plan.json": "91bb5dfd1d4086d9cbf6cd6689ee429b9f5ca5a2de7590c57817949b64c18a99",
+    "verification_operator.txt": "2f1fdd48250da72b9cd6bf63efd222df1aeef3e7097641df909dedd1f8b939d0",
+    "verification.json": "9ea2e46706de91b9234f32b3d7865ff48448e765c18d6bbf6d42114a53c9b7de",
+    "cleanup_execution.json": "125d8f4cd65120054704db14c311d4cfd0cfd9bc6bf2eb3bcfab42a7145f9241",
+    "consumer_check_operator.txt": "1a429a7cf94eb7b036b982769b310c519814c86c06ce1e1c03573a82506d16b8",
+    "quota_and_source_postcheck.json": "c820e33892eef0b607150e31b5bf6a7790cd4bdd62ae06f3dd4739211b6aa20c"
+  }
+}

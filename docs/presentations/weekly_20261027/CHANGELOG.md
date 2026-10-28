@@ -63,6 +63,6 @@ Two English slides plus Chinese script. Correct the uncalibrated natural-scene b
 
 ## 2026-10-28 — visibility addendum V2 / legacy reference applicability
 
--2-pageaddendum preservesV1 first visible slideXML andnotes exactly, addsnativephase diagram/L18eligibilitytable. OldV1remainsavailable; mainV6unchanged45/38andblank44/45.
--6development sources:1200frames rendergeometry reproducedafterinverse5mspositionintegration;9600native/analyticrayschecked;54eligibilitywindowsindependentlyreadback.
--No newmodelscore/training/referenceoverwrite. Nativefont/bounds/table/source/notes/ZIPchecksandPillowapproximatepreviewpass;nativeOfficerenderunavailable.
+- Two-page addendum preserves V1 first-slide XML and notes exactly; adds a phase diagram and L18 eligibility table. V1 remains available; main V6 and blank pages44/45 are unchanged.
+- Six development sources: 1,200 frames reproduced after inverse5ms position integration; 9,600 native/analytic rays and54 eligibility windows checked.
+- No model rescoring, training or reference overwrite. Bounds, tables, source hashes, notes, ZIP and font-wrap checks pass; Pillow preview inspected, native Office rendering unavailable.
