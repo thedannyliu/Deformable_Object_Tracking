@@ -44,6 +44,16 @@ def geometry_rgb_mse(prediction, reference, mask, minimum):
     return float(np.mean(values))
 
 
+def validate_codec_operations(counts, attention_modules, frames):
+    assert counts['encoder'] == frames and counts['decoder'] == 3*frames
+    assert counts.get('dynamics',0) == 0
+    # IWSAdapter's named Attention/LinearAttention hooks all belong to dynamics.
+    # Codec-only calls must not execute them. This counter does not instrument
+    # the decoder's differently named internal attention implementation.
+    assert attention_modules and all(name.startswith('dynamics.') for name in attention_modules)
+    assert counts.get('attention',0) == 0
+
+
 def audit(input_path, output):
     import torch
     input_path = Path(input_path); report = read_json(input_path/'report.json')
@@ -80,6 +90,7 @@ def audit(input_path, output):
                   training_accounting=fit_accounting, checkpoint_global_step=3000,
                   exact_encoder_state_tensors=len(encoder), changed_decoder_tensors=changed_decoder,
                   checkpoint_sha256=status['checkpoint_sha256'], sources=[], model_forward_passes_in_this_audit=0,
+                  attention_counter_scope='Named adapter hooks are dynamics-only; zero expected for codec. Decoder internals not separately instrumented by this counter.',
                   original_gate_retained={k:v['validation_gate_passed'] for k,v in report['models'].items()},
                   code=code_version(), **runtime())
     rows = []; videos = []; latent_frames = 0
@@ -112,8 +123,7 @@ def audit(input_path, output):
             else:
                 assert np.array_equal(reference_latents, latents); latent_frames += len(ids)
             counts = original['operation_counts']
-            assert counts['encoder'] == 160 and counts['decoder'] == 480 and counts.get('dynamics',0) == 0
-            assert counts['attention'] > 0
+            validate_codec_operations(counts, report['models'][label]['attention_modules'],160)
             for name, mask, estimate in [('object',obj,blue_readout(predicted)),('tool',tool,orange_readout(predicted))]:
                 computed = scores(mask, estimate, settings['minimum_target_pixels'])
                 assert computed == original['scores'][name], (seed,label,name)
