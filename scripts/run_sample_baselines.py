@@ -4,9 +4,11 @@ These samples support shape agreement, not independent trajectory accuracy.
 """
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import cv2
 import numpy as np
 from scipy.spatial import cKDTree
@@ -19,9 +21,42 @@ def run(script,*args):
     subprocess.run([sys.executable,str(ROOT/'scripts'/script),*map(str,args)],check=True,cwd=ROOT)
 
 
+def restore_sample_arrays(kind,clip,stride):
+    """Restore pruned sensor caches without changing saved scientific outputs."""
+    names=('rgb.npy','sensor_depth.npy','sensor_mask.npy')
+    missing=[name for name in names if not (clip/name).exists()]
+    if not missing:return
+    meta=json.loads((clip/'metadata.json').read_text())
+    frames=list(range(0,300,stride))
+    if meta['source_frame_ids']!=frames or meta['frames']!=len(frames):
+        raise ValueError('Sensor cache source-frame mapping does not match stride')
+    chunk={'fabric':14,'cloth':0}[kind]
+    base=ROOT/'data/trackdeform_samples/input_data'/kind/f'chunk_{chunk}'
+    source=base/'rgbd.npz'
+    if sha(source)!=meta['source_sha256']:
+        raise ValueError('Sensor cache source SHA256 does not match metadata')
+    with np.load(source) as raw:
+        for name in missing:
+            if name=='rgb.npy':array=raw['color'][:300:stride,...,::-1].copy()
+            elif name=='sensor_depth.npy':array=raw['depth'][:300:stride].astype(np.float32)*.001
+            else:
+                maskpath,key=('fg_mask.npz','fg_mask') if kind=='fabric' else ('fg_masks/masks.npz','masks')
+                with np.load(base/maskpath) as masks:array=masks[key][:300:stride]
+            if list(array.shape[:3])!=[meta['frames'],*meta['working_wh'][::-1]]:
+                raise ValueError(f'Sensor cache shape does not match metadata: {name}')
+            # Publish a complete file only; never overwrite an existing cache.
+            with tempfile.NamedTemporaryFile(dir=clip,prefix=f'.{name}.',suffix='.tmp') as tmp:
+                np.save(tmp,array);tmp.flush();os.fsync(tmp.fileno())
+                try:os.link(tmp.name,clip/name)
+                except FileExistsError:pass
+            del array
+
+
 def prepare(kind,out,stride):
     clip=out/'clip';clip.mkdir(parents=True,exist_ok=True)
-    if (clip/'geometry.npz').exists():return clip
+    if (clip/'geometry.npz').exists():
+        restore_sample_arrays(kind,clip,stride)
+        return clip
     chunk={'fabric':14,'cloth':0}[kind];base=ROOT/'data/trackdeform_samples/input_data'/kind
     raw=np.load(base/f'chunk_{chunk}/rgbd.npz');color=raw['color'][:300:stride];depth=raw['depth'][:300:stride].astype(np.float32)*.001
     maskpath,key=('fg_mask.npz','fg_mask') if kind=='fabric' else ('fg_masks/masks.npz','masks')

@@ -1,0 +1,11 @@
+---------------------------------------
+Begin Slurm Prolog: Oct-28-2026 22:32:55
+Job ID:    6658290
+User ID:   eliu354
+Account:   coc
+Job name:  sys/dashboard/sys/bc_ms_vs_code_rh9
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+[2026-10-28T22:32:55.881] error: execve(): env: No such file or directory
+srun: error: atl1-1-01-005-3-2: task 0: Exited with exit code 2

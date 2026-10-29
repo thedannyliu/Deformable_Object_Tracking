@@ -1,0 +1,3 @@
+Disk quotas for usr eliu354 (uid 3509929):
+      Filesystem  kbytes   bquota  blimit  bgrace   files   iquota  ilimit  igrace
+/storage/ice1/2/9/eliu354 304363796  314572800 314572800       -  659172  1000000 1000000       -
