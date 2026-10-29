@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "started_unix": 1793234953.5291264,
+  "operator_sha256": "9fb9f7e5977a734ca03af261e1923dc8402583135ac71ae1bfe435ff973d7444",
+  "command": [
+    "srun",
+    "--jobid=6658290",
+    "--overlap",
+    "--exact",
+    "--immediate=10",
+    "--ntasks=1",
+    "--cpus-per-task=2",
+    "--time=00:15:00",
+    "--chdir=/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit",
+    "/usr/bin/env",
+    "PATH=/opt/slurm/current/bin:/usr/bin:/bin",
+    "WORLD_MEMORY_ROOT=/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "OMP_NUM_THREADS=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "CUDA_VISIBLE_DEVICES=",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/bin/python",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_reconstruction_prediction_v1/render.py"
+  ],
+  "literal_command": "srun --jobid=6658290 --overlap --exact --immediate=10 --ntasks=1 --cpus-per-task=2 --time=00:15:00 --chdir=/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit /usr/bin/env PATH=/opt/slurm/current/bin:/usr/bin:/bin WORLD_MEMORY_ROOT=/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= /storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/bin/python /storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_reconstruction_prediction_v1/render.py",
+  "scope": "Existing-array CPU-only visualization, no model calls/training/new metrics.",
+  "exit_code": 0,
+  "finished_unix": 1793235031.6548455
+}

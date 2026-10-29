@@ -1,0 +1,468 @@
+{
+  "status": "completed_saved_output_visualization",
+  "operator_sha256": "9fb9f7e5977a734ca03af261e1923dc8402583135ac71ae1bfe435ff973d7444",
+  "source_manifest_sha256": "767a517754c47d10879c78816ba8ebf0413d279ddb9f447954b2cc52f68711c8",
+  "code_commit": "4b5ad23119431644c4f252b6b4a0bd166135ba74",
+  "python": "3.10.13",
+  "numpy": "2.2.6",
+  "opencv": "5.0.0",
+  "ffmpeg_sha256": "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99",
+  "slurm_job_id": "6658290",
+  "slurm_step_id": "0",
+  "input_hashes": {
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/manifest.json": "767a517754c47d10879c78816ba8ebf0413d279ddb9f447954b2cc52f68711c8",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/worker.json": "c952f882a759c13cbe6a750fde6582611a7fd97071dbfcbc18ac7f6968a0c5ea",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/data/world_memory/iws_prepared/pusht/episode_4/rgb.npy": "4923d584b5e1ca887e72020a20855d1ead1188881e1f09891a8f2c04306bc960",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/data/world_memory/iws_prepared/pusht/episode_4/actions.npz": "e2b4b79273c2ec51c905a049f55e3da4f1fab9d5c28cf91e97bdfbeb46db1518",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/data/world_memory/iws_prepared/pusht/episode_4/metadata.json": "6d2cdd670e9e2b8b3034391d346d816881b2de4fb3b1aa054b70bba3b5d519e7",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode4_clean/arrays.npz": "e07c8cf96307431c692827e732dd4c6a7add71c100630cd2fb978eeedaf90bd1",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode4_clean/completion.json": "980ed29f525b15b98d5fd251d36370ed7e47c31e0097e32dc765b10fcdffb55a",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode4_clean/run.json": "a9691e20ba6de3ae4c5eb6731c9968870c0c07ae1ac87e70367fc04ec817fa16",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode4_partial/arrays.npz": "9b430a38c50dbad2966a1ddfb0f584a8bee05cdb570d7883057763949d2295a5",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode4_partial/completion.json": "63a4590b72e8fa76d1edfec38621dcc087df2fb0da1c82536974c12d6e9fcfb1",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode4_partial/run.json": "2cf1815e5e58b4762894ea91049df5b354927f3a0eb4b3b29fabd23f786b0dc8",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode4_full/arrays.npz": "8aa71199527539ee9645b204e0142ad5a7981545b920a8aa73a00361282a6ff2",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode4_full/completion.json": "c3e3d54e530cd787775b4d200c9444d8af7d471e77552200b0a6dd5169a158c3",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode4_full/run.json": "d73bfb7af78857d3d10dc67c2f3eba140a3c808b5be11ed7c7ab2d89154cfd44",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/data/world_memory/iws_prepared/pusht/episode_2/rgb.npy": "77c99c9898fde1c53a8210c8b1210b4c287bb57e5aa66df90fda1c6ecd85b5eb",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/data/world_memory/iws_prepared/pusht/episode_2/actions.npz": "f23d6ce3dfe8489f587b6f8f189e6680a0e54324a5302f63ffac7308622c7dab",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/data/world_memory/iws_prepared/pusht/episode_2/metadata.json": "8d0f3607570b5d8fbb30e10098e1069699605d9033a83e02ec72b1930642d647",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode2_clean/arrays.npz": "feacbd032e0c2c4f2848e666aaff0a754148681564b3bb541b5228d0bcd928da",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode2_clean/completion.json": "009f663bfc2fb44fc3da3dcb93644f8ed58008b85e90a40fa0b554601be8bd82",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode2_clean/run.json": "2cb72aeb4db8d7dd24eef2958d4f339e7627c9f7f2fb7471c1f82f4332bf3cea",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode2_partial/arrays.npz": "e24146184c164cb8b5915631488f7f0ba12d490de603d624bd68f9815c7d6d7d",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode2_partial/completion.json": "5a25c2e740072959f5dc441e0b4ad097c8243f5c453d990b87dd87d5ddd2ef7e",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode2_partial/run.json": "9ad08e9f8e187b783640da25fef21846da4e48fe446e9a9e6a9fdcd318f3adfe",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode2_full/arrays.npz": "a8ba5f0b6e5ce2778663b9743ed8f170c040c76e7cbd56a5e4adb7ad3c166e0f",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode2_full/completion.json": "b3ad5682a971353860bc06b30ad34a10ce5394a238db8c1033030be583b6e74e",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/pusht_pretrained_occlusion_v2/runs/episode2_full/run.json": "4206497b330a59b7f1d438fd07dc647fe0578e6c0281797d81823bba6b771b20"
+  },
+  "panel_order": [
+    "past RGB inputs",
+    "forecast(t)",
+    "clean reference(t)",
+    "observation(t) read after forecast",
+    "current-image AE(t), privileged"
+  ],
+  "width": 1920,
+  "height": 576,
+  "fps": 10,
+  "mask_source_frames": [
+    40,
+    63
+  ],
+  "history": 9,
+  "source_frame0_excluded": true,
+  "new_model_calls": 0,
+  "new_training": false,
+  "new_metrics": false,
+  "initial_quota": "Disk quotas for usr eliu354 (uid 3509929):\n      Filesystem  kbytes   bquota  blimit  bgrace   files   iquota  ilimit  igrace\n/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit 303724632  314572800 314572800       -  643711  1000000 1000000       -\n",
+  "reserved_bytes": 134217728,
+  "cases": [
+    {
+      "case": "episode4_clean",
+      "condition": "clean",
+      "episode": 4,
+      "source_frames": [
+        1,
+        199
+      ],
+      "decoded_frames": 199,
+      "mp4_sha256": "42da506bc75fd3523f7cb34a9cd2e93da0c98644d8aa9d1a3a297894593808e8",
+      "raw_array_sha256": {
+        "predicted_rgb": "5e38945be50ccd35385c857e002af6f5fcf82266efffc7d0b266edccb3811c4d",
+        "current_ae_rgb": "d382d7ed36530825354884d39f2c64de5b6b48e161ae9c6227d5651fc9fdccfa",
+        "latent": "8af8563df14e84cb64e05dc8018265cc1a09fa31e7f6e36f1d59e8dbf1323b4b"
+      },
+      "main_panel_checks": 796,
+      "keyframes": [],
+      "ffmpeg_command": [
+        "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2",
+        "-v",
+        "error",
+        "-nostdin",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1920x576",
+        "-r",
+        "10",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-threads",
+        "2",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-fs",
+        "8388608",
+        "-movflags",
+        "+faststart",
+        "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1/episode4_clean.mp4"
+      ],
+      "literal_ffmpeg_command": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -v error -nostdin -y -f rawvideo -pix_fmt rgb24 -s 1920x576 -r 10 -i - -an -c:v libx264 -preset fast -threads 2 -crf 18 -pix_fmt yuv420p -fs 8388608 -movflags +faststart /storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1/episode4_clean.mp4"
+    },
+    {
+      "case": "episode4_partial",
+      "condition": "partial",
+      "episode": 4,
+      "source_frames": [
+        1,
+        199
+      ],
+      "decoded_frames": 199,
+      "mp4_sha256": "4c857aa0e5ac918983c99b25fee98b856ca41d44d63e5cb8b1cfb25b648b60f0",
+      "raw_array_sha256": {
+        "predicted_rgb": "8b22588a80ef1709ec8c403c946460312ea5056363adbb44849f8fdba360d199",
+        "current_ae_rgb": "1cfe8f8bed80da14a794df6170e36e8b16b9e54d6df4e1df7bf50df11ec91bda",
+        "latent": "a8b8fc3ea0b792cd3c39043759ed1f3ee0ed13a9b599062f9419172bb8bc51e6"
+      },
+      "main_panel_checks": 796,
+      "keyframes": [
+        {
+          "path": "episode4_partial_f39.png",
+          "sha256": "1a6254fa37dfdd1709e73ba7210596577b25e7f31954c3e1e29a47e339031c5e",
+          "source_frame": 39,
+          "lossless_canvas_readback": true
+        },
+        {
+          "path": "episode4_partial_f40.png",
+          "sha256": "0e8c15ffc54d07368aef1cf60a4addb0d20f9559852b35904a7954c5b1f4ce19",
+          "source_frame": 40,
+          "lossless_canvas_readback": true
+        },
+        {
+          "path": "episode4_partial_f52.png",
+          "sha256": "3ed25216dbd3f8a79dcffc5bd2347fa15cd4971ae454ea87586f4a4fcc74e38e",
+          "source_frame": 52,
+          "lossless_canvas_readback": true
+        },
+        {
+          "path": "episode4_partial_f64.png",
+          "sha256": "e5c9bc68cf7f95d9e357ddbe4691ed5178d39e0bd7964a686a6e875c56374446",
+          "source_frame": 64,
+          "lossless_canvas_readback": true
+        },
+        {
+          "path": "episode4_partial_f65.png",
+          "sha256": "b9888acd08866d278c1607b773ad410b7c4400fe95b41c012b342a3145afdefe",
+          "source_frame": 65,
+          "lossless_canvas_readback": true
+        },
+        {
+          "path": "episode4_partial_f73.png",
+          "sha256": "6379f25a970cb98ff17c40dc2dc9acb0e5ea3126cf6532aec5151fe42dd253dd",
+          "source_frame": 73,
+          "lossless_canvas_readback": true
+        }
+      ],
+      "ffmpeg_command": [
+        "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2",
+        "-v",
+        "error",
+        "-nostdin",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1920x576",
+        "-r",
+        "10",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-threads",
+        "2",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-fs",
+        "8388608",
+        "-movflags",
+        "+faststart",
+        "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1/episode4_partial.mp4"
+      ],
+      "literal_ffmpeg_command": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -v error -nostdin -y -f rawvideo -pix_fmt rgb24 -s 1920x576 -r 10 -i - -an -c:v libx264 -preset fast -threads 2 -crf 18 -pix_fmt yuv420p -fs 8388608 -movflags +faststart /storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1/episode4_partial.mp4"
+    },
+    {
+      "case": "episode4_full",
+      "condition": "full",
+      "episode": 4,
+      "source_frames": [
+        1,
+        199
+      ],
+      "decoded_frames": 199,
+      "mp4_sha256": "d2634266ce25277c583cde9404f3325e70ed930e1dd73865f1c269ff4d3820a1",
+      "raw_array_sha256": {
+        "predicted_rgb": "902d66a744068bf573042990ec9f785b7e03d9faa67c8225625c3c094b1785e9",
+        "current_ae_rgb": "f18ab0488748ea8029469879a4c22c6156be8a4ad5a417777353a868d3f6ab1c",
+        "latent": "cd12b0dd80ef709f9ca38fbf79ceaf62bd578361023e58000b1618945e9d830f"
+      },
+      "main_panel_checks": 796,
+      "keyframes": [
+        {
+          "path": "episode4_full_f39.png",
+          "sha256": "f134ffc4eb7095c81fed5b323d7a62cac0fe85534158afbbd00e67a4b760fead",
+          "source_frame": 39,
+          "lossless_canvas_readback": true
+        },
+        {
+          "path": "episode4_full_f40.png",
+          "sha256": "dd540fa8070bd9f146cce4188ef001bbd1cdfd16ce40c2583b9a5e88e5fe12c4",
+          "source_frame": 40,
+          "lossless_canvas_readback": true
+        },
+        {
+          "path": "episode4_full_f52.png",
+          "sha256": "7adea841cbddea029a4e621bbfda27a38c8b2160bd79a56e443f43aaf21e3ea8",
+          "source_frame": 52,
+          "lossless_canvas_readback": true
+        },
+        {
+          "path": "episode4_full_f64.png",
+          "sha256": "b801d0adbea0b579855321684722380b1f32768084f5b35d764e7a0ad54c5628",
+          "source_frame": 64,
+          "lossless_canvas_readback": true
+        },
+        {
+          "path": "episode4_full_f65.png",
+          "sha256": "efd8309791cf6738084af525820518eefe973eefa26124b9efd22c7a7ce5627a",
+          "source_frame": 65,
+          "lossless_canvas_readback": true
+        },
+        {
+          "path": "episode4_full_f73.png",
+          "sha256": "2d86275be494ad91cab7a8d67b1095c62466e5b2d647ebf4f0c2c0b9f14d2b9f",
+          "source_frame": 73,
+          "lossless_canvas_readback": true
+        }
+      ],
+      "ffmpeg_command": [
+        "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2",
+        "-v",
+        "error",
+        "-nostdin",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1920x576",
+        "-r",
+        "10",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-threads",
+        "2",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-fs",
+        "8388608",
+        "-movflags",
+        "+faststart",
+        "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1/episode4_full.mp4"
+      ],
+      "literal_ffmpeg_command": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -v error -nostdin -y -f rawvideo -pix_fmt rgb24 -s 1920x576 -r 10 -i - -an -c:v libx264 -preset fast -threads 2 -crf 18 -pix_fmt yuv420p -fs 8388608 -movflags +faststart /storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1/episode4_full.mp4"
+    },
+    {
+      "case": "episode2_clean",
+      "condition": "clean",
+      "episode": 2,
+      "source_frames": [
+        1,
+        95
+      ],
+      "decoded_frames": 95,
+      "mp4_sha256": "a54e99ae8a5ca51e8bc54c19f934592affec43c568a628ff1e7dc850d13cfa6e",
+      "raw_array_sha256": {
+        "predicted_rgb": "05fcbcbff44b7b23eed53115275c8d59abe8a4a9624a346d0d3f2880a96e67e3",
+        "current_ae_rgb": "20708fe54135f53ea0b961d2f451c549f36b44afcc9b747625847358d393a431",
+        "latent": "f79ad72cee1b5485dbf56f7e8f2f7111bf2f6af5d1198e1a2cce5dd284cd3e25"
+      },
+      "main_panel_checks": 380,
+      "keyframes": [],
+      "ffmpeg_command": [
+        "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2",
+        "-v",
+        "error",
+        "-nostdin",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1920x576",
+        "-r",
+        "10",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-threads",
+        "2",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-fs",
+        "8388608",
+        "-movflags",
+        "+faststart",
+        "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1/episode2_clean.mp4"
+      ],
+      "literal_ffmpeg_command": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -v error -nostdin -y -f rawvideo -pix_fmt rgb24 -s 1920x576 -r 10 -i - -an -c:v libx264 -preset fast -threads 2 -crf 18 -pix_fmt yuv420p -fs 8388608 -movflags +faststart /storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1/episode2_clean.mp4"
+    },
+    {
+      "case": "episode2_partial",
+      "condition": "partial",
+      "episode": 2,
+      "source_frames": [
+        1,
+        95
+      ],
+      "decoded_frames": 95,
+      "mp4_sha256": "c80264ed145372e230a2c3c04337a823947e241f25446586d8b9790f5e34bfb1",
+      "raw_array_sha256": {
+        "predicted_rgb": "fe05ab07c21ad03892af0238c5a1f0d58cff7744c35e07d0ecb2a8217ee6679c",
+        "current_ae_rgb": "fdf8e6c81eb91ca772997ae5e6b32cc9020cf64f4fe7d009d7ec9946d5ffb799",
+        "latent": "8d3291d77b5f62ba9bdd734f00b42bf75311330d36c2faadf09552e53fe9e864"
+      },
+      "main_panel_checks": 380,
+      "keyframes": [
+        {
+          "path": "episode2_partial_f52.png",
+          "sha256": "ea6badfe5f6835f4fd2eaeb02d4c68629f2cd488d19e62f408833747f13d9069",
+          "source_frame": 52,
+          "lossless_canvas_readback": true
+        }
+      ],
+      "ffmpeg_command": [
+        "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2",
+        "-v",
+        "error",
+        "-nostdin",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1920x576",
+        "-r",
+        "10",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-threads",
+        "2",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-fs",
+        "8388608",
+        "-movflags",
+        "+faststart",
+        "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1/episode2_partial.mp4"
+      ],
+      "literal_ffmpeg_command": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -v error -nostdin -y -f rawvideo -pix_fmt rgb24 -s 1920x576 -r 10 -i - -an -c:v libx264 -preset fast -threads 2 -crf 18 -pix_fmt yuv420p -fs 8388608 -movflags +faststart /storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1/episode2_partial.mp4"
+    },
+    {
+      "case": "episode2_full",
+      "condition": "full",
+      "episode": 2,
+      "source_frames": [
+        1,
+        95
+      ],
+      "decoded_frames": 95,
+      "mp4_sha256": "88a39fc27bf93000c74d7bde661330eac4d667105d3b88a4f8239bf728266cca",
+      "raw_array_sha256": {
+        "predicted_rgb": "1760675cd3cecfecd087071e832704553da616f4a76818f196e9aaa296576f25",
+        "current_ae_rgb": "5bb8553193162918775d432ff627cc6d10676463b288dfbdb06a85a3aaa7bbff",
+        "latent": "b891bae2c74742d7b1366c4ea1a6ee240b878d2b74fd896e2a26782d9e9ccf91"
+      },
+      "main_panel_checks": 380,
+      "keyframes": [
+        {
+          "path": "episode2_full_f52.png",
+          "sha256": "0b051e36767771784d8b6029e4e8943eacb6b0b577f9541a06424435f976929c",
+          "source_frame": 52,
+          "lossless_canvas_readback": true
+        }
+      ],
+      "ffmpeg_command": [
+        "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2",
+        "-v",
+        "error",
+        "-nostdin",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1920x576",
+        "-r",
+        "10",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-threads",
+        "2",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-fs",
+        "8388608",
+        "-movflags",
+        "+faststart",
+        "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1/episode2_full.mp4"
+      ],
+      "literal_ffmpeg_command": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -v error -nostdin -y -f rawvideo -pix_fmt rgb24 -s 1920x576 -r 10 -i - -an -c:v libx264 -preset fast -threads 2 -crf 18 -pix_fmt yuv420p -fs 8388608 -movflags +faststart /storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1/episode2_full.mp4"
+    }
+  ],
+  "input_files_unchanged": true,
+  "total_decoded_frames": 882,
+  "main_panel_checks": 3528,
+  "output_bytes": 34011633,
+  "scope": "New display only, no model inference/training or new metric. Native128px arrays nearest-neighbor enlarged; H264 preview is lossy, PNG keyframes lossless. History thumbnail frame labels are display annotations."
+}

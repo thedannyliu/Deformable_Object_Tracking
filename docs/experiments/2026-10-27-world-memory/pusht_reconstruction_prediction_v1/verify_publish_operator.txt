@@ -1,0 +1,106 @@
+"""Independent original-array/keyframe checks, then publish a local playback page."""
+from pathlib import Path
+import hashlib,json,os,platform,re,shutil,subprocess,time
+import cv2
+import numpy as np
+
+ROOT=Path(__file__).resolve().parents[3];WORK=Path(__file__).resolve().parent
+SOURCE=ROOT/'results/world_memory/pusht_pretrained_occlusion_v2'
+OUT=ROOT/'docs/experiments/2026-10-27-world-memory/pusht_reconstruction_prediction_v1'
+read=lambda p:json.loads(Path(p).read_text())
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def ash(a):
+    h=hashlib.sha256();h.update(str(a.dtype).encode());h.update(str(a.shape).encode());h.update(a.tobytes());return h.hexdigest()
+def original(case):
+    folder=SOURCE/'runs'/case;record=read(folder/'run.json');completion=read(folder/'completion.json')
+    for name,digest in completion['artifacts'].items():assert sha(folder/name)==digest
+    with np.load(folder/'arrays.npz') as z:a={k:z[k].copy() for k in z.files}
+    if record['storage']['format']=='full':return a
+    base=original(record['storage']['baseline_case'])
+    for k in ['predicted_rgb','current_ae_rgb','latent']:
+        base[k][a[k+'_indices']]=a[k+'_values']
+    return base
+def observation(rgb,source,condition):
+    x=rgb.copy()
+    if condition!='clean':
+        x0,y0,x1,y1=source[condition];x[40:64,y0:y1,x0:x1]=0
+    return x
+
+cv2.setNumThreads(1)
+report=read(OUT/'report.json');assert report['status']=='completed_saved_output_visualization'
+assert report['total_decoded_frames']==882 and report['main_panel_checks']==3528
+job=f"{report['slurm_job_id']}.{report['slurm_step_id']}"
+accounting=subprocess.check_output(['/opt/slurm/current/bin/sacct','-n','-P','-j',job,'--format=JobID,State,ExitCode,Elapsed'],text=True)
+assert any(row.split('|')[:3]==[job,'COMPLETED','0:0'] for row in accounting.splitlines())
+manifest=read(SOURCE/'manifest.json');pixel_checks=0;history_checks=0;array_checks=0;decoded=0
+for case in report['cases']:
+    source=next(s for s in manifest['config']['sources'] if s['episode']==case['episode']);n=source['frames']
+    cache=ROOT/f'data/world_memory/iws_prepared/pusht/episode_{case["episode"]}';ref=np.load(cache/'rgb.npy')[:n]
+    arrays=original(case['case']);obs=observation(ref,source,case['condition']);clean=original(f'episode{case["episode"]}_clean')
+    for k,digest in case['raw_array_sha256'].items():assert ash(arrays[k])==digest;array_checks+=1
+    if case['condition']!='clean':
+        for k in ['predicted_rgb','latent']:
+            np.testing.assert_array_equal(arrays[k][:41],clean[k][:41]);np.testing.assert_array_equal(arrays[k][73:],clean[k][73:])
+        np.testing.assert_array_equal(arrays['current_ae_rgb'][:40],clean['current_ae_rgb'][:40]);np.testing.assert_array_equal(arrays['current_ae_rgb'][64:],clean['current_ae_rgb'][64:])
+    for frame in case['keyframes']:
+        png=OUT/frame['path'];assert sha(png)==frame['sha256'];image=cv2.cvtColor(cv2.imread(str(png)),cv2.COLOR_BGR2RGB);t=frame['source_frame']
+        for col,expected in enumerate([arrays['predicted_rgb'][t],ref[t],obs[t],arrays['current_ae_rgb'][t]],1):
+            enlarged=np.repeat(np.repeat(expected,3,axis=0),3,axis=1)
+            np.testing.assert_array_equal(image[80:464,col*384:(col+1)*384],enlarged);pixel_checks+=1
+        for j,i in enumerate(range(t-9,t)):
+            tile=image[80+j//3*128:80+(j//3+1)*128,(j%3)*128:(j%3+1)*128]
+            np.testing.assert_array_equal(tile[16:],obs[i,16:]);history_checks+=1
+    video=OUT/(case['case']+'.mp4');assert sha(video)==case['mp4_sha256'];cap=cv2.VideoCapture(str(video));count=0
+    while True:
+        ok,img=cap.read()
+        if not ok:break
+        assert img.shape==(576,1920,3);count+=1
+    cap.release();assert count==n-1;decoded+=count
+for path,digest in report['input_hashes'].items():assert sha(path)==digest
+assert (array_checks,pixel_checks,history_checks,decoded)==(18,56,126,882)
+
+intro='''<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PushT：乾淨→遮擋→乾淨，預測與AE重建</title>
+<style>body{max-width:1800px;margin:28px auto;padding:0 16px;font:17px/1.6 system-ui;color:#182b36;background:#fafbfc}video,img{width:100%;background:#eee}article{margin:30px 0}a{color:#147e89}table{border-collapse:collapse}td,th{padding:8px 16px;border:1px solid #cbd5dc}summary{cursor:pointer}</style>
+<h1>PushT：乾淨 → 遮擋 → 乾淨，預測與 AE 重建一起看</h1>
+<p>沿用官方凍結 pretrained 權重先前已保存的結果；本次只重新排版，沒有重新推論或訓練。這是定時黑塊 v2，黑塊只在 f40–63 存在，並非固定黑條過橋 v1。</p>
+<p><strong>由左至右：過去最多9張輸入 → Forecast(t) → 乾淨GT(t) → 當下觀測OBS(t) → 當下AE重建。</strong>Forecast先保存，再讀入OBS(t)；AE直接看到OBS(t)，不經dynamics，因此是有當下影像的診斷對照。</p>
+<table><tr><th>影格</th><th>看什麼</th></tr><tr><td>f40</td><td>觀測首次有黑塊，forecast仍只看乾淨歷史；AE已看到黑塊。</td></tr><tr><td>f64</td><td>觀測已乾淨，AE也看乾淨RGB64；forecast尚未讀過RGB64。</td></tr><tr><td>f65</td><td>第一個已看過乾淨RGB64的forecast；歷史仍混有8張遮擋影像。</td></tr><tr><td>f73</td><td>九張歷史RGB64–72都已乾淨。</td></tr></table>
+<p>影片從f1開始，f0只有AE初始化而未列入。全長10FPS；原始128px影像以nearest-neighbor放大，沒有提升生成畫質。MP4為播放壓縮版，關鍵PNG與原始arrays保留。</p>'''
+html=intro
+for ep in [4,2]:
+    html+=f'<h2>Episode {ep}</h2>'
+    for c,label in [('partial','Partial：部分遮擋'),('full','Full：遮住可見T')]:
+        name=f'episode{ep}_{c}';html+=f'<article><h3>{label}</h3><video controls preload="metadata" src="{name}.mp4"></video><p><a href="{name}.mp4">直接開啟影片</a></p></article>'
+    html+=f'<details><summary>Clean control：整段沒有黑塊</summary><video controls preload="none" src="episode{ep}_clean.mp4"></video><p><a href="episode{ep}_clean.mp4">直接開啟</a></p></details>'
+html+='<p><a href="README.md">中文設定與影片索引</a> · <a href="report.json">來源與輸出hash</a> · <a href="VERIFICATION.json">獨立核對</a></p></html>'
+(OUT/'index.html').write_text(html)
+(OUT/'README.md').write_text('''# PushT：乾淨 → 遮擋 → 乾淨，Forecast 與 AE 同步對照
+
+[完整播放頁](index.html)。使用定時遮擋v2的既有官方pretrained推論／AE arrays；沒有重新跑模型、訓練、改權重或新增實驗指標。固定黑條過橋v1是另一組設定。
+
+| 來源 | Partial | Full | Clean control |
+|---|---|---|---|
+| Episode4 | [影片](episode4_partial.mp4) | [影片](episode4_full.mp4) | [影片](episode4_clean.mp4) |
+| Episode2 | [影片](episode2_partial.mp4) | [影片](episode2_full.mp4) | [影片](episode2_clean.mp4) |
+
+由左至右保留原四欄，再新增第五欄：**過去最多9張RGB → Forecast(t) → Clean GT(t) → Observation(t)，預測後才讀入 → Current AE(t)，直接重建當下Observation**。
+
+Forecast的機器人條件包含當步記錄的4D工具位置；沒有當下RGB或T的GT pose。AE看得到當下Observation，是privileged診斷，與Forecast不是相同資訊的公平預測排名。
+
+Partial／full都只在source f40–63有黑塊；clean對照整段不加黑塊。f40 forecast仍使用乾淨歷史；f64觀測恢復乾淨，但forecast只看過f55–63；f65才是讀過清楚RGB64後的第一個預測；f73使用的RGB64–72九張歷史都乾淨。遮擋前資訊從f49起已不在此H9觀測bank內；f73等於clean是介面washout，並非長期物體記憶的證據。
+
+影片source f1–199（Episode4）／f1–95（Episode2），10FPS；f0為AE初始化而省略。每個原始128×128主畫面以nearest-neighbor放大3倍；history縮圖頂部frame labels是顯示註記。沒有生成畫質提升。MP4採H264播放壓縮，定量結果仍以原始arrays為準；PNG關鍵畫面為無損canvas。
+
+[Full f40：遮擋開始](episode4_full_f40.png) · [Full f64：AE已看到清楚RGB，Forecast尚未看到](episode4_full_f64.png) · [Full f65：第一張清楚觀測已進history](episode4_full_f65.png) · [Full f73：history全乾淨](episode4_full_f73.png)
+
+[原實驗與指標](../PUSHT_PRETRAINED_OCCLUSION_V2_zh_TW.md) · [新影片來源／render報告](report.json) · [獨立核對](VERIFICATION.json) · [原樣renderer](render_operator.txt) · [核對與播放頁產生程式](verify_publish_operator.txt)。這次只新增顯示素材，原實驗、影片、GT與分數均保留。
+''')
+shutil.copyfile(WORK/'render.py',OUT/'render_operator.txt');shutil.copyfile(__file__,OUT/'verify_publish_operator.txt');shutil.copyfile(WORK/'launch.json',OUT/'launch.json')
+checks=dict(status='passed_saved_output_visualization',verified_unix=time.time(),operator_sha256=sha(__file__),renderer_job=job,actual_accounting=accounting,source_arrays_independently_reconstructed=18,png_main_panels_exact=56,annotated_history_tiles_checked=126,fully_decoded_frames=decoded,movies=6,render_runtime_main_panel_checks=3528,input_hashes_unchanged=True,keyframes_assistant_viewed=[40,64,65,73],new_model_calls=0,new_training=False,files_sha256={p.name:sha(p) for p in OUT.iterdir() if p.is_file()},scope='Visualization only; independent reader does not import original patch loader. AE privileged current-image reconstruction; no new performance claim or changed prior artifact.')
+(OUT/'VERIFICATION.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2)+'\n')
+links=0
+for link in re.findall(r'\]\(([^)]+)\)',(OUT/'README.md').read_text()):
+    assert (OUT/link).exists(),link;links+=1
+for link in re.findall(r'(?:src|href)="([^"]+)"',(OUT/'index.html').read_text()):
+    assert (OUT/link).exists(),link;links+=1
+print('VERIFIED',decoded,'frames /',pixel_checks,'exact PNG panels /',links,'local links',flush=True)
