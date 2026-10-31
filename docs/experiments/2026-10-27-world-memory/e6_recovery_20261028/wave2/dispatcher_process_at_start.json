@@ -1,9 +1,0 @@
-{
-  "pid": 1998899,
-  "host": "atl1-1-01-005-2-2.pace.gatech.edu",
-  "exec_session_id": 3264,
-  "script": "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/results/world_memory/e6_recovery_20261028/wave2/dispatch.py",
-  "script_sha256": "d904f730e6e9fafd6f999dd3f0884ab61d99a56ca5895d6570fa841bf9baade7",
-  "observed_unix": 1793191513.690397,
-  "not_a_gpu_job": true
-}

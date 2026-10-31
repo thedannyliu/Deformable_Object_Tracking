@@ -2,6 +2,7 @@ import sys,ast
 from pathlib import Path
 from typing import Mapping
 import numpy as np
+import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from metrics import evaluate
 
@@ -21,6 +22,8 @@ def test_ambiguous_unlabeled_query_and_scaling():
 
 def test_official_metric_parity_randomized():
  source=Path(__file__).resolve().parents[1]/'external/tapvid_evaluation_datasets.py'
+ if not source.exists():source=source.parent/'tapnet/tapnet/tapvid/evaluation_datasets.py'
+ if not source.exists():pytest.skip('Requires pinned external/tapnet metric source')
  tree=ast.parse(source.read_text());node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='compute_tapvid_metrics')
  ns={'np':np,'Mapping':Mapping};exec(compile(ast.Module(body=[node],type_ignores=[]),str(source),'exec'),ns)
  rng=np.random.default_rng(17);T,N=25,8;g=rng.uniform(0,256,(T,N,2));p=g+rng.normal(0,5,g.shape)

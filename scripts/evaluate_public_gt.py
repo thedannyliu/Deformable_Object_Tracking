@@ -35,7 +35,7 @@ def recovery_stats(errors,pred_visible,gt_visible,known,anchor):
         alive+=1
     return dict(delay_exported_frames=offset,consecutive_correct_visible_frames=alive,censored_at_gt_visibility_boundary=offset+alive==len(good),visible_streak_frames=len(good))
 
-def score(clip,folder):
+def score(clip,folder,include_ajrd=True):
     meta=read_json(clip/'metadata.json');gt=np.load(clip/'gt.npz');pred=np.load(folder/'predictions.npz');q=pred['queries'];qs=read_json(clip/'queries.json')
     assert pred['tracks'].shape==gt['tracks'].shape and list(map(str,pred['point_ids']))==list(map(str,gt['point_ids']))
     np.testing.assert_allclose(q,np.array([[x['frame_id'],x['x'],x['y']] for x in qs]),atol=1e-4,rtol=0)
@@ -58,7 +58,7 @@ def score(clip,folder):
                     mask=valid[anchor:anchor+h,j];row[str(h)]=dict(visible_count=int(mask.sum()),pck4=float((err[anchor:anchor+h,j][mask]<4).mean()) if mask.any() else None,correct_visible4=float(((err[anchor:anchor+h,j]<4)&pred['visible'][anchor:anchor+h,j])[mask].mean()) if mask.any() else None)
             row['recovery']=recovery_stats(err[:,j],pred['visible'][:,j],gt['visible'][:,j],gt['visibility_labeled'][:,j],anchor)
             event_rows.append(row)
-    if np.all(q[:,0]==0):m['AJ_RD']=official_ajrd(gt,pred,[W,H])
+    if include_ajrd and np.all(q[:,0]==0):m['AJ_RD']=official_ajrd(gt,pred,[W,H])
     return m,event_rows
 
 def render(clip,folder,output):

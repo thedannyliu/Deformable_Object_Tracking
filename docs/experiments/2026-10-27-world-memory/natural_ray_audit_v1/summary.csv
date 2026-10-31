@@ -1,7 +1,0 @@
-kind,seed,board_on_point_frames,old_known_point_frames,old_ambiguous_point_frames,old_known_ray_disagreements,old_return_start,old_return_stop,ray_diagnostic_return_start,ray_diagnostic_return_stop,original_gate_passed
-rope,40000,1280,1099,181,86,140,160,123,160,True
-rope,40001,1280,1142,138,44,123,136,123,136,True
-rope,40002,1280,1096,184,55,137,160,131,160,True
-rigid,40000,1280,1105,175,2,86,93,85,97,False
-rigid,40001,1280,1180,100,2,89,95,85,96,False
-rigid,40002,1280,971,309,5,117,125,114,125,False

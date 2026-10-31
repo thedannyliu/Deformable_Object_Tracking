@@ -1,9 +1,0 @@
-{
-  "url": "https://huggingface.co/yixuan1999/interactive-world-sim-checkpoints/resolve/6705a00b8366d2399e41154c60bf6bb5c1e42a60/pusht_cam1/checkpoints/best.ckpt",
-  "destination": "checkpoints/iws/pusht_cam1/checkpoints/best.ckpt",
-  "revision": "6705a00b8366d2399e41154c60bf6bb5c1e42a60",
-  "sha256": "a482b24564b039b1fb06da68e3bcf5f31b27508a0ea2e2bb200f7322008241e2",
-  "bytes": 383346529,
-  "elapsed_seconds": 3.137075424194336,
-  "attempts": 1
-}

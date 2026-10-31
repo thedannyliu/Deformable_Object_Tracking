@@ -1,7 +1,0 @@
-{
-  "render_qpos": true,
-  "eligible_points": true,
-  "saved_frame_geometry_and_native_analytic_ray_loop_exact": true,
-  "natural_ray_helper_bytes_exact": true,
-  "scope": "Only report/accounting fields and invalid-duplicate configuration checks added; all reconstruction/ray/eligibility arithmetic unchanged."
-}

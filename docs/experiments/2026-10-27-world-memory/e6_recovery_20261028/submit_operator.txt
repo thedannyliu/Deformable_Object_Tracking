@@ -1,8 +1,0 @@
-from pathlib import Path
-import hashlib,json,subprocess,shlex,time
-out=Path(__file__).resolve().parent;root=Path.cwd().resolve();plan=json.loads((out/'plan.json').read_text());assert plan['status']=='prepared_not_submitted';assert not (out/'jobs.json').exists();rows=[]
-for index,g in enumerate(plan['groups']):
- command=['sbatch','--parsable',f"--job-name=wm-e6close-r{g['seed']}-{g['method']}",'--account=coc','--qos=coc-ice','--partition=ice-gpu','--gres=gpu:h100:1','--ntasks=1','--cpus-per-task=4','--mem=32G','--time=03:00:00',f'--chdir={root}',f'--output={out}/worker-%j.log','--export=ALL,PYTHONDONTWRITEBYTECODE=1',f'--wrap={shlex.join(["/usr/bin/python3",str(out/"worker.py"),str(index)])}']
- result=subprocess.run(command,text=True,capture_output=True);row=dict(command=command,literal_command=shlex.join(command),exit_code=result.returncode,stdout=result.stdout,stderr=result.stderr,submitted_unix=time.time(),group_index=index,worker_sha256=hashlib.sha256((out/'worker.py').read_bytes()).hexdigest(),plan_sha256=hashlib.sha256((out/'plan.json').read_bytes()).hexdigest());rows.append(row)
- if result.returncode==0:row['job_id']=result.stdout.strip().split(';')[0]
- (out/'jobs.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(row),flush=True);assert result.returncode==0

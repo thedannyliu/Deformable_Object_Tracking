@@ -1,9 +1,0 @@
-{
-  "status": "retained_metadata_publisher_failure_no_scientific_output_mutation",
-  "failure": "KeyError new_cases_since_original_snapshot in three earliest historical entries",
-  "failed_operator_sha256": "4132b95e08115269e4305f8ca3044d4387c9b50bd4cdf171588d10a93239e1c4",
-  "failed_log_sha256": "4c473d476e93419893977ada1057cb5adba38a35464684d41a60b4603d3c7e68",
-  "new_publication_directory_existed_after_failure": false,
-  "correction": "Use earlier independent per-group hash-audited snapshot to resolve only missing increments784/626/496; keep existing original10556base and existing fields. Sum must match prior14702. No old group numbers/weights/predictions changed.",
-  "source_snapshot_sha256": "13681813307ff12c6e9f0c6181fa6abe5a4ccc145638cf73aff7a44d7933cef6"
-}

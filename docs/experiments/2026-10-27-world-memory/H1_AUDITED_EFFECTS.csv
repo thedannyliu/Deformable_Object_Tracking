@@ -1,3 +1,0 @@
-hypothesis,kind,method,comparison,length,window,independent_sources,mean_difference,ci95_low,ci95_high,permutation_p,holm_adjusted_p
-H1,rigid,generated_bank_trained_probe,validation_selected_control,18,masked,100,0.42419227346691246,0.4073098158423988,0.4405325315838043,9.999000099990002e-05,0.00019998000199980003
-H1,rope,generated_bank_trained_probe,validation_selected_control,18,masked,100,0.19821791366016023,0.19532456432522471,0.20119287774747702,9.999000099990002e-05,0.00019998000199980003

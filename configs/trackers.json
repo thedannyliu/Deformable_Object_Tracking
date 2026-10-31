@@ -1,0 +1,34 @@
+{
+  "co-tracker": {
+    "url": "https://github.com/facebookresearch/co-tracker.git",
+    "commit": "82e02e8029753ad4ef13cf06be7f4fc5facdda4d"
+  },
+  "alltracker": {
+    "url": "https://github.com/aharley/alltracker.git",
+    "commit": "e7553135e7b361590dbccd10e2b274b024f41cd6"
+  },
+  "tapnet": {
+    "url": "https://github.com/google-deepmind/tapnet.git",
+    "commit": "c2cbab81cc06092b5f05bfe2da7bfec54e2079c9"
+  },
+  "track_on2": {
+    "url": "https://github.com/gorkaydemir/track_on.git",
+    "commit": "7672a5e5432a20930d8a9fbba3340fff383138f7"
+  },
+  "track_on_r": {
+    "url": "https://github.com/gorkaydemir/track_on.git",
+    "commit": "04efe8a137bd76e45e07382f02748794c9b61a96"
+  },
+  "TAPTR": {
+    "url": "https://github.com/IDEA-Research/TAPTR.git",
+    "commit": "a05a084dcea757dc1b4236d07cfb4dee2af0cf3b"
+  },
+  "SPOT": {
+    "url": "https://github.com/DQiaole/SPOT.git",
+    "commit": "54cdd5777530045a0a2b78b9766b1825200793c7"
+  },
+  "MFTIQ": {
+    "url": "https://github.com/serycjon/MFTIQ.git",
+    "commit": "9d1efa90e9f775622afe03522e0b036896fd6d5f"
+  }
+}

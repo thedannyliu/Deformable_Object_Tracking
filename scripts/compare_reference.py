@@ -10,6 +10,7 @@ def main():
     p.add_argument('--reference', required=True)
     p.add_argument('--run', required=True)
     p.add_argument('--clip', required=True)
+    p.add_argument('--mode-label', help='Explicit input/temporal condition for the overlay footer; does not alter predictions or scores.')
     a = p.parse_args()
     run = Path(a.run)
     # Apply the same query/protocol/annotation checks as the score command first.
@@ -72,7 +73,7 @@ def main():
                 cv2.putText(im,pid+' R',(rp[0]+7,rp[1]-7),cv2.FONT_HERSHEY_SIMPLEX,.4,(20,255,100),1)
                 if np.isfinite(xy).all(): cv2.line(im,rp,pt,(255,190,30),1)
         bar=np.zeros((100,w,3),np.uint8)
-        mode=meta.get('tracking_mode','offline')
+        mode=a.mode_label or meta.get('tracking_mode','offline')
         text=[f'{meta.get("model","tracker")} [{mode}] | Frame {t}/{T-1}'+(' | LABELED REVIEW 2 fps' if review_mode else ''),
               'Green ring: human/query | pink +: predicted visible | gray x: hidden',
               ' | '.join(f'{pid}: '+('query' if t==queries[j,0] else lookup.get((t,pid),{}).get('state','unlabeled')) for j,pid in enumerate(ids)),

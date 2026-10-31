@@ -1,68 +1,43 @@
 # Deformable Object Tracking
 
-Research on persistent **material-point identity** through motion, occlusion,
-folding and reappearance, and its role in deformable-object manipulation.
-Originally developed as the μ₀ cloth tracking audit.
+A research harness for benchmarking material-point tracking through motion,
+folding, occlusion and reappearance. Includes RGB tracker adapters, DOT / RoboTAP /
+VR-Folding preparation, independent position and visibility scoring, and overlays.
 
-## Start here
+## Quick start
 
-- [研究整合參考 / Project reference](reference/PROJECT_REFERENCE.md) — scope, evidence and next decisions.
-- [六部影片 insights](reference/SIX_VIDEO_INSIGHTS_zh_TW.md) — detailed human review, separated from measured results.
-- [Drive materials](reference/DRIVE_SYNC.md) — presentations, literature review and video manifest.
-- [Codebase guide](docs/CODEBASE.md) — data → inference → scoring → reports.
-- [Research protocol](reference/RESEARCH_PROTOCOL.md) — controls, identity, coverage and held-out evaluation.
-- [Research memory](docs/RESEARCH_MEMORY.md) · [Agent skills](reference/AGENT_SKILLS.md).
-
-## Current evidence
-
-[Material identity pilot](docs/experiments/2026-10-12-identity-pilot/RESULTS.md):
-Human event review, dense wiping follow-up labels and privileged requery controls
-are completed. The [late wiping restart](docs/experiments/2026-10-12-identity-pilot/LATE_REQUERY_RESULTS_zh_TW.md)
-tracks24/24 moving frames with both local trackers; this uses future GT and is not
-an automatic recovery result.
-
-Six development videos: three deformable and three rigid controls, 23 human queries.
-The [six-clip audit](docs/Six_Clip_Comparison_Results_zh.md) contains 42 scored settings
-and six unscored automatic-query runs. The [corrected L40S campaign](docs/experiments/2026-09-17-l40s/RESULTS.md)
-contains 72 valid inference runs. No downstream world-model gain is established.
-
-**Use corrected SpatialTracker results only:** [attention validity correction](docs/experiments/2026-09-17-l40s/SPATIAL_CORRECTION.md).
-The six clips are exploratory, single-annotator sparse 2D evidence; rigid/deformable
-conditions are not matched. Qualitative ratings are not accuracy measurements.
-
-[Measured results and research insights](reference/RESEARCH_RESULTS_zh_TW.md):
-completed benchmarks, confidence intervals, six-clip diagnostics, oracle controls
-and separate execution status; regenerated from fingerprinted evidence.
-
-[Public-GT scaling](reference/PUBLIC_GT_RESEARCH_INSIGHTS_zh_TW.md):288 four-baseline
-runs completed across DOT, RoboTAP and a new VR-Folding render. Matched controls and corrected material-ray VR inference are complete; the
-released CNN verifier completed72clips; matching DINOv3 inference/scoring completed144runs; overlays are generating on H100.
-Paired material-texture/repeated-update controls are running on an additional user-authorized H200;
-see [protocol](docs/experiments/2026-10-13-material-cues/PROTOCOL.md). These are custom query subsets, not official full benchmarks.
-
-## Workspace
-
-| Path | Role |
-|---|---|
-| `reference/` | Canonical research documents and source manifests |
-| `docs/experiments/` | Dated protocols, results and historical execution evidence |
-| `scripts/`, `tests/`, `configs/` | Stable research harness, checks and configurations |
-| `.agents/skills/` | Pinned upstream skills and project-specific evaluation guidance |
-| `runbook/` | Local working memory, ignored by Git |
-| `data/`, `annotations/`, `checkpoints/`, `external/`, `results/` | Local artifacts, ignored by Git |
+Python 3.10; CUDA GPU for model inference. CPU suffices for data checks and scoring.
 
 ```sh
-python scripts/init_runbook.py
-.venv/bin/python -m pytest -q tests
+bash scripts/setup_tracking.sh
+source .venv/bin/activate
+python scripts/tracking.py --help
 ```
 
-Environment setup and artifact requirements are in the [codebase guide](docs/CODEBASE.md).
-Agent session rules: [AGENTS.md](AGENTS.md). Full historical artifact links:
-[legacy overview](docs/LEGACY_OVERVIEW.md).
+Fetch the tracker source and checkpoint following [setup and usage](docs/USAGE.md),
+prepare your data, and edit a copy of `configs/benchmark.example.json`:
 
-[Repository](https://github.com/thedannyliu/Deformable_Object_Tracking) ·
-[Shared Drive materials](https://drive.google.com/drive/folders/1aU_TGr2D_AkkfE7YCJfBispyp5XxL5Hw)
+```sh
+python scripts/tracking.py data --dataset robotap \
+  --source data/robotap/robotap_split0.pkl --names YOUR_RELEASED_CLIP_NAME \
+  --output data/prepared
+python scripts/tracking.py benchmark --plan configs/my_benchmark.json \
+  --output results/my_run --dry-run
+python scripts/tracking.py benchmark --plan configs/my_benchmark.json \
+  --output results/my_run
+python scripts/tracking.py eval --campaign results/my_run/campaign.json \
+  --output results/my_eval --overlays
+```
 
-Project branding is updated; historical artifact IDs and the existing workspace
-path remain stable for reproducibility. Dataset/model/third-party skill licenses
-remain their authors’ licenses.
+Set the plan's path and source group from the generated `metadata.json`.
+Results are custom query evaluations; dataset-specific GT and visibility assumptions
+are documented. These commands do not claim an official full benchmark ranking.
+
+- [Setup, data sources, commands and output files](docs/USAGE.md)
+- [Key functions, data contracts and adding a tracker](docs/CODEBASE.md)
+- [IWS boundary](docs/IWS_SCOPE.md): independent world-memory work, outside this release.
+
+Raw data, model weights, external repositories, local research notes, agent files,
+presentations and IWS code are excluded from the tracked release. Third-party
+models and datasets retain their original licenses. Historical files remain in the
+research workspace; a fresh clone contains the team tracking workflow.

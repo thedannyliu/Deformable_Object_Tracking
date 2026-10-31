@@ -1,8 +1,0 @@
-{
-  "coordinate_roundtrip": true,
-  "spline_affine_exact": true,
-  "missing_anchor_rejected": true,
-  "masked_spline_recovers_affine": true,
-  "missing_predictions_fail_pck": true,
-  "orthogonal_error_energy_identity": true
-}

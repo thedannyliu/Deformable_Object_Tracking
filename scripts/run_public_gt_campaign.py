@@ -26,7 +26,7 @@ def campaign(plan,output):
                 folder=folder.with_name(model+f'_attempt{n}')
             script='run_trackonr_baseline.py' if model in ['trackonr','trackon2_dinov3'] else 'run_relocalization_baseline.py' if model in ['tapnextpp','trackon2'] else 'run_rgb_tracker.py'
             cmd=[sys.executable,str(ROOT/'scripts'/script),'--model',model,'--clip',str(clip),'--queries',str(queries),'--output',str(folder)]
-            log=output/(clip.name+'_'+folder.name+'.log');env=os.environ.copy();env['PYTHONPATH']=str(ROOT/'results/relocalization_deps')+os.pathsep+str(ROOT/'results/public_gt_deps');env['SLURM_CPUS_PER_TASK']='4';env['OMP_NUM_THREADS']='4';env['OPENBLAS_NUM_THREADS']='4'
+            log=output/(clip.name+'_'+folder.name+'.log');env=os.environ.copy();env['PYTHONPATH']=os.pathsep.join([str(p) for p in [ROOT/'results/relocalization_deps',ROOT/'results/public_gt_deps'] if p.is_dir()]+([env['PYTHONPATH']] if env.get('PYTHONPATH') else []));env.setdefault('SLURM_CPUS_PER_TASK','4');env.setdefault('OMP_NUM_THREADS','4');env.setdefault('OPENBLAS_NUM_THREADS','4')
             t=time.monotonic();job.update(status='running',command=cmd,output=str(folder.relative_to(ROOT)),log=str(log.relative_to(ROOT)));jobs.append(job);write_json(output/'campaign.json',dict(plan=str(plan),plan_sha256=plan_hash,jobs=jobs))
             with log.open('w') as f:r=subprocess.run(cmd,cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,env=env)
             job.update(exit_code=r.returncode,process_end_to_end_seconds=time.monotonic()-t,status='completed' if r.returncode==0 else 'failed')

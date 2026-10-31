@@ -1,8 +1,0 @@
-{
-  "status": "completed",
-  "stage": "scoring_only",
-  "overlay_status": "generating",
-  "new_model_jobs": 144,
-  "source_count": 72,
-  "report_sha256": "f9a979af0f1791aed0c65fa805a180209f34b6358427bc12c49c562cd961d6d1"
-}
