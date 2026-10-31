@@ -10,8 +10,8 @@ The research workspace may still contain `scripts/world_memory/`,
 are not dependencies of `scripts/tracking.py`. Tracking setup does not install,
 train, evaluate or launch IWS.
 
-The advanced released point-tracker helpers named `memory_tracking_utils.py` and
-`run_memory_tracker.py` are tracking adapters and are independent of IWS.
+The advanced released point-tracker helpers named `tracking_benchmark/adapters/memory_tracking_utils.py` and
+`tracking_benchmark/adapters/run_memory_tracker.py` are tracking adapters and are independent of IWS.
 World-memory results should not be presented as deformable tracking benchmark
 results. A future IWS release should use its own repository or independently
 reviewed package and setup documentation.

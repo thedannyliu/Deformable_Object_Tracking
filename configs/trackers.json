@@ -1,7 +1,12 @@
 {
   "co-tracker": {
     "url": "https://github.com/facebookresearch/co-tracker.git",
-    "commit": "82e02e8029753ad4ef13cf06be7f4fc5facdda4d"
+    "commit": "82e02e8029753ad4ef13cf06be7f4fc5facdda4d",
+    "checkpoint": {
+      "url": "https://huggingface.co/facebook/cotracker3/resolve/main/scaled_online.pth",
+      "filename": "scaled_online.pth",
+      "sha256": "205d34789f19699d64b22cf93f9b697f15f28d4025240e31532e504109837218"
+    }
   },
   "alltracker": {
     "url": "https://github.com/aharley/alltracker.git",

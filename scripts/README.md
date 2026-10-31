@@ -1,17 +1,10 @@
-# Tracking scripts
+# Public entry points
 
-Start with `python scripts/tracking.py --help`.
-
-| Task | Entry point |
+| File | Use |
 |---|---|
-| Setup | `bash scripts/setup_tracking.sh` |
-| Prepare DOT / RoboTAP / VR | `tracking.py data` |
-| Validate plan | `tracking.py benchmark --dry-run` |
-| Run benchmark | `tracking.py benchmark` |
-| Score and render | `tracking.py eval --overlays` |
-| Download official RoboTAP split0 | `download_robotap_shard.py` |
-| Advanced VR campaigns | `vr_fair_prepare.py`, `vr_fair_worker.py`, `vr_fair_report.py` |
+| `setup_tracking.sh` | Create the Python/CUDA environment once |
+| `tracking.py` | `setup-model`, `download`, and `run` (prepare → infer → eval) |
+| `export_tracking.py` | Export only the published repository files |
 
-See [usage](../docs/USAGE.md) and [key functions](../docs/CODEBASE.md).
-Advanced campaign helpers retain original paths for reproduction; the team CLI
-owns the portable workflow. IWS/world-memory is outside this release.
+Start with the [README](../README.md). Advanced implementations live in
+`tracking_benchmark/`; a normal benchmark run does not require invoking them.

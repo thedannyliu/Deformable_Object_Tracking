@@ -3,8 +3,8 @@ from pathlib import Path
 from typing import Mapping
 import numpy as np
 import pytest
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from metrics import evaluate
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from tracking_benchmark.evaluation.metrics import evaluate
 
 def test_perfect_offset_missing_and_false_visible():
  g=np.zeros((4,1,2));v=np.array([[1],[1],[1],[0]],bool)

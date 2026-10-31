@@ -1,8 +1,8 @@
 import sys
 from pathlib import Path
 import numpy as np
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from geometry_bridge import resize_matrix, transform_uv, lift, project, align_camera_poses
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from tracking_benchmark.core.geometry_bridge import resize_matrix, transform_uv, lift, project, align_camera_poses
 
 def test_resize_lift_project_roundtrip_with_camera_motion():
     k=np.array([[530.,0,320],[0,520,240],[0,0,1]])

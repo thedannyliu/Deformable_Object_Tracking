@@ -1,0 +1,35 @@
+{
+  "audited_at": "2026-10-30T17:04:23.387965-04:00",
+  "completed": 1200,
+  "per_model": {
+    "trackonr": 200,
+    "bootstapir": 200,
+    "cotracker3_online": 200,
+    "tapnextpp": 200,
+    "taptrv3": 200,
+    "alltracker": 200
+  },
+  "checked_unique_files": 3000,
+  "record_and_official_score_hashes": "passed",
+  "video_frames": 47,
+  "video_seconds": 5.87,
+  "video_manifest": {
+    "status": "completed",
+    "assets": 96,
+    "sample": "00881_Skirt_000071",
+    "condition": "uniform",
+    "frames": 47,
+    "playback_fps": 8,
+    "playback_scope": "8 exported observations/sec for presentation only; not source capture FPS",
+    "fixed_snapshot_exports": [
+      0,
+      15,
+      31,
+      46
+    ],
+    "selection_file": "selection.json",
+    "aggregate": "aggregate.png",
+    "video": "six_models.mp4",
+    "contact": "six_models_contact.png"
+  }
+}

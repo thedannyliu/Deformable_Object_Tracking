@@ -2,9 +2,9 @@ import sys
 from pathlib import Path
 import numpy as np
 import pytest
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from query_timeline import common_query_start,restore_timeline,ranges_after_query
-from metrics import evaluate
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from tracking_benchmark.core.query_timeline import common_query_start,restore_timeline,ranges_after_query
+from tracking_benchmark.evaluation.metrics import evaluate
 
 def test_nonzero_query_preserves_absolute_frame_mapping_and_scoring():
     T=393;q=np.array([[102,13.5,41.2],[102,25.3,40.1]])

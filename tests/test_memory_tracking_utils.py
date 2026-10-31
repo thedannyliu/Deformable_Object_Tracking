@@ -5,8 +5,8 @@ import numpy as np
 import pytest
 import torch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from memory_tracking_utils import observation_frames,expand_to_source,sample_dense,spatial_correlation_reference
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from tracking_benchmark.adapters.memory_tracking_utils import observation_frames,expand_to_source,sample_dense,spatial_correlation_reference
 
 
 def test_wiping_schedule_preserves_original_frame102_query():

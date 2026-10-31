@@ -1,43 +1,57 @@
 # Deformable Object Tracking
 
-A research harness for benchmarking material-point tracking through motion,
-folding, occlusion and reappearance. Includes RGB tracker adapters, DOT / RoboTAP /
-VR-Folding preparation, independent position and visibility scoring, and overlays.
+Benchmark material-point tracking through deformation, folding, occlusion and
+reappearance. Dataset adapters, tracker inference and independent evaluation are
+packaged behind one command.
 
-## Quick start
+## First-time setup
 
-Python 3.10; CUDA GPU for model inference. CPU suffices for data checks and scoring.
+Python 3.10 and a CUDA GPU are required for inference. Run from the repository root:
 
 ```sh
 bash scripts/setup_tracking.sh
 source .venv/bin/activate
-python scripts/tracking.py --help
+python scripts/tracking.py setup-model
 ```
 
-Fetch the tracker source and checkpoint following [setup and usage](docs/USAGE.md),
-prepare your data, and edit a copy of `configs/benchmark.example.json`:
+This installs the environment, fetches the pinned CoTracker3 source and verifies
+the released checkpoint against the benchmark SHA256. Other trackers are described
+in [setup and usage](docs/USAGE.md).
+
+## Run everything once
+
+For a prepared clip containing RGB, frozen queries and independent GT:
 
 ```sh
-python scripts/tracking.py data --dataset robotap \
-  --source data/robotap/robotap_split0.pkl --names YOUR_RELEASED_CLIP_NAME \
-  --output data/prepared
-python scripts/tracking.py benchmark --plan configs/my_benchmark.json \
-  --output results/my_run --dry-run
-python scripts/tracking.py benchmark --plan configs/my_benchmark.json \
-  --output results/my_run
-python scripts/tracking.py eval --campaign results/my_run/campaign.json \
-  --output results/my_eval --overlays
+python scripts/tracking.py run --clip data/prepared/YOUR_CLIP \
+  --output results/my_run --overlays
 ```
 
-Set the plan's path and source group from the generated `metadata.json`.
-Results are custom query evaluations; dataset-specific GT and visibility assumptions
-are documented. These commands do not claim an official full benchmark ranking.
+Or start with a local released RoboTAP file; this command also prepares the data:
 
-- [Setup, data sources, commands and output files](docs/USAGE.md)
-- [Key functions, data contracts and adding a tracker](docs/CODEBASE.md)
-- [IWS boundary](docs/IWS_SCOPE.md): independent world-memory work, outside this release.
+```sh
+python scripts/tracking.py run --dataset robotap \
+  --source data/robotap/robotap_split0.pkl --names YOUR_RELEASED_CLIP_NAME \
+  --output results/my_run --overlays
+```
 
-Raw data, model weights, external repositories, local research notes, agent files,
-presentations and IWS code are excluded from the tracked release. Third-party
-models and datasets retain their original licenses. Historical files remain in the
-research workspace; a fresh clone contains the team tracking workflow.
+The default model is CoTracker3 online. Add `--model alltracker` for another
+installed model, or use `run --plan configs/my_benchmark.json` for multiple clips
+and models with fixed development/heldout splits. Use a new output path per run.
+
+Results: `results/my_run/evaluation/metrics.json`; videos:
+`results/my_run/evaluation/overlays/`. Plans, per-model logs, predictions and
+provenance are saved alongside them. No separate eval command is needed.
+
+## Read next
+
+- [Detailed setup, data sources and commands](docs/USAGE.md)
+- [Key functions and package structure](docs/CODEBASE.md)
+- [VR-Folding results: 96 held-out assets, six models, tables and video](docs/experiments/2026-10-28-vr-fair100/RESULTS.md)
+- [IWS boundary](docs/IWS_SCOPE.md): separate work, outside this tracking release.
+
+`scripts/` contains only setup, the public CLI and a clean-export helper. Model,
+data and evaluation implementations live in `tracking_benchmark/`. Raw data,
+weights, external repositories, local notes and agent files stay outside Git.
+Third-party models and datasets retain their original licenses. Metrics on custom
+query subsets are not official full-benchmark leaderboard results.

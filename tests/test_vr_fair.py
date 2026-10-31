@@ -5,15 +5,15 @@ import pytest
 if not (Path(__file__).resolve().parents[1]/'external/tapnet/tapnet/tapvid/evaluation_datasets.py').exists():
     pytest.skip('Requires pinned external/tapnet metric source', allow_module_level=True)
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from vr_fair_report import reappearance_windows,score_arrays,stratified
-from vr_fair_worker import command
-from vr_official_metrics import score as official_score
-from metrics import evaluate
-from vr_fair_visualize import select_example
-from vr_fair_worker import MODELS
-from vr_fair_prepare import verified_member
-from vr_fair_worker import run as run_worker
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from tracking_benchmark.campaigns.vr_fair_report import reappearance_windows,score_arrays,stratified
+from tracking_benchmark.campaigns.vr_fair_worker import command
+from tracking_benchmark.evaluation.vr_official_metrics import score as official_score
+from tracking_benchmark.evaluation.metrics import evaluate
+from tracking_benchmark.campaigns.vr_fair_visualize import select_example
+from tracking_benchmark.campaigns.vr_fair_worker import MODELS
+from tracking_benchmark.campaigns.vr_fair_prepare import verified_member
+from tracking_benchmark.campaigns.vr_fair_worker import run as run_worker
 
 
 def test_hidden_prediction_does_not_hide_position_error_or_missing():
@@ -45,8 +45,8 @@ def test_category_macro_not_dominated_by_more_assets():
 
 
 def test_boots_and_taptr_dispatch_to_actual_adapters():
-    assert Path(command('bootstapir',Path('/tmp/clip'),Path('/tmp/out'))[1]).name=='run_rgb_tracker.py'
-    assert Path(command('taptrv3',Path('/tmp/clip'),Path('/tmp/out'))[1]).name=='vr_fair_taptr.py'
+    assert command('bootstapir',Path('/tmp/clip'),Path('/tmp/out'))[1:3]==['-m','tracking_benchmark.adapters.run_rgb_tracker']
+    assert command('taptrv3',Path('/tmp/clip'),Path('/tmp/out'))[1:3]==['-m','tracking_benchmark.campaigns.vr_fair_taptr']
 
 
 def test_official_scorer_matches_masked_reference_and_missing_failures():
