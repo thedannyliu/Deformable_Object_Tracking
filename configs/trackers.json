@@ -35,5 +35,9 @@
   "MFTIQ": {
     "url": "https://github.com/serycjon/MFTIQ.git",
     "commit": "9d1efa90e9f775622afe03522e0b036896fd6d5f"
+  },
+  "DiTracker": {
+    "url": "https://github.com/cvlab-kaist/DiTracker.git",
+    "commit": "54fe2978e94300ad1c0f4ede7e4fad0f4d317327"
   }
 }

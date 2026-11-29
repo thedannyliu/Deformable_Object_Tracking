@@ -1,5 +1,18 @@
+# Environments
+.venv/
+
+# External Models
+external/
+
+# Data
+data/
+
+# Outputs
+results/
+checkpoints/
+
 # Local artifacts and research workspace remain on disk.
-/*
+
 !/.gitignore
 !/.gitattributes
 !/README.md
