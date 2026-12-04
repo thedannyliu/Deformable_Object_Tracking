@@ -1,1 +1,163 @@
 # DiTallTracker
+
+Plan for reproducing DiTracker with the AllTracker head instead of CoTracker3.
+Environment and run commands: [models/DiTallTracker/README.md](../../models/DiTallTracker/README.md).
+
+## Context
+
+DiTracker ([project page](https://cvlab-kaist.github.io/DiTracker/),
+[arXiv 2512.20606](https://arxiv.org/abs/2512.20606), [code](https://github.com/cvlab-kaist/DiTracker))
+computes a matching cost from the attention query/key features of a frozen, LoRA-adapted
+video diffusion transformer (CogVideoX-2B). It fuses that cost with a light ResNet cost and
+refines tracks with the CoTracker3 head, trained on Kubric only.
+
+DiTallTracker keeps the DiT cost but feeds it to the dense AllTracker head
+([arXiv 2506.07310](https://arxiv.org/abs/2506.07310), [code](https://github.com/aharley/alltracker)).
+The goal is a dense tracker that is more robust under deformation, occlusion and
+corruption, evaluated on TAP-Vid-DAVIS and on this repo's deformable-object benchmark.
+
+Decisions made so far:
+
+- The head starts from the released `alltracker.pth`, rather than being trained from scratch on Kubric.
+- Training targets L40S 48 GB GPUs, with A40 and A100 as drop-in alternatives. The Quadro RTX 6000 (Turing) has no native bf16, so it is not a target.
+
+Pinned sources (`configs/trackers.json`): AllTracker `e755313`, DiTracker `54fe297`, both
+in the git-ignored `external/`. Links below into `external/` resolve only after cloning.
+
+## What the upstream code does
+
+### DiTracker
+
+- **Feature extractor:** `VDMEncoder` in
+  [feature_extractor.py](../../external/DiTracker/cotracker/models/core/cotracker/feature_extractor.py#L12-L107).
+  - Each frame is VAE-encoded on its own ([L53-L60](../../external/DiTracker/cotracker/models/core/cotracker/feature_extractor.py#L53-L60)).
+  - The encoder runs the CogVideoX-2B transformer at timestep 19, with an empty-prompt T5
+    embedding computed once at init ([L39-L50](../../external/DiTracker/cotracker/models/core/cotracker/feature_extractor.py#L39-L50)).
+  - It returns the attention Q and K of layer 17, head 2. The head dim is 64 and the grid is
+    H/16 × W/16 (VAE ×8, patch 2).
+- **Modified diffusers:** the bundled fork stops the forward pass after the last hooked
+  layer ([cogvideox_transformer_3d.py:L492](../../external/DiTracker/diffusers/src/diffusers/models/transformers/cogvideox_transformer_3d.py#L492)).
+  Layers 18 and up are never run.
+- **Chunking:** frames are processed in chunks of 13, with global frame 0 prepended to each
+  chunk. The Q/K maps are then bilinearly upsampled to the head's stride
+  ([ditracker.py:L113-L136](../../external/DiTracker/cotracker/models/core/cotracker/ditracker.py#L113-L136)).
+- **Cost** ([ditracker.py:L204-L251](../../external/DiTracker/cotracker/models/core/cotracker/ditracker.py#L204-L251)):
+  - Query-support-patch Q · target-window K / √d, with a softmax over the target window.
+  - The ResNet cost is built the same way.
+  - The two are concatenated (`resnet_fuse_mode="concat"`) before `corr_mlp`.
+- **LoRA** ([train.py:L56-L102](../../external/DiTracker/train.py#L56-L102),
+  [build_cotracker.py](../../external/DiTracker/cotracker/models/build_cotracker.py)):
+  - r = 128, α = 64.
+  - Blocks 0–16 adapt `to_q/to_k/to_v/to_out.0`; block 17 adapts `to_q/to_k` only.
+  - Transformer in bf16 with gradient checkpointing.
+- **Training:** AdamW at lr 5e-4, OneCycle schedule, 50k steps, Kubric MOVi-F, 480×720 crops.
+- **Loss:** visible ×0.05 + invisible ×0.01 + visibility BCE + confidence
+  ([train.py:L211-L245](../../external/DiTracker/train.py#L211-L245)). This is the same
+  weighting AllTracker uses.
+
+### AllTracker
+
+- **Features:** `get_fmaps` builds stride-8 ConvNeXt features with C = 2·dim, split into
+  flow and context halves ([alltracker.py:L179-L224](../../external/alltracker/nets/alltracker.py#L179-L224)).
+- **Cost:** `forward_window` repeats the frame-0 anchor features over the window. It builds an
+  all-pairs `CorrBlock` (5 levels, radius 4, 405 channels) and samples it around
+  `coords1 + flow` each iteration ([alltracker.py:L490-L577](../../external/alltracker/nets/alltracker.py#L490-L577),
+  [blocks.py:L81-L130](../../external/alltracker/nets/blocks.py#L81-L130)).
+- **Where the cost enters the update block:** the first layer of `BasicMotionEncoder`,
+  `convc1` ([blocks.py:L1093-L1114](../../external/alltracker/nets/blocks.py#L1093-L1114)).
+- **Training:** [train_stage1.py](../../external/alltracker/train_stage1.py) uses Lightning Fabric.
+  - `forward_batch_sparse` supervises the dense flow at sparse Kubric tracks
+    ([L113-L282](../../external/alltracker/train_stage1.py#L113-L282)).
+  - Data: `kubric_au` (24 frames, 384×512) and `ce64/kublong` (56 frames, 256×384).
+- **Eval:** [test_dense_on_sparse.py](../../external/alltracker/test_dense_on_sparse.py) reads
+  `<dataset_root>/tapvid_davis/tapvid_davis.pkl`, `<dataset_root>/robotap`, and so on.
+- **Released weights** ([HF](https://huggingface.co/aharley/alltracker)): `alltracker.pth`
+  (full mix) and `alltracker_kub.pth` (Kubric only). The Kubric-only checkpoint serves as the
+  synthetic-only baseline.
+
+### Compatibility notes
+
+- DiTracker pins `pytorch_lightning==1.6.0`, but AllTracker needs 2.4.0 and `lightning_fabric`.
+  We use only DiTracker's diffusers fork and `VDMEncoder`, so a single env with AllTracker's
+  requirements works. DiTracker's package is installed with `--no-deps`.
+- AllTracker imports its own top-level `datasets` package. Hugging Face `datasets` must not
+  be installed in the same env.
+- CogVideoX-2B uses fixed sin-cos positional embeddings, and the fork recomputes them for
+  other sizes ([embeddings.py:L736-L755](../../external/DiTracker/diffusers/src/diffusers/models/embeddings.py#L736-L755)).
+  So 384×512 inputs run, but the paper used 480×720. Feature quality at 384×512 is checked in P1.
+
+## Design
+
+New code lives in `models/DiTallTracker/ditalltracker/`. Upstream files are not edited.
+
+1. **`dit_features.py`**
+   - Wraps `VDMEncoder` (imported from the editable `external/DiTracker` install).
+   - Applies DiTracker's LoRA config.
+   - Caches the empty-prompt T5 embedding to disk, so T5-XXL is not loaded on every run.
+2. **`net.py`: `DiTAllTracker(nets.alltracker.Net)`**
+   - `get_fmaps` override:
+     - Runs the DiT in chunks of [frame 0 + up to 12 frames].
+     - Upsamples Q and K (64 + 64 channels) from stride 16 to stride 8.
+     - Concatenates them onto AllTracker's feature maps along the channel dim. The existing
+       window slicing (`fmaps[:, 0]` as anchor, `fmaps[:, ara]` as targets) in `forward` and
+       `forward_sliding` then carries them unchanged.
+   - `forward_window` override:
+     - Splits the channels and runs the original path on the AllTracker channels.
+     - Adds a `DiTCorrBlock`: anchor Q · target K / √64, a 5-level pyramid by area-pooling K,
+       sampling of the (2r+1)² window at `coords1 + flow`, and a softmax over each level's
+       window. This matches DiTracker's cost and adds 405 channels.
+     - There is no query support patch: in the dense setting, neighbouring query pixels play that role.
+   - Fusion:
+     - `motion_encoder.convc1` output += `convc1_dit(dit_corr)`, where `convc1_dit` is a new
+       1×1 conv, zero-initialised.
+     - This is concat fusion written as an additive branch. At step 0 the model reproduces
+       `alltracker.pth` exactly.
+3. **`train_ditalltracker.py`**: a copy of `train_stage1.py`; the original is not edited.
+   - Loads `alltracker.pth` with `strict=False`, so only the new modules start untrained.
+   - Wraps the DiT in LoRA and runs under bf16 autocast.
+   - Learning rates: pretrained AllTracker parameters at 1e-5 (AllTracker's stage-2 rate);
+     LoRA and `convc1_dit` at 1e-4.
+   - Defaults to 50k steps, with crops divisible by 16.
+   - Reuses `forward_batch_sparse` and AllTracker's losses.
+4. **`eval_ditalltracker.py`**: a copy of `test_dense_on_sparse.py` that loads DiTAllTracker
+   plus its LoRA weights.
+5. **Slurm scripts:** `train.sbatch` and `eval.sbatch`.
+   - The default GPU is L40S. A40 or A100 are selected with
+     `sbatch --gres=gpu:<type>:<n>` at submit time.
+
+## Phases
+
+- **P0, done:** this plan, the README, and the env and download scripts
+  (`models/DiTallTracker/scripts/`).
+- **P1, smoke test on a GPU node:**
+  - Load `alltracker.pth` and run its demo.
+  - Run `VDMEncoder` on 13 frames at 384×512. Expected shapes: Q and K are [1, 13, 64, 24, 32].
+- **P2:** `dit_features.py`, `net.py`, `train_ditalltracker.py`, `eval_ditalltracker.py`,
+  `train.sbatch` and `eval.sbatch`.
+- **P3:** a debug run (`MAX_STEPS=200`), then the full 50k-step run.
+- **P4, evaluation:**
+  - TAP-Vid-DAVIS and corrupted DAVIS (the ImageNet-C code in `external/DiTracker/robustness`).
+  - Baselines: `alltracker.pth`, `alltracker_kub.pth`, and the released DiTracker (CoTracker3 head).
+  - Then register the model in this repo's benchmark (`configs/trackers.json`,
+    `tracking_benchmark/adapters/run_rgb_tracker.py`).
+
+## Verification
+
+- **P0:** `bash -n` on every script, and `sbatch --test-only` on every sbatch.
+- **After the env build:**
+  `PYTHONPATH=external/alltracker python -c "import nets.alltracker, peft, diffusers; from cotracker.models.core.cotracker.feature_extractor import VDMEncoder"`.
+- **P2:**
+  - With zero-initialised `convc1_dit`, DiTAllTracker's output equals AllTracker's on the
+    demo video (max |Δflow| ≈ 0).
+  - Overfitting a handful of Kubric clips drives the loss down.
+- **P4:** DAVIS AJ, δ_avg and OA from `eval_ditalltracker.py`, compared with the baselines on the same split.
+
+## Risks
+
+- **Memory and speed:** CogVideoX-2B plus dense AllTracker. The 56-frame Kubric clips may not
+  fit in 48 GB. The fallback is to train on `kubric_au` only.
+- **Resolution:** the DiT grid is effectively stride 16, which may limit fine localisation.
+  The ResNet cost path is kept to recover detail.
+- **Init RAM:** T5-XXL takes a lot of RAM at init, which is why the prompt embedding is cached.
+- **Mismatch with the paper:** 384×512 instead of 480×720 may weaken the DiT features. Check
+  in P1, and train at 480×720 if needed.

@@ -9,3 +9,9 @@ A running list of items that need to be verified after code is added by agents. 
 2. visualize point tracking outputs of initial integration
 
 3. verify the README "DiTracker -> AllTracker Integration" clone steps on a fresh clone (both checkouts succeed and `external/DiTracker/checkpoint/` contains the weights)
+
+4. after `build_env.sbatch`, check the log ends with SETUP_DONE (both `nets.alltracker` and DiTracker's `VDMEncoder` import in the `ditalltracker` env)
+
+5. after `download.sbatch`, check `data/alltracker/kubric_au`, `data/alltracker/ce64/kublong` and `data/tapvid_davis/tapvid_davis.pkl` exist (the archive layouts were not checked before writing the script)
+
+6. in the P1 smoke test, check CogVideoX-2B Q/K at 384×512 have shape [1, T, 64, 24, 32] and look reasonable (the paper used 480×720)

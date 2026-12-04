@@ -64,7 +64,10 @@ frozen, LoRA-adapted video diffusion transformer (CogVideoX-2B, attention Q/K at
 head 2) into a tracking head, using the
 [AllTracker](https://github.com/aharley/alltracker) head
 ([arXiv 2506.07310](https://arxiv.org/abs/2506.07310)) instead of CoTracker3.
-So far only the upstream sources are fetched; no integration code exists yet.
+The environment, download, training and evaluation steps are in
+[models/DiTallTracker/README.md](models/DiTallTracker/README.md), and the design is in
+[.claude/claude_plans/DiTallTracker_integration.md](.claude/claude_plans/DiTallTracker_integration.md).
+The env and download scripts exist; the model and training code does not yet.
 
 ### Downloads
 
@@ -83,32 +86,22 @@ If `external/alltracker` already exists from the benchmark setup, it is the same
 The DiTracker clone includes its released weights in `external/DiTracker/checkpoint/`
 (`model.pth`, ~98 MB, and `pytorch_lora_weights.safetensors`, ~69 MB).
 
-Not yet downloaded: the CogVideoX-2B backbone, AllTracker training data (Kubric from
-[huggingface.co/datasets/aharley/alltracker_data](https://huggingface.co/datasets/aharley/alltracker_data))
-and the evaluation sets (TAP-Vid-DAVIS, ITTO-MOSE). Commands will be added here once
-they are run and checked.
+Weights, CogVideoX-2B, Kubric and TAP-Vid-DAVIS are fetched by a Slurm job; see
+[Download weights and data](models/DiTallTracker/README.md#4-download-weights-and-data).
 
 ### Environment Setup
 
-Not built yet. Each upstream uses its own environment (AllTracker: Python 3.12;
-DiTracker: Python 3.11 plus the modified `diffusers` fork bundled in
-`external/DiTracker/diffusers/`), separate from the benchmark `.venv`. On the cluster
-they will be built through a Slurm batch script rather than on the login node.
-
-Code locations relevant to the integration:
-
-- `external/alltracker/nets/alltracker.py`: `get_fmaps` builds the stride-8 features;
-  `forward_window` builds the `CorrBlock` cost that feeds the update block.
-- `external/DiTracker/cotracker/models/core/cotracker/feature_extractor.py`:
-  `VDMEncoder` extracts per-frame DiT query/key maps.
+See [Environment Setup](models/DiTallTracker/README.md#environment-setup): one conda env,
+`ditalltracker`, built by `models/DiTallTracker/scripts/build_env.sbatch`.
 
 ### Training
 
-Not started.
+Not implemented yet (Phase 2); planned commands are in
+[Training Scripts](models/DiTallTracker/README.md#training-scripts).
 
 ### Evaluation
 
-Not started.
+Not implemented yet (Phase 2); see [Evaluation](models/DiTallTracker/README.md#evaluation).
 
 ### Visualization
 

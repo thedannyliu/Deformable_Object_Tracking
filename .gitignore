@@ -140,3 +140,6 @@ __pycache__/
 !/docs/experiments/2026-10-28-vr-fair100/per_asset_official_metrics.csv
 !/docs/experiments/2026-10-28-vr-fair100/publication_audit.json
 !/tracking_benchmark/core/setup.py
+
+# DiTallTracker Slurm logs
+models/DiTallTracker/logs/
