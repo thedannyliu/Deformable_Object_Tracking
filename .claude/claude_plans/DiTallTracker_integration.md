@@ -20,6 +20,8 @@ Decisions made so far:
 
 - The head starts from the released `alltracker.pth`, rather than being trained from scratch on Kubric.
 - Training targets L40S 48 GB GPUs, with A40 and A100 as drop-in alternatives. The Quadro RTX 6000 (Turing) has no native bf16, so it is not a target.
+- Training runs at 384×512 (height × width), AllTracker's resolution for 24-frame Kubric. The 56-frame clips keep AllTracker's 256×384.
+- Training uses 2 GPUs: one trains on 24-frame clips and the other on 56-frame clips, as AllTracker's script already does for 2 GPUs.
 
 Pinned sources (`configs/trackers.json`): AllTracker `e755313`, DiTracker `54fe297`, both
 in the git-ignored `external/`. Links below into `external/` resolve only after cloning.
@@ -100,12 +102,17 @@ New code lives in `models/DiTallTracker/ditalltracker/`. Upstream files are not 
      - Upsamples Q and K (64 + 64 channels) from stride 16 to stride 8.
      - Concatenates them onto AllTracker's feature maps along the channel dim. The existing
        window slicing (`fmaps[:, 0]` as anchor, `fmaps[:, ara]` as targets) in `forward` and
-       `forward_sliding` then carries them unchanged.
+       `forward_sliding` then carries them unchanged. Q must go only on the anchor frame and K only on the target frames.
    - `forward_window` override:
      - Splits the channels and runs the original path on the AllTracker channels.
      - Adds a `DiTCorrBlock`: anchor Q · target K / √64, a 5-level pyramid by area-pooling K,
        sampling of the (2r+1)² window at `coords1 + flow`, and a softmax over each level's
        window. This matches DiTracker's cost and adds 405 channels.
+     - Converts both cost volumes to fp32 once, when they are built. Without this, training runs
+       out of memory on an L40S (see [Memory and compute](#memory-and-compute)). Use a `CorrBlock`
+       subclass that runs `self.corr_pyramid = [c.float() for c in self.corr_pyramid]` after
+       `super().__init__()`. Overriding `corr` has no effect, because upstream calls
+       `CorrBlock.corr` by class name.
      - There is no query support patch: in the dense setting, neighbouring query pixels play that role.
    - Fusion:
      - `motion_encoder.convc1` output += `convc1_dit(dit_corr)`, where `convc1_dit` is a new
@@ -117,13 +124,53 @@ New code lives in `models/DiTallTracker/ditalltracker/`. Upstream files are not 
    - Wraps the DiT in LoRA and runs under bf16 autocast.
    - Learning rates: pretrained AllTracker parameters at 1e-5 (AllTracker's stage-2 rate);
      LoRA and `convc1_dit` at 1e-4.
-   - Defaults to 50k steps, with crops divisible by 16.
+   - Defaults to 50k steps, with 384×512 crops (256×384 for the 56-frame clips).
    - Reuses `forward_batch_sparse` and AllTracker's losses.
 4. **`eval_ditalltracker.py`**: a copy of `test_dense_on_sparse.py` that loads DiTAllTracker
    plus its LoRA weights.
-5. **Slurm scripts:** `train.sbatch` and `eval.sbatch`.
+5. **Slurm scripts:** `train.sbatch`, `train_24f_1gpu.sbatch` and `eval.sbatch`.
    - The default GPU is L40S. A40 or A100 are selected with
      `sbatch --gres=gpu:<type>:<n>` at submit time.
+   - `train.sbatch` requests 2 GPUs on one node for 8 hours. The `coc-ice` QoS allows 960 GPU-minutes
+     per job, so 8 hours is the longest a 2-GPU job can run.
+   - 50k steps take roughly 57 hours at about 4.1 s per step (measured on one GPU with similar variants,
+     not this exact design), so expect about 8 jobs. Each job resumes from the last checkpoint with
+     `--init_dir`, `--load_optimizer`, `--load_scheduler` and `--load_step`.
+   - Save every 500 steps instead of 2000, and leave the frozen CogVideoX weights out of the checkpoints.
+   - `train_24f_1gpu.sbatch` is a separate experiment: 1 GPU, 24-frame Kubric clips only, at 384×512.
+     - It runs the same `train_ditalltracker.py` under its own `--exp` name. With 1 GPU, the script
+       already uses only the 24-frame clips.
+     - It requests 16 hours, the longest a 1-GPU job can run. 50k steps take roughly 50 hours at about
+       3.6 s per step (same caveat as above), so expect about 4 jobs.
+     - It sees one clip per step instead of two, so differences from the 2-GPU run are not due to clip
+       length alone.
+
+## Memory and compute
+
+Peak VRAM of one training step on an L40S (45 GiB usable), batch size 1, bf16, with LoRA and
+AdamW. Measured with random weights and a stand-in loss, since memory depends on tensor shapes.
+Values marked "est." add the measured DiT overhead to a measured AllTracker-only run.
+
+| Variant | 24 frames, 384×512 | 56 frames, 256×384 |
+|---|---|---|
+| AllTracker alone | 32.4 GiB | 33.0 GiB |
+| Q/K concatenated into AllTracker's cost, 1 head (64 channels) | 37.8 GiB | 38.8 GiB |
+| Q/K concatenated into AllTracker's cost, all 30 heads (1920 channels) | 38.7 GiB | 40.2 GiB |
+| Separate Q/K volume, without the fp32 fix | out of memory | out of memory |
+| **Separate Q/K volume, with the fp32 fix (this design)** | **~37 GiB (est.)** | **~40 GiB (est.)** |
+
+- **Most of the added cost is CogVideoX itself.** Its transformer and VAE weights take 4.1 GiB, and
+  LoRA training keeps another 1.3 GiB (24 frames) for the backward pass. Any use of Q/K pays for
+  the weights, including seeding the initial flow.
+- **Compute (24 frames):** a forward pass goes from about 5 to 147 TFLOPs, of which the VAE is about
+  82 and the DiT about 60. A training step with 1-head concatenation goes from 0.6 s to 3.6 s.
+- **The fp32 fix:** under bf16 autocast, AllTracker's `grid_sample` converts the cost volume to fp32
+  on every refinement iteration and keeps each copy for the backward pass. Converting once saved
+  9.4 GiB with the separate volume (24 frames, AllTracker only), and the flow output was identical.
+- **Why not concatenate into one volume:** it is cheap, but the result is the AllTracker cost plus
+  the Q·K cost, so the two cannot be weighted or softmaxed separately.
+- **Possible further saving:** about 1.7 GiB (calculated) by not loading DiT blocks 18–29 and the
+  VAE decoder, which are never run.
 
 ## Phases
 
@@ -133,8 +180,9 @@ New code lives in `models/DiTallTracker/ditalltracker/`. Upstream files are not 
   - Load `alltracker.pth` and run its demo.
   - Run `VDMEncoder` on 13 frames at 384×512. Expected shapes: Q and K are [1, 13, 64, 24, 32].
 - **P2:** `dit_features.py`, `net.py`, `train_ditalltracker.py`, `eval_ditalltracker.py`,
-  `train.sbatch` and `eval.sbatch`.
-- **P3:** a debug run (`MAX_STEPS=200`), then the full 50k-step run.
+  `train.sbatch`, `train_24f_1gpu.sbatch` and `eval.sbatch`.
+- **P3:** a debug run (`MAX_STEPS=200`), then the full 50k-step run, for both the 2-GPU and the 1-GPU experiment. Check the debug run's peak VRAM
+  against the estimates in [Memory and compute](#memory-and-compute).
 - **P4, evaluation:**
   - TAP-Vid-DAVIS and corrupted DAVIS (the ImageNet-C code in `external/DiTracker/robustness`).
   - Baselines: `alltracker.pth`, `alltracker_kub.pth`, and the released DiTracker (CoTracker3 head).
@@ -154,10 +202,12 @@ New code lives in `models/DiTallTracker/ditalltracker/`. Upstream files are not 
 
 ## Risks
 
-- **Memory and speed:** CogVideoX-2B plus dense AllTracker. The 56-frame Kubric clips may not
-  fit in 48 GB. The fallback is to train on `kubric_au` only.
+- **Memory and speed:** the full design should fit on an L40S with the fp32 fix, but only its parts
+  have been measured. The 56-frame Kubric clips are the tightest case, at about 40 of 45 GiB. The
+  fallback is to train on `kubric_au` only.
 - **Resolution:** the DiT grid is effectively stride 16, which may limit fine localisation.
   The ResNet cost path is kept to recover detail.
 - **Init RAM:** T5-XXL takes a lot of RAM at init, which is why the prompt embedding is cached.
 - **Mismatch with the paper:** 384×512 instead of 480×720 may weaken the DiT features. Check
-  in P1, and train at 480×720 if needed.
+  in P1. Training at 480×720 is not a ready fallback: AllTracker alone ran out of memory there on an
+  L40S (24 frames, without the fp32 fix). Retest with the fix before relying on it.
