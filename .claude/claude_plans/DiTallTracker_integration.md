@@ -1,6 +1,6 @@
 # DiTallTracker
 
-Plan for reproducing DiTracker with the AllTracker head instead of CoTracker3.
+Plan for reproducing DiTracker with the AllTracker head instead of CoTracker3. Update the copied alltracker code at [models/DiTallTracker/](../../models/DiTallTracker/). Redownload or move any DiTracker components over so that all of the code for DiTallTracker lives in [models/DiTallTracker/](../../models/DiTallTracker/).
 Environment and run commands: [models/DiTallTracker/README.md](../../models/DiTallTracker/README.md).
 
 ## Context
@@ -25,6 +25,8 @@ Decisions made so far:
 
 Pinned sources (`configs/trackers.json`): AllTracker `e755313`, DiTracker `54fe297`, both
 in the git-ignored `external/`. Links below into `external/` resolve only after cloning.
+DiTallTracker uses the AllTracker copy in `models/DiTallTracker/`. The clone in `external/alltracker`
+stays unmodified, because the benchmark's AllTracker baseline runs from it.
 
 ## What the upstream code does
 
@@ -90,7 +92,7 @@ in the git-ignored `external/`. Links below into `external/` resolve only after 
 
 ## Design
 
-New code lives in `models/DiTallTracker/ditalltracker/`. Upstream files are not edited.
+New code lives in `models/DiTallTracker/ditalltracker/`. The clones in `external/` are not edited.
 
 1. **`dit_features.py`**
    - Wraps `VDMEncoder` (imported from the editable `external/DiTracker` install).
@@ -126,9 +128,24 @@ New code lives in `models/DiTallTracker/ditalltracker/`. Upstream files are not 
      LoRA and `convc1_dit` at 1e-4.
    - Defaults to 50k steps, with 384×512 crops (256×384 for the 56-frame clips).
    - Reuses `forward_batch_sparse` and AllTracker's losses.
+   - Reuses DiTracker checkpointing: AllTracker's save function writes the whole model, so our copy needs the same filtering as DiTracker. Without it, each checkpoint would be about 4.7 GB instead of 0.4 GB.
 4. **`eval_ditalltracker.py`**: a copy of `test_dense_on_sparse.py` that loads DiTAllTracker
    plus its LoRA weights.
-5. **Slurm scripts:** `train.sbatch`, `train_24f_1gpu.sbatch` and `eval.sbatch`.
+5. **Slurm scripts:** `train_quick.sbatch`, `train.sbatch`, `train_24f_1gpu.sbatch` and `eval.sbatch`.
+   - `train_quick.sbatch` runs first, to check early whether the Q/K features help: 1 GPU, 24-frame Kubric
+     clips at 384×512, 2,000 steps.
+     - **Reuse DiTracker's released LoRA and freeze CogVideoX.** The weights in `external/DiTracker/checkpoint/`
+       are already trained for point matching, so only the tracking head has to learn.
+     - **Train an AllTracker-only control** for the same 2,000 steps, with the same seed. Fine-tuning on
+       Kubric alone can shift the scores, so compare against the control as well as the original `alltracker.pth`.
+     - **Set `--max_steps 2000`** so the learning-rate schedule finishes. Stopping a 50k run early would test
+       the model at a high learning rate.
+     - **Compare on DAVIS and corrupted DAVIS** (severity 2, as in the paper), where the Q/K features should help
+       most. AllTracker's README says scores vary by about ±0.1 between runs.
+     - **Time:** about 1.4 h for DiTallTracker (2.4 s per step) and 20 min for the control (0.6 s per step), measured
+       on an L40S without data loading. Request 4 hours to run both in one job.
+     - **Next step:** a clear win over the control justifies the longer runs below. A tie is inconclusive after
+       so few steps, and a clear loss means checking for a bug first.
    - The default GPU is L40S. A40 or A100 are selected with
      `sbatch --gres=gpu:<type>:<n>` at submit time.
    - `train.sbatch` requests 2 GPUs on one node for 8 hours. The `coc-ice` QoS allows 960 GPU-minutes
@@ -151,13 +168,13 @@ Peak VRAM of one training step on an L40S (45 GiB usable), batch size 1, bf16, w
 AdamW. Measured with random weights and a stand-in loss, since memory depends on tensor shapes.
 Values marked "est." add the measured DiT overhead to a measured AllTracker-only run.
 
-| Variant | 24 frames, 384×512 | 56 frames, 256×384 |
-|---|---|---|
-| AllTracker alone | 32.4 GiB | 33.0 GiB |
-| Q/K concatenated into AllTracker's cost, 1 head (64 channels) | 37.8 GiB | 38.8 GiB |
-| Q/K concatenated into AllTracker's cost, all 30 heads (1920 channels) | 38.7 GiB | 40.2 GiB |
-| Separate Q/K volume, without the fp32 fix | out of memory | out of memory |
-| **Separate Q/K volume, with the fp32 fix (this design)** | **~37 GiB (est.)** | **~40 GiB (est.)** |
+| Variant                                                               | 24 frames, 384×512 | 56 frames, 256×384 |
+| --------------------------------------------------------------------- | ------------------ | ------------------ |
+| AllTracker alone                                                      | 32.4 GiB           | 33.0 GiB           |
+| Q/K concatenated into AllTracker's cost, 1 head (64 channels)         | 37.8 GiB           | 38.8 GiB           |
+| Q/K concatenated into AllTracker's cost, all 30 heads (1920 channels) | 38.7 GiB           | 40.2 GiB           |
+| Separate Q/K volume, without the fp32 fix                             | out of memory      | out of memory      |
+| **Separate Q/K volume, with the fp32 fix (this design)**              | **~37 GiB (est.)** | **~40 GiB (est.)** |
 
 - **Most of the added cost is CogVideoX itself.** Its transformer and VAE weights take 4.1 GiB, and
   LoRA training keeps another 1.3 GiB (24 frames) for the backward pass. Any use of Q/K pays for
@@ -180,8 +197,8 @@ Values marked "est." add the measured DiT overhead to a measured AllTracker-only
   - Load `alltracker.pth` and run its demo.
   - Run `VDMEncoder` on 13 frames at 384×512. Expected shapes: Q and K are [1, 13, 64, 24, 32].
 - **P2:** `dit_features.py`, `net.py`, `train_ditalltracker.py`, `eval_ditalltracker.py`,
-  `train.sbatch`, `train_24f_1gpu.sbatch` and `eval.sbatch`.
-- **P3:** a debug run (`MAX_STEPS=200`), then the full 50k-step run, for both the 2-GPU and the 1-GPU experiment. Check the debug run's peak VRAM
+  `train_quick.sbatch`, `train.sbatch`, `train_24f_1gpu.sbatch` and `eval.sbatch`.
+- **P3:** the quick run (`train_quick.sbatch`). If it looks promising, a debug run (`MAX_STEPS=200`), then the full 50k-step run, for both the 2-GPU and the 1-GPU experiment. Check the debug run's peak VRAM
   against the estimates in [Memory and compute](#memory-and-compute).
 - **P4, evaluation:**
   - TAP-Vid-DAVIS and corrupted DAVIS (the ImageNet-C code in `external/DiTracker/robustness`).
@@ -193,7 +210,7 @@ Values marked "est." add the measured DiT overhead to a measured AllTracker-only
 
 - **P0:** `bash -n` on every script, and `sbatch --test-only` on every sbatch.
 - **After the env build:**
-  `PYTHONPATH=external/alltracker python -c "import nets.alltracker, peft, diffusers; from cotracker.models.core.cotracker.feature_extractor import VDMEncoder"`.
+  `PYTHONPATH=models/DiTallTracker python -c "import nets.alltracker, peft, diffusers; from cotracker.models.core.cotracker.feature_extractor import VDMEncoder"`.
 - **P2:**
   - With zero-initialised `convc1_dit`, DiTAllTracker's output equals AllTracker's on the
     demo video (max |Δflow| ≈ 0).

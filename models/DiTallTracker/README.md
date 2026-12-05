@@ -1,162 +1,138 @@
-# AllTracker: Efficient Dense Point Tracking at High Resolution
+# DiTallTracker README
 
-**[[Paper](https://arxiv.org/abs/2506.07310)] [[Project Page](https://alltracker.github.io/)] [[Gradio Demo](https://huggingface.co/spaces/aharley/alltracker)]**
+Integrating DiTracker ideas into AllTracker. This feeds the matching cost from a frozen,
+LoRA-adapted CogVideoX-2B into the dense AllTracker head. The head is fine-tuned from the
+released AllTracker weights.
 
-<img src='https://alltracker.github.io/images/monkey.jpg'>
+- Papers: [DiTracker](https://arxiv.org/abs/2512.20606) ([project](https://cvlab-kaist.github.io/DiTracker/)),
+  [AllTracker](https://arxiv.org/abs/2506.07310).
+- Design, findings and phases: [.claude/claude_plans/DiTallTracker_integration.md](../../.claude/claude_plans/DiTallTracker_integration.md).
 
-**AllTracker is a point tracking model which is faster and more accurate than other similar models, while also producing dense output at high resolution.**
+Status: environment and download scripts are ready. Training and evaluation code is
+Phase 2 and not yet written; the commands for it below are marked **(P2)**.
 
-AllTracker estimates long-range point tracks by way of estimating the flow field between a query frame and every other frame of a video. Unlike existing point tracking methods, our approach delivers high-resolution and dense (all-pixel) correspondence fields, which can be visualized as flow maps. Unlike existing optical flow methods, our approach corresponds one frame to hundreds of subsequent frames, rather than just the next frame.
+Run every command from the repository root.
 
-We are actively adding to this repo, but please ping or open an issue if you notice something missing or broken. The demo (at least) should work for everyone!
+## Environment Setup
 
+### 1. Clone the pinned upstream sources
 
-## Env setup
+Both repos are pinned in `configs/trackers.json` and live in git-ignored `external/`. DiTallTracker uses
+its own copy of AllTracker's code, in this folder ([upstream README](README_alltracker.md)). The unmodified clone in
+`external/alltracker` is for the benchmark's AllTracker baseline.
 
-Install miniconda:
-```
-mkdir -p ~/miniconda3
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
-bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
-rm ~/miniconda3/miniconda.sh
-source ~/miniconda3/bin/activate
-conda init
-```
-
-Set up a fresh conda environment for AllTracker:
-
-```
-conda create -n alltracker python=3.12.8
-conda activate alltracker
-pip install -r requirements.txt
+```sh
+git clone https://github.com/aharley/alltracker.git external/alltracker
+git -C external/alltracker checkout e7553135e7b361590dbccd10e2b274b024f41cd6
+git clone https://github.com/cvlab-kaist/DiTracker.git external/DiTracker
+git -C external/DiTracker checkout 54fe2978e94300ad1c0f4ede7e4fad0f4d317327
 ```
 
-## Running the demo
+### 2. Build the conda env
 
-Download the sample video:
-```
-cd demo_video
-sh download_video.sh
-cd ..
-```
+This builds the `ditalltracker` env as a CPU Slurm job; no GPU is needed, since nothing is
+compiled. It installs Python 3.11 and torch 2.6.0 (CUDA 12.4), AllTracker's requirements,
+DiTracker's modified `diffusers`, and `transformers` and `peft`. At the end it checks that
+`nets.alltracker` and `VDMEncoder` import.
 
-Run the demo:
-```
-python demo.py --mp4_path ./demo_video/monkey.mp4
-```
-The demo script will automatically download the model weights from [huggingface](https://huggingface.co/aharley/alltracker/tree/main) if needed.
-
-For a fancier visualization, giving a side-by-side view of the input and output, try this:
-```
-python demo.py --mp4_path ./demo_video/monkey.mp4 --query_frame 32 --conf_thr 0.01 --bkg_opacity 0.0 --rate 2 --hstack --query_frame 16
+```sh
+mkdir -p models/DiTallTracker/logs
+sbatch models/DiTallTracker/scripts/build_env.sbatch
+tail -f models/DiTallTracker/logs/build_env_<jobid>.out     # ends with SETUP_DONE
 ```
 
+The default account and QoS are `coc` / `coc-ice`. Override them at submit time if yours
+differ, for example `sbatch -A <account> -q <qos> ...`.
 
+### 3. Activate
 
-
-## Training
-
-AllTracker is trained in two stages: Stage 1 is kubric alone; Stage 2 is a mix of datasets. This 2-stage regime enables fair comparisons with models that train only on Kubric. 
-
-### Data prep
-
-Start by downloding Kubric. 
-
-- 24-frame data: [kubric_au.tar.gz](https://huggingface.co/datasets/aharley/alltracker_data/resolve/main/kubric_au.tar.gz?download=true)
-
-- 64-frame data: [part1](https://huggingface.co/datasets/aharley/alltracker_data/resolve/main/ce64_kub_aa?download=true), [part2](https://huggingface.co/datasets/aharley/alltracker_data/resolve/main/ce64_kub_ab?download=true), [part3](https://huggingface.co/datasets/aharley/alltracker_data/resolve/main/ce64_kub_ac?download=true)
-
-Merge the parts by concatenating:
-```
-cat ce64_kub_aa ce64_kub_ab ce64_kub_ac > ce64_kub.tar.gz
+```sh
+module load anaconda3
+conda activate ditalltracker
+export PYTHONPATH=$PWD/models/DiTallTracker:$PYTHONPATH     # AllTracker's nets/, datasets/, utils/
 ```
 
-The 24-frame Kubric data is a torch export of the official `kubric-public/tfds/movi_f/512x512` data.
+Don't `pip install datasets` (Hugging Face) into this env. It shadows AllTracker's own
+`datasets/` package.
 
-With Kubric, you can skip the other datasets and start training Stage 1.
+### 4. Download weights and data
 
-Download the rest of the point tracking datasets from [here](https://huggingface.co/datasets/aharley/alltracker_data/tree/main). There you will find 24-frame datasets, `ce24*.tar.gz`, and 64-frame datasets, `ce64*.tar.gz`. Some of the datasets are large, and they are split into parts, so you need to create the full files by concatenating. 
+This is a CPU Slurm job, about 50 GB in total. It skips anything already present and deletes
+archives after extracting them.
 
-On disk, the point tracking datasets should look like this:
-```
-data/
-├── ce24/
-│   ├── drivingpt/
-│   ├── fltpt/
-│   ├── monkapt/
-│   ├── springpt/
-├── ce64/
-│   ├── drivingpt/
-│   ├── kublong/
-│   ├── monkapt/
-│   ├── podlong/
-│   ├── springpt/
-├── dynamicreplica/
-├── kubric_au/
+```sh
+sbatch models/DiTallTracker/scripts/download.sbatch                                   # everything
+sbatch --export=ALL,WHAT="weights davis" models/DiTallTracker/scripts/download.sbatch # a subset
 ```
 
-Download the optical flow datasets from the official websites: [FlyingChairs, FlyingThings3D, Monkaa, Driving](https://lmb.informatik.uni-freiburg.de/resources/datasets) [AutoFlow](https://autoflow-google.github.io/), [SPRING](https://spring-benchmark.org/), [VIPER](https://playing-for-benchmarks.org/download/), [HD1K](http://hci-benchmark.iwr.uni-heidelberg.de/), [KITTI](https://www.cvlibs.net/datasets/kitti/eval_scene_flow.php?benchmark=flow), [TARTANAIR](https://theairlab.org/tartanair-dataset/). 
+| `WHAT` item | Destination | Size |
+|---|---|---|
+| `weights` | `checkpoints/alltracker.pth`, `checkpoints/alltracker_kub.pth` | 66 MB each |
+| `cogvideox` | `checkpoints/cogvideox-2b/` ([zai-org/CogVideoX-2b](https://huggingface.co/zai-org/CogVideoX-2b)) | ~14 GB |
+| `kubric24` | `data/alltracker/kubric_au/` (24-frame Kubric) | ~8 GB |
+| `kubric64` | `data/alltracker/ce64/kublong/` (56-frame Kubric) | ~27 GB |
+| `davis` | `data/tapvid_davis/tapvid_davis.pkl` | small |
 
+The Kubric archives come from
+[aharley/alltracker_data](https://huggingface.co/datasets/aharley/alltracker_data) and DAVIS
+from [TAP-Vid](https://github.com/google-deepmind/tapnet/tree/main/tapnet/tapvid). The job
+fails with a list of paths if an archive unpacks to a different layout than expected.
 
-### Stage 1
+The DiTracker reference weights are already in `external/DiTracker/checkpoint/`.
 
-Stage 1 is to train the model for 200k steps on Kubric. 
+### 5. GPU smoke test (P1)
 
+Start an interactive L40S session:
+
+```sh
+salloc -A coc -q coc-ice -p coc-gpu --gres=gpu:l40s:1 -c 8 --mem=64G -t 01:00:00
 ```
-export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7; python train_stage1.py  --mixed_precision --lr 5e-4 --max_steps 200000 --data_dir /data --exp "stage1abc" 
+
+Then, on the GPU node, after activating (step 3):
+
+```sh
+cd models/DiTallTracker && (cd demo_video && sh download_video.sh) && \
+  python demo.py --mp4_path ./demo_video/monkey.mp4 && cd ../..
 ```
 
-This should produce a tensorboard log in `./logs_train/`, and checkpoints in `./checkpoints/`, in folder names similar to "64Ai4i3_5e-4m_stage1abc_1318". (The 4-digit string at the end is a timecode indicating when the run began, to help make the filepaths unique.)
+## Training Scripts
 
-### Stage 2
+**(P2: not implemented yet.)** `train_ditalltracker.py` will be a copy of AllTracker's
+`train_stage1.py`, with the DiT cost branch added and the weights initialised from
+`checkpoints/alltracker.pth`. It is launched through `models/DiTallTracker/scripts/train.sbatch`.
 
-Stage 2 is to train the model for 400k steps on a mix of point tracking datasets and optical flow datasets. This stage initializes from the output of Stage 1.
+The default GPU is L40S 48 GB. To use another GPU, pass `--gres` at submit time; it overrides
+the `#SBATCH` line in the script. All three GPU types are on `coc-gpu`. Add `-p ice-gpu` to use
+that partition instead.
 
+```sh
+# L40S (default)
+sbatch models/DiTallTracker/scripts/train.sbatch
+# A40 (48 GB, slower)
+sbatch --gres=gpu:a40:1 models/DiTallTracker/scripts/train.sbatch
+# A100
+sbatch --gres=gpu:a100:1 models/DiTallTracker/scripts/train.sbatch
+
+# Short debug run on 1 GPU
+sbatch --export=ALL,MAX_STEPS=200,EXP=debug models/DiTallTracker/scripts/train.sbatch
+# Two GPUs (GPUS must match the --gres count)
+sbatch --gres=gpu:l40s:2 --export=ALL,GPUS=2 models/DiTallTracker/scripts/train.sbatch
 ```
-export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7; python train_stage2.py  --mixed_precision --init_dir '64Ai4i3_5e-4m_stage1abc_1318' --lr 1e-5 --max_steps 400000 --exp 'stage2abc'
-```
+
+Planned defaults: 50k steps on `kubric_au` and `ce64/kublong`, bf16, LoRA r=128 / α=64 on
+CogVideoX-2B blocks 0–17, and query/key taken from layer 17, head 2. Learning rates are 1e-5
+for the pretrained AllTracker weights and 1e-4 for LoRA and the new cost branch. Checkpoints
+go to `checkpoints/ditalltracker/<EXP>/`.
 
 ## Evaluation
 
-Test the model on point tracking datasets with a command like:
+**(P2: not implemented yet.)** `eval_ditalltracker.py` will be a copy of AllTracker's
+`test_dense_on_sparse.py`.
 
-```
-python test_dense_on_sparse.py --dname 'dav'
-```
-
-At the end, you should see:
-```
-da: 76.3,
-aj: 63.3,
-oa: 90.0,
-```
-which represent `d_avg` (accuracy), Average Jaccard, and Occlusion Accuracy. We find that small numerical issues (even across GPUs) may cause +- 0.1 fluctuation on these metrics. 
-
-Test it at higher resolution with the `image_size` arg, like: `--image_size 448 768`, which should produce `da: 78.8, aj: 65.9, oa: 90.2` or `--image_size 768 1024`, which should produce `da: 80.6, aj: 67.2, oa: 89.7`.
-
-Note that AJ and OA are not reliable metrics in all datasets, because not all datasets follow the same rules about visibility annotation.
-
-Dataloaders for all test datasets are in the repo, and can be run in sequence with a command like:
-```
-python test_dense_on_sparse.py --dname 'bad,cro,dav,dri,ego,hor,kin,rgb,rob'
-```
-but if you have multiple GPUs, we recomend running the tests in parallel.
-
-
-## Citation
-
-If you use this code for your research, please cite:
-
-```
-Adam W. Harley, Yang You, Xinglong Sun, Yang Zheng, Nikhil Raghuraman, Yunqi Gu, Sheldon Liang, Wen-Hsuan Chu, Achal Dave, Pavel Tokmakov, Suya You, Rares Ambrus, Katerina Fragkiadaki, Leonidas J. Guibas. AllTracker: Efficient Dense Point Tracking at High Resolution. ICCV 2025.
+```sh
+sbatch --export=ALL,CKPT=checkpoints/ditalltracker/<EXP> models/DiTallTracker/scripts/eval.sbatch
 ```
 
-Bibtex:
-```
-@inproceedings{harley2025alltracker,
-author    = {Adam W. Harley and Yang You and Xinglong Sun and Yang Zheng and Nikhil Raghuraman and Yunqi Gu and Sheldon Liang and Wen-Hsuan Chu and Achal Dave and Pavel Tokmakov and Suya You and Rares Ambrus and Katerina Fragkiadaki and Leonidas J. Guibas},
-title     = {All{T}racker: {E}fficient Dense Point Tracking at High Resolution}
-booktitle = {ICCV},
-year      = {2025}
-}
-```
+The default evaluation runs DAVIS (`--dname dav --dataset_root data`). Baselines on the same
+split are `checkpoints/alltracker.pth`, `checkpoints/alltracker_kub.pth` (Kubric-only), and
+DiTracker's released CoTracker3-head model.

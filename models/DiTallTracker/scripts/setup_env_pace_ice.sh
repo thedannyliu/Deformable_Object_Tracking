@@ -12,7 +12,7 @@ set -eo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 CONDA_SH="${CONDA_SH:-$(conda info --base)/etc/profile.d/conda.sh}"
 ENV_NAME="${ENV_NAME:-ditalltracker}"
-ALLTRACKER="$REPO_ROOT/external/alltracker"
+ALLTRACKER="$REPO_ROOT/models/DiTallTracker"   # our copy of the AllTracker code
 DITRACKER="$REPO_ROOT/external/DiTracker"
 
 for d in "$ALLTRACKER" "$DITRACKER"; do
