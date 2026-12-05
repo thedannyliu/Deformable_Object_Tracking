@@ -8,8 +8,16 @@ released AllTracker weights.
   [AllTracker](https://arxiv.org/abs/2506.07310).
 - Design, findings and phases: [.claude/claude_plans/DiTallTracker_integration.md](../../.claude/claude_plans/DiTallTracker_integration.md).
 
-Status: environment and download scripts are ready. Training and evaluation code is
-Phase 2 and not yet written; the commands for it below are marked **(P2)**.
+Status: the model, training and evaluation code are written and tested on short runs. The first real
+experiment is `train_quick.sh` (see [Training Scripts](#training-scripts)).
+
+| Code in `ditalltracker/` | What it does |
+|---|---|
+| `dit_features.py` | Frozen CogVideoX-2B + LoRA; returns Q and K features |
+| `net.py` | AllTracker with the extra Q·K matching cost |
+| `cogvideox_transformer.py` | DiTracker's modified CogVideoX transformer, copied here |
+| `train_ditalltracker.py`, `eval_ditalltracker.py` | Training and DAVIS evaluation |
+| `corruptions.py` | Image corruptions for corrupted DAVIS |
 
 Run every command from the repository root.
 
@@ -118,42 +126,25 @@ cd models/DiTallTracker && (cd demo_video && sh download_video.sh) && \
 
 ## Training Scripts
 
-**(P2: not implemented yet.)** `train_ditalltracker.py` will be a copy of AllTracker's
-`train_stage1.py`, with the DiT cost branch added and the weights initialised from
-`checkpoints/alltracker.pth`. It is launched through `models/DiTallTracker/scripts/train.sbatch`.
-
-The default GPU is L40S 48 GB. To use another GPU, pass `--gres` at submit time; it overrides
-the `#SBATCH` line in the script. All three GPU types are on `coc-gpu`. Add `-p ice-gpu` to use
-that partition instead.
+Run these from the repo root. Each is one experiment; logs go to `models/DiTallTracker/logs/`, checkpoints to
+`checkpoints/ditalltracker/<experiment>/`. A run that hits its time limit resumes when you submit it again.
 
 ```sh
-# L40S (default)
-sbatch models/DiTallTracker/scripts/train.sbatch
-# A40 (48 GB, slower)
-sbatch --gres=gpu:a40:1 models/DiTallTracker/scripts/train.sbatch
-# A100
-sbatch --gres=gpu:a100:1 models/DiTallTracker/scripts/train.sbatch
-
-# Short debug run on 1 GPU
-sbatch --export=ALL,MAX_STEPS=200,EXP=debug models/DiTallTracker/scripts/train.sbatch
-# Two GPUs (GPUS must match the --gres count)
-sbatch --gres=gpu:l40s:2 --export=ALL,GPUS=2 models/DiTallTracker/scripts/train.sbatch
+T=models/DiTallTracker/training/training_scripts
+sbatch $T/train_quick.sh     # 1 GPU, 5 h: do the Q/K features help? Start here
+sbatch $T/train_24f_1gpu.sh  # 1 GPU, 24-frame clips, 50k steps, about 4 jobs
+sbatch $T/train.sh           # 2 GPUs, 24- and 56-frame clips, 50k steps, about 8 jobs
 ```
 
-Planned defaults: 50k steps on `kubric_au` and `ce64/kublong`, bf16, LoRA r=128 / α=64 on
-CogVideoX-2B blocks 0–17, and query/key taken from layer 17, head 2. Learning rates are 1e-5
-for the pretrained AllTracker weights and 1e-4 for LoRA and the new cost branch. Checkpoints
-go to `checkpoints/ditalltracker/<EXP>/`.
+`train_quick.sh` fine-tunes AllTracker for 2,000 steps with and without the Q/K features, then scores both, plus the
+released AllTracker, on DAVIS. `train.sh` also needs the 56-frame Kubric clips (`--what kubric64` in step 4).
+
+Each script defaults to an L40S; add `--gres=gpu:a40:1` or `--gres=gpu:a100:1` to use another GPU.
 
 ## Evaluation
 
-**(P2: not implemented yet.)** `eval_ditalltracker.py` will be a copy of AllTracker's
-`test_dense_on_sparse.py`.
+Scores any checkpoint file or run folder on TAP-Vid-DAVIS, clean and with 4 corruptions at severity 2.
 
 ```sh
-sbatch --export=ALL,CKPT=checkpoints/ditalltracker/<EXP> models/DiTallTracker/scripts/eval.sbatch
+sbatch models/DiTallTracker/scripts/eval.sbatch checkpoints/alltracker_kub.pth checkpoints/ditalltracker/quick_dit
 ```
-
-The default evaluation runs DAVIS (`--dname dav --dataset_root data`). Baselines on the same
-split are `checkpoints/alltracker.pth`, `checkpoints/alltracker_kub.pth` (Kubric-only), and
-DiTracker's released CoTracker3-head model.

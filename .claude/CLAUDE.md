@@ -18,8 +18,6 @@ When using information gathered from the web, always cite your sources.
 
 ## Environments
 
-On the skynet cluster build any environments (especially those that use CUDA) using slurm batch scripts instead of using current node resources. Identify whether a GPU would be useful for such builds and ask the user to start slurm script themselves.
-
 ## Training
 
 When asked to create a training script for a new experiment, instead of editing the old script, copy over the code to a new file with a short but relevant name for the experiment.
