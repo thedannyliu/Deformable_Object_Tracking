@@ -14,6 +14,6 @@
     - replace f - feature vector for each query pixel/patch with upsampled Q
     - replace q - correlation vector with correlations calculated using CogVideoX's Q/K
 
-2. seed the initial flow/motion estimates with best correlated patches from using Q and K
+3. seed the initial flow/motion estimates with best correlated patches from using Q and K
 - next step up: train a small projection MLP to give initial estimates for 
-3. Using the empty T5 text embedding
+4. Using the empty T5 text embedding

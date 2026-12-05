@@ -19,3 +19,5 @@ A running list of items that need to be verified after code is added by agents. 
 7. look at point tracks from a trained DiTallTracker checkpoint on a few DAVIS videos (only the scores have been checked so far)
 
 8. corrupted DAVIS uses 4 of ImageNet-C's 15 corruptions, applied at 384×512, so its scores are not comparable with the DiTracker paper
+
+9. in the first `train_lora_8h.sh` log, check the `benchmark:` line: the chosen step count is sensible, peak memory is well under 48 GB, and the last step finishes before the 8 h limit. Its 2-GPU startup timing (shared between both GPUs) has not been run, since only 1 GPU was available for testing
