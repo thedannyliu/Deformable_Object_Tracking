@@ -90,6 +90,7 @@ class VideoData:
     visibs: torch.Tensor  # B,S,N
     valids: Optional[torch.Tensor] = None  # B,S,N
     dname: Optional[str] = None
+    seq_name: Optional[str] = None
 
 
 def collate_fn(batch):

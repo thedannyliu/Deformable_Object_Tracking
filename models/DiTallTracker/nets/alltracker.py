@@ -254,7 +254,7 @@ class Net(nn.Module):
             C = self.dim
             C2 = C
 
-        fmaps = self.get_fmaps(images_, B, T, sw, is_training).reshape(B,T,C,H8,W8)
+        fmaps = self.get_fmaps(images_, B, T, sw, is_training).reshape(B,T,-1,H8,W8)
         device = fmaps.device
 
         fmap_anchor = fmaps[:,0]
@@ -487,7 +487,7 @@ class Net(nn.Module):
             
         return full_flows, full_visconfs, all_flow_preds, all_visconf_preds
         
-    def forward_window(self, fmap1_single, fmaps2, visconfs8, iters=None, flowfeat=None, flows8=None, sw=None, is_training=False):
+    def forward_window(self, fmap1_single, fmaps2, visconfs8, iters=None, flowfeat=None, flows8=None, sw=None, is_training=False, corr_fn=None):
         B,S,C,H8,W8 = fmaps2.shape
         device = fmaps2.device
         dtype = fmaps2.dtype
@@ -502,7 +502,8 @@ class Net(nn.Module):
 
         visconfs8 = visconfs8.reshape(B*(S),2,H8,W8).contiguous()
 
-        corr_fn = CorrBlock(fmap1, fmap2, self.corr_levels, self.corr_radius)
+        if corr_fn is None:
+            corr_fn = CorrBlock(fmap1, fmap2, self.corr_levels, self.corr_radius)
 
         coords1 = self.coords_grid(B*(S), H8, W8, device=fmap1.device, dtype=dtype)
 

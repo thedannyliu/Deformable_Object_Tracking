@@ -15,6 +15,27 @@ Run every command from the repository root.
 
 ## Environment Setup
 
+### Rachel: PACE Ice
+
+- these are the commands I actually ran for the environment setup:
+
+```bash
+conda clean --all
+unset CC CXX F77 FC MPICC MPICXX MPIF77 MPIF90 CPATH LIBRARY_PATH CMAKE_PREFIX_PATH PKG_CONFIG_PATH
+export PIP_NO_CACHE_DIR=1
+bash models/DiTallTracker/scripts/setup_env_pace_ice.sh
+# activate newly created environment
+conda activate ditalltracker
+export PYTHONPATH=$PWD/models/DiTallTracker:$PYTHONPATH
+```
+
+- download data
+
+```bash
+export HF_HOME=/tmp/$USER/hf
+python models/DiTallTracker/scripts/download.py --what weights cogvideox kubric24 davis
+```
+
 ### 1. Clone the pinned upstream sources
 
 Both repos are pinned in `configs/trackers.json` and live in git-ignored `external/`. DiTallTracker uses
@@ -65,13 +86,13 @@ sbatch models/DiTallTracker/scripts/download.sbatch                             
 sbatch --export=ALL,WHAT="weights davis" models/DiTallTracker/scripts/download.sbatch # a subset
 ```
 
-| `WHAT` item | Destination | Size |
-|---|---|---|
-| `weights` | `checkpoints/alltracker.pth`, `checkpoints/alltracker_kub.pth` | 66 MB each |
-| `cogvideox` | `checkpoints/cogvideox-2b/` ([zai-org/CogVideoX-2b](https://huggingface.co/zai-org/CogVideoX-2b)) | ~14 GB |
-| `kubric24` | `data/alltracker/kubric_au/` (24-frame Kubric) | ~8 GB |
-| `kubric64` | `data/alltracker/ce64/kublong/` (56-frame Kubric) | ~27 GB |
-| `davis` | `data/tapvid_davis/tapvid_davis.pkl` | small |
+| `WHAT` item | Destination                                                                                       | Size       |
+| ----------- | ------------------------------------------------------------------------------------------------- | ---------- |
+| `weights`   | `checkpoints/alltracker.pth`, `checkpoints/alltracker_kub.pth`                                    | 66 MB each |
+| `cogvideox` | `checkpoints/cogvideox-2b/` ([zai-org/CogVideoX-2b](https://huggingface.co/zai-org/CogVideoX-2b)) | ~14 GB     |
+| `kubric24`  | `data/alltracker/kubric_au/` (24-frame Kubric)                                                    | ~8 GB      |
+| `kubric64`  | `data/alltracker/ce64/kublong/` (56-frame Kubric)                                                 | ~27 GB     |
+| `davis`     | `data/tapvid_davis/tapvid_davis.pkl`                                                              | small      |
 
 The Kubric archives come from
 [aharley/alltracker_data](https://huggingface.co/datasets/aharley/alltracker_data) and DAVIS
