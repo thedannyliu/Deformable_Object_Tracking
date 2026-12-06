@@ -18,6 +18,12 @@ When using information gathered from the web, always cite your sources.
 
 ## Environments
 
+### conda
+
+Build environments with
+
+### uv
+
 ## Training
 
 When asked to create a training script for a new experiment, instead of editing the old script, copy over the code to a new file with a short but relevant name for the experiment.
