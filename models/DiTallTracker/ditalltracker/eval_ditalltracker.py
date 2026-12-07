@@ -1,4 +1,5 @@
-"""Evaluate AllTracker or DiTAllTracker checkpoints on TAP-Vid-DAVIS, clean and corrupted.
+"""Evaluate AllTracker or DiTAllTracker checkpoints on TAP-Vid-DAVIS, clean and corrupted, or on the CoTracker3
+Kubric videos held out from train_kubric_frac.py (--data kubric_val; one fixed 24-frame clip per video).
 
 Reuses AllTracker's evaluation (test_dense_on_sparse.py) and its TAP-Vid metrics (utils/misc.py). Run from the repo root.
 """
@@ -9,6 +10,7 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
+from datasets.cotracker_kubric_dataset import kubric_val_dataset
 from datasets.davisdataset import DavisDataset
 from ditalltracker.corruptions import CORRUPTIONS
 from ditalltracker.net import DiTAllTracker
@@ -35,6 +37,8 @@ def evaluate(model, dataset, corruption, severity):
     args = SimpleNamespace(image_size=dataset.crop_size, inference_iters=4)
     scores = []
     for i in range(len(dataset)):
+        np.random.seed(i)  # fixed clips and points, for datasets that sample them
+        torch.manual_seed(i)
         sample, _ = dataset[i]
         if corruption != "clean":
             np.random.seed(i)  # every model sees the same noise
@@ -53,13 +57,18 @@ if __name__ == "__main__":
     torch.set_grad_enabled(False)
     parser = argparse.ArgumentParser()
     parser.add_argument("checkpoints", nargs="+", help="checkpoint files, or training run folders (latest step)")
-    parser.add_argument("--conditions", nargs="+", default=["clean", *CORRUPTIONS])
+    parser.add_argument("--data", choices=["davis", "kubric_val"], default="davis")
+    parser.add_argument("--conditions", nargs="+", help="default: clean and every corruption on davis, clean on kubric_val")
     parser.add_argument("--severity", type=int, default=2)
     args = parser.parse_args()
 
-    dataset = DavisDataset("data/tapvid_davis", crop_size=(384, 512))
+    if args.data == "davis":
+        dataset = DavisDataset("data/tapvid_davis", crop_size=(384, 512))
+    else:
+        dataset = kubric_val_dataset()
+    conditions = args.conditions or (["clean", *CORRUPTIONS] if args.data == "davis" else ["clean"])
     for path in args.checkpoints:
         model = load_model(path)
-        for condition in args.conditions:
+        for condition in conditions:
             aj, d_avg, oa = evaluate(model, dataset, condition, args.severity)
             print(f"{path} {condition}: AJ {aj:.1f}  d_avg {d_avg:.1f}  OA {oa:.1f}", flush=True)

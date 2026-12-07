@@ -15,11 +15,15 @@ Related plans: [DiTallTracker_integration.md](DiTallTracker_integration.md),
   (softmax of Q·K over each frame), since this softmax is what DiTracker's cost and DiTallTracker's `DiTCorrBlock` use.
 - **Finding 1: memory alone does not require distillation.** Inference of the teacher already fits. Run lean (blocks
   0–17 only, LoRA merged, fp16, no VAE decoder, no T5), it peaks at **~5 GiB** on a 16 GB V100. With the full
-  DiTallTracker forward pass on top, it peaks at **~9 GiB**. The budget is broken by *training* (DiTallTracker LoRA
+  DiTallTracker forward pass on top, it peaks at **~7–8 GiB**. The budget is broken by *training* (DiTallTracker LoRA
   training peaks at 35.6 GiB on an L40S), and the cost that matters at inference is **compute**: ~142 TFLOPs per 24 frames,
   more than half of it in the VAE encoder.
+- **Usable now: the lean teacher.** DiTallTracker's own `DiTFeatures` runs out of memory under the cap (14.1 GiB).
+  The lean teacher in [teacher.py](../../models/cogVideoXDistillation/cogvideox_distill/teacher.py) fits, and with
+  `quick_dit`'s head it gives exactly `quick_dit`'s DAVIS score (AJ 63.3). So DiTallTracker *inference* on 16 GB cards
+  needs no distillation.
 - **Finding 2: both students already train within the budget.** A training step of either student fits on the V100
-  (TinyCog 9.8 GiB, FastQK 10.6 GiB, measured). So the whole pipeline (cache, distil, evaluate) runs on 16 GB cards.
+  (measured in real `distill.py` runs: TinyCog 12.7 GiB, FastQK 9.0 GiB). So the whole pipeline (cache, distil, evaluate) runs on 16 GB cards.
 - **Two students**, both drop-in replacements for `DiTFeatures` (same input and output):
   1. **TinyCog**, recommended first: CogVideoX-2B pruned in depth. The VAE is replaced by a 2M-parameter CNN stem, and 6 of
      blocks 0–16 are kept, initialised from the teacher (as TinyFusion does). Only the Q/K projections of block 17 are
@@ -86,10 +90,11 @@ session, on random inputs: memory depends only on shapes. "On device" = CUDA con
 
 | Workload (384×512) | Teacher | TinyCog | FastQK |
 | ------------------ | ------- | ------- | ------ |
-| Q/K for 24 frames (2 chunks) | 3.6 s; TEACHER_EXTRACT | 0.59 s; 3.4 GiB | 0.13 s; 1.0 GiB |
-| DiTallTracker inference, 24 frames, 4 iterations | TEACHER_TRACK24 | 2.2 s; 5.6 GiB | 1.1 s; 4.0 GiB |
-| DiTallTracker inference, 104 frames (longest DAVIS video) | TEACHER_TRACK104 | 6.7 s; 7.2 GiB | 4.6 s; 5.7 GiB |
-| One distillation training step, 1 × 13 frames, AdamW, grad. checkpointing | — (not trained) | 1.56 s; 9.8 GiB | 0.30 s; 10.6 GiB |
+| Q/K for 24 frames (2 chunks) | 3.6 s; 5.1 GiB | 0.59 s; 3.4 GiB | 0.13 s; 1.0 GiB |
+| DiTallTracker inference, 24 frames, 4 iterations | 7.5 s (first call, no warm-up); 7.0 GiB | 2.2 s; 5.6 GiB | 1.1 s; 4.0 GiB |
+| DiTallTracker inference, 104 frames (longest DAVIS video) | 19.8 s; 8.0 GiB | 6.7 s; 7.2 GiB | 4.6 s; 5.7 GiB |
+| One distillation training step, 1 × 13 frames, AdamW, grad. checkpointing (random targets) | — (not trained) | 1.56 s; 9.8 GiB | 0.30 s; 10.6 GiB |
+| `distill.py` on cached Kubric chunks, all losses (feature, match, GT, latent) | — | 1.65 s; **12.7 GiB** | 0.31 s; 9.0 GiB |
 | Trainable parameters | (1.1 B frozen) | 347 M | 20 M |
 
 Everything fits, with 4–5 GiB to spare in the worst case. **DiTallTracker's current `DiTFeatures` does not fit**: with the cap in place, it ran out of memory at 14.1 GiB encoding one 13-frame chunk, because its VAE runs in fp32 on all 13 frames at once. The lean teacher encodes 4 frames at a time in fp16 ([teacher.py](../../models/cogVideoXDistillation/cogvideox_distill/teacher.py)). So even before any distillation, the lean teacher is what makes DiTallTracker inference possible on a 16 GB card. The tracker rows use an untrained AllTracker head; its memory
@@ -103,6 +108,21 @@ FLOPs per 24 frames at 384×512, from `torch.utils.flop_counter` for the student
 | Teacher: VAE encoder + blocks 0–17 | ~1.1 B | ~142 T (VAE ~82, DiT ~60) | 1× |
 | TinyCog: stem + 6 blocks + Q/K head | 347 M | ~21 T (stem 0.6, blocks ~20) | ~7× fewer |
 | FastQK: ConvNeXt + 4 blocks | 20 M | 2.4 T | ~58× fewer |
+
+### Smoke test (V100, this session)
+
+Every script was run end to end on a 16 GB V100 under the cap:
+
+- **The lean teacher matches DiTallTracker's `DiTFeatures`** on a real Kubric clip: Q cosine 0.9997, K cosine 0.9999,
+  match KL 0.001, argmax agreement 99.9%.
+- **The decoupled route works without retraining:** DiTallTracker with the lean teacher swapped in and `quick_dit`'s head
+  unchanged scores **AJ 63.3, δ_avg 76.6, OA 89.6** on clean DAVIS. That is exactly `quick_dit`'s score with
+  `DiTFeatures`, at 6.7 GiB peak allocated. So `eval_tracker.py` is a faithful harness for students.
+- **Caching:** 6 Kubric clips gave 12 chunks at 4.8 MB each, ~4 s per clip, 4.9 GiB peak.
+- **Training:** 20 steps each of the stem stage (0.11 s/step, 6.1 GiB), TinyCog stage B (1.65 s/step, 12.7 GiB) and
+  FastQK (0.31 s/step, 9.0 GiB). These runs only check the pipeline, not quality.
+- **Zero-shot probe, teacher, first 3 DAVIS videos:** δ_avg 48.4 clean and 45.4 with Gaussian noise, at 154 ms/frame and
+  5.2 GiB. The 20-step FastQK scores 2.5, i.e. untrained, at 7 ms/frame and 1.4 GiB.
 
 Verified: with all 17 blocks kept and the teacher's own latents in place of the stem, TinyCog reproduces the teacher.
 Q cosine is 0.99999, match KL 0.0002, and argmax agreement 98.5% (fp16 rounding on near-ties). The pruned path
@@ -217,8 +237,8 @@ AllTracker's `compute_tapvid_metrics`, re-exported, so the scores match `eval_di
 
 ## Phases
 
-- **P0, done (this session):** this plan; the code in `models/cogVideoXDistillation/`; and the V100
-  measurements above, including the TinyCog equivalence check and one training step per student.
+- **P0, done (this session):** this plan; the code in `models/cogVideoXDistillation/`; the V100 measurements; the
+  TinyCog equivalence check; and the end-to-end smoke test ([Smoke test](#smoke-test-v100-this-session)).
 - **P1, gate: is the teacher worth distilling?** (~1 day)
   - Evaluate `lora_8h` with `models/DiTallTracker/scripts/eval.sbatch` (not done yet).
   - Run the probe for the teacher (`eval.sbatch teacher`), its `lora_8h` variant

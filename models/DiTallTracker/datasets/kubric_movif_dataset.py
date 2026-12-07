@@ -50,30 +50,24 @@ class KubricMovifDataset(PointDataset):
         self.resize_delta = 0.2
         self.max_crop_offset = 50
 
-        folder_names = Path(data_root).glob('*/*/')
-        folder_names = [str(fn) for fn in folder_names]
-        folder_names = sorted(folder_names)
-        # print('folder_names', folder_names)
+        self.seq_names = self.find_videos(data_root, seq_len)
         if shuffle:
-            random.shuffle(folder_names)
-        
-        self.seq_names = []
-        for fi, fol in enumerate(folder_names):
-            npy_path = os.path.join(fol, "annot.npy")
-            rgb_path = os.path.join(fol, "frames")
-            if os.path.isdir(rgb_path) and os.path.isfile(npy_path):
-                img_paths = sorted(os.listdir(rgb_path))
-                if len(img_paths)>=seq_len:
-                    self.seq_names.append(fol)
-                else:
-                    pass
-            else:
-                pass
-            
+            random.shuffle(self.seq_names)
         print("found %d unique videos in %s" % (len(self.seq_names), self.data_root))
 
-    def getitem_helper(self, index):
-        gotit = True
+    def find_videos(self, data_root, seq_len):
+        """Sorted folders of the videos with at least seq_len frames; subclasses list other layouts."""
+        folder_names = sorted(str(fn) for fn in Path(data_root).glob('*/*/'))
+        seq_names = []
+        for fol in folder_names:
+            npy_path = os.path.join(fol, "annot.npy")
+            rgb_path = os.path.join(fol, "frames")
+            if os.path.isdir(rgb_path) and os.path.isfile(npy_path) and len(os.listdir(rgb_path)) >= seq_len:
+                seq_names.append(fol)
+        return seq_names
+
+    def load_video(self, index):
+        """Frames [S,H,W,3], trajs [S,N,2], visibs [S,N] and valids [S,N] of one video; subclasses read other layouts."""
         fol = self.seq_names[index]
         npy_path = os.path.join(fol, "annot.npy")
         rgb_path = os.path.join(fol, "frames")
@@ -90,7 +84,12 @@ class KubricMovifDataset(PointDataset):
         trajs = annot_dict["point_xys"]
         visibs = annot_dict["point_visibs"]
         valids = annot_dict["point_xys_valid"]
-        
+        return rgbs, trajs, visibs, valids, seq_name
+
+    def getitem_helper(self, index):
+        gotit = True
+        rgbs, trajs, visibs, valids, seq_name = self.load_video(index)
+
         S = len(rgbs)
         # ensure all valid, and then discard valids tensor
         all_valid = np.nonzero(np.sum(valids, axis=0)==S)[0]

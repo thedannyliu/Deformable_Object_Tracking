@@ -131,9 +131,10 @@ def run(args):
             dataset, batch_size=1, shuffle=True, num_workers=args.num_workers, worker_init_fn=seed_worker,
             collate_fn=utils.data.collate_fn_train, drop_last=True)
         step_time, _ = time_steps(fabric, model, optimizer, iter(loader), loader, loss_args)
-        step_time = fabric.broadcast(step_time, src=0)  # every rank must agree on max_steps
         remaining = args.hours * 3600 - (time.time() - START)
-        max_steps = int(remaining * SAFETY / step_time)
+        # Each rank's START differs (later ranks are spawned after rank 0 starts), so only rank 0's count is used:
+        # every rank must run the same number of steps on the same LR schedule.
+        max_steps = fabric.broadcast(int(remaining * SAFETY / step_time), src=0)
         print(f"benchmark: {step_time:.2f} s/step; peak {torch.cuda.max_memory_allocated() / 2**30:.1f} GiB; "
               f"{remaining / 3600:.2f} h left -> {max_steps} steps", flush=True)
         if max_steps < 1:

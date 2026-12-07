@@ -22,10 +22,17 @@ A running list of items that need to be verified after code is added by agents. 
 
 9. in the first `train_lora_8h.sh` log, check the `benchmark:` line: the chosen step count is sensible, peak memory is well under 48 GB, and the last step finishes before the 8 h limit. Its 2-GPU startup timing (shared between both GPUs) has not been run, since only 1 GPU was available for testing
 
-10. CogVideoX distillation: before `cache_kubric.sh`, check that the lean fp16 teacher (`cogvideox_distill/teacher.py`) matches DiTallTracker's `DiTFeatures` on a real clip (cosine and match KL; see the plan's Measurements). The `quick_dit` head is only reusable with students if this holds
+10. CogVideoX distillation: after the first `cache_kubric.sh` shard, open a few cache files and check that the frames, Q/K and Kubric tracks line up (e.g. frame 0's Q at a track's start matches K near the track in later frames)
 
-11. CogVideoX distillation: after the first `cache_kubric.sh` shard, open a few cache files and check that the frames, Q/K and Kubric tracks line up (e.g. frame 0's Q at a track's start matches K near the track in later frames)
+11. CogVideoX distillation: `cache_real.sh` reads `data/real_videos`, whose source has not been chosen (DAVIS-2017 train, YouTube-VOS or the deformable-object training split); it must not contain the 30 TAP-Vid-DAVIS evaluation videos
 
-12. CogVideoX distillation: `cache_real.sh` reads `data/real_videos`, whose source has not been chosen (DAVIS-2017 train, YouTube-VOS or the deformable-object training split); it must not contain the 30 TAP-Vid-DAVIS evaluation videos
+12. CogVideoX distillation: the student-only augmentations in `cogvideox_distill/data.py` are meant to differ from the 4 DAVIS-C corruptions; look at a few augmented clips to check their severities are sensible
 
-13. CogVideoX distillation: the student-only augmentations in `cogvideox_distill/data.py` are meant to differ from the 4 DAVIS-C corruptions; look at a few augmented clips to check their severities are sensible
+10. `lora_8h` (job 7573561) ran with the two GPUs on different LR schedules (rank 0: 5925 steps, rank 1: 5965), a bug in `train_timed.py` since fixed. The difference is small, but if `lora_8h` results matter, rerun it; in the next timed run's log, check both `benchmark:` lines give the same step count
+
+13. CoTracker3 Kubric: `datasets/cotracker_kubric_dataset.py` treats `<name>_visibility.npy` as OCCLUSION (True for every out-of-frame point; CoTracker's loader negates it too). Checked by drawing one clip; look at a few more training clips with tracks drawn
+
+14. LR search (`training/hyperparameter_tuning/lr_search*.sh`): trials last 1.75 h (~1,200 steps, a fifth of a full run) on 50% of the data, with each schedule compressed into the trial, so the winner is a short-run proxy. Check `checkpoints/ditalltracker/lr_search/<tag>/results.json`: the best trial should beat the "init (no fine-tuning)" row, and the top trials should not be within noise of each other on 50 validation clips
+
+15. `train_kubric_frac.sh` (8 array tasks x 2 L40S x 8 h): in the first log, check the `benchmark:` line and the `lr ... videos ...` line (LR and schedule from the search, video count = pct x 5)
+
