@@ -18,7 +18,7 @@ source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate ditalltracker
 export PYTHONPATH=$PWD/models/DiTallTracker
 HERE=models/DiTallTracker/training/hyperparameter_tuning
-INIT=${1:-checkpoints/ditalltracker/lora_8h/model-000005925.pth}
-TAG=$(basename "$(dirname "$INIT")")_$(basename "$INIT" .pth | sed 's/^model-0*//')  # e.g. lora_8h_5925
+INIT=${1:-checkpoints/alltracker.pth}
+TAG=$(echo "${INIT#checkpoints/}" | sed -e 's/\.pth$//' -e 's/model-0*//' -e 's#/#_#g')  # e.g. alltracker
 
 python $HERE/lr_search_select.py checkpoints/ditalltracker/lr_search/$TAG --out $HERE/lr_search_best_$TAG.json

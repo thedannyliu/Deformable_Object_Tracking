@@ -1,8 +1,11 @@
-"""Fine-tune a DiTAllTracker checkpoint on a percentage of CoTracker3's Kubric videos, for a fixed wall-clock budget.
+"""Fine-tune DiTAllTracker on a percentage of CoTracker3's Kubric videos, for a fixed wall-clock budget.
 
 A copy of train_timed.py (24-frame clips at 384x512 on every GPU; the step count is timed to end inside --hours),
 with these changes:
-  * training starts from --init_ckpt (default: the lora_8h run's last step) with a new optimiser and schedule;
+  * as in the quick_dit experiment (train_ditalltracker.py --dit released), CogVideoX-2B carries DiTracker's released
+    LoRA and stays frozen; only AllTracker's weights and the zero-initialised 1x1 conv on the DiT cost train;
+  * AllTracker's weights come from --init_ckpt (default: the released full-mix AllTracker, checkpoints/alltracker.pth),
+    with a new optimiser and schedule;
   * the data is the first --data_pct percent of a fixed shuffle of CoTracker3 Kubric (datasets/cotracker_kubric_dataset.py).
     The last 10% is held out for validation (eval_ditalltracker.py --data kubric_val), so --data_pct is at most 90,
     and each subset contains the smaller ones;
@@ -34,22 +37,24 @@ from train_stage1 import forward_batch_sparse, get_parameter_names
 
 BENCH_WARMUP, BENCH_STEPS = 5, 20
 SAFETY = 0.95  # leave 5% of the remaining time for checkpoint saves, logging and step-time drift
-DEFAULT_INIT = "checkpoints/ditalltracker/lora_8h/model-000005925.pth"
-PRETRAINED_LR_RATIO = 0.1  # AllTracker's own layers train at lr/10, as in lora_8h (1e-4 LoRA + fusion, 1e-5 the rest)
+DEFAULT_INIT = "checkpoints/alltracker.pth"
+RELEASED_LORA = "external/DiTracker/checkpoint/pytorch_lora_weights.safetensors"
+PRETRAINED_LR_RATIO = 0.1  # AllTracker's layers train at lr/10, as in quick_dit (1e-4 the 1x1 conv, 1e-5 the rest)
 WARMUP = 0.05  # fraction of the steps spent warming up, for every schedule
 RUN_KEYS = ("init_ckpt", "data_pct", "lr", "schedule")  # a resumed run must match these
 
 
 def build_model(init_ckpt):
+    """CogVideoX-2B with DiTracker's released LoRA, frozen, and AllTracker's weights from init_ckpt.
+
+    AllTracker weights leave the 1x1 conv at zero, so training starts out as AllTracker. A DiTAllTracker checkpoint
+    also sets the 1x1 conv, and its LoRA (this experiment's checkpoints hold the released one) replaces the released one.
+    """
     state = torch.load(init_ckpt, map_location="cpu")
     state = state.get("model", state)
-    model = DiTAllTracker("checkpoints/cogvideox-2b")
-    if not any("convc1_dit" in k for k in state):
-        model.load_weights(state)  # AllTracker weights: a new LoRA and DiT cost branch, as lora_8h started
-        return model
-    missing, unexpected = model.load_state_dict(state, strict=False)
-    missing = [k for k in missing if not k.startswith("dit.") or "lora_" in k]  # only frozen CogVideoX may be absent
-    assert not missing and not unexpected, (missing, unexpected)
+    model = DiTAllTracker("checkpoints/cogvideox-2b", RELEASED_LORA)
+    model.load_weights(state)
+    model.dit.requires_grad_(False)
     return model
 
 
@@ -58,8 +63,7 @@ def fetch_optimizer(args, model):
     groups = {}
     for n, p in model.named_parameters():
         if p.requires_grad:
-            dit = "lora_" in n or "convc1_dit" in n  # the layers lora_8h added; everything else is AllTracker's
-            lr = args.lr if dit else args.lr * PRETRAINED_LR_RATIO
+            lr = args.lr if "convc1_dit" in n else args.lr * PRETRAINED_LR_RATIO  # the 1x1 conv is new
             groups.setdefault((lr, args.wdecay if n in decay else 0.0), []).append(p)
     params = [{"params": ps, "lr": lr, "weight_decay": wd} for (lr, wd), ps in groups.items()]
     return torch.optim.AdamW(params)
@@ -206,7 +210,7 @@ def run(args):
         for key, value in metrics.items():
             if key != "dname":
                 sw.summ_scalar(f"train/{key}", value)
-        sw.summ_scalar("train/lr_new", max(scheduler.get_last_lr()))  # LoRA + fusion layers (peak --lr)
+        sw.summ_scalar("train/lr_new", max(scheduler.get_last_lr()))  # the 1x1 conv (peak --lr)
         if global_step % 10 == 0:
             print(f"{args.exp} step {global_step}/{max_steps} (rank {rank}); loss {loss.item():.3f}; "
                   f"data {data_time:.2f}s; total {time.time() - start:.2f}s; "
@@ -221,12 +225,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--exp", required=True, help="checkpoints go to checkpoints/ditalltracker/<exp>")
     parser.add_argument("--init_ckpt", default=DEFAULT_INIT,
-                        help="DiTAllTracker checkpoint to start from (or AllTracker weights, for a new LoRA)")
+                        help="AllTracker weights to start from, or a checkpoint of this experiment")
     parser.add_argument("--data_pct", type=int, required=True, help="percent of CoTracker3 Kubric to train on (<= 90)")
     parser.add_argument("--data_dir", default=DATA_ROOT)
     parser.add_argument("--hours", type=float, required=True, help="wall-clock budget for the whole run")
     parser.add_argument("--hparams", help="JSON with lr and schedule, from the LR search")
-    parser.add_argument("--lr", type=float, default=1e-4, help="peak LR of the LoRA and fusion layers")
+    parser.add_argument("--lr", type=float, default=1e-4, help="peak LR of the 1x1 conv; AllTracker's layers get a tenth")
     parser.add_argument("--schedule", choices=["onecycle", "linear", "constant"], default="onecycle")
     parser.add_argument("--wdecay", type=float, default=0.0005)
     parser.add_argument("--num_workers", type=int, default=6)

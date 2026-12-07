@@ -32,7 +32,7 @@ A running list of items that need to be verified after code is added by agents. 
 
 13. CoTracker3 Kubric: `datasets/cotracker_kubric_dataset.py` treats `<name>_visibility.npy` as OCCLUSION (True for every out-of-frame point; CoTracker's loader negates it too). Checked by drawing one clip; look at a few more training clips with tracks drawn
 
-14. LR search (`training/hyperparameter_tuning/lr_search*.sh`): trials last 1.75 h (~1,200 steps, a fifth of a full run) on 50% of the data, with each schedule compressed into the trial, so the winner is a short-run proxy. Check `checkpoints/ditalltracker/lr_search/<tag>/results.json`: the best trial should beat the "init (no fine-tuning)" row, and the top trials should not be within noise of each other on 50 validation clips
+14. LR search (`training/hyperparameter_tuning/lr_search*.sh`): trials last 1.75 h (a fifth of a full run) on 50% of the data, with each schedule compressed into the trial, so the winner is a short-run proxy. Check `checkpoints/ditalltracker/lr_search/<tag>/results.json`: the best trial should beat the "init (no fine-tuning)" row (plain released AllTracker, when starting from `alltracker.pth`), and the top trials should not be within noise of each other on 50 validation clips
 
 15. `train_kubric_frac.sh` (8 array tasks x 2 L40S x 8 h): in the first log, check the `benchmark:` line and the `lr ... videos ...` line (LR and schedule from the search, video count = pct x 5)
 

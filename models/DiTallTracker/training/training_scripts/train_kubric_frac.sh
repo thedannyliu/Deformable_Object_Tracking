@@ -11,19 +11,19 @@
 #SBATCH --time=08:00:00
 #SBATCH --array=20-90:10
 #SBATCH --output=models/DiTallTracker/logs/%x_%A_%a.out
-# Fine-tunes a DiTAllTracker checkpoint as train_lora_8h.sh trained it (24-frame clips, 2 GPUs, 7.75 h), on 20%, 30%,
-# ..., 90% of CoTracker3 Kubric: one array task per percentage. The last 10% of the videos is held out for validation.
-# Uses the LR and schedule that hyperparameter_tuning/lr_search.sh picked for the same checkpoint, so run that first.
-# Submit from the repo root; the checkpoint argument is optional:
-#   sbatch models/DiTallTracker/training/training_scripts/train_kubric_frac.sh [checkpoint]
+# Trains DiTAllTracker as quick_dit does (CogVideoX-2B + DiTracker's released LoRA frozen; AllTracker and the 1x1 conv
+# train) for 7.75 h on 2 GPUs, on 20%, 30%, ..., 90% of CoTracker3 Kubric: one array task per percentage. The last 10%
+# of the videos is held out for validation. Starts from the released AllTracker weights unless given a checkpoint,
+# and uses the LR and schedule lr_search.sh picked for that checkpoint, so run that first. Submit from the repo root:
+#   sbatch models/DiTallTracker/training/training_scripts/train_kubric_frac.sh [AllTracker checkpoint]
 set -e
 module load anaconda3
 source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate ditalltracker
 export PYTHONPATH=$PWD/models/DiTallTracker
 CODE=models/DiTallTracker/ditalltracker
-INIT=${1:-checkpoints/ditalltracker/lora_8h/model-000005925.pth}
-TAG=$(basename "$(dirname "$INIT")")_$(basename "$INIT" .pth | sed 's/^model-0*//')  # e.g. lora_8h_5925
+INIT=${1:-checkpoints/alltracker.pth}
+TAG=$(echo "${INIT#checkpoints/}" | sed -e 's/\.pth$//' -e 's/model-0*//' -e 's#/#_#g')  # e.g. alltracker
 PCT=$SLURM_ARRAY_TASK_ID
 
 python $CODE/train_kubric_frac.py --exp kubric_frac/$TAG/pct$PCT --init_ckpt $INIT --data_pct $PCT --hours 7.75 \

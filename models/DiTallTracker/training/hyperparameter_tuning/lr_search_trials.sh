@@ -12,16 +12,16 @@
 #SBATCH --array=0-8
 #SBATCH --output=models/DiTallTracker/logs/%x_%A_%a.out
 # One trial of the LR search per array task: train_kubric_frac.py on 50% of CoTracker3 Kubric for 1.75 h on 2 GPUs
-# (about 1,200 steps, a fifth of a full run; each schedule is compressed into the trial). Submitted by lr_search.sh.
+# (a fifth of a full run's time; each schedule is compressed into the trial). Submitted by lr_search.sh.
 set -e
 module load anaconda3
 source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate ditalltracker
 export PYTHONPATH=$PWD/models/DiTallTracker
 CODE=models/DiTallTracker/ditalltracker
-INIT=${1:-checkpoints/ditalltracker/lora_8h/model-000005925.pth}
-TAG=$(basename "$(dirname "$INIT")")_$(basename "$INIT" .pth | sed 's/^model-0*//')  # e.g. lora_8h_5925
-LRS=(1e-5 3e-5 1e-4)  # peak LR of the LoRA and fusion layers; AllTracker's own layers get a tenth
+INIT=${1:-checkpoints/alltracker.pth}
+TAG=$(echo "${INIT#checkpoints/}" | sed -e 's/\.pth$//' -e 's/model-0*//' -e 's#/#_#g')  # e.g. alltracker
+LRS=(3e-5 1e-4 3e-4)  # peak LR of the new 1x1 conv (quick_dit used 1e-4); AllTracker's layers get a tenth
 SCHEDULES=(onecycle linear constant)
 LR=${LRS[SLURM_ARRAY_TASK_ID / 3]}
 SCHEDULE=${SCHEDULES[SLURM_ARRAY_TASK_ID % 3]}
