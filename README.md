@@ -101,7 +101,19 @@ Not implemented yet (Phase 2); planned commands are in
 
 ### Evaluation
 
-Not implemented yet (Phase 2); see [Evaluation](models/DiTallTracker/README.md#evaluation).
+DAVIS and Kubric: see [Evaluation](models/DiTallTracker/README.md#evaluation).
+
+VR-Folding, directly comparable with the published systems and Danny's team runs (same 192 clips, scorer
+and averaging; each checkpoint at 512 px, bilinearly upsampled, and at native 256 px):
+
+```sh
+cp configs/ditalltracker_models.example.json configs/ditalltracker_models.json   # one key per checkpoint
+sbatch models/DiTallTracker/scripts/eval_vr_folding_512.sbatch quick_dit
+sbatch models/DiTallTracker/scripts/eval_vr_folding_256.sbatch quick_dit
+```
+
+Tables are written to `results/vr_fair100_rebuild/extra_report/RESULTS.md`. Protocol, checks and the upsampling
+scheme are in [docs/experiments/2026-12-17-vr-fair100-ditalltracker](docs/experiments/2026-12-17-vr-fair100-ditalltracker/README.md).
 
 ### Visualization
 
@@ -128,6 +140,7 @@ storage, e.g. `/srv/<lab>/<flash>/<gt_user>`. Do not use your SkyNet home direct
 | `checkpoints/cogvideox-2b/empty_prompt_embedding.pt` | 1.8 MB | Cache; re-created on first use, which loads the 9.5 GB T5 on a GPU | Hugging Face or rsync |
 | `models/DiTallTracker/logs/` | 0.6 MB | Slurm logs; `analysis/collect_eval.py` reads the scores from them | Hugging Face or rsync |
 | `models/DiTallTracker/analysis/results/` | 24 KB | Evaluation tables | Hugging Face or rsync |
+| `data/vr_fair_20261028/` (`prepared/`, `quality/`, `team_runs/`) | 1.6 GB | VR-Folding benchmark clips and Danny's team-run predictions, copied from his ICE shared folder. Needed for the [VR-Folding evaluation](docs/experiments/2026-12-17-vr-fair100-ditalltracker/README.md); the clips can also be re-rendered from the public dataset and checked against committed hashes | rsync |
 | `tracking_benchmark/campaigns/dot_visualize.py`, `tracking_benchmark/templates/clip_viewer.html` | 28 KB | Code that the allow-list `.gitignore` leaves out | Commit to Git, or rsync |
 
 **Public: re-download on the new cluster (step 5).**
@@ -189,7 +202,8 @@ the repo root on ICE:
 DEST=<gt_user>@sky1.cc.gatech.edu:$SKY/Deformable_Object_Tracking/   # write $SKY out in full
 rsync -ahR --info=progress2 \
   checkpoints/ditalltracker checkpoints/cogvideox-2b/empty_prompt_embedding.pt \
-  data/DOT results models/DiTallTracker/logs models/DiTallTracker/analysis/results \
+  data/DOT data/vr_fair_20261028 \
+  results models/DiTallTracker/logs models/DiTallTracker/analysis/results \
   tracking_benchmark/campaigns/dot_visualize.py tracking_benchmark/templates/clip_viewer.html \
   "$DEST"
 ```

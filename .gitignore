@@ -151,6 +151,9 @@ __pycache__/
 !/tracking_benchmark/campaigns/vr_fair_rebuild.py
 !/tracking_benchmark/campaigns/vr_fair_rebuild.sbatch
 !/tracking_benchmark/campaigns/vr_fair_score_extra.py
+!/tracking_benchmark/campaigns/vr_fair_team_runs.py
+!/tracking_benchmark/evaluation/third_party/
+!/docs/experiments/2026-12-17-vr-fair100-ditalltracker/
 
 # DiTallTracker Slurm logs
 models/DiTallTracker/logs/

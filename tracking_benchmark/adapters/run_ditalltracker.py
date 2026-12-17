@@ -1,7 +1,8 @@
 """DiTallTracker (or a locally trained plain AllTracker) on one frozen benchmark clip.
 
 Same contract and inference path as the published AllTracker row (run_rgb_tracker.alltracker):
-RGB resized to `width` (512 by default), dense forward pass, flow and visibility*confidence
+RGB resized to the setting's `width` (EVAL_SETTINGS in core/extra_models.py: 512 = bilinear 2x
+upsampling of the 256x256 clips, 256 = native), dense forward pass, flow and visibility*confidence
 bilinearly sampled at the exact frozen query coordinates, visible where the product >= 0.6.
 Runs inside the ditalltracker conda env; the worker launches it with that env's python.
 """
@@ -94,6 +95,12 @@ def track(model, rgb, q, width, iters, threshold):
         tracks.append(transform_uv(flow + uv, np.linalg.inv(a))); scores.append(conf[..., 0] * conf[..., 1]); conf_pairs.append(conf)
     score = np.clip(np.concatenate(scores), 0, 1)
     details = dict(internal_hw=[h, w], iters=iters, visibility_threshold=threshold,
+                   input_resize=(f'cv2.resize INTER_LINEAR (bilinear) {W}x{H} -> {w}x{h}' if (w, h) != (W, H)
+                                 else f'none (native {W}x{H})'),
+                   coordinate_mapping='resize_matrix (pixel-centre scaling, core/geometry_bridge.py); predictions '
+                                      'mapped back to the clip with its inverse',
+                   query_sampling='flow and visibility/confidence sampled bilinearly (grid_sample, align_corners=True) '
+                                  'at the exact resized query',
                    visibility_rule='visibility * confidence >= threshold, sampled at the exact query',
                    tracking_mode='forward_sliding', forward_seconds=forward_seconds)
     return np.concatenate(tracks), score >= threshold, score, details, dict(visconf=np.concatenate(conf_pairs).astype(np.float32))

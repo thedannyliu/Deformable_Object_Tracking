@@ -6,7 +6,10 @@ from pathlib import Path
 from typing import Mapping
 import numpy as np
 
-SOURCE=Path(__file__).resolve().parents[2]/'external/tapnet/tapnet/tapvid/evaluation_datasets.py'
+_CHECKOUT=Path(__file__).resolve().parents[2]/'external/tapnet/tapnet/tapvid/evaluation_datasets.py'
+# Byte-identical vendored copy (same SHA256 check below), so a fresh clone can score without tapnet.
+_VENDORED=Path(__file__).resolve().parent/'third_party/tapnet/evaluation_datasets.py'
+SOURCE=_CHECKOUT if _CHECKOUT.exists() else _VENDORED
 SOURCE_SHA256='90cd01e53e23f6d489d3a6cd840cfd93fed4c1a6f4a0dfd373933cc164f0e570'
 
 

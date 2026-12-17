@@ -1,13 +1,10 @@
 {
-  "_comment": "Copy to configs/ditalltracker_models.json. One key per model to evaluate; the key is the worker --model id. Relative paths are from the repository root. checkpoint is a training-run model-*.pth (a {'model': state_dict} file) or a run folder (latest model-*.pth). cogvideox is the CogVideoX-2B folder (needed for DiTAllTracker checkpoints, unused for plain AllTracker ones); lora is only for checkpoints that do not carry their own lora_ weights. python is the interpreter of the ditalltracker conda env. width/iters/visibility_threshold default to the published AllTracker row: 512 px, 4 iterations, visibility*confidence >= 0.6.",
-  "ditalltracker_lr1e-4": {
-    "label": "DiTallTracker (lr 1e-4)",
-    "checkpoint": "models/DiTallTracker/checkpoints/REPLACE_RUN_NAME",
-    "cogvideox": "models/DiTallTracker/checkpoints/cogvideox-2b",
+  "_comment": "Copy to configs/ditalltracker_models.json. One key per checkpoint; each is evaluated at 512 px and 256 px (EVAL_SETTINGS in tracking_benchmark/core/extra_models.py) as the model ids <key>_512 and <key>_256, so do not set width/iters/visibility_threshold here. Relative paths are from the repository root. checkpoint is a training-run model-*.pth (a {'model': state_dict} file) or a run folder (latest model-*.pth). cogvideox is the CogVideoX-2B folder (needed for DiTAllTracker checkpoints, unused for plain AllTracker ones); lora is only for checkpoints that do not carry their own lora_ weights. python is the ditalltracker env's interpreter; null means the interpreter running the worker (the eval scripts activate that env).",
+  "quick_dit": {
+    "label": "DiTallTracker quick_dit (step 2000)",
+    "checkpoint": "checkpoints/ditalltracker/quick_dit/model-000002000.pth",
+    "cogvideox": "checkpoints/cogvideox-2b",
     "lora": null,
-    "python": "/coc/flash5/rshi46/miniconda3/envs/ditalltracker/bin/python",
-    "width": 512,
-    "iters": 4,
-    "visibility_threshold": 0.6
+    "python": null
   }
 }

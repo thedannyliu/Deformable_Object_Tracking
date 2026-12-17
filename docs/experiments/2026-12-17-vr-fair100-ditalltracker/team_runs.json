@@ -1,0 +1,149 @@
+{
+  "_comment": "Danny's VR-Folding runs used as comparison rows. source is relative to source_root on PACE ICE; tracking_benchmark.campaigns.vr_fair_team_runs copies the predictions into data/vr_fair_20261028/team_runs/<id>/ and rescores them. expected = the team table (percent): mean AJ, large-motion PCK@4, reappearance PCK@4, reappearance correct+visible@4, each the mean of the uniform and textured equal-category means. Input settings: the WAN + AllTracker and native AllTracker runs take the 256x256 clips with 3 refinement iterations (shared README.txt); training_resolution of the adaptation runs is 256x256 (vr_adaptation_496/training_audit.json). Evaluation settings of the CogVideoX rows are not recorded there.",
+  "source_root": "/storage/ice-shared/cs8803dml/Deformable-Tracking/results",
+  "runs": [
+    {
+      "id": "dit_fresh",
+      "label": "CogVideoX + CoTracker3, fresh",
+      "start_step": 0,
+      "end_step": 496,
+      "source": "vr_adaptation_496/dit_fresh/after",
+      "expected": {
+        "mean_average_jaccard": 40.77,
+        "mean_moving_pck4": 0.84,
+        "mean_reappearance_pck4": 14.63,
+        "mean_reappearance_correct_visible4": 4.49
+      }
+    },
+    {
+      "id": "dit_open",
+      "label": "CogVideoX + CoTracker3, released",
+      "start_step": 0,
+      "end_step": 496,
+      "source": "vr_adaptation_496/dit_open/after",
+      "expected": {
+        "mean_average_jaccard": 54.01,
+        "mean_moving_pck4": 17.15,
+        "mean_reappearance_pck4": 32.1,
+        "mean_reappearance_correct_visible4": 6.45
+      }
+    },
+    {
+      "id": "cog_alltracker_4px",
+      "label": "CogVideoX + AllTracker, 4 px target",
+      "start_step": 0,
+      "end_step": 496,
+      "source": "vr_adaptation_496/cog_alltracker/after",
+      "expected": {
+        "mean_average_jaccard": 31.49,
+        "mean_moving_pck4": 2.93,
+        "mean_reappearance_pck4": 13.0,
+        "mean_reappearance_correct_visible4": 9.9
+      }
+    },
+    {
+      "id": "cog_alltracker_five",
+      "label": "CogVideoX + AllTracker, five radii",
+      "start_step": 0,
+      "end_step": 496,
+      "source": "vr_adaptation_496/cog_alltracker_five/after",
+      "expected": {
+        "mean_average_jaccard": 30.97,
+        "mean_moving_pck4": 2.65,
+        "mean_reappearance_pck4": 9.85,
+        "mean_reappearance_correct_visible4": 7.74
+      }
+    },
+    {
+      "id": "native_vr_992",
+      "label": "Native AllTracker, VR continuation",
+      "start_step": 496,
+      "end_step": 992,
+      "source": "native_alltracker_matched/score_992/vr",
+      "expected": {
+        "mean_average_jaccard": 8.98,
+        "mean_moving_pck4": 0.92,
+        "mean_reappearance_pck4": 11.57,
+        "mean_reappearance_correct_visible4": 0.0
+      }
+    },
+    {
+      "id": "wan_joint_992",
+      "label": "WAN + AllTracker, joint matching",
+      "start_step": 496,
+      "end_step": 992,
+      "source": "wan_domain_comparison/score_992/vr",
+      "expected": {
+        "mean_average_jaccard": 31.99,
+        "mean_moving_pck4": 2.62,
+        "mean_reappearance_pck4": 13.01,
+        "mean_reappearance_correct_visible4": 8.23
+      }
+    },
+    {
+      "id": "wan_separate_992",
+      "label": "WAN + AllTracker, separate matching",
+      "start_step": 496,
+      "end_step": 992,
+      "source": "vr_wan_separate_cost_496/after",
+      "expected": {
+        "mean_average_jaccard": 26.14,
+        "mean_moving_pck4": 0.25,
+        "mean_reappearance_pck4": 12.06,
+        "mean_reappearance_correct_visible4": 4.65
+      }
+    },
+    {
+      "id": "wan_standard_26096",
+      "label": "WAN + AllTracker, standard loss",
+      "start_step": 25600,
+      "end_step": 26096,
+      "source": "wan_vr_occlusion_trial/score_26096/control",
+      "expected": {
+        "mean_average_jaccard": 37.79,
+        "mean_moving_pck4": 12.04,
+        "mean_reappearance_pck4": 27.53,
+        "mean_reappearance_correct_visible4": 23.83
+      }
+    },
+    {
+      "id": "wan_hidden2x_26096",
+      "label": "WAN + AllTracker, 2x hidden loss",
+      "start_step": 25600,
+      "end_step": 26096,
+      "source": "wan_vr_occlusion_trial/score_26096/weighted",
+      "expected": {
+        "mean_average_jaccard": 38.17,
+        "mean_moving_pck4": 11.88,
+        "mean_reappearance_pck4": 25.52,
+        "mean_reappearance_correct_visible4": 19.82
+      }
+    },
+    {
+      "id": "wan_4px_26592",
+      "label": "WAN + AllTracker, 4 px target",
+      "start_step": 26096,
+      "end_step": 26592,
+      "source": "vr_adaptation_496/wan_hard4/after",
+      "expected": {
+        "mean_average_jaccard": 37.8,
+        "mean_moving_pck4": 13.55,
+        "mean_reappearance_pck4": 27.8,
+        "mean_reappearance_correct_visible4": 23.61
+      }
+    },
+    {
+      "id": "wan_five_26592",
+      "label": "WAN + AllTracker, five radii",
+      "start_step": 26096,
+      "end_step": 26592,
+      "source": "vr_adaptation_496/wan_five_radii/after",
+      "expected": {
+        "mean_average_jaccard": 38.26,
+        "mean_moving_pck4": 13.57,
+        "mean_reappearance_pck4": 28.12,
+        "mean_reappearance_correct_visible4": 22.24
+      }
+    }
+  ]
+}

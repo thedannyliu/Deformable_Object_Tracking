@@ -28,6 +28,10 @@ docs/experiments/2026-10-28-vr-fair100/per_asset_metrics.csv
 docs/experiments/2026-10-28-vr-fair100/per_asset_official_metrics.csv
 docs/experiments/2026-10-28-vr-fair100/publication_audit.json
 docs/experiments/2026-10-28-vr-fair100/results.json
+docs/experiments/2026-12-17-vr-fair100-ditalltracker/README.md
+docs/experiments/2026-12-17-vr-fair100-ditalltracker/input_hashes.csv
+docs/experiments/2026-12-17-vr-fair100-ditalltracker/team_runs.json
+docs/experiments/2026-12-17-vr-fair100-ditalltracker/team_runs_per_clip.csv
 pytest.ini
 requirements-lock.txt
 requirements-vr-prep.txt
@@ -59,6 +63,7 @@ tracking_benchmark/campaigns/vr_fair_rebuild.py
 tracking_benchmark/campaigns/vr_fair_report.py
 tracking_benchmark/campaigns/vr_fair_score_extra.py
 tracking_benchmark/campaigns/vr_fair_taptr.py
+tracking_benchmark/campaigns/vr_fair_team_runs.py
 tracking_benchmark/campaigns/vr_fair_visualize.py
 tracking_benchmark/campaigns/vr_fair_worker.py
 tracking_benchmark/cli.py
@@ -81,5 +86,8 @@ tracking_benchmark/evaluation/compare_reference.py
 tracking_benchmark/evaluation/evaluate_public_gt.py
 tracking_benchmark/evaluation/metrics.py
 tracking_benchmark/evaluation/score_reference.py
+tracking_benchmark/evaluation/third_party/tapnet/LICENSE
+tracking_benchmark/evaluation/third_party/tapnet/README.md
+tracking_benchmark/evaluation/third_party/tapnet/evaluation_datasets.py
 tracking_benchmark/evaluation/vr_official_metrics.py
 tracking_benchmark/templates/event_review.html

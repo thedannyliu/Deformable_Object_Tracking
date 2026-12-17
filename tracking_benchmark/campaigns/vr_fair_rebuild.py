@@ -8,15 +8,21 @@ Uses only files committed to git plus the public dataset:
 
 Every prepared clip's gt.npz and queries.json SHA256 is compared with the published
 per_asset_metrics.csv, and so are three model-independent GT counts from the same CSV (scored
-positions, large-motion samples, reappearance events). Only hash-matching clips (and the four
-unpublished development clips) are queued, so scores stay comparable with the published tables.
+positions, large-motion samples, reappearance events). The published package has no hash for the
+model input, so rgb.npy (and gt/queries again) is also compared with INPUT_HASHES, the hashes of the
+clips that Danny's published and later team runs used. Only clips matching both (and the four
+development clips, if their RGB matches) are queued, so scores stay comparable with every table.
+
+Fastest route on a new machine: copy the prepared clips instead of re-rendering them
+(data/vr_fair_20261028/prepared and quality/, 1.6 GB; see the README in the INPUT_HASHES folder),
+then queue with --enqueue-only, which needs no network and no numpy 1.26.
 
 Run in the environment of requirements-vr-prep.txt: the published hashes need numpy 1.26
 (numpy 2.x gives bitwise-different query coordinates). CPU only; ~2-3 min per asset per worker.
 
     python -m tracking_benchmark.campaigns.vr_fair_rebuild --limit 8          # first 2 assets per category
     python -m tracking_benchmark.campaigns.vr_fair_rebuild                    # all 100
-    python -m tracking_benchmark.campaigns.vr_fair_rebuild --enqueue-only     # requeue for new models
+    python -m tracking_benchmark.campaigns.vr_fair_rebuild --enqueue-only     # queue copied/prepared clips
 """
 import os
 for _name in ['OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS']:
@@ -38,6 +44,9 @@ PACKAGE = ROOT / 'docs/experiments/2026-10-28-vr-fair100'
 PLAN = PACKAGE / 'frozen_evaluation_plan.json'
 PLAN_SHA256 = 'b59f866c39e3f1d8ba2beff44273426d85ff04b17cfed2256ac8c7d67a02ddd6'  # COHORT.json plan_sha256
 PUBLISHED = PACKAGE / 'per_asset_metrics.csv'
+# rgb/gt/query SHA256 of all 200 prepared clips, as used by the published and team runs.
+INPUT_HASHES = ROOT / 'docs/experiments/2026-12-17-vr-fair100-ditalltracker/input_hashes.csv'
+ENFORCED = ['rgb_sha256', 'gt_sha256', 'query_sha256']  # metadata.json embeds a machine path; recorded only
 # vr_fair_prepare.extract reads the ZIP-part list from this fixed path.
 INVENTORY = ROOT / 'results/public_gt_20261013/vr_archive_inventory.json'
 TREE_API = f'https://huggingface.co/api/datasets/robotflow/vr-folding/tree/{REVISION}/data/folding'
@@ -82,6 +91,12 @@ def published_references():
                          **{k: int(row[k]) for k in GT_COUNTS})
             assert out.setdefault(key, value) == value, f'Inconsistent published references for {key}'
     return out
+
+
+def reference_inputs():
+    """clip id -> the reference rgb/gt/query/metadata SHA256 (INPUT_HASHES)."""
+    with INPUT_HASHES.open() as f:
+        return {row['clip']: row for row in csv.DictReader(f)}
 
 
 def gt_counts(clip):
@@ -146,8 +161,8 @@ def prepare(selected, data, workers, retry_failed):
     return rows
 
 
-def verify(selected, data, rows, published):
-    """Per clip: matches published hashes, unpublished (development), or mismatch/missing."""
+def verify(selected, data, rows, published, reference):
+    """Per clip: matches published and reference hashes, development (reference only), or mismatch/missing."""
     results = []
     for index, a in selected:
         row = rows.get(a['group']) or {}
@@ -159,8 +174,12 @@ def verify(selected, data, rows, published):
                 item.update(status='not_prepared', error=row.get('error')); results.append(item); continue
             gt, query = sha(clip / 'gt.npz'), sha(clip / 'queries.json')
             item.update(gt_sha256=gt, query_sha256=query, rgb_sha256=sha(clip / 'rgb.npy'), frames=row['frames'])
+            ref = reference.get(clip.name)
+            bad = [k for k in ENFORCED if ref is None or ref[k] != item[k]]
             expected = published.get((a['group'], condition))
-            if expected is None:
+            if bad:  # e.g. a re-render with other library versions: GT may match while the pixels do not
+                item.update(status='input_mismatch', mismatched=bad, reference=ref)
+            elif expected is None:
                 item['status'] = 'unpublished_development' if a['split'] == 'development' else 'unpublished'
             else:
                 counts = gt_counts(clip)
@@ -174,7 +193,8 @@ def verify(selected, data, rows, published):
 
 
 def enqueue(root, clips, models, allow_unverified):
-    ok = {'matches_published', 'unpublished_development'} | ({'hash_mismatch', 'unpublished'} if allow_unverified else set())
+    ok = {'matches_published', 'unpublished_development'} | (
+        {'hash_mismatch', 'input_mismatch', 'unpublished'} if allow_unverified else set())
     queued = 0
     for c in clips:
         if c['status'] not in ok:
@@ -226,13 +246,14 @@ def main():
         raise SystemExit(f'numpy {numpy.__version__}: install requirements-vr-prep.txt (numpy 1.26) so prepared '
                          'clips match the published hashes, or pass --any-numpy')
     plan = load_plan(); selected = select(plan, a.groups, a.limit, a.split)
-    archive_inventory(plan)
+    if not a.enqueue_only:
+        archive_inventory(plan)  # network: only needed to download sources
     if a.enqueue_only:
         rows = {x['group']: json.loads((data / 'quality' / f"{x['group']}.json").read_text())
                 for _, x in selected if (data / 'quality' / f"{x['group']}.json").exists()}
     else:
         rows = prepare(selected, data, a.workers, a.retry_failed)
-    clips = verify(selected, data, rows, published_references())
+    clips = verify(selected, data, rows, published_references(), reference_inputs())
     queued = enqueue(root, clips, models, a.allow_unverified) if models else 0
     if not (root / 'frozen_evaluation_plan.json').exists():
         root.mkdir(parents=True, exist_ok=True); shutil.copy(PLAN, root / 'frozen_evaluation_plan.json')
@@ -250,7 +271,7 @@ def main():
                                                queued_jobs=queued, created_unix=time.time()))
     print(json.dumps(dict(selected_assets=len(selected), clip_status_counts=counts, queued_jobs=queued,
                           status_file=str(root / 'rebuild_status.json')), indent=2))
-    bad = [c for c in clips if c['status'] in ('hash_mismatch', 'not_prepared', 'unpublished')]
+    bad = [c for c in clips if c['status'] in ('hash_mismatch', 'input_mismatch', 'not_prepared', 'unpublished')]
     if bad:
         print(f'{len(bad)} clip(s) not verified; see rebuild_status.json. They were '
               + ('queued anyway (--allow-unverified).' if a.allow_unverified else 'not queued.'))

@@ -1,6 +1,10 @@
-from tracking_benchmark.dispatch import module_for_script
-from tracking_benchmark.core.extra_models import load_extra_models
-"""One bounded Slurm GPU worker per released tracker; immutable queued attempts."""
+"""One bounded Slurm GPU worker per released tracker; immutable queued attempts.
+
+Locally trained models (configs/ditalltracker_models.json, ids <name>_512 / <name>_256) run through
+adapters/run_ditalltracker.py in their own interpreter. Before every run the clip's queries, metadata,
+RGB and GT files are checked against the SHA256s the job was queued with, so a model only ever sees
+the exact frames and queries that the published and team results were scored on.
+"""
 import argparse
 import fcntl
 import hashlib
@@ -10,6 +14,9 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+
+from tracking_benchmark.core.extra_models import load_extra_models
+from tracking_benchmark.dispatch import module_for_script
 
 ROOT = Path(__file__).resolve().parents[2]
 MODELS = ['cotracker3_online', 'alltracker', 'tapnextpp', 'trackonr', 'bootstapir', 'taptrv3']
@@ -88,6 +95,8 @@ def _run(root, model, budget, reuse_root=None, max_jobs=0, exit_if_idle=False):
         clip = ROOT / item['path']
         assert sha(clip / 'queries.json') == item['query_sha256']
         assert sha(clip / 'metadata.json') == item['metadata_sha256']
+        assert sha(clip / 'rgb.npy') == item['rgb_sha256'], f"{item['clip']}: rgb.npy differs from the queued input"
+        assert sha(clip / 'gt.npz') == item['gt_sha256'], f"{item['clip']}: gt.npz differs from the queued input"
         if item['clip'] in reusable:
             old, previous = reusable[item['clip']]
             for key in ['model', 'split', 'source_group', 'query_sha256', 'gt_sha256', 'rgb_sha256', 'metadata_sha256']:
