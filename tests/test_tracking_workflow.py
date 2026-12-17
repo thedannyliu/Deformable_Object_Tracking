@@ -108,3 +108,67 @@ def test_one_command_raw_robotap_data_and_eval(tmp_path, monkeypatch):
     result=json.loads((tmp_path/'complete/evaluation/metrics.json').read_text())
     assert result['rows'][0]['metrics']['pck']['4']==1
     assert (tmp_path/'complete/plan.json').exists()
+
+
+
+def shared_artifact_project(tmp_path):
+    root = tmp_path / 'repo'
+    shared = tmp_path / 'shared'
+    root.mkdir()
+    shared.mkdir()
+    for name in ('data', 'checkpoints', 'results', 'annotations'):
+        (shared / name).mkdir()
+        (root / name).symlink_to(shared / name, target_is_directory=True)
+    return root, shared
+
+
+@pytest.mark.parametrize('name', ['data', 'checkpoints', 'results', 'annotations'])
+def test_shared_artifact_paths_keep_repository_ids(tmp_path, name):
+    from tracking_benchmark import repository_relative_path
+    root, shared = shared_artifact_project(tmp_path)
+    expected = Path(name) / 'new-artifact'
+    assert repository_relative_path(root / expected, root) == expected
+    assert repository_relative_path(shared / expected, root) == expected
+
+
+@pytest.mark.parametrize('entrypoint', ['benchmark', 'run_pipeline'])
+def test_dry_run_accepts_shared_results_without_inference(tmp_path, monkeypatch, capsys, entrypoint):
+    from argparse import Namespace
+    root, shared = shared_artifact_project(tmp_path)
+    clip = root / 'data' / 'clip'
+    clip_fixture(clip)
+    monkeypatch.setattr(tracking, 'ROOT', root)
+    output = root / 'results' / 'fresh-run'
+    args = Namespace(plan=None, clip=clip, output=output,
+                     model='cotracker3_online', dry_run=True)
+    getattr(tracking, entrypoint)(args)
+    result = json.loads(capsys.readouterr().out)
+    assert Path(result['output']).is_relative_to(shared / 'results')
+    assert not output.exists()
+
+
+@pytest.mark.parametrize('escape', ['outside', 'nested_symlink', 'prefix_collision'])
+def test_pipeline_rejects_unconfigured_external_outputs(tmp_path, monkeypatch, escape):
+    from argparse import Namespace
+    root, shared = shared_artifact_project(tmp_path)
+    outside = tmp_path / 'outside'
+    outside.mkdir()
+    if escape == 'nested_symlink':
+        (shared / 'results' / 'escape').symlink_to(outside, target_is_directory=True)
+        output = root / 'results' / 'escape' / 'new'
+    elif escape == 'prefix_collision':
+        output = shared / 'results-other' / 'new'
+    else:
+        output = outside / 'new'
+    monkeypatch.setattr(tracking, 'ROOT', root)
+    with pytest.raises(ValueError, match='outside'):
+        tracking.run_pipeline(Namespace(output=output))
+
+
+
+def test_repository_path_checks_symlink_parent_before_normalizing(tmp_path):
+    from tracking_benchmark import repository_relative_path
+    root, shared = shared_artifact_project(tmp_path)
+    with pytest.raises(ValueError, match='outside'):
+        repository_relative_path(root / 'results' / '..' / 'unconfigured', root)
+    assert repository_relative_path(root / 'results' / '..' / 'data' / 'clip', root) == Path('data/clip')

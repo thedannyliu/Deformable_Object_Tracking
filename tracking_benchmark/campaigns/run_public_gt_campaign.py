@@ -1,3 +1,4 @@
+from tracking_benchmark import repository_relative_path
 from tracking_benchmark.dispatch import module_for_script
 """Serialized GPU batch with source/config fingerprints, immutable attempts and timing."""
 import argparse,json,os,subprocess,sys,time
@@ -20,7 +21,7 @@ def campaign(plan,output):
             queries=ROOT/spec['queries'] if 'queries' in spec else clip/'queries.json'
             folder=output/clip.name/model;job=dict(clip=clip.name,dataset=spec['dataset'],source_group=spec['source_group'],split=spec['split'],model=model,plan_sha256=plan_hash)
             if (folder/'run.json').exists() and (folder/'predictions.npz').exists():
-                record=read_json(folder/'run.json');assert record['query_sha256']==sha(queries);job.update(status='cached',output=str(folder.relative_to(ROOT)),run_sha256=sha(folder/'run.json'),predictions_sha256=sha(folder/'predictions.npz'));jobs.append(job);continue
+                record=read_json(folder/'run.json');assert record['query_sha256']==sha(queries);job.update(status='cached',output=str(repository_relative_path(folder, ROOT)),run_sha256=sha(folder/'run.json'),predictions_sha256=sha(folder/'predictions.npz'));jobs.append(job);continue
             if folder.exists():
                 n=1
                 while folder.with_name(model+f'_attempt{n}').exists():n+=1
@@ -28,7 +29,7 @@ def campaign(plan,output):
             script='run_trackonr_baseline.py' if model in ['trackonr','trackon2_dinov3'] else 'run_relocalization_baseline.py' if model in ['tapnextpp','trackon2'] else 'run_rgb_tracker.py'
             cmd=[sys.executable,'-m',module_for_script(script),'--model',model,'--clip',str(clip),'--queries',str(queries),'--output',str(folder)]
             log=output/(clip.name+'_'+folder.name+'.log');env=os.environ.copy();env['PYTHONPATH']=os.pathsep.join([str(p) for p in [ROOT/'results/relocalization_deps',ROOT/'results/public_gt_deps'] if p.is_dir()]+([env['PYTHONPATH']] if env.get('PYTHONPATH') else []));env.setdefault('SLURM_CPUS_PER_TASK','4');env.setdefault('OMP_NUM_THREADS','4');env.setdefault('OPENBLAS_NUM_THREADS','4')
-            t=time.monotonic();job.update(status='running',command=cmd,output=str(folder.relative_to(ROOT)),log=str(log.relative_to(ROOT)));jobs.append(job);write_json(output/'campaign.json',dict(plan=str(plan),plan_sha256=plan_hash,jobs=jobs))
+            t=time.monotonic();job.update(status='running',command=cmd,output=str(repository_relative_path(folder, ROOT)),log=str(repository_relative_path(log, ROOT)));jobs.append(job);write_json(output/'campaign.json',dict(plan=str(plan),plan_sha256=plan_hash,jobs=jobs))
             with log.open('w') as f:r=subprocess.run(cmd,cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,env=env)
             job.update(exit_code=r.returncode,process_end_to_end_seconds=time.monotonic()-t,status='completed' if r.returncode==0 else 'failed')
             if r.returncode==0:

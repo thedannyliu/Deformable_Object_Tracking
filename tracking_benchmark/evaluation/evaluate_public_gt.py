@@ -1,4 +1,5 @@
 """GT-only scoring, paired source bootstrap and overlays; never feeds inference."""
+from tracking_benchmark import repository_relative_path
 import argparse,html,json,sys,hashlib
 from pathlib import Path
 import cv2,numpy as np,imageio.v2 as imageio
@@ -100,7 +101,7 @@ def report(campaign_paths,output,overlays=False):
             if job['status'] not in ('completed','cached'):continue
             folder=ROOT/job.get('output',str(Path(campaign_path).parent/ job['clip']/job['model']));clip=ROOT/specs[job['clip']]['path']
             if not (folder/'run.json').exists():continue
-            m,ev=score(clip,folder);meta=read_json(clip/'metadata.json');r=dict(clip=clip.name,source_group=meta['source_group'],dataset=meta['dataset'],split=specs[job['clip']]['split'],model=job['model'],control=meta.get('control_kind','exact_frame0_GT'),metrics=m,events=ev,run=str(folder.relative_to(ROOT)),predictions_sha256=sha(folder/'predictions.npz'),gt_sha256=sha(clip/'gt.npz'),metadata_sha256=sha(clip/'metadata.json'),process_end_to_end_seconds=job.get('process_end_to_end_seconds'),run_provenance=read_json(folder/'run.json'))
+            m,ev=score(clip,folder);meta=read_json(clip/'metadata.json');r=dict(clip=clip.name,source_group=meta['source_group'],dataset=meta['dataset'],split=specs[job['clip']]['split'],model=job['model'],control=meta.get('control_kind','exact_frame0_GT'),metrics=m,events=ev,run=str(repository_relative_path(folder, ROOT)),predictions_sha256=sha(folder/'predictions.npz'),gt_sha256=sha(clip/'gt.npz'),metadata_sha256=sha(clip/'metadata.json'),process_end_to_end_seconds=job.get('process_end_to_end_seconds'),run_provenance=read_json(folder/'run.json'))
             if overlays:
                 video=render(clip,folder,output/'overlays'/Path(campaign_path).parent.name/clip.name/job['model']);r['overlay']=str(video.relative_to(output))
             rows.append(r)

@@ -1,4 +1,5 @@
 """Lift frozen 2D predictions with cached geometry; no reference used to infer depth."""
+from tracking_benchmark import repository_relative_path
 import argparse
 import csv
 import hashlib
@@ -84,8 +85,8 @@ def main():
             dst.mkdir(parents=True, exist_ok=True)
             assert not (dst/'predictions.npz').exists(), 'Refusing to overwrite a completed run'
             np.savez_compressed(dst/'predictions.npz', **pred, coords_world=xyz, sampled_depth=z, depth_valid=valid, depth_relative_span=span)
-            m = dict(meta, model=meta['model']+' + cached VGGT lifting', geometry_cache=str(gp.parent.relative_to(ROOT)),
-                     world_units='uncalibrated VGGT units; not verified meters', source_run=str(source.relative_to(ROOT)),
+            m = dict(meta, model=meta['model']+' + cached VGGT lifting', geometry_cache=str(repository_relative_path(gp.parent, ROOT)),
+                     world_units='uncalibrated VGGT units; not verified meters', source_run=str(repository_relative_path(source, ROOT)),
                      accuracy_status='2D metrics inherited exactly; no independent 3D ground truth',
                      occlusion_policy='surface depth sampled without GT; hidden-point coordinates are not validated; evaluate 3D visible-only when reference exists')
             (dst/'run.json').write_text(json.dumps(m, indent=2))
@@ -99,7 +100,7 @@ def main():
                         gt_visible[int(r['frame_id']), ids[r['point_id']]] = True
             gt_visible &= postquery
             row = dict(clip=clip, group='rigid' if clip.startswith('rigid_') else 'deformable', method=method['id'],
-                       output=str(dst.relative_to(ROOT)), point_count=z.shape[1], frame_count=z.shape[0],
+                       output=str(repository_relative_path(dst, ROOT)), point_count=z.shape[1], frame_count=z.shape[0],
                        depth_valid_postquery=float(valid[postquery].mean()),
                        annotated_visible_count=int(gt_visible.sum()),
                        depth_valid_at_annotated_visible=float(valid[gt_visible].mean()),

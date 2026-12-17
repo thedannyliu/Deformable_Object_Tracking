@@ -3,6 +3,7 @@
 Prepared frame IDs index arrays; source frame IDs are taken only from frame_mapping.
 Candidate selection uses human v0 annotations, never tracker predictions.
 """
+from tracking_benchmark import repository_relative_path
 import argparse
 import csv
 import hashlib
@@ -161,7 +162,7 @@ def audit_run(run, spec, metadata, queries, rows):
                                finite_steps=len(finite), nearly_stationary_steps=int((finite <= 0.05).sum()),
                                stationarity_threshold_working_pixels=0.05,
                                metrics=position_metrics(tracks, p['visible'][:, j], labels, metadata['working_wh'])))
-        return dict(status='passed', path=str(folder.relative_to(ROOT)), points=points,
+        return dict(status='passed', path=str(repository_relative_path(folder, ROOT)), points=points,
                     predictions_sha256=sha(folder / 'predictions.npz'), run_sha256=sha(folder / 'run.json'),
                     temporal_protocol=meta.get('temporal_protocol'),
                     chunk_boundaries=meta.get('chunk_boundaries'),
@@ -217,7 +218,7 @@ def build(manifest_path, output):
                 except (AssertionError, KeyError, ValueError, FileNotFoundError) as exc:
                     audit = dict(status='failed', error=str(exc))
                 audits.append(dict(clip=clip, method=method['id'], **audit))
-    pack = dict(schema=SCHEMA, manifest=str(manifest_path.resolve().relative_to(ROOT)),
+    pack = dict(schema=SCHEMA, manifest=str(repository_relative_path(manifest_path.resolve(), ROOT)),
                 manifest_sha256=sha(manifest_path), selection='v0-only chronological first/last transitions; GT-motion controls',
                 scope='Development candidates; not confirmed reappearance times or material identities.', events=events)
     pack['pack_id'] = pack_fingerprint(pack)

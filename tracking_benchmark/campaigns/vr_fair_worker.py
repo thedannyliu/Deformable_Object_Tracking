@@ -16,6 +16,7 @@ import sys
 import time
 
 from tracking_benchmark.core.extra_models import load_extra_models
+from tracking_benchmark import repository_relative_path
 from tracking_benchmark.dispatch import module_for_script
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -118,7 +119,7 @@ def _run(root, model, budget, reuse_root=None, max_jobs=0, exit_if_idle=False):
         log = root / 'logs' / f'{model}_{output.name}.log'
         log.parent.mkdir(parents=True, exist_ok=True)
         record = dict(item, model=model, status='running', command=cmd,
-                      output=str(output.relative_to(ROOT)), log=str(log.relative_to(ROOT)),
+                      output=str(repository_relative_path(output, ROOT)), log=str(repository_relative_path(log, ROOT)),
                       job_id=os.environ.get('SLURM_JOB_ID'), started_unix=time.time())
         state['status'] = 'running'; state['current'] = record
         write(state_path, state)

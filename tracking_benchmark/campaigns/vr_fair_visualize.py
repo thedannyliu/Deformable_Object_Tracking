@@ -1,4 +1,5 @@
 """Aggregate figure and transparently selected six-model synchronized example."""
+from tracking_benchmark import repository_relative_path
 import argparse
 import json
 from pathlib import Path
@@ -104,7 +105,7 @@ def render(root,docs):
           playback_scope='8 exported observations/sec for presentation only; not source capture FPS',
           fixed_snapshot_exports=times,selection_file='selection.json',
           aggregate='aggregate.png',video='six_models.mp4',contact='six_models_contact.png'))
-    relative=Path('../../../')/root.relative_to(ROOT)/'visualization'
+    relative=Path('../../../')/repository_relative_path(root, ROOT)/'visualization'
     text=f'''# Joint visualization
 
 Status: {summary['status']}; {summary['assets']} held-out assets. [Numerical tables](RESULTS.md).

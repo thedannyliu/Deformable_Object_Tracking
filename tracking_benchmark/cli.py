@@ -1,3 +1,4 @@
+from tracking_benchmark import repository_relative_path
 from tracking_benchmark.dispatch import module_for_script
 """Portable team entry point: data preparation, benchmark execution and evaluation."""
 import argparse
@@ -88,7 +89,7 @@ def benchmark(args):
         if 'queries' in spec:
             raise ValueError('Team workflow uses clip/queries.json; prepare a separate control clip')
     output = args.output.resolve()
-    output.relative_to(ROOT)
+    repository_relative_path(output, ROOT)
     if output.exists():
         raise ValueError('Use a fresh output directory to preserve prior attempts')
     if args.dry_run:
@@ -116,7 +117,7 @@ def run_pipeline(args):
     """Prepare local data if requested, then infer and score in a fresh run folder."""
     from argparse import Namespace
     output = args.output.resolve()
-    output.relative_to(ROOT)
+    repository_relative_path(output, ROOT)
     if output.exists():
         raise ValueError('Use a fresh output directory to preserve prior runs')
     if args.plan:

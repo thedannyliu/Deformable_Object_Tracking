@@ -1,4 +1,5 @@
 """Released memory point trackers on frozen queries; no future reference input."""
+from tracking_benchmark import repository_relative_path
 import argparse
 import hashlib
 import json
@@ -78,7 +79,7 @@ def taptr(rgb, frames, queries):
     score=logits[...,1].sigmoid()
     assert audit['deformable_attention_calls']>0
     assert len(frames)<2 or audit['temporal_attention_calls']>0
-    return (xy*xy.new_tensor([W-1,H-1])).cpu().numpy(),(score>.45).cpu().numpy(),score.cpu().numpy(),dict(repo='TAPTR',checkpoint=str(ck.relative_to(ROOT)),checkpoint_sha256=sha(ck),config=str(config_path.relative_to(ROOT)),config_sha256=sha(config_path),internal_wh=[512,384],precision='FP32',visibility_threshold=.45,visibility_rule='official sigmoid(logit class1) >0.45',pixel_convention='upstream endpoint normalized x/(W-1),y/(H-1); image torchvision bilinear antialias resize; no query snapping',attention_audit=audit,temporal_access='released streaming_forward; all previous point features; no global matching in released path',checkpoint_load='strict EMA incl backbone; no redundant ImageNet download',query_placeholders='only original query repeated into API boxes; no post-query reference read')
+    return (xy*xy.new_tensor([W-1,H-1])).cpu().numpy(),(score>.45).cpu().numpy(),score.cpu().numpy(),dict(repo='TAPTR',checkpoint=str(repository_relative_path(ck, ROOT)),checkpoint_sha256=sha(ck),config=str(repository_relative_path(config_path, ROOT)),config_sha256=sha(config_path),internal_wh=[512,384],precision='FP32',visibility_threshold=.45,visibility_rule='official sigmoid(logit class1) >0.45',pixel_convention='upstream endpoint normalized x/(W-1),y/(H-1); image torchvision bilinear antialias resize; no query snapping',attention_audit=audit,temporal_access='released streaming_forward; all previous point features; no global matching in released path',checkpoint_load='strict EMA incl backbone; no redundant ImageNet download',query_placeholders='only original query repeated into API boxes; no post-query reference read')
 
 
 def spot(rgb,frames,queries):
@@ -125,7 +126,7 @@ def spot(rgb,frames,queries):
             if i%50==0:print('SPOT observations',i,'/',len(frames),flush=True)
     assert audit['memory_writes']>0 and audit['softsplat_calls']>0 and audit['flash_attention_calls']>0
     score=np.asarray(scores)
-    return np.asarray(tracks),score>.8,score,dict(repo='SPOT',checkpoint=str(ck.relative_to(ROOT)),checkpoint_sha256=sha(ck),internal_wh=[w,h],precision='network FP32; official memory FlashAttention BF16',visibility_threshold=.8,visibility_rule='bilinear sampled sigmoid(alpha)>0.8; threshold from upstream demo',pixel_convention='integer centers with half-pixel resize transform; bilinear exact original query, no GT snapping',temporal_access='frame causal; mem_every1,min3,max4 working frames; sensory state retained',memory_config=vars(config),attention_audit=audit)
+    return np.asarray(tracks),score>.8,score,dict(repo='SPOT',checkpoint=str(repository_relative_path(ck, ROOT)),checkpoint_sha256=sha(ck),internal_wh=[w,h],precision='network FP32; official memory FlashAttention BF16',visibility_threshold=.8,visibility_rule='bilinear sampled sigmoid(alpha)>0.8; threshold from upstream demo',pixel_convention='integer centers with half-pixel resize transform; bilinear exact original query, no GT snapping',temporal_access='frame causal; mem_every1,min3,max4 working frames; sensory state retained',memory_config=vars(config),attention_audit=audit)
 
 
 def mftiq(rgb,frames,queries):
@@ -186,7 +187,7 @@ def mftiq(rgb,frames,queries):
             if i%25==0:print('MFTIQ observations',i,'/',len(frames),flush=True)
     assert audit['flow_calls']>0 and audit['quality_calls']>0 and audit['correlation_reference_calls']>0
     score=np.asarray(scores)
-    return np.asarray(tracks),score>.5,score,dict(repo='MFTIQ',checkpoint=str(quality.relative_to(ROOT)),checkpoint_sha256=sha(quality),raft_checkpoint_sha256=sha(raft),config=str(cfg_path.relative_to(ROOT)),config_sha256=sha(cfg_path),internal_wh=[w,h],precision='FP32',visibility_threshold=.5,visibility_rule='official point-sampled occlusion<0.5',pixel_convention='RGB->BGR for native API; half-pixel resize; native exact subpixel convert_to_point_tracking',temporal_access='native multi-timescale chains deltas infinity/1/2/4/8/16/32; no GT oracle kwargs',attention_audit=audit,backbone_source='full UOM strict checkpoint includes ResNet50 stages and DINOv2 ViT-S/14 registers; local constructors avoid redundant downloads',checkpoint_load='strict original RAFT+UOM; no replacement backbone weights')
+    return np.asarray(tracks),score>.5,score,dict(repo='MFTIQ',checkpoint=str(repository_relative_path(quality, ROOT)),checkpoint_sha256=sha(quality),raft_checkpoint_sha256=sha(raft),config=str(repository_relative_path(cfg_path, ROOT)),config_sha256=sha(cfg_path),internal_wh=[w,h],precision='FP32',visibility_threshold=.5,visibility_rule='official point-sampled occlusion<0.5',pixel_convention='RGB->BGR for native API; half-pixel resize; native exact subpixel convert_to_point_tracking',temporal_access='native multi-timescale chains deltas infinity/1/2/4/8/16/32; no GT oracle kwargs',attention_audit=audit,backbone_source='full UOM strict checkpoint includes ResNet50 stages and DINOv2 ViT-S/14 registers; local constructors avoid redundant downloads',checkpoint_load='strict original RAFT+UOM; no replacement backbone weights')
 
 
 def main():

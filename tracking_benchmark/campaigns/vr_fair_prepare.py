@@ -1,4 +1,5 @@
 """Frozen source selection, selective ZIP extraction and paired VR reference preparation."""
+from tracking_benchmark import repository_relative_path
 import argparse
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -37,7 +38,7 @@ def inventory(root, data, target_per_category=6, reserves=2, source_selection_na
     for p in sorted((ROOT / 'data/vr_folding').glob('*/selection.json')):
         d = json.loads(p.read_text())
         excluded.update(g.split('_')[0] for g in d['groups'])
-        prior.append(dict(path=str(p.relative_to(ROOT)), sha256=sha(p)))
+        prior.append(dict(path=str(repository_relative_path(p, ROOT)), sha256=sha(p)))
     groups = defaultdict(list)
     with CENTRAL.open('rb') as f:
         b = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)
@@ -222,7 +223,7 @@ def prepare_one(candidate, data_text):
                       dict(initial_selection='16spatially spread first-frame-visible unique material IDs',
                            source_mesh_sha256=source_hash,canonical_mesh_sha256=canonical_hash,
                            reference_adapter_sha256=sha(__file__),member_hashes=hashes))
-            paths.append(str(out.relative_to(ROOT)))
+            paths.append(str(repository_relative_path(out, ROOT)))
         a=np.load(ROOT/paths[0]/'gt.npz');b=np.load(ROOT/paths[1]/'gt.npz')
         for key in a.files:np.testing.assert_array_equal(a[key],b[key])
         assert sha(ROOT/paths[0]/'gt.npz')==sha(ROOT/paths[1]/'gt.npz')
