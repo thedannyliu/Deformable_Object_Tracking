@@ -16,7 +16,6 @@ checkouts and weights from the upstream projects.
 | --- | --- | --- |
 | [AllTracker](https://github.com/aharley/alltracker) in `external/alltracker` | `e7553135e7b361590dbccd10e2b274b024f41cd6` | `checkpoints/alltracker.pth` |
 | [DiTracker](https://github.com/cvlab-kaist/DiTracker) in `external/DiTracker` | `54fe2978e94300ad1c0f4ede7e4fad0f4d317327` | `model.pth` and `pytorch_lora_weights.safetensors` in `external/DiTracker/checkpoint/` |
-| [TAPNet](https://github.com/google-deepmind/tapnet) in `external/tapnet` | `c2cbab81cc06092b5f05bfe2da7bfec54e2079c9` | Optional for the metric parity test |
 
 DiTracker uses a separate environment with its own Diffusers build. Set
 `DIT_MODEL_PATH` to a local snapshot of `THUDM/CogVideoX-2b`.
@@ -64,4 +63,3 @@ done
 ```
 
 Pass the exported JSON files via `--neighborhood-model` and `--temporal-model`.
-Run CPU tests with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest`.

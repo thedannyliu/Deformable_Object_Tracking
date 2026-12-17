@@ -35,7 +35,6 @@ Clone the ones you need by hand, and check out the commit pinned in `configs/tra
 | `MFTIQ` | [serycjon/MFTIQ](https://github.com/serycjon/MFTIQ) | `9d1efa9` | `run_memory_tracker.py` |
 | `dinov2` | facebookresearch/dinov2 (not pinned) | — | MFTIQ backbone, loaded through `torch.hub` with `source='local'` |
 | `trackDeform3D` | not pinned | — | `tracking_benchmark/data/audit_dot_cloth.py` (legacy) |
-| `interactive_world_sim` | not pinned | — | IWS package, kept out of the team release (`docs/IWS_SCOPE.md`) |
 
 ## Checking for local changes
 

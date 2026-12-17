@@ -1,8 +1,6 @@
 # CogVideoX Distillation
 
-Distils DiTracker's CogVideoX-2B attention features (layer 17, head 2 Q/K, as used by DiTallTracker) into students that
-run, and train, within 15.5 GB of GPU memory. The design, measurements and phases are in
-[.claude/claude_plans/cogVideoX_distillation_plan.md](../../.claude/claude_plans/cogVideoX_distillation_plan.md).
+This extension trains smaller networks to predict the layer-17 query/key features used by DiTallTracker. The training scripts target a 15.5 GB GPU memory budget.
 
 It uses the `ditalltracker` conda env and imports DiTallTracker's code, so set both paths. Run everything from the
 repository root:

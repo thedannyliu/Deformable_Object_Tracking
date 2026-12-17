@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Before moving this repo to another cluster (README.md "Moving to another cluster"): check that every
+# Before moving this repo to another cluster (see migration/README.md): check that every
 # file is either in git or covered by one of the routes below, then upload the checkpoints.
 #   git      results, logs, team-run predictions, configs and scripts: commit and push them
 #   hub      two private Hugging Face repos, at the same paths as in this repo:

@@ -2,7 +2,7 @@
 
 This folder holds what is needed to score DiTallTracker checkpoints on the same VR-Folding benchmark
 as the six published systems ([2026-10-28-vr-fair100](../2026-10-28-vr-fair100/RESULTS.md)) and
-Danny's later team runs, with numbers that can sit in the same table.
+the cloth-training runs, with numbers that can sit in the same table.
 
 ## What "comparable" rests on
 
@@ -11,8 +11,8 @@ All three were checked on PACE ICE on 2026-12-17.
 
 | | Check | Result |
 |---|---|---|
-| Clips | The 192 evaluation clips (96 held-out garments, uniform and textured) that Danny's team runs used, against the published `per_asset_metrics.csv` (GT and query SHA256) and Danny's own per-clip records (RGB, GT, query and metadata SHA256) | All 192 match |
-| Scorer | Danny's saved predictions for all 11 team-table runs, rescored with [`vr_fair_report.score_arrays`](../../../tracking_benchmark/campaigns/vr_fair_report.py#L35) | Every per-clip AJ, δ avg and OA identical |
+| Clips | The 192 evaluation clips (96 held-out garments, uniform and textured) that the cloth-training runs used, against the published `per_asset_metrics.csv` (GT and query SHA256) and the archived per-clip records (RGB, GT, query and metadata SHA256) | All 192 match |
+| Scorer | archived predictions for all 11 team-table runs, rescored with [`vr_fair_report.score_arrays`](../../../tracking_benchmark/campaigns/vr_fair_report.py#L35) | Every per-clip AJ, δ avg and OA identical |
 | Averaging | Each condition is an equal-category mean over assets ([`stratified`](../../../tracking_benchmark/campaigns/vr_fair_report.py#L82); clips without eligible samples skipped), and a table column is the mean of the uniform and textured means ([`summarize`](../../../tracking_benchmark/campaigns/vr_fair_score_extra.py#L56)) | All 4 columns of all 11 runs reproduce the team table to 0.01 |
 
 `python -m tracking_benchmark.campaigns.vr_fair_team_runs` re-runs the last two checks from the
@@ -27,14 +27,14 @@ copied predictions, and exits with an error if any value differs.
 | `team_runs.json` | The 11 team runs: table label, training steps, source folder on PACE ICE, and the team-table values |
 | `team_runs_per_clip.csv` | All six metrics for every clip of every team run, written by `vr_fair_team_runs.py`. `vr_fair_score_extra.py` reads it, so the comparison rows need no predictions |
 
-Git-ignored data (in `data/vr_fair_20261028/`, copied from Danny's
+Git-ignored data (in `data/vr_fair_20261028/`, copied from the project's
 `/storage/ice-shared/cs8803dml/team-eliu354-mu-zero-tracking/data/vr_fair_20261028/`):
 
 | Path | Size | What |
 |---|---|---|
 | `prepared/` | 1.6 GB | 200 clips: `rgb.npy` (256×256), `gt.npz`, `queries.json`, `metadata.json` |
 | `quality/` | 62 KB | One preparation record per garment; `vr_fair_rebuild --enqueue-only` reads it |
-| `team_runs/` | 36 MB | Danny's per-clip predictions for the 11 team runs |
+| `team_runs/` | 36 MB | the project's per-clip predictions for the 11 team runs |
 
 The TAP-Vid scorer is vendored in
 [`tracking_benchmark/evaluation/third_party/tapnet/`](../../../tracking_benchmark/evaluation/third_party/tapnet/README.md)
@@ -50,7 +50,7 @@ published visibility rule (visibility × confidence ≥ 0.6), so the two setting
 | Setting | Input | Why |
 |---|---|---|
 | `512` | 256×256 upsampled to 512×512 | DiTallTracker trains on 384×512 Kubric crops; this is also the published AllTracker row's input |
-| `256` | Native 256×256, no resize | The input size of Danny's WAN + AllTracker and native AllTracker runs (which use 3 iterations, their own training setting) |
+| `256` | Native 256×256, no resize | The input size of the project's WAN + AllTracker and native AllTracker runs (which use 3 iterations, their own training setting) |
 
 **Upsampling scheme** ([`run_ditalltracker.track`](../../../tracking_benchmark/adapters/run_ditalltracker.py#L74)),
 the same as the published AllTracker row ([`run_rgb_tracker.alltracker`](../../../tracking_benchmark/adapters/run_rgb_tracker.py#L48)):
@@ -106,8 +106,7 @@ clusters.
 
 ## On a new machine
 
-Copy `data/vr_fair_20261028/` (1.6 GB) with the rest of the git-ignored files (see the repository
-README, "Moving to another cluster"). To re-render the clips from the public dataset instead, use
+Copy `data/vr_fair_20261028/` (1.6 GB) with the rest of the git-ignored files (see the [asset restore instructions](../../../migration/README.md)). To re-render the clips from the public dataset instead, use
 `tracking_benchmark/campaigns/vr_fair_rebuild.sbatch`, which needs numpy 1.26 (`requirements-vr-prep.txt`).
 Only clips whose RGB, GT and query hashes match `input_hashes.csv` are queued. Then check the clips and
 the team rows with `python -m tracking_benchmark.campaigns.vr_fair_team_runs`.

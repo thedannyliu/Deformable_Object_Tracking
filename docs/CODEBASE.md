@@ -106,6 +106,3 @@ helpers retain their historical coordinate contracts; a lifted prediction is not
 must accompany any reported number. Historical SpatialTracker evidence requires
 the corrected attention path, documented in
 [the correction record](experiments/2026-09-17-l40s/SPATIAL_CORRECTION.md).
-
-[IWS is a separate project scope](IWS_SCOPE.md); its environment, simulator,
-training jobs and artifacts do not participate in this workflow.

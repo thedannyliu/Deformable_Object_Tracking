@@ -6,7 +6,7 @@ external/*
 !external/README.md
 
 # Data: public data is re-downloaded and the prepared VR-Folding clips live in a private Hugging Face
-# dataset repo (README "Moving to another cluster"); the small team-run predictions and quality checks
+# dataset repo (migration/README.md); the small team-run predictions and quality checks
 # are committed.
 /data/*
 !/data/vr_fair_20261028/
@@ -52,7 +52,6 @@ external/*
 !/configs/publication-files.txt
 !/configs/trackers.json
 !/docs/CODEBASE.md
-!/docs/IWS_SCOPE.md
 !/docs/USAGE.md
 !/docs/experiments/2026-09-17-l40s/SPATIAL_CORRECTION.md
 !/scripts/README.md
@@ -189,3 +188,6 @@ models/DiTallTracker/logs/
 !/tracking_benchmark/adapters/alltracker_backend.py
 !/tracking_benchmark/adapters/run_alltracker_recovery.py
 !/tests/test_team_integration.py
+
+# Local assistant configuration and planning notes
+/.claude/

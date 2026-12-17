@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Restore what git does not hold into a fresh clone on the NEW cluster (README.md "Moving to another
-# cluster"). Results, logs, team-run predictions and configs come with the clone itself.
+# Restore what git does not hold into a fresh clone on the NEW cluster (see migration/README.md). Results, logs, team-run predictions and configs come with the clone itself.
 #   1. external/ repos at the commits pinned in configs/trackers.json (alltracker, tapnet, DiTracker, co-tracker)
 #   2. from the private Hugging Face repos uploaded by upload_untracked.sh: checkpoints/ditalltracker/ and
 #      the CogVideoX empty-prompt embedding (model repo), and the 200 prepared VR-Folding clips in
@@ -52,10 +51,9 @@ fi
 # 3. optional rsync data -------------------------------------------------------------------------------
 echo
 for p in results/dot_C01/data; do
-    [[ -e "$p" ]] && echo "ok       $p" || echo "absent   $p  (optional: rsync from the old cluster, README.md step 3)"
+    [[ -e "$p" ]] && echo "ok       $p" || echo "absent   $p  (optional DOT clip data)"
 done
 cat <<'EOF'
 
-Next (README.md "Moving to another cluster"): rebuild the environments (step 5), then re-download
-the public weights and data (step 6).
+For environment setup and public downloads, see models/DiTallTracker/README.md.
 EOF

@@ -9,7 +9,6 @@ configs/models/temporal_model.json
 configs/publication-files.txt
 configs/trackers.json
 docs/CODEBASE.md
-docs/IWS_SCOPE.md
 docs/LEARNED_RECOVERY.md
 docs/USAGE.md
 docs/experiments/2026-09-17-l40s/SPATIAL_CORRECTION.md
@@ -187,11 +186,13 @@ experiments/cloth_training/scripts/wan_ablation.py
 experiments/cloth_training/scripts/wan_ablation.sbatch
 experiments/cloth_training/scripts/wan_alltracker.sbatch
 experiments/cloth_training/scripts/wan_empty_prompt.py
+migration/README.md
+migration/restore_untracked.sh
+migration/upload_untracked.sh
 models/DiTallTracker/.gitignore
 models/DiTallTracker/LICENSE
 models/DiTallTracker/README.md
 models/DiTallTracker/README_alltracker.md
-models/DiTallTracker/README_rachel.md
 models/DiTallTracker/analysis/collect_eval.py
 models/DiTallTracker/analysis/results/eval_all.csv
 models/DiTallTracker/analysis/results/eval_summary.csv
