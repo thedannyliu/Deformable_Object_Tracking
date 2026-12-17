@@ -1,0 +1,24 @@
+{
+  "arm": "dit_fresh",
+  "manifest": "d4c412b5ff8e8366fdceba71df3660690940633d9f11a171872bb18264ce7783",
+  "parent_sha256": "c78fe2193789814e773979dbff2d0f913015a4f4cccd66ff747a91f8699913f5",
+  "milestones": [
+    496,
+    992,
+    1984,
+    3968
+  ],
+  "schedule": "cosine to zero, retain AdamW moments",
+  "peak_lr": 5e-05,
+  "batch": 1,
+  "training_hw": [
+    256,
+    256
+  ],
+  "frames": 16,
+  "max_tracks": 16,
+  "train_iters": 4,
+  "eval_iters": 6,
+  "order_seed": "42 + zero-based epoch",
+  "selection": "highest development mean AJ, earliest on tie"
+}

@@ -1,0 +1,510 @@
+{
+  "job": "7586853",
+  "numpy": "2.2.6",
+  "source_sha256": {
+    "/storage/ice1/2/9/eliu354/Projects/Deformable-Tracking/scripts/audit_temporal_control.py": "3b8bcca3d71cd6d3a7b3c95a056a6562114330f6271adeeaf1169b1c27ed44dc",
+    "/storage/ice1/2/9/eliu354/Projects/Deformable-Tracking/scripts/vr_visibility_hysteresis.py": "6c452c54c5477bd00410d2dc1a6cb946cfd7d0ec397da79ba6d29be569c24e24",
+    "/storage/ice1/2/9/eliu354/Projects/Deformable-Tracking/scripts/score_visibility_reappearance.py": "85a84289e5c477bfa29312fc774119d03a732944342bec9fe1e92ccd2fcab4b5",
+    "/storage/ice1/2/9/eliu354/Projects/Deformable-Tracking/scripts/vr_wan_alltracker.py": "3a7ddfd1492860484c578e847a45455fa5bdcc48bf877512eae916241a254d48",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/scripts/vr_official_metrics.py": "22f64ebc244a9a7f276173e64642838e47e7d0b64e90a38433ecf2b21b36bb9e",
+    "/storage/ice1/2/9/eliu354/Projects/mu_zero_tracking_audit/external/tapnet/tapnet/tapvid/evaluation_datasets.py": "90cd01e53e23f6d489d3a6cd840cfd93fed4c1a6f4a0dfd373933cc164f0e570",
+    "/storage/ice-shared/cs8803dml/Deformable-Tracking/results/vr_adaptation_496/wan_hysteresis/development_selection.json": "8b3081b4142f5e2b6bcae2edb1a1519454d824d97d560b3580e1b8ab86ca1f7d",
+    "/storage/ice-shared/cs8803dml/Deformable-Tracking/results/vr_adaptation_496/wan_hysteresis/event_counts.csv": "879ed3fd2276befbb683681ba763ac0fb68507618203d821734437e4cfe0d211",
+    "/storage/ice-shared/cs8803dml/Deformable-Tracking/results/vr_adaptation_496/wan_hysteresis/paired.csv": "2adf5c9b9a2a6c5df37b0c5654d810d0dd997f1e076b4f3f390b1805e3d0fc23",
+    "/storage/ice-shared/cs8803dml/Deformable-Tracking/results/vr_adaptation_496/wan_hysteresis/transfer_26096.csv": "6eee06c6bceada064a81ba827c0472e4c40c173b2ad1b57ea2eafb26675717db",
+    "/storage/ice-shared/cs8803dml/Deformable-Tracking/results/wan_domain_comparison/score_25600/paired_scores.csv": "06f78e8ab0a9a5308c2565e10d398578b26a601edb966e81f45c751d889f3f83",
+    "/storage/ice-shared/cs8803dml/Deformable-Tracking/results/wan_domain_comparison/score_25600/comparison.json": "91645571792d498e4f75813b9b88f86ad24a6734fbdc4329f4b6e9f5703a5c09",
+    "/storage/ice-shared/cs8803dml/Deformable-Tracking/data/VR_Folding_train/manifest/train.json": "d4c412b5ff8e8366fdceba71df3660690940633d9f11a171872bb18264ce7783"
+  },
+  "checkpoints_sha256": {
+    "25600": "79ad9fb8b0c802610e9ea293d52dc0da0aac17a4c8db652e4597704f9f8e5c74",
+    "26096": "1a9699657f79ada629582e8eb84b9055de27527d68fdf4e3b5e27f9a1e09daef"
+  },
+  "paired_sha256": "8d3900765ca21ff88d1c6e8721575e3fe6995d916905ab591e45a87a7db8668d",
+  "dev_prediction_sha256": {
+    "texture_07111_Tshirt_000922": "08cc693a3323fc6f8400433d8549ff10a9e37994ca2020740bf603d5e47f1ffc",
+    "uniform_07111_Tshirt_000922": "e5751987226e613ad968b584068d1e23c2a5c4176bc4ac391895343ab1973225",
+    "texture_05142_Trousers_001047": "66756b7b419941f751f7a940362252f9a752d2e384688def495c9c7805b91380",
+    "uniform_05142_Trousers_001047": "cd269e276cddc6ad53754f83014bfbb8a4c40ff9cc0b289a11f7fe34f21d35bf",
+    "texture_03174_Top_000381": "5a972308a8dca48c79601c518f55bdc4ccc17df704f8787f60193450a9bf9c12",
+    "uniform_03174_Top_000381": "408f0da8676946bc1b677ab9055fd488f474d4885bd332cde53e56933c34e86c",
+    "texture_02002_Skirt_000141": "52257536a2daac83abde5e364ef20bc80b6ddd7c2def3a249166675de5927847",
+    "uniform_02002_Skirt_000141": "72fb707b5f58494d6d007bb4f89f1fd5e4d07665d1e6d4eaff86e06654468835"
+  },
+  "development_AJ_percent": {
+    "0.05": 41.11036357368491,
+    "0.10": 41.37658503672054,
+    "0.15": 41.61115846911852,
+    "0.20": 41.88985607900439,
+    "0.25": 42.094562184912576,
+    "0.30": 42.39893263828219,
+    "0.35": 42.9719027611646,
+    "0.40": 43.26177698961395,
+    "0.45": 43.51613132082471,
+    "0.50": 43.755215444251974,
+    "0.55": 43.842646562368245,
+    "0.60": 43.98906826401415,
+    "0.65": 44.15201773926549,
+    "0.70": 44.37223212530106,
+    "0.75": 44.547933826975196,
+    "0.80": 44.561962173510636,
+    "0.85": 44.81479804132016,
+    "0.90": 44.80190131840639,
+    "0.95": 44.38914163798495
+  },
+  "selected_cutoff": 0.85,
+  "methods": "Trailing three-frame mean of visibility times confidence, available frames at startup. Cutoff maximizes mean 25600 development clip AJ, ties closest to .60 then lower. Hysteresis .60/.95, static .85. All scores on identical tracks within each checkpoint.",
+  "event": "First three consecutive known-visible samples after known-hidden. Require labeled position for the sample. Count visible reports with Euclidean error strictly below four pixels at 256x256.",
+  "aggregation": "Equal garment weights for AJ (average both appearances within garment for combined). For localized reporting, garment-specific successes divided by eligible samples, aggregating appearances within garment first for combined. Separate sample-pooled fraction provided. Exclude garments with zero eligible samples from equal-garment localized mean.",
+  "interval": "Paired percentile interval, 2000 garment bootstrap replicates within garment category, seed 0, fixed development-selected cutoffs. Both appearances share each garment draw in the combined result.",
+  "results": {
+    "25600": {
+      "both": {
+        "garments": 96,
+        "eligible_garments": 96,
+        "eligible_samples": 6180,
+        "reappearance_samples": 6180,
+        "methods": {
+          "trailing_mean": {
+            "AJ_percent": 37.94763009674883,
+            "successes": 1340,
+            "localized_report_garment_percent": 23.28299198580022,
+            "localized_report_pooled_percent": 21.68284789644013
+          },
+          "static": {
+            "AJ_percent": 37.281624720889546,
+            "successes": 1413,
+            "localized_report_garment_percent": 24.74691520765587,
+            "localized_report_pooled_percent": 22.864077669902912
+          },
+          "hysteresis": {
+            "AJ_percent": 37.83465361133277,
+            "successes": 1458,
+            "localized_report_garment_percent": 25.519280877154298,
+            "localized_report_pooled_percent": 23.59223300970874
+          }
+        },
+        "hysteresis_minus": {
+          "trailing_mean": {
+            "AJ": {
+              "change_pp": -0.11297648541605827,
+              "ci95_pp": [
+                -0.21483477045797725,
+                -0.005864310377344141
+              ]
+            },
+            "localized_report_garment": {
+              "change_pp": 2.2362888913540817,
+              "ci95_pp": [
+                1.6041678681897509,
+                2.8755830547480725
+              ]
+            },
+            "localized_report_pooled": {
+              "change_pp": 1.9093851132686084,
+              "ci95_pp": [
+                1.4280690359308075,
+                2.449091196554512
+              ]
+            }
+          },
+          "static": {
+            "AJ": {
+              "change_pp": 0.5530288904432271,
+              "ci95_pp": [
+                0.42614089210987743,
+                0.6817710344754407
+              ]
+            },
+            "localized_report_garment": {
+              "change_pp": 0.7723656694984271,
+              "ci95_pp": [
+                0.17034095323743698,
+                1.335896491468254
+              ]
+            },
+            "localized_report_pooled": {
+              "change_pp": 0.7281553398058253,
+              "ci95_pp": [
+                0.29695812238079455,
+                1.1881575139159053
+              ]
+            }
+          }
+        }
+      },
+      "uniform": {
+        "garments": 96,
+        "eligible_garments": 96,
+        "eligible_samples": 3090,
+        "reappearance_samples": 3090,
+        "methods": {
+          "trailing_mean": {
+            "AJ_percent": 37.67074320795086,
+            "successes": 679,
+            "localized_report_garment_percent": 23.52370474060937,
+            "localized_report_pooled_percent": 21.97411003236246
+          },
+          "static": {
+            "AJ_percent": 36.984285202924916,
+            "successes": 720,
+            "localized_report_garment_percent": 25.230576393571038,
+            "localized_report_pooled_percent": 23.300970873786408
+          },
+          "hysteresis": {
+            "AJ_percent": 37.61778190208481,
+            "successes": 738,
+            "localized_report_garment_percent": 25.746885082185496,
+            "localized_report_pooled_percent": 23.883495145631066
+          }
+        },
+        "hysteresis_minus": {
+          "trailing_mean": {
+            "AJ": {
+              "change_pp": -0.0529613058660631,
+              "ci95_pp": [
+                -0.18059801942381265,
+                0.08050487212235086
+              ]
+            },
+            "localized_report_garment": {
+              "change_pp": 2.223180341576126,
+              "ci95_pp": [
+                1.3303328915809614,
+                3.0985924338208677
+              ]
+            },
+            "localized_report_pooled": {
+              "change_pp": 1.9093851132686084,
+              "ci95_pp": [
+                1.304137030087867,
+                2.5666675109760217
+              ]
+            }
+          },
+          "static": {
+            "AJ": {
+              "change_pp": 0.6334966991598919,
+              "ci95_pp": [
+                0.48335081998882873,
+                0.7910742322590465
+              ]
+            },
+            "localized_report_garment": {
+              "change_pp": 0.5163086886144642,
+              "ci95_pp": [
+                -0.4463583196537902,
+                1.373886883567059
+              ]
+            },
+            "localized_report_pooled": {
+              "change_pp": 0.5825242718446602,
+              "ci95_pp": [
+                0.0,
+                1.1390318278585043
+              ]
+            }
+          }
+        }
+      },
+      "texture": {
+        "garments": 96,
+        "eligible_garments": 96,
+        "eligible_samples": 3090,
+        "reappearance_samples": 3090,
+        "methods": {
+          "trailing_mean": {
+            "AJ_percent": 38.224516985546785,
+            "successes": 661,
+            "localized_report_garment_percent": 23.042279230991056,
+            "localized_report_pooled_percent": 21.3915857605178
+          },
+          "static": {
+            "AJ_percent": 37.57896423885418,
+            "successes": 693,
+            "localized_report_garment_percent": 24.263254021740707,
+            "localized_report_pooled_percent": 22.42718446601942
+          },
+          "hysteresis": {
+            "AJ_percent": 38.05152532058073,
+            "successes": 720,
+            "localized_report_garment_percent": 25.2916766721231,
+            "localized_report_pooled_percent": 23.300970873786408
+          }
+        },
+        "hysteresis_minus": {
+          "trailing_mean": {
+            "AJ": {
+              "change_pp": -0.17299166496605334,
+              "ci95_pp": [
+                -0.30475623304806204,
+                -0.03651067310427605
+              ]
+            },
+            "localized_report_garment": {
+              "change_pp": 2.249397441132038,
+              "ci95_pp": [
+                1.5955948679791159,
+                3.0278731898083815
+              ]
+            },
+            "localized_report_pooled": {
+              "change_pp": 1.9093851132686084,
+              "ci95_pp": [
+                1.334593786300985,
+                2.5668511988716496
+              ]
+            }
+          },
+          "static": {
+            "AJ": {
+              "change_pp": 0.47256108172656147,
+              "ci95_pp": [
+                0.3248714296470763,
+                0.6202689427479635
+              ]
+            },
+            "localized_report_garment": {
+              "change_pp": 1.0284226503823906,
+              "ci95_pp": [
+                0.49947892660656473,
+                1.583156044872065
+              ]
+            },
+            "localized_report_pooled": {
+              "change_pp": 0.8737864077669902,
+              "ci95_pp": [
+                0.3718564761023258,
+                1.4071311478244626
+              ]
+            }
+          }
+        }
+      }
+    },
+    "26096": {
+      "both": {
+        "garments": 96,
+        "eligible_garments": 96,
+        "eligible_samples": 6180,
+        "reappearance_samples": 6180,
+        "methods": {
+          "trailing_mean": {
+            "AJ_percent": 38.97071842528633,
+            "successes": 1232,
+            "localized_report_garment_percent": 21.361416647149643,
+            "localized_report_pooled_percent": 19.93527508090615
+          },
+          "static": {
+            "AJ_percent": 38.34836823075731,
+            "successes": 1339,
+            "localized_report_garment_percent": 23.20731092353239,
+            "localized_report_pooled_percent": 21.666666666666668
+          },
+          "hysteresis": {
+            "AJ_percent": 38.671953774171946,
+            "successes": 1355,
+            "localized_report_garment_percent": 23.448448309805013,
+            "localized_report_pooled_percent": 21.92556634304207
+          }
+        },
+        "hysteresis_minus": {
+          "trailing_mean": {
+            "AJ": {
+              "change_pp": -0.2987646511143835,
+              "ci95_pp": [
+                -0.3963690085566288,
+                -0.19627170724669327
+              ]
+            },
+            "localized_report_garment": {
+              "change_pp": 2.0870316626553698,
+              "ci95_pp": [
+                1.462705846079952,
+                2.7783373464309933
+              ]
+            },
+            "localized_report_pooled": {
+              "change_pp": 1.9902912621359223,
+              "ci95_pp": [
+                1.4579736394500815,
+                2.614317054323418
+              ]
+            }
+          },
+          "static": {
+            "AJ": {
+              "change_pp": 0.3235855434146354,
+              "ci95_pp": [
+                0.22904284607620928,
+                0.4238951617282931
+              ]
+            },
+            "localized_report_garment": {
+              "change_pp": 0.24113738627262168,
+              "ci95_pp": [
+                -0.23725767846640378,
+                0.7112695725890211
+              ]
+            },
+            "localized_report_pooled": {
+              "change_pp": 0.2588996763754045,
+              "ci95_pp": [
+                -0.12546797923700284,
+                0.6711409395973155
+              ]
+            }
+          }
+        }
+      },
+      "uniform": {
+        "garments": 96,
+        "eligible_garments": 96,
+        "eligible_samples": 3090,
+        "reappearance_samples": 3090,
+        "methods": {
+          "trailing_mean": {
+            "AJ_percent": 38.65623714257898,
+            "successes": 605,
+            "localized_report_garment_percent": 20.729585935446444,
+            "localized_report_pooled_percent": 19.57928802588997
+          },
+          "static": {
+            "AJ_percent": 38.01864405070685,
+            "successes": 652,
+            "localized_report_garment_percent": 22.4030342818409,
+            "localized_report_pooled_percent": 21.100323624595468
+          },
+          "hysteresis": {
+            "AJ_percent": 38.37726209620126,
+            "successes": 672,
+            "localized_report_garment_percent": 23.11078508441908,
+            "localized_report_pooled_percent": 21.74757281553398
+          }
+        },
+        "hysteresis_minus": {
+          "trailing_mean": {
+            "AJ": {
+              "change_pp": -0.27897504637772474,
+              "ci95_pp": [
+                -0.39949535199368774,
+                -0.15941112685014677
+              ]
+            },
+            "localized_report_garment": {
+              "change_pp": 2.3811991489726334,
+              "ci95_pp": [
+                1.7318777265493264,
+                3.1527789149382985
+              ]
+            },
+            "localized_report_pooled": {
+              "change_pp": 2.168284789644013,
+              "ci95_pp": [
+                1.5736638976696318,
+                2.840016269733252
+              ]
+            }
+          },
+          "static": {
+            "AJ": {
+              "change_pp": 0.358618045494411,
+              "ci95_pp": [
+                0.23201017263502047,
+                0.4838725356156568
+              ]
+            },
+            "localized_report_garment": {
+              "change_pp": 0.7077508025781789,
+              "ci95_pp": [
+                0.2022777496942077,
+                1.2714095626972721
+              ]
+            },
+            "localized_report_pooled": {
+              "change_pp": 0.6472491909385113,
+              "ci95_pp": [
+                0.18604648979559268,
+                1.1898573941098045
+              ]
+            }
+          }
+        }
+      },
+      "texture": {
+        "garments": 96,
+        "eligible_garments": 96,
+        "eligible_samples": 3090,
+        "reappearance_samples": 3090,
+        "methods": {
+          "trailing_mean": {
+            "AJ_percent": 39.28519970799368,
+            "successes": 627,
+            "localized_report_garment_percent": 21.99324735885284,
+            "localized_report_pooled_percent": 20.29126213592233
+          },
+          "static": {
+            "AJ_percent": 38.67809241080778,
+            "successes": 687,
+            "localized_report_garment_percent": 24.011587565223888,
+            "localized_report_pooled_percent": 22.233009708737864
+          },
+          "hysteresis": {
+            "AJ_percent": 38.966645452142636,
+            "successes": 683,
+            "localized_report_garment_percent": 23.78611153519095,
+            "localized_report_pooled_percent": 22.10355987055016
+          }
+        },
+        "hysteresis_minus": {
+          "trailing_mean": {
+            "AJ": {
+              "change_pp": -0.3185542558510414,
+              "ci95_pp": [
+                -0.43726492177290643,
+                -0.19605786862290892
+              ]
+            },
+            "localized_report_garment": {
+              "change_pp": 1.7928641763381066,
+              "ci95_pp": [
+                0.9828420799035824,
+                2.6218841644313056
+              ]
+            },
+            "localized_report_pooled": {
+              "change_pp": 1.8122977346278317,
+              "ci95_pp": [
+                1.1760140843698152,
+                2.5192070717494333
+              ]
+            }
+          },
+          "static": {
+            "AJ": {
+              "change_pp": 0.2885530413348606,
+              "ci95_pp": [
+                0.1833329906660284,
+                0.39573394776225074
+              ]
+            },
+            "localized_report_garment": {
+              "change_pp": -0.2254760300329356,
+              "ci95_pp": [
+                -0.9189324791833907,
+                0.37006225966237527
+              ]
+            },
+            "localized_report_pooled": {
+              "change_pp": -0.12944983818770225,
+              "ci95_pp": [
+                -0.6370073862202217,
+                0.3535243116606874
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

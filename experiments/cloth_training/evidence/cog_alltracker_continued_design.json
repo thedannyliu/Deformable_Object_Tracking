@@ -1,0 +1,31 @@
+{
+  "arm": "cog_alltracker",
+  "manifest": "d4c412b5ff8e8366fdceba71df3660690940633d9f11a171872bb18264ce7783",
+  "parent_sha256": "aba36502dbb0198e3f3759cc81c027721f0193549e80bef5c727ed430505ea54",
+  "milestones": [
+    496,
+    992,
+    1984,
+    3968
+  ],
+  "schedule": "cosine to zero, retain AdamW moments",
+  "peak_lr": 5e-05,
+  "batch": 1,
+  "training_hw": [
+    256,
+    256
+  ],
+  "frames": 16,
+  "max_tracks": 16,
+  "train_iters": 3,
+  "eval_iters": 3,
+  "order_seed": "42 + zero-based epoch",
+  "selection": "highest development mean AJ, earliest on tie",
+  "eval_hw": [
+    256,
+    256
+  ],
+  "head": "AllTracker",
+  "encoder": "CogVideoX-2B",
+  "fusion": "shared Q/K projection and RGB channel concatenation"
+}

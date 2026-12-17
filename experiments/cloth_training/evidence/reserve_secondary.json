@@ -1,0 +1,62 @@
+{
+  "plan_sha256": "561ed6e0a57cea2a61876669ce1bdf08793be777ff77720a6dc7df3bea498c60",
+  "scores": {
+    "both": {
+      "temporal": 44.31305729408981,
+      "difference": 0.13813883410238445,
+      "paired_interval": [
+        -0.2085448120686849,
+        0.5201144449334281
+      ],
+      "categories": {
+        "Skirt": 0.2589480440954273,
+        "Top": 0.0388375166624589,
+        "Trousers": 0.07056259386338463,
+        "Tshirt": 0.1842071817882669
+      },
+      "positive_garments": 12,
+      "trailing_mean": 44.174918459987424,
+      "eligible_garments": 24,
+      "eligible_observations": 1310,
+      "localized_difference_pp": 2.2311863801955267
+    },
+    "uniform": {
+      "temporal": 44.396294228350165,
+      "difference": 0.11356472776670756,
+      "paired_interval": [
+        -0.31567007056244695,
+        0.576890562997972
+      ],
+      "categories": {
+        "Skirt": 0.30641464130236606,
+        "Top": -0.403271924533709,
+        "Trousers": 0.04256517369622159,
+        "Tshirt": 0.5085510206019516
+      },
+      "positive_garments": 13,
+      "trailing_mean": 44.28272950058346,
+      "eligible_garments": 24,
+      "eligible_observations": 655,
+      "localized_difference_pp": 2.0679785294876756
+    },
+    "texture": {
+      "temporal": 44.22982035982945,
+      "difference": 0.16271294043806264,
+      "paired_interval": [
+        -0.22202165206472954,
+        0.5811847609890659
+      ],
+      "categories": {
+        "Skirt": 0.21148144688848922,
+        "Top": 0.48094695785863273,
+        "Trousers": 0.09856001403055004,
+        "Tshirt": -0.14013665702542136
+      },
+      "positive_garments": 12,
+      "trailing_mean": 44.06710741939139,
+      "eligible_garments": 24,
+      "eligible_observations": 655,
+      "localized_difference_pp": 2.394394230903377
+    }
+  }
+}
