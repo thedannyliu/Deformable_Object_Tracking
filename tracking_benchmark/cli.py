@@ -251,7 +251,12 @@ def main():
     e.add_argument('--output', type=Path, required=True)
     e.add_argument('--overlays', action='store_true')
     e.add_argument('--ajrd', action='store_true', help='Also load upstream TAPNext++ AJ_RD metric')
+    from tracking_benchmark.adapters.run_alltracker_recovery import add_arguments, run as recover
+    recovery = sub.add_parser('recover', help='Recover a target from cached DiTracker endpoints')
+    add_arguments(recovery)
     a = p.parse_args()
+    if a.command == 'recover':
+        return recover(a, recovery)
     if a.command == 'run':
         run_pipeline(a)
     elif a.command == 'setup-model':

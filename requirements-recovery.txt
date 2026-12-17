@@ -1,0 +1,8 @@
+# Install CUDA PyTorch and torchvision separately.
+numpy>=1.26,<3
+opencv-python-headless>=4.10
+einops>=0.8
+pillow>=10
+scipy>=1.13
+mediapy==1.2.7
+pytest>=8

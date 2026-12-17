@@ -177,3 +177,15 @@ models/DiTallTracker/logs/
 !/configs/ditalltracker_models.json
 !/tracking_benchmark/campaigns/dot_visualize.py
 !/tracking_benchmark/templates/clip_viewer.html
+
+# Team experiment sources and tests.
+!/docs/LEARNED_RECOVERY.md
+!/scripts/extract_endpoints.py
+!/scripts/training/
+!/configs/models/
+!/tracking_benchmark/recovery/
+!/tracking_benchmark/core/io.py
+!/tracking_benchmark/data/tapvid_davis.py
+!/tracking_benchmark/adapters/alltracker_backend.py
+!/tracking_benchmark/adapters/run_alltracker_recovery.py
+!/tests/test_team_integration.py
