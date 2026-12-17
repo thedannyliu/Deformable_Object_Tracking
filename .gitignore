@@ -143,5 +143,14 @@ __pycache__/
 !/docs/experiments/2026-10-28-vr-fair100/publication_audit.json
 !/tracking_benchmark/core/setup.py
 
+# VR-Folding cohort rebuild and locally trained models (DiTallTracker) on it
+!/requirements-vr-prep.txt
+!/configs/ditalltracker_models.example.json
+!/tracking_benchmark/core/extra_models.py
+!/tracking_benchmark/adapters/run_ditalltracker.py
+!/tracking_benchmark/campaigns/vr_fair_rebuild.py
+!/tracking_benchmark/campaigns/vr_fair_rebuild.sbatch
+!/tracking_benchmark/campaigns/vr_fair_score_extra.py
+
 # DiTallTracker Slurm logs
 models/DiTallTracker/logs/
