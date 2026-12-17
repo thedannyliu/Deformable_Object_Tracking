@@ -107,6 +107,7 @@ def _run(root, model, budget, reuse_root=None, max_jobs=0, exit_if_idle=False):
         output.parent.mkdir(parents=True, exist_ok=True)
         cmd = command(model, clip, output)
         log = root / 'logs' / f'{model}_{output.name}.log'
+        log.parent.mkdir(parents=True, exist_ok=True)
         record = dict(item, model=model, status='running', command=cmd,
                       output=str(output.relative_to(ROOT)), log=str(log.relative_to(ROOT)),
                       job_id=os.environ.get('SLURM_JOB_ID'), started_unix=time.time())
