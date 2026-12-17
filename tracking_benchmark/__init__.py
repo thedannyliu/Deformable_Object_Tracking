@@ -1,1 +1,1 @@
-"""Deformable material-point tracking benchmark harness."""
+"""AllTracker recovery with learned DiTracker endpoint verification."""

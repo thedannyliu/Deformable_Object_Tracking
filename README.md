@@ -1,57 +1,67 @@
-# Deformable Object Tracking
+# Learned endpoint recovery
 
-Benchmark material-point tracking through deformation, folding, occlusion and
-reappearance. Dataset adapters, tracker inference and independent evaluation are
-packaged behind one command.
+AllTracker tracks one target and its support points. After five unreliable frames,
+the temporal model evaluates up to three DiTracker endpoints. The neighborhood
+model checks the proposed motion against nearby support tracks. AllTracker
+then tracks backward to the last reliable anchor before restarting the target.
+The support tracks stay fixed. Both trained models are in `configs/models/`.
 
-## First-time setup
+## Setup
 
-Python 3.10 and a CUDA GPU are required for inference. Run from the repository root:
+Use CUDA PyTorch and torchvision in `.venv`, then install
+`.venv/bin/python -m pip install -r requirements.txt`. Set up these local
+checkouts and weights from the upstream projects.
 
-```sh
-bash scripts/setup_tracking.sh
-source .venv/bin/activate
-python scripts/tracking.py setup-model
-```
+| Checkout | Revision | Files |
+| --- | --- | --- |
+| [AllTracker](https://github.com/aharley/alltracker) in `external/alltracker` | `e7553135e7b361590dbccd10e2b274b024f41cd6` | `checkpoints/alltracker.pth` |
+| [DiTracker](https://github.com/cvlab-kaist/DiTracker) in `external/DiTracker` | `54fe2978e94300ad1c0f4ede7e4fad0f4d317327` | `model.pth` and `pytorch_lora_weights.safetensors` in `external/DiTracker/checkpoint/` |
+| [TAPNet](https://github.com/google-deepmind/tapnet) in `external/tapnet` | `c2cbab81cc06092b5f05bfe2da7bfec54e2079c9` | Optional for the metric parity test |
 
-This installs the environment, fetches the pinned CoTracker3 source and verifies
-the released checkpoint against the benchmark SHA256. Other trackers are described
-in [setup and usage](docs/USAGE.md).
-
-## Run everything once
-
-For a prepared clip containing RGB, frozen queries and independent GT:
-
-```sh
-python scripts/tracking.py run --clip data/prepared/YOUR_CLIP \
-  --output results/my_run --overlays
-```
-
-Or start with a local released RoboTAP file; this command also prepares the data:
+DiTracker uses a separate environment with its own Diffusers build. Set
+`DIT_MODEL_PATH` to a local snapshot of `THUDM/CogVideoX-2b`.
 
 ```sh
-python scripts/tracking.py run --dataset robotap \
-  --source data/robotap/robotap_split0.pkl --names YOUR_RELEASED_CLIP_NAME \
-  --output results/my_run --overlays
+python3.11 -m venv .venv-dit
+.venv-dit/bin/python -m pip install torch==2.6.0 torchvision==0.21.0 \
+  transformers==4.49.0 peft==0.14.0 accelerate sentencepiece protobuf \
+  safetensors einops numpy opencv-python-headless
+.venv-dit/bin/python -m pip install -e external/DiTracker/diffusers
 ```
 
-The default model is CoTracker3 online. Add `--model alltracker` for another
-installed model, or use `run --plan configs/my_benchmark.json` for multiple clips
-and models with fixed development/heldout splits. Use a new output path per run.
+## Run one point
 
-Results: `results/my_run/evaluation/metrics.json`; videos:
-`results/my_run/evaluation/overlays/`. Plans, per-model logs, predictions and
-provenance are saved alongside them. No separate eval command is needed.
+From the repo root, prepare one point and a fixed 4×4 support grid from a trusted
+official TAP-Vid DAVIS archive. Use fresh cache and output directories.
 
-## Read next
+```sh
+clip=$(.venv/bin/python -m tracking_benchmark.data.tapvid_davis \
+  data/tapvid_davis/raw/tapvid_davis.zip blackswan --index 0)
+.venv-dit/bin/python scripts/extract_endpoints.py --clip "$clip" \
+  --model-path "$DIT_MODEL_PATH" --output results/endpoints
+.venv/bin/python -m tracking_benchmark --clip "$clip" \
+  --endpoint-cache results/endpoints --output results/recovered
+```
 
-- [Detailed setup, data sources and commands](docs/USAGE.md)
-- [Key functions and package structure](docs/CODEBASE.md)
-- [VR-Folding results: 96 held-out assets, six models, tables and video](docs/experiments/2026-10-28-vr-fair100/RESULTS.md)
-- [IWS boundary](docs/IWS_SCOPE.md): separate work, outside this tracking release.
+Other prepared clips need `rgb.npy` (uint8, T×H×W×3), `metadata.json` and
+`queries.json`. Each query shares `clip_id`, `protocol_id` and `source_sha256`
+with the metadata and supplies a unique `point_id`, a common `frame_id` and
+pixel coordinates `x` and `y`. The first query is the target unless
+`--target-point-id` selects another. Outputs include corrected and baseline
+predictions, the recovery log and run metadata. Recovery uses future frames.
 
-`scripts/` contains only setup, the public CLI and a clean-export helper. Model,
-data and evaluation implementations live in `tracking_benchmark/`. Raw data,
-weights, external repositories, local notes and agent files stay outside Git.
-Third-party models and datasets retain their original licenses. Metrics on custom
-query subsets are not official full-benchmark leaderboard results.
+## Retrain on Kubric
+
+Each numbered folder contains PNGs in `frames/`, plus
+`<id>_trajs_2d.npy` and `<id>_visibility.npy`. Training uses the original
+neighborhood acceptance rule to calibrate the learned cutoffs.
+
+```sh
+for gate in neighborhood temporal; do
+  .venv/bin/python scripts/training/train.py --dataset "$KUBRIC" \
+    --model-path "$DIT_MODEL_PATH" --heuristic "$gate" --session "results/$gate"
+done
+```
+
+Pass the exported JSON files via `--neighborhood-model` and `--temporal-model`.
+Run CPU tests with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest`.
