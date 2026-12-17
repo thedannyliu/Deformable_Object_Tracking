@@ -1,0 +1,14 @@
+{
+  "path": "data/vr_fair_20261028/prepared/texture_05574_Tshirt_000722",
+  "clip": "texture_05574_Tshirt_000722",
+  "source_group": "05574_Tshirt_000722",
+  "category": "Tshirt",
+  "condition": "texture",
+  "split": "evaluation",
+  "frames": 53,
+  "query_sha256": "0eba514ed980e28a1a0513218d06a4e2f42b1d6e0378a59619170dfa2e0275f7",
+  "metadata_sha256": "62113d17528f6cc77086fd689c29dc9d99283e875163c1712d12eb24035f85d4",
+  "gt_sha256": "95a974809a0a54e0cc9cfe16ded00cb5b95150ea50051dae9206da52fa4e5d84",
+  "rgb_sha256": "539ab2c3dcc2ad78dcac25814d2c713b69bf0d375b4bef63fb762383178e9327",
+  "reference_check": "matches_published"
+}

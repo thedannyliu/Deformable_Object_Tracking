@@ -1,0 +1,13 @@
+{
+  "models": [
+    "cotracker3_online"
+  ],
+  "clips": [
+    {
+      "path": "/storage/ice1/8/2/rshi46/Deformable_Object_Tracking/results/dot_C01/data",
+      "dataset": "DOT",
+      "source_group": "C01",
+      "split": "dev"
+    }
+  ]
+}

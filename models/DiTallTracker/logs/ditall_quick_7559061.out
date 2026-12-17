@@ -1,0 +1,182 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-04-2026 22:50:14
+Job ID:    7559061
+User ID:   rshi46
+Account:   coc
+Job name:  ditall_quick
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+
+CondaError: Run 'conda init' before 'conda deactivate'
+
+/home/hice1/rshi46/.conda/envs/ditalltracker/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Using bfloat16 Automatic Mixed Precision (AMP)
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/1
+----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 1 processes
+----------------------------------------------------------------------------------------------------
+
+loading kubric S24 dataset...
+found 5737 unique videos in data/alltracker/kubric_au
+/home/hice1/rshi46/.conda/envs/ditalltracker/lib/python3.11/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/home/hice1/rshi46/.conda/envs/ditalltracker/lib/python3.11/site-packages/torch/autograd/graph.py:823: UserWarning: Grad strides do not match bucket view strides. This may indicate grad was not created according to the gradient layout contract, or that the param's strides changed since DDP was constructed.  This is not an error, but may impair performance.
+grad.sizes() = [576, 256, 1, 1], strides() = [256, 1, 256, 256]
+bucket_view.sizes() = [576, 256, 1, 1], strides() = [256, 1, 1, 1] (Triggered internally at /pytorch/torch/csrc/distributed/c10d/reducer.cpp:327.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+quick_control step 10/2000 (rank 0); loss 0.316; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 20/2000 (rank 0); loss 0.464; data 0.00s; total 0.78s; peak 32.0 GiB
+/home/hice1/rshi46/scratch/Deformable_Object_Tracking/models/DiTallTracker/datasets/kubric_movif_dataset.py:182: RuntimeWarning: overflow encountered in cast
+  all_valid = np.nonzero(np.sum(np.sum(np.abs(trajs), axis=-1)<100000, axis=0)==seq_len)[0]
+quick_control step 30/2000 (rank 0); loss 0.157; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 40/2000 (rank 0); loss 0.252; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 50/2000 (rank 0); loss 0.498; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 60/2000 (rank 0); loss 0.203; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 70/2000 (rank 0); loss 0.931; data 0.00s; total 0.76s; peak 32.0 GiB
+quick_control step 80/2000 (rank 0); loss 0.181; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 90/2000 (rank 0); loss 0.501; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 100/2000 (rank 0); loss 0.973; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 110/2000 (rank 0); loss 0.200; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 120/2000 (rank 0); loss 0.216; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 130/2000 (rank 0); loss 0.226; data 0.00s; total 0.79s; peak 32.0 GiB
+/home/hice1/rshi46/scratch/Deformable_Object_Tracking/models/DiTallTracker/datasets/kubric_movif_dataset.py:182: RuntimeWarning: overflow encountered in cast
+  all_valid = np.nonzero(np.sum(np.sum(np.abs(trajs), axis=-1)<100000, axis=0)==seq_len)[0]
+quick_control step 140/2000 (rank 0); loss 0.275; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 150/2000 (rank 0); loss 0.342; data 0.00s; total 0.77s; peak 32.0 GiB
+/home/hice1/rshi46/scratch/Deformable_Object_Tracking/models/DiTallTracker/datasets/kubric_movif_dataset.py:182: RuntimeWarning: overflow encountered in cast
+  all_valid = np.nonzero(np.sum(np.sum(np.abs(trajs), axis=-1)<100000, axis=0)==seq_len)[0]
+quick_control step 160/2000 (rank 0); loss 0.186; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 170/2000 (rank 0); loss 0.289; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 180/2000 (rank 0); loss 0.421; data 0.00s; total 0.77s; peak 32.0 GiB
+/home/hice1/rshi46/scratch/Deformable_Object_Tracking/models/DiTallTracker/datasets/kubric_movif_dataset.py:182: RuntimeWarning: overflow encountered in cast
+  all_valid = np.nonzero(np.sum(np.sum(np.abs(trajs), axis=-1)<100000, axis=0)==seq_len)[0]
+quick_control step 190/2000 (rank 0); loss 0.369; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 200/2000 (rank 0); loss 0.253; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 210/2000 (rank 0); loss 0.293; data 0.00s; total 0.80s; peak 32.0 GiB
+quick_control step 220/2000 (rank 0); loss 0.164; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 230/2000 (rank 0); loss 0.192; data 0.00s; total 0.78s; peak 32.0 GiB
+/home/hice1/rshi46/scratch/Deformable_Object_Tracking/models/DiTallTracker/datasets/kubric_movif_dataset.py:182: RuntimeWarning: overflow encountered in cast
+  all_valid = np.nonzero(np.sum(np.sum(np.abs(trajs), axis=-1)<100000, axis=0)==seq_len)[0]
+quick_control step 240/2000 (rank 0); loss 0.469; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 250/2000 (rank 0); loss 0.385; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 260/2000 (rank 0); loss 0.449; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 270/2000 (rank 0); loss 0.131; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 280/2000 (rank 0); loss 0.313; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 290/2000 (rank 0); loss 0.326; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 300/2000 (rank 0); loss 0.184; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 310/2000 (rank 0); loss 0.280; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 320/2000 (rank 0); loss 0.346; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 330/2000 (rank 0); loss 0.277; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 340/2000 (rank 0); loss 0.301; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 350/2000 (rank 0); loss 0.252; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 360/2000 (rank 0); loss 0.335; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 370/2000 (rank 0); loss 0.227; data 0.00s; total 0.77s; peak 32.0 GiB
+/home/hice1/rshi46/scratch/Deformable_Object_Tracking/models/DiTallTracker/datasets/kubric_movif_dataset.py:182: RuntimeWarning: overflow encountered in cast
+  all_valid = np.nonzero(np.sum(np.sum(np.abs(trajs), axis=-1)<100000, axis=0)==seq_len)[0]
+quick_control step 380/2000 (rank 0); loss 0.342; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 390/2000 (rank 0); loss 0.298; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 400/2000 (rank 0); loss 0.183; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 410/2000 (rank 0); loss 0.274; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 420/2000 (rank 0); loss 0.263; data 0.00s; total 0.79s; peak 32.0 GiB
+/home/hice1/rshi46/.conda/envs/ditalltracker/lib/python3.11/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+quick_control step 430/2000 (rank 0); loss 0.254; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 440/2000 (rank 0); loss 0.284; data 0.00s; total 0.80s; peak 32.0 GiB
+quick_control step 450/2000 (rank 0); loss 0.345; data 0.00s; total 0.80s; peak 32.0 GiB
+quick_control step 460/2000 (rank 0); loss 0.228; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 470/2000 (rank 0); loss 0.228; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 480/2000 (rank 0); loss 0.285; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 490/2000 (rank 0); loss 0.218; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 500/2000 (rank 0); loss 0.313; data 0.00s; total 0.77s; peak 32.0 GiB
+saving checkpoints/ditalltracker/quick_control/model-000000500.pth
+quick_control step 510/2000 (rank 0); loss 0.124; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 520/2000 (rank 0); loss 0.261; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 530/2000 (rank 0); loss 1.183; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 540/2000 (rank 0); loss 1.120; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 550/2000 (rank 0); loss 0.284; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 560/2000 (rank 0); loss 0.390; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 570/2000 (rank 0); loss 0.072; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 580/2000 (rank 0); loss 0.175; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 590/2000 (rank 0); loss 0.283; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 600/2000 (rank 0); loss 0.357; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 610/2000 (rank 0); loss 0.253; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 620/2000 (rank 0); loss 0.333; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 630/2000 (rank 0); loss 0.354; data 0.00s; total 0.80s; peak 32.0 GiB
+quick_control step 640/2000 (rank 0); loss 0.163; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 650/2000 (rank 0); loss 0.387; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 660/2000 (rank 0); loss 0.206; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 670/2000 (rank 0); loss 0.189; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 680/2000 (rank 0); loss 0.273; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 690/2000 (rank 0); loss 0.215; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 700/2000 (rank 0); loss 0.586; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 710/2000 (rank 0); loss 0.489; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 720/2000 (rank 0); loss 0.158; data 0.00s; total 0.81s; peak 32.0 GiB
+quick_control step 730/2000 (rank 0); loss 0.361; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 740/2000 (rank 0); loss 0.235; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 750/2000 (rank 0); loss 0.419; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 760/2000 (rank 0); loss 0.222; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 770/2000 (rank 0); loss 0.481; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 780/2000 (rank 0); loss 0.359; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 790/2000 (rank 0); loss 0.399; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 800/2000 (rank 0); loss 0.228; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 810/2000 (rank 0); loss 0.367; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 820/2000 (rank 0); loss 0.140; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 830/2000 (rank 0); loss 0.275; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 840/2000 (rank 0); loss 0.175; data 0.00s; total 0.78s; peak 32.0 GiB
+quick_control step 850/2000 (rank 0); loss 0.175; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 860/2000 (rank 0); loss 0.403; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 870/2000 (rank 0); loss 0.347; data 0.00s; total 0.81s; peak 32.0 GiB
+quick_control step 880/2000 (rank 0); loss 0.261; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 890/2000 (rank 0); loss 0.165; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 900/2000 (rank 0); loss 0.224; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 910/2000 (rank 0); loss 0.157; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 920/2000 (rank 0); loss 0.304; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 930/2000 (rank 0); loss 0.273; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 940/2000 (rank 0); loss 0.220; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 950/2000 (rank 0); loss 0.241; data 0.00s; total 0.79s; peak 32.0 GiB
+quick_control step 960/2000 (rank 0); loss 0.368; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 970/2000 (rank 0); loss 0.297; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 980/2000 (rank 0); loss 0.153; data 0.00s; total 0.77s; peak 32.0 GiB
+quick_control step 990/2000 (rank 0); loss 0.207; data 0.00s; total 0.78s; peak 32.0 GiB
+rgbs (float32) min = 0.00, mean = 79.36, max = 239.30 torch.Size([1, 24, 3, 384, 512])
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/storage/ice1/8/2/rshi46/Deformable_Object_Tracking/models/DiTallTracker/ditalltracker/train_ditalltracker.py", line 140, in <module>
+[rank0]:     run(parser.parse_args())
+[rank0]:   File "/storage/ice1/8/2/rshi46/Deformable_Object_Tracking/models/DiTallTracker/ditalltracker/train_ditalltracker.py", line 113, in run
+[rank0]:     loss, metrics = forward_batch_sparse(batch, model, loss_args, sw, 3 if seq_len == 56 else 4)
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/hice1/rshi46/scratch/Deformable_Object_Tracking/models/DiTallTracker/train_stage1.py", line 252, in forward_batch_sparse
+[rank0]:     sw.summ_pts_on_rgbs(
+[rank0]:   File "/home/hice1/rshi46/scratch/Deformable_Object_Tracking/models/DiTallTracker/utils/improc.py", line 1102, in summ_pts_on_rgbs
+[rank0]:     return self.summ_rgbs(name, rgbs, only_return=only_return, frame_ids=frame_ids, frame_strs=frame_strs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/hice1/rshi46/scratch/Deformable_Object_Tracking/models/DiTallTracker/utils/improc.py", line 343, in summ_rgbs
+[rank0]:     return self.summ_gif(name, vis, blacken_zeros)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/hice1/rshi46/scratch/Deformable_Object_Tracking/models/DiTallTracker/utils/improc.py", line 310, in summ_gif
+[rank0]:     self.writer.add_video(name, video_to_write, fps=self.fps, global_step=self.global_step)
+[rank0]:   File "/home/hice1/rshi46/.conda/envs/ditalltracker/lib/python3.11/site-packages/tensorboardX/writer.py", line 846, in add_video
+[rank0]:     summary = video(tag, vid_tensor, fps, dataformats=dataformats)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/hice1/rshi46/.conda/envs/ditalltracker/lib/python3.11/site-packages/tensorboardX/summary.py", line 353, in video
+[rank0]:     tensor = _prepare_video(tensor)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/hice1/rshi46/.conda/envs/ditalltracker/lib/python3.11/site-packages/tensorboardX/utils.py", line 63, in _prepare_video
+[rank0]:     V = np.reshape(V, newshape=(n_rows, n_cols, t, c, h, w))
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: TypeError: reshape() got an unexpected keyword argument 'newshape'
+---------------------------------------
+Begin Slurm Epilog: Dec-04-2026 23:05:48
+Job ID:        7559061
+User ID:       rshi46
+Account:       coc
+Job name:      ditall_quick
+Resources:     cpu=8,gres/gpu:l40s=1,mem=64G,node=1
+Rsrc Used:     cput=02:04:56,vmem=0,walltime=00:15:37,mem=7020192K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-27-0
+---------------------------------------

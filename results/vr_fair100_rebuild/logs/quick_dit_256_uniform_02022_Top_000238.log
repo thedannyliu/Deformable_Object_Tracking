@@ -1,0 +1,10 @@
+/home/hice1/rshi46/.conda/envs/ditalltracker/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/home/hice1/rshi46/.conda/envs/ditalltracker/lib/python3.11/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+{
+  "model": "DiTallTracker quick_dit (step 2000), 256 px",
+  "architecture": "DiTAllTracker",
+  "lora_source": "checkpoint",
+  "wall_seconds": 38.0686876050022
+}

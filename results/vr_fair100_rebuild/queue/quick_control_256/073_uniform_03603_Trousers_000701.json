@@ -1,0 +1,14 @@
+{
+  "path": "data/vr_fair_20261028/prepared/uniform_03603_Trousers_000701",
+  "clip": "uniform_03603_Trousers_000701",
+  "source_group": "03603_Trousers_000701",
+  "category": "Trousers",
+  "condition": "uniform",
+  "split": "evaluation",
+  "frames": 35,
+  "query_sha256": "f04c3160b8461c5c293337271e3a7d449cbe9dbfa3520b2003d3cfa2678c0127",
+  "metadata_sha256": "870c18cfdecf1c01c063883edabe7d91de0216939745a2cf2e94979e03798ba0",
+  "gt_sha256": "df0071fa39c1e576a21b963461559e548a25fb5562d95fac17861c683a2cca97",
+  "rgb_sha256": "ef4556ff857780573b4def5b81734d9ba4fb4aaf9de6c26b3f4a80e3292ecce6",
+  "reference_check": "matches_published"
+}

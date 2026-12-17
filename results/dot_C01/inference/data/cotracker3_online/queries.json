@@ -1,0 +1,74 @@
+[
+  {
+    "clip_id": "data",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "13be7ab3556f7c84f8f4bd5a49e70d58bc3cb049851be527ca72f6baad6880bf",
+    "point_id": "0",
+    "frame_id": 0,
+    "x": 252.76257802510852,
+    "y": 94.36781162798393
+  },
+  {
+    "clip_id": "data",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "13be7ab3556f7c84f8f4bd5a49e70d58bc3cb049851be527ca72f6baad6880bf",
+    "point_id": "224",
+    "frame_id": 0,
+    "x": 392.3645710241828,
+    "y": 236.10277091871743
+  },
+  {
+    "clip_id": "data",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "13be7ab3556f7c84f8f4bd5a49e70d58bc3cb049851be527ca72f6baad6880bf",
+    "point_id": "210",
+    "frame_id": 0,
+    "x": 251.55813020099532,
+    "y": 235.00335776900482
+  },
+  {
+    "clip_id": "data",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "13be7ab3556f7c84f8f4bd5a49e70d58bc3cb049851be527ca72f6baad6880bf",
+    "point_id": "14",
+    "frame_id": 0,
+    "x": 392.2758894982531,
+    "y": 97.8637069914912
+  },
+  {
+    "clip_id": "data",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "13be7ab3556f7c84f8f4bd5a49e70d58bc3cb049851be527ca72f6baad6880bf",
+    "point_id": "112",
+    "frame_id": 0,
+    "x": 320.6423492335792,
+    "y": 168.17104978715994
+  },
+  {
+    "clip_id": "data",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "13be7ab3556f7c84f8f4bd5a49e70d58bc3cb049851be527ca72f6baad6880bf",
+    "point_id": "105",
+    "frame_id": 0,
+    "x": 250.56414262862623,
+    "y": 164.8711373445417
+  },
+  {
+    "clip_id": "data",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "13be7ab3556f7c84f8f4bd5a49e70d58bc3cb049851be527ca72f6baad6880bf",
+    "point_id": "217",
+    "frame_id": 0,
+    "x": 322.309046796989,
+    "y": 238.37771309620484
+  },
+  {
+    "clip_id": "data",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "13be7ab3556f7c84f8f4bd5a49e70d58bc3cb049851be527ca72f6baad6880bf",
+    "point_id": "7",
+    "frame_id": 0,
+    "x": 322.08875088337834,
+    "y": 97.71744553247852
+  }
+]

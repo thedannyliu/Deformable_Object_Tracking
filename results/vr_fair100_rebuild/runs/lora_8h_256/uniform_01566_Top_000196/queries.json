@@ -1,0 +1,146 @@
+[
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "0",
+    "frame_id": 0,
+    "x": 156.60197699030473,
+    "y": 75.41786614807467
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "938",
+    "frame_id": 0,
+    "x": 75.6421524132222,
+    "y": 189.84328966016298
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "1296",
+    "frame_id": 0,
+    "x": 181.35726507936891,
+    "y": 181.83486619307104
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "299",
+    "frame_id": 0,
+    "x": 73.68869101004742,
+    "y": 73.41458622140708
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "142",
+    "frame_id": 0,
+    "x": 126.31653895697258,
+    "y": 138.67872518376882
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "894",
+    "frame_id": 0,
+    "x": 128.45852742034646,
+    "y": 192.58917440238267
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "1526",
+    "frame_id": 0,
+    "x": 80.14078789648592,
+    "y": 143.24133355182764
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "1391",
+    "frame_id": 0,
+    "x": 170.35555755730587,
+    "y": 139.39393312051993
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "1264",
+    "frame_id": 0,
+    "x": 104.93701818152292,
+    "y": 101.97852759714424
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "1488",
+    "frame_id": 0,
+    "x": 106.45195190365287,
+    "y": 165.9746283487591
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "1770",
+    "frame_id": 0,
+    "x": 148.61664224700095,
+    "y": 165.0269053608466
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "20",
+    "frame_id": 0,
+    "x": 156.96017479240723,
+    "y": 107.93324951420692
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "5",
+    "frame_id": 0,
+    "x": 158.9721479395893,
+    "y": 45.09660968459972
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "865",
+    "frame_id": 0,
+    "x": 155.3390109262448,
+    "y": 191.96745671320974
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "924",
+    "frame_id": 0,
+    "x": 102.72309445716745,
+    "y": 192.42058273329178
+  },
+  {
+    "clip_id": "uniform_01566_Top_000196",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "ce27e807043e406f37a6d299433cb70ec72469373fabc2415af58b5fd88b96b6",
+    "point_id": "294",
+    "frame_id": 0,
+    "x": 80.91358025901313,
+    "y": 111.03312969325748
+  }
+]

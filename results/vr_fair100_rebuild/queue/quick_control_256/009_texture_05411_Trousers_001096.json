@@ -1,0 +1,14 @@
+{
+  "path": "data/vr_fair_20261028/prepared/texture_05411_Trousers_001096",
+  "clip": "texture_05411_Trousers_001096",
+  "source_group": "05411_Trousers_001096",
+  "category": "Trousers",
+  "condition": "texture",
+  "split": "evaluation",
+  "frames": 53,
+  "query_sha256": "95f2cdb00e7e140f11c473d1de80afb744d99eb4d1e951578ed5a16c9ca445d2",
+  "metadata_sha256": "2bd67ccc99c1f76cc53c4a13b2eb2ca8a6a97241019c75cc8fc37c0952d5f205",
+  "gt_sha256": "43d7bc880ff631ccc0508bb6b839045b9a8993e40726cdc00039cf6f4d20085e",
+  "rgb_sha256": "fe2f894a829eadd6b28bb460ca298b5729476b16fe4f96b114d8518ec6f2a852",
+  "reference_check": "matches_published"
+}

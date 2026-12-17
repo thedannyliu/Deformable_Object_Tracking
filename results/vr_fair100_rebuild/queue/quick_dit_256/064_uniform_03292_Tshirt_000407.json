@@ -1,0 +1,14 @@
+{
+  "path": "data/vr_fair_20261028/prepared/uniform_03292_Tshirt_000407",
+  "clip": "uniform_03292_Tshirt_000407",
+  "source_group": "03292_Tshirt_000407",
+  "category": "Tshirt",
+  "condition": "uniform",
+  "split": "evaluation",
+  "frames": 50,
+  "query_sha256": "fdb4337c3950feb4d751634a00f2f0391a107d728b4b33151e82d4c3d471df16",
+  "metadata_sha256": "21d97cb81f66484bd0729a7cf9a9db1bcb390b83e3df011119f3b5322ed71e17",
+  "gt_sha256": "671402cf87cdc03bc47ba4f42120db13d4d4c504e44cae091ce8fca65147d2a6",
+  "rgb_sha256": "486d763dda7758534631b6512c87e5b6898821e0908f4b2056de3d8f40cd0590",
+  "reference_check": "matches_published"
+}

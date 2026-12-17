@@ -1,0 +1,14 @@
+{
+  "path": "data/vr_fair_20261028/prepared/uniform_02664_Skirt_000174",
+  "clip": "uniform_02664_Skirt_000174",
+  "source_group": "02664_Skirt_000174",
+  "category": "Skirt",
+  "condition": "uniform",
+  "split": "evaluation",
+  "frames": 47,
+  "query_sha256": "afb87ed9b830bf09c5b86916444a4d42eed2bf36a08ef2394c270182834fe99a",
+  "metadata_sha256": "e2494f18dee1b49231a1117d03a849eddad20acf37e2fe1aaaa740a5212d17f8",
+  "gt_sha256": "5e0582d9f93a91abea33f203b52162a5649aac5c7ebe2c71a48bcc5e628e4527",
+  "rgb_sha256": "23b3ec4c395c3584171036075324f51f2040f1bd5fe64cb17a219f81e054ea32",
+  "reference_check": "matches_published"
+}

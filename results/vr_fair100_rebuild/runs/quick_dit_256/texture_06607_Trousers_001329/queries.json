@@ -1,0 +1,146 @@
+[
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "117",
+    "frame_id": 0,
+    "x": 128.13376062786708,
+    "y": 152.4909267070173
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "745",
+    "frame_id": 0,
+    "x": 121.71458494709593,
+    "y": 55.98991207326384
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "4035",
+    "frame_id": 0,
+    "x": 187.1273143023249,
+    "y": 100.77440407385492
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "4297",
+    "frame_id": 0,
+    "x": 165.88160176173864,
+    "y": 201.01211376144727
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "1149",
+    "frame_id": 0,
+    "x": 68.79652741770612,
+    "y": 162.90170172724828
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "2556",
+    "frame_id": 0,
+    "x": 90.0865314450057,
+    "y": 106.12005397079481
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "4176",
+    "frame_id": 0,
+    "x": 177.88031821484228,
+    "y": 149.65525215921772
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "5627",
+    "frame_id": 0,
+    "x": 139.01157929455792,
+    "y": 104.67804470580089
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "586",
+    "frame_id": 0,
+    "x": 161.86514651514875,
+    "y": 68.93379403179331
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "5917",
+    "frame_id": 0,
+    "x": 102.62218101137209,
+    "y": 181.34656286743518
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "4446",
+    "frame_id": 0,
+    "x": 131.48748225294653,
+    "y": 199.61595687818036
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "1068",
+    "frame_id": 0,
+    "x": 95.54331691225316,
+    "y": 141.87985910187044
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "5002",
+    "frame_id": 0,
+    "x": 153.45573761962905,
+    "y": 172.33397489004307
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "2005",
+    "frame_id": 0,
+    "x": 113.6738624436537,
+    "y": 86.80680214202236
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "5281",
+    "frame_id": 0,
+    "x": 164.55648022084523,
+    "y": 122.24541321530256
+  },
+  {
+    "clip_id": "texture_06607_Trousers_001329",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "d9c6594a0d8353c59e1f6255a32e3671018036fc6342089b2f10132433ae7e03",
+    "point_id": "6410",
+    "frame_id": 0,
+    "x": 116.70568823640896,
+    "y": 122.69516837278145
+  }
+]

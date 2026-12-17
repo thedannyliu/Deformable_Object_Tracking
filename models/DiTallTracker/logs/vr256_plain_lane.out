@@ -1,0 +1,638 @@
+{
+  "selected_assets": 96,
+  "clip_status_counts": {
+    "matches_published": 192
+  },
+  "queued_jobs": 192,
+  "status_file": "/storage/ice1/8/2/rshi46/Deformable_Object_Tracking/results/vr_fair100_rebuild/rebuild_status.json"
+}
+{"model": "alltracker_released_256", "clip": "texture_05574_Tshirt_000722", "status": "completed", "process_seconds": 7.675709222996375}
+{"model": "alltracker_released_256", "clip": "uniform_05574_Tshirt_000722", "status": "completed", "process_seconds": 8.126869180996437}
+{"model": "alltracker_released_256", "clip": "texture_05660_Trousers_001149", "status": "completed", "process_seconds": 8.229682576013147}
+{"model": "alltracker_released_256", "clip": "uniform_05660_Trousers_001149", "status": "completed", "process_seconds": 7.576461344011477}
+{"model": "alltracker_released_256", "clip": "texture_01566_Top_000196", "status": "completed", "process_seconds": 15.245121291998657}
+{"model": "alltracker_released_256", "clip": "uniform_01566_Top_000196", "status": "completed", "process_seconds": 7.777005651994841}
+{"model": "alltracker_released_256", "clip": "texture_07149_Skirt_000436", "status": "completed", "process_seconds": 7.189008275003289}
+{"model": "alltracker_released_256", "clip": "uniform_07149_Skirt_000436", "status": "completed", "process_seconds": 7.024124868999934}
+{"model": "alltracker_released_256", "clip": "texture_07159_Tshirt_000927", "status": "completed", "process_seconds": 7.826497094007209}
+{"model": "alltracker_released_256", "clip": "uniform_07159_Tshirt_000927", "status": "completed", "process_seconds": 8.128395848005312}
+{"model": "alltracker_released_256", "clip": "texture_05411_Trousers_001096", "status": "completed", "process_seconds": 7.327210085000843}
+{"model": "alltracker_released_256", "clip": "uniform_05411_Trousers_001096", "status": "completed", "process_seconds": 11.180760834991815}
+{"model": "alltracker_released_256", "clip": "texture_05687_Top_000675", "status": "completed", "process_seconds": 13.682589076997829}
+{"model": "alltracker_released_256", "clip": "uniform_05687_Top_000675", "status": "completed", "process_seconds": 10.678558542000246}
+{"model": "alltracker_released_256", "clip": "texture_01383_Skirt_000109", "status": "completed", "process_seconds": 7.575224359010463}
+{"model": "alltracker_released_256", "clip": "uniform_01383_Skirt_000109", "status": "completed", "process_seconds": 7.275145799008897}
+{"model": "alltracker_released_256", "clip": "texture_07432_Tshirt_000963", "status": "completed", "process_seconds": 7.074516698005027}
+{"model": "alltracker_released_256", "clip": "uniform_07432_Tshirt_000963", "status": "completed", "process_seconds": 6.975277421995997}
+{"model": "alltracker_released_256", "clip": "texture_05813_Trousers_001178", "status": "completed", "process_seconds": 7.195431151994853}
+{"model": "alltracker_released_256", "clip": "uniform_05813_Trousers_001178", "status": "completed", "process_seconds": 7.180167201004224}
+{"model": "alltracker_released_256", "clip": "texture_04605_Top_000559", "status": "completed", "process_seconds": 8.02629797499685}
+{"model": "alltracker_released_256", "clip": "uniform_04605_Top_000559", "status": "completed", "process_seconds": 7.825436685991008}
+{"model": "alltracker_released_256", "clip": "texture_02615_Skirt_000170", "status": "completed", "process_seconds": 7.975800087995594}
+{"model": "alltracker_released_256", "clip": "uniform_02615_Skirt_000170", "status": "completed", "process_seconds": 8.175530983004137}
+{"model": "alltracker_released_256", "clip": "texture_03807_Tshirt_000476", "status": "completed", "process_seconds": 7.173901129994192}
+{"model": "alltracker_released_256", "clip": "uniform_03807_Tshirt_000476", "status": "completed", "process_seconds": 7.137824076999095}
+{"model": "alltracker_released_256", "clip": "texture_04841_Trousers_000987", "status": "completed", "process_seconds": 10.435278813994955}
+{"model": "alltracker_released_256", "clip": "uniform_04841_Trousers_000987", "status": "completed", "process_seconds": 9.776937417991576}
+{"model": "alltracker_released_256", "clip": "texture_06133_Top_000735", "status": "completed", "process_seconds": 8.174926664010854}
+{"model": "alltracker_released_256", "clip": "uniform_06133_Top_000735", "status": "completed", "process_seconds": 8.027090395989944}
+{"model": "alltracker_released_256", "clip": "texture_00228_Skirt_000015", "status": "completed", "process_seconds": 7.07495313299296}
+{"model": "alltracker_released_256", "clip": "uniform_00228_Skirt_000015", "status": "completed", "process_seconds": 7.174037802993553}
+{"model": "alltracker_released_256", "clip": "texture_06852_Tshirt_000881", "status": "completed", "process_seconds": 7.32587647800392}
+{"model": "alltracker_released_256", "clip": "uniform_06852_Tshirt_000881", "status": "completed", "process_seconds": 7.176510421995772}
+{"model": "alltracker_released_256", "clip": "texture_00453_Trousers_000092", "status": "completed", "process_seconds": 8.878021172989975}
+{"model": "alltracker_released_256", "clip": "uniform_00453_Trousers_000092", "status": "completed", "process_seconds": 10.478711896997993}
+{"model": "alltracker_released_256", "clip": "texture_06983_Top_000832", "status": "completed", "process_seconds": 7.224045921000652}
+{"model": "alltracker_released_256", "clip": "uniform_06983_Top_000832", "status": "completed", "process_seconds": 6.925060645997291}
+{"model": "alltracker_released_256", "clip": "texture_01797_Skirt_000132", "status": "completed", "process_seconds": 7.0741684600070585}
+{"model": "alltracker_released_256", "clip": "uniform_01797_Skirt_000132", "status": "completed", "process_seconds": 7.025593436992494}
+{"model": "alltracker_released_256", "clip": "texture_06021_Tshirt_000774", "status": "completed", "process_seconds": 8.329434395986027}
+{"model": "alltracker_released_256", "clip": "uniform_06021_Tshirt_000774", "status": "completed", "process_seconds": 9.028986574994633}
+{"model": "alltracker_released_256", "clip": "texture_04513_Trousers_000920", "status": "completed", "process_seconds": 11.83126356601133}
+{"model": "alltracker_released_256", "clip": "uniform_04513_Trousers_000920", "status": "completed", "process_seconds": 7.624959173001116}
+{"model": "alltracker_released_256", "clip": "texture_04930_Top_000588", "status": "completed", "process_seconds": 7.324108346001594}
+{"model": "alltracker_released_256", "clip": "uniform_04930_Top_000588", "status": "completed", "process_seconds": 6.92555945100321}
+{"model": "alltracker_released_256", "clip": "texture_05301_Skirt_000325", "status": "completed", "process_seconds": 7.026912367000477}
+{"model": "alltracker_released_256", "clip": "uniform_05301_Skirt_000325", "status": "completed", "process_seconds": 7.0285841209988575}
+{"model": "alltracker_released_256", "clip": "texture_04104_Tshirt_000520", "status": "completed", "process_seconds": 10.131370879011229}
+{"model": "alltracker_released_256", "clip": "uniform_04104_Tshirt_000520", "status": "completed", "process_seconds": 10.278115311986767}
+{"model": "alltracker_released_256", "clip": "texture_05818_Trousers_001180", "status": "completed", "process_seconds": 8.786526765994495}
+{"model": "alltracker_released_256", "clip": "uniform_05818_Trousers_001180", "status": "completed", "process_seconds": 7.27477936600917}
+{"model": "alltracker_released_256", "clip": "texture_03721_Top_000442", "status": "completed", "process_seconds": 7.025302398003987}
+{"model": "alltracker_released_256", "clip": "uniform_03721_Top_000442", "status": "completed", "process_seconds": 7.128562250989489}
+{"model": "alltracker_released_256", "clip": "texture_06810_Skirt_000416", "status": "completed", "process_seconds": 7.278391332001775}
+{"model": "alltracker_released_256", "clip": "uniform_06810_Skirt_000416", "status": "completed", "process_seconds": 7.526986547003617}
+{"model": "alltracker_released_256", "clip": "texture_05683_Tshirt_000740", "status": "completed", "process_seconds": 10.330161461999523}
+{"model": "alltracker_released_256", "clip": "uniform_05683_Tshirt_000740", "status": "completed", "process_seconds": 10.980727742004092}
+{"model": "alltracker_released_256", "clip": "texture_03463_Trousers_000676", "status": "completed", "process_seconds": 8.92591962699953}
+{"model": "alltracker_released_256", "clip": "uniform_03463_Trousers_000676", "status": "completed", "process_seconds": 7.324401859004865}
+{"model": "alltracker_released_256", "clip": "texture_03529_Top_000420", "status": "completed", "process_seconds": 7.274777608996374}
+{"model": "alltracker_released_256", "clip": "uniform_03529_Top_000420", "status": "completed", "process_seconds": 7.982719441992231}
+{"model": "alltracker_released_256", "clip": "texture_03524_Skirt_000223", "status": "completed", "process_seconds": 8.425252999004442}
+{"model": "alltracker_released_256", "clip": "uniform_03524_Skirt_000223", "status": "completed", "process_seconds": 8.395085885989829}
+{"model": "alltracker_released_256", "clip": "texture_00874_Tshirt_000117", "status": "completed", "process_seconds": 9.677148846007185}
+{"model": "alltracker_released_256", "clip": "uniform_00874_Tshirt_000117", "status": "completed", "process_seconds": 9.428444960998604}
+{"model": "alltracker_released_256", "clip": "texture_02518_Trousers_000492", "status": "completed", "process_seconds": 8.37583045300562}
+{"model": "alltracker_released_256", "clip": "uniform_02518_Trousers_000492", "status": "completed", "process_seconds": 7.22776307600725}
+{"model": "alltracker_released_256", "clip": "texture_01371_Top_000169", "status": "completed", "process_seconds": 7.076090925998869}
+{"model": "alltracker_released_256", "clip": "uniform_01371_Top_000169", "status": "completed", "process_seconds": 9.239187655999558}
+{"model": "alltracker_released_256", "clip": "texture_05245_Skirt_000320", "status": "completed", "process_seconds": 9.341386189000332}
+{"model": "alltracker_released_256", "clip": "uniform_05245_Skirt_000320", "status": "completed", "process_seconds": 9.17606587499904}
+{"model": "alltracker_released_256", "clip": "texture_07639_Tshirt_000990", "status": "completed", "process_seconds": 9.527544052005396}
+{"model": "alltracker_released_256", "clip": "uniform_07639_Tshirt_000990", "status": "completed", "process_seconds": 9.727523169000051}
+{"model": "alltracker_released_256", "clip": "texture_02392_Trousers_000465", "status": "completed", "process_seconds": 8.426711118998355}
+{"model": "alltracker_released_256", "clip": "uniform_02392_Trousers_000465", "status": "completed", "process_seconds": 7.174548009003047}
+{"model": "alltracker_released_256", "clip": "texture_04613_Top_000561", "status": "completed", "process_seconds": 7.428688193002017}
+{"model": "alltracker_released_256", "clip": "uniform_04613_Top_000561", "status": "completed", "process_seconds": 7.2817302890034625}
+{"model": "alltracker_released_256", "clip": "texture_01066_Skirt_000084", "status": "completed", "process_seconds": 8.630915026995353}
+{"model": "alltracker_released_256", "clip": "uniform_01066_Skirt_000084", "status": "completed", "process_seconds": 9.928464323005755}
+{"model": "alltracker_released_256", "clip": "texture_01701_Tshirt_000235", "status": "completed", "process_seconds": 9.177340790993185}
+{"model": "alltracker_released_256", "clip": "uniform_01701_Tshirt_000235", "status": "completed", "process_seconds": 8.380209351002122}
+{"model": "alltracker_released_256", "clip": "texture_03989_Trousers_000800", "status": "completed", "process_seconds": 7.1249986049951985}
+{"model": "alltracker_released_256", "clip": "uniform_03989_Trousers_000800", "status": "completed", "process_seconds": 7.136061905999668}
+{"model": "alltracker_released_256", "clip": "texture_01622_Top_000203", "status": "completed", "process_seconds": 6.87513922600192}
+{"model": "alltracker_released_256", "clip": "uniform_01622_Top_000203", "status": "completed", "process_seconds": 6.924436715999036}
+{"model": "alltracker_released_256", "clip": "texture_01141_Skirt_000091", "status": "completed", "process_seconds": 7.0761116850044345}
+{"model": "alltracker_released_256", "clip": "uniform_01141_Skirt_000091", "status": "completed", "process_seconds": 14.083600402998854}
+{"model": "alltracker_released_256", "clip": "texture_06668_Tshirt_000853", "status": "completed", "process_seconds": 12.931133446996682}
+{"model": "alltracker_released_256", "clip": "uniform_06668_Tshirt_000853", "status": "completed", "process_seconds": 9.17661713299458}
+{"model": "alltracker_released_256", "clip": "texture_06607_Trousers_001329", "status": "completed", "process_seconds": 7.433975677995477}
+{"model": "alltracker_released_256", "clip": "uniform_06607_Trousers_001329", "status": "completed", "process_seconds": 7.0241302299982635}
+{"model": "alltracker_released_256", "clip": "texture_07201_Top_000856", "status": "completed", "process_seconds": 7.275365627006977}
+{"model": "alltracker_released_256", "clip": "uniform_07201_Top_000856", "status": "completed", "process_seconds": 7.377446277008858}
+{"model": "alltracker_released_256", "clip": "texture_06248_Skirt_000393", "status": "completed", "process_seconds": 7.62834728701273}
+{"model": "alltracker_released_256", "clip": "uniform_06248_Skirt_000393", "status": "completed", "process_seconds": 10.128620064002462}
+{"model": "alltracker_released_256", "clip": "texture_00920_Tshirt_000124", "status": "completed", "process_seconds": 8.077969197998755}
+{"model": "alltracker_released_256", "clip": "uniform_00920_Tshirt_000124", "status": "completed", "process_seconds": 6.98527825299243}
+{"model": "alltracker_released_256", "clip": "texture_05281_Trousers_001070", "status": "completed", "process_seconds": 7.275052669006982}
+{"model": "alltracker_released_256", "clip": "uniform_05281_Trousers_001070", "status": "completed", "process_seconds": 7.630924254001002}
+{"model": "alltracker_released_256", "clip": "texture_04946_Top_000591", "status": "completed", "process_seconds": 7.726751082009287}
+{"model": "alltracker_released_256", "clip": "uniform_04946_Top_000591", "status": "completed", "process_seconds": 9.726945496993721}
+{"model": "alltracker_released_256", "clip": "texture_01478_Skirt_000118", "status": "completed", "process_seconds": 10.027980416009086}
+{"model": "alltracker_released_256", "clip": "uniform_01478_Skirt_000118", "status": "completed", "process_seconds": 8.275910465003108}
+{"model": "alltracker_released_256", "clip": "texture_03035_Tshirt_000379", "status": "completed", "process_seconds": 7.831003163999412}
+{"model": "alltracker_released_256", "clip": "uniform_03035_Tshirt_000379", "status": "completed", "process_seconds": 7.989250689002802}
+{"model": "alltracker_released_256", "clip": "texture_04652_Trousers_000960", "status": "completed", "process_seconds": 8.331634165006108}
+{"model": "alltracker_released_256", "clip": "uniform_04652_Trousers_000960", "status": "completed", "process_seconds": 8.124930308011244}
+{"model": "alltracker_released_256", "clip": "texture_02022_Top_000238", "status": "completed", "process_seconds": 8.725224936002633}
+{"model": "alltracker_released_256", "clip": "uniform_02022_Top_000238", "status": "completed", "process_seconds": 8.775946730995202}
+{"model": "alltracker_released_256", "clip": "texture_06954_Skirt_000428", "status": "completed", "process_seconds": 7.193169304999174}
+{"model": "alltracker_released_256", "clip": "uniform_06954_Skirt_000428", "status": "completed", "process_seconds": 7.125055038995924}
+{"model": "alltracker_released_256", "clip": "texture_06186_Tshirt_000797", "status": "completed", "process_seconds": 12.333084651007084}
+{"model": "alltracker_released_256", "clip": "uniform_06186_Tshirt_000797", "status": "completed", "process_seconds": 10.67766233200382}
+{"model": "alltracker_released_256", "clip": "texture_03370_Trousers_000656", "status": "completed", "process_seconds": 9.378479935010546}
+{"model": "alltracker_released_256", "clip": "uniform_03370_Trousers_000656", "status": "completed", "process_seconds": 7.5244222699984675}
+{"model": "alltracker_released_256", "clip": "texture_01419_Top_000178", "status": "completed", "process_seconds": 7.374502517996007}
+{"model": "alltracker_released_256", "clip": "uniform_01419_Top_000178", "status": "completed", "process_seconds": 7.48632508800074}
+{"model": "alltracker_released_256", "clip": "texture_01682_Skirt_000126", "status": "completed", "process_seconds": 7.0759049779881025}
+{"model": "alltracker_released_256", "clip": "uniform_01682_Skirt_000126", "status": "completed", "process_seconds": 7.226995299002738}
+{"model": "alltracker_released_256", "clip": "texture_03292_Tshirt_000407", "status": "completed", "process_seconds": 9.42777203899459}
+{"model": "alltracker_released_256", "clip": "uniform_03292_Tshirt_000407", "status": "completed", "process_seconds": 9.376706616996671}
+{"model": "alltracker_released_256", "clip": "texture_02578_Trousers_000507", "status": "completed", "process_seconds": 8.425089983997168}
+{"model": "alltracker_released_256", "clip": "uniform_02578_Trousers_000507", "status": "completed", "process_seconds": 7.176132214997779}
+{"model": "alltracker_released_256", "clip": "texture_02220_Top_000256", "status": "completed", "process_seconds": 7.085303332991316}
+{"model": "alltracker_released_256", "clip": "uniform_02220_Top_000256", "status": "completed", "process_seconds": 7.337944524988416}
+{"model": "alltracker_released_256", "clip": "texture_02664_Skirt_000174", "status": "completed", "process_seconds": 8.979671452994808}
+{"model": "alltracker_released_256", "clip": "uniform_02664_Skirt_000174", "status": "completed", "process_seconds": 9.226465518004261}
+{"model": "alltracker_released_256", "clip": "texture_04548_Tshirt_000577", "status": "completed", "process_seconds": 8.024779565996141}
+{"model": "alltracker_released_256", "clip": "uniform_04548_Tshirt_000577", "status": "completed", "process_seconds": 7.02458680899872}
+{"model": "alltracker_released_256", "clip": "texture_06048_Trousers_001219", "status": "completed", "process_seconds": 7.075597543007461}
+{"model": "alltracker_released_256", "clip": "uniform_06048_Trousers_001219", "status": "completed", "process_seconds": 7.230825450998964}
+{"model": "alltracker_released_256", "clip": "texture_01366_Top_000168", "status": "completed", "process_seconds": 8.90393648299505}
+{"model": "alltracker_released_256", "clip": "uniform_01366_Top_000168", "status": "completed", "process_seconds": 10.62809322400426}
+{"model": "alltracker_released_256", "clip": "texture_01754_Skirt_000128", "status": "completed", "process_seconds": 11.38650147599401}
+{"model": "alltracker_released_256", "clip": "uniform_01754_Skirt_000128", "status": "completed", "process_seconds": 7.574495782988379}
+{"model": "alltracker_released_256", "clip": "texture_01494_Tshirt_000203", "status": "completed", "process_seconds": 8.02654692500073}
+{"model": "alltracker_released_256", "clip": "uniform_01494_Tshirt_000203", "status": "completed", "process_seconds": 8.33314741399954}
+{"model": "alltracker_released_256", "clip": "texture_03603_Trousers_000701", "status": "completed", "process_seconds": 8.577213094002218}
+{"model": "alltracker_released_256", "clip": "uniform_03603_Trousers_000701", "status": "completed", "process_seconds": 8.675966249997145}
+{"model": "alltracker_released_256", "clip": "texture_02108_Top_000246", "status": "completed", "process_seconds": 7.92464460300107}
+{"model": "alltracker_released_256", "clip": "uniform_02108_Top_000246", "status": "completed", "process_seconds": 7.026676495996071}
+{"model": "alltracker_released_256", "clip": "texture_06869_Skirt_000421", "status": "completed", "process_seconds": 6.873575675999746}
+{"model": "alltracker_released_256", "clip": "uniform_06869_Skirt_000421", "status": "completed", "process_seconds": 6.875038690006477}
+{"model": "alltracker_released_256", "clip": "texture_03055_Tshirt_000382", "status": "completed", "process_seconds": 7.781177137992927}
+{"model": "alltracker_released_256", "clip": "uniform_03055_Tshirt_000382", "status": "completed", "process_seconds": 10.477903221995803}
+{"model": "alltracker_released_256", "clip": "texture_06025_Trousers_001215", "status": "completed", "process_seconds": 7.726776605006307}
+{"model": "alltracker_released_256", "clip": "uniform_06025_Trousers_001215", "status": "completed", "process_seconds": 7.0757672150066355}
+{"model": "alltracker_released_256", "clip": "texture_04603_Top_000558", "status": "completed", "process_seconds": 6.938751163004781}
+{"model": "alltracker_released_256", "clip": "uniform_04603_Top_000558", "status": "completed", "process_seconds": 7.0847327829978894}
+{"model": "alltracker_released_256", "clip": "texture_05883_Skirt_000360", "status": "completed", "process_seconds": 7.493111151998164}
+{"model": "alltracker_released_256", "clip": "uniform_05883_Skirt_000360", "status": "completed", "process_seconds": 9.477175655993051}
+{"model": "alltracker_released_256", "clip": "texture_01808_Tshirt_000243", "status": "completed", "process_seconds": 15.284405401995173}
+{"model": "alltracker_released_256", "clip": "uniform_01808_Tshirt_000243", "status": "completed", "process_seconds": 11.62987712600443}
+{"model": "alltracker_released_256", "clip": "texture_02794_Trousers_000550", "status": "completed", "process_seconds": 6.924903136008652}
+{"model": "alltracker_released_256", "clip": "uniform_02794_Trousers_000550", "status": "completed", "process_seconds": 7.081183164991671}
+{"model": "alltracker_released_256", "clip": "texture_05701_Top_000678", "status": "completed", "process_seconds": 7.029907332995208}
+{"model": "alltracker_released_256", "clip": "uniform_05701_Top_000678", "status": "completed", "process_seconds": 8.177457647005212}
+{"model": "alltracker_released_256", "clip": "texture_00881_Skirt_000071", "status": "completed", "process_seconds": 9.026050984000904}
+{"model": "alltracker_released_256", "clip": "uniform_00881_Skirt_000071", "status": "completed", "process_seconds": 8.32552967799711}
+{"model": "alltracker_released_256", "clip": "texture_06060_Tshirt_000781", "status": "completed", "process_seconds": 8.804224617997534}
+{"model": "alltracker_released_256", "clip": "uniform_06060_Tshirt_000781", "status": "completed", "process_seconds": 8.728832685010275}
+{"model": "alltracker_released_256", "clip": "texture_05927_Trousers_001199", "status": "completed", "process_seconds": 7.078409538997221}
+{"model": "alltracker_released_256", "clip": "uniform_05927_Trousers_001199", "status": "completed", "process_seconds": 7.226077226994676}
+{"model": "alltracker_released_256", "clip": "texture_04029_Top_000479", "status": "completed", "process_seconds": 7.379350836999947}
+{"model": "alltracker_released_256", "clip": "uniform_04029_Top_000479", "status": "completed", "process_seconds": 10.828251168000861}
+{"model": "alltracker_released_256", "clip": "texture_07596_Skirt_000458", "status": "completed", "process_seconds": 9.577608589999727}
+{"model": "alltracker_released_256", "clip": "uniform_07596_Skirt_000458", "status": "completed", "process_seconds": 7.925146068999311}
+{"model": "alltracker_released_256", "clip": "texture_06597_Tshirt_000846", "status": "completed", "process_seconds": 7.1248062109953025}
+{"model": "alltracker_released_256", "clip": "uniform_06597_Tshirt_000846", "status": "completed", "process_seconds": 25.35192061700218}
+{"model": "alltracker_released_256", "clip": "texture_05184_Trousers_001052", "status": "completed", "process_seconds": 12.68567477101169}
+{"model": "alltracker_released_256", "clip": "uniform_05184_Trousers_001052", "status": "completed", "process_seconds": 7.4247418439917965}
+{"model": "alltracker_released_256", "clip": "texture_06096_Top_000728", "status": "completed", "process_seconds": 7.224493779009208}
+{"model": "alltracker_released_256", "clip": "uniform_06096_Top_000728", "status": "completed", "process_seconds": 6.92525394599943}
+{"model": "alltracker_released_256", "clip": "texture_06347_Skirt_000397", "status": "completed", "process_seconds": 7.125639284990029}
+{"model": "alltracker_released_256", "clip": "uniform_06347_Skirt_000397", "status": "completed", "process_seconds": 7.126833999005612}
+{"model": "alltracker_released_256", "clip": "texture_05617_Tshirt_000729", "status": "completed", "process_seconds": 7.82667671701347}
+{"model": "alltracker_released_256", "clip": "uniform_05617_Tshirt_000729", "status": "completed", "process_seconds": 8.026398807996884}
+{"model": "alltracker_released_256", "clip": "texture_06543_Trousers_001313", "status": "completed", "process_seconds": 9.478139511003974}
+{"model": "alltracker_released_256", "clip": "uniform_06543_Trousers_001313", "status": "completed", "process_seconds": 7.575357061999966}
+{"model": "alltracker_released_256", "clip": "texture_04285_Top_000511", "status": "completed", "process_seconds": 7.025531328996294}
+{"model": "alltracker_released_256", "clip": "uniform_04285_Top_000511", "status": "completed", "process_seconds": 8.93024998799956}
+{"model": "alltracker_released_256", "clip": "texture_03961_Skirt_000243", "status": "completed", "process_seconds": 8.376166014990304}
+{"model": "alltracker_released_256", "clip": "uniform_03961_Skirt_000243", "status": "completed", "process_seconds": 8.527719781006454}
+{"model": "alltracker_released_256", "clip": "texture_05866_Tshirt_000761", "status": "completed", "process_seconds": 8.576555591993383}
+{"model": "alltracker_released_256", "clip": "uniform_05866_Tshirt_000761", "status": "completed", "process_seconds": 7.375782227012678}
+{"model": "alltracker_released_256", "clip": "texture_05012_Trousers_001019", "status": "completed", "process_seconds": 7.478748039007769}
+{"model": "alltracker_released_256", "clip": "uniform_05012_Trousers_001019", "status": "completed", "process_seconds": 8.684755540001788}
+{"model": "alltracker_released_256", "clip": "texture_07277_Top_000861", "status": "completed", "process_seconds": 8.42577766800241}
+{"model": "alltracker_released_256", "clip": "uniform_07277_Top_000861", "status": "completed", "process_seconds": 8.326301545996103}
+{"model": "alltracker_released_256", "clip": "texture_06793_Skirt_000415", "status": "completed", "process_seconds": 7.324999084987212}
+{"model": "alltracker_released_256", "clip": "uniform_06793_Skirt_000415", "status": "completed", "process_seconds": 7.225269971997477}
+# VR-Folding: DiTallTracker against the team runs and the published systems
+
+Percentages on the 96-asset held-out cohort (192 clips, uniform and textured). Each condition is an equal-category mean over assets; a mean column averages the two conditions, as in the team table. Large motion: points at least 16 px (at 256x256) from their start. Reappearance: the first five visible frames after at least three hidden ones. Brackets: 95% asset-bootstrap interval of the paired mean-AJ difference (this checkpoint's 512 px row minus the row; 256 px if only that one ran).
+
+## alltracker_released
+
+96 held-out assets (Tshirt 24, Trousers 24, Top 24, Skirt 24) — the full cohort.
+
+| Model / training variant | Start → end step or setting | Mean AJ | Large motion PCK@4 | Reappearance PCK@4 | Reappearance correct + visible@4 | Mean AJ difference [95% CI] |
+|---|---|---:|---:|---:|---:|---:|
+| **AllTracker released (alltracker.pth), this adapter, 256 px** | 256 px (native), 4 iters | 46.97 | 6.95 | 18.97 | 11.87 | — |
+| CogVideoX + CoTracker3, fresh | 0 → 496 | 40.77 | 0.84 | 14.63 | 4.49 | 6.20 [+4.86, +7.54] |
+| CogVideoX + CoTracker3, released | 0 → 496 | 54.01 | 17.15 | 32.10 | 6.45 | -7.04 [-8.02, -6.02] |
+| CogVideoX + AllTracker, 4 px target | 0 → 496 | 31.49 | 2.93 | 13.00 | 9.90 | 15.48 [+14.31, +16.70] |
+| CogVideoX + AllTracker, five radii | 0 → 496 | 30.97 | 2.65 | 9.85 | 7.74 | 16.00 [+14.81, +17.24] |
+| Native AllTracker, VR continuation | 496 → 992 | 8.98 | 0.92 | 11.57 | 0.00 | 38.00 [+36.59, +39.42] |
+| WAN + AllTracker, joint matching | 496 → 992 | 31.99 | 2.62 | 13.01 | 8.23 | 14.98 [+13.89, +16.11] |
+| WAN + AllTracker, separate matching | 496 → 992 | 26.14 | 0.25 | 12.06 | 4.65 | 20.83 [+19.62, +22.16] |
+| WAN + AllTracker, standard loss | 25,600 → 26,096 | 37.79 | 12.04 | 27.53 | 23.83 | 9.18 [+7.80, +10.57] |
+| WAN + AllTracker, 2x hidden loss | 25,600 → 26,096 | 38.17 | 11.88 | 25.52 | 19.82 | 8.81 [+7.43, +10.23] |
+| WAN + AllTracker, 4 px target | 26,096 → 26,592 | 37.80 | 13.55 | 27.80 | 23.61 | 9.18 [+7.81, +10.50] |
+| WAN + AllTracker, five radii | 26,096 → 26,592 | 38.26 | 13.57 | 28.12 | 22.24 | 8.72 [+7.36, +10.03] |
+| BootsTAPIR | released checkpoint | 53.82 | 10.69 | 25.56 | 12.66 | -6.85 [-7.67, -6.05] |
+| AllTracker | released checkpoint | 50.06 | 8.30 | 21.53 | 11.25 | -3.09 [-3.74, -2.40] |
+| Track-On-R | released checkpoint | 48.68 | 7.69 | 26.81 | 12.44 | -1.71 [-2.82, -0.59] |
+| CoTracker3 online | released checkpoint | 47.66 | 3.44 | 24.00 | 19.41 | -0.69 [-1.79, +0.34] |
+| TAPTRv3 R18 | released checkpoint | 43.17 | 6.98 | 22.49 | 17.60 | 3.81 [+2.77, +4.85] |
+| TAPNext++ | released checkpoint | 41.96 | 8.02 | 24.27 | 7.67 | 5.01 [+3.90, +6.12] |
+
+| Model / training variant | Uniform AJ | Uniform delta avg | Uniform OA | Textured AJ | Textured delta avg | Textured OA |
+|---|---:|---:|---:|---:|---:|---:|
+| **AllTracker released (alltracker.pth), this adapter, 256 px** | 44.70 | 60.96 | 71.66 | 49.25 | 65.61 | 73.98 |
+| CogVideoX + CoTracker3, fresh | 40.16 | 53.32 | 71.51 | 41.39 | 53.63 | 72.47 |
+| CogVideoX + CoTracker3, released | 52.39 | 68.65 | 75.73 | 55.64 | 72.21 | 76.98 |
+| CogVideoX + AllTracker, 4 px target | 31.45 | 54.67 | 62.53 | 31.53 | 54.88 | 62.00 |
+| CogVideoX + AllTracker, five radii | 30.94 | 54.24 | 63.03 | 31.00 | 54.13 | 63.10 |
+| Native AllTracker, VR continuation | 9.07 | 53.17 | 49.29 | 8.88 | 53.14 | 49.19 |
+| WAN + AllTracker, joint matching | 32.28 | 54.83 | 62.28 | 31.71 | 54.78 | 61.83 |
+| WAN + AllTracker, separate matching | 26.46 | 52.29 | 60.78 | 25.81 | 52.18 | 60.55 |
+| WAN + AllTracker, standard loss | 37.56 | 63.50 | 73.42 | 38.02 | 64.23 | 73.25 |
+| WAN + AllTracker, 2x hidden loss | 37.86 | 63.05 | 74.08 | 38.47 | 63.81 | 74.28 |
+| WAN + AllTracker, 4 px target | 37.37 | 63.86 | 71.64 | 38.23 | 65.05 | 71.73 |
+| WAN + AllTracker, five radii | 37.79 | 64.08 | 71.58 | 38.73 | 65.16 | 71.82 |
+| BootsTAPIR | 50.99 | 64.78 | 76.78 | 56.64 | 68.95 | 78.90 |
+| AllTracker | 47.66 | 62.11 | 72.35 | 52.46 | 67.92 | 74.92 |
+| Track-On-R | 46.88 | 64.92 | 71.13 | 50.49 | 68.15 | 75.24 |
+| CoTracker3 online | 44.96 | 63.21 | 73.95 | 50.37 | 66.64 | 76.99 |
+| TAPTRv3 R18 | 43.05 | 63.36 | 77.27 | 43.28 | 67.30 | 74.92 |
+| TAPNext++ | 41.27 | 60.33 | 72.19 | 42.65 | 63.65 | 73.93 |
+
+## quick_dit
+
+14 held-out assets (Tshirt 4, Trousers 4, Top 3, Skirt 3) — a subset of the 96; every row below is recomputed on these assets only.
+
+| Model / training variant | Start → end step or setting | Mean AJ | Large motion PCK@4 | Reappearance PCK@4 | Reappearance correct + visible@4 | Mean AJ difference [95% CI] |
+|---|---|---:|---:|---:|---:|---:|
+| **DiTallTracker quick_dit (step 2000), 256 px** | 256 px (native), 4 iters | 47.11 | 4.67 | 17.50 | 11.50 | — |
+| CogVideoX + CoTracker3, fresh | 0 → 496 | 41.44 | 0.53 | 12.66 | 3.24 | 5.67 [+2.83, +8.61] |
+| CogVideoX + CoTracker3, released | 0 → 496 | 53.05 | 14.69 | 34.62 | 7.76 | -5.94 [-8.24, -3.56] |
+| CogVideoX + AllTracker, 4 px target | 0 → 496 | 31.66 | 4.69 | 14.11 | 7.39 | 15.44 [+13.11, +17.68] |
+| CogVideoX + AllTracker, five radii | 0 → 496 | 31.05 | 3.64 | 9.33 | 7.37 | 16.05 [+13.48, +18.44] |
+| Native AllTracker, VR continuation | 496 → 992 | 8.99 | 1.32 | 7.89 | 0.00 | 38.12 [+35.72, +40.69] |
+| WAN + AllTracker, joint matching | 496 → 992 | 31.88 | 2.32 | 15.60 | 8.18 | 15.23 [+12.95, +17.36] |
+| WAN + AllTracker, separate matching | 496 → 992 | 27.59 | 0.57 | 9.22 | 4.03 | 19.52 [+17.42, +21.81] |
+| WAN + AllTracker, standard loss | 25,600 → 26,096 | 37.70 | 12.15 | 25.93 | 16.80 | 9.41 [+7.21, +11.65] |
+| WAN + AllTracker, 2x hidden loss | 25,600 → 26,096 | 37.86 | 12.87 | 27.51 | 19.07 | 9.25 [+7.04, +11.50] |
+| WAN + AllTracker, 4 px target | 26,096 → 26,592 | 37.11 | 12.29 | 26.27 | 21.64 | 10.00 [+7.69, +12.38] |
+| WAN + AllTracker, five radii | 26,096 → 26,592 | 37.43 | 12.25 | 28.81 | 24.24 | 9.68 [+7.45, +12.05] |
+| BootsTAPIR | released checkpoint | 52.88 | 8.73 | 23.99 | 11.38 | -5.77 [-7.70, -3.94] |
+| Track-On-R | released checkpoint | 49.14 | 5.96 | 29.33 | 15.73 | -2.03 [-4.73, +0.78] |
+| AllTracker | released checkpoint | 48.92 | 5.42 | 22.91 | 12.74 | -1.81 [-3.06, -0.43] |
+| CoTracker3 online | released checkpoint | 47.75 | 2.95 | 25.85 | 23.95 | -0.64 [-3.19, +1.73] |
+| TAPTRv3 R18 | released checkpoint | 42.19 | 4.94 | 21.37 | 19.49 | 4.92 [+2.93, +6.59] |
+| TAPNext++ | released checkpoint | 41.20 | 7.11 | 23.94 | 5.54 | 5.91 [+3.90, +8.05] |
+
+| Model / training variant | Uniform AJ | Uniform delta avg | Uniform OA | Textured AJ | Textured delta avg | Textured OA |
+|---|---:|---:|---:|---:|---:|---:|
+| **DiTallTracker quick_dit (step 2000), 256 px** | 45.72 | 61.44 | 71.85 | 48.50 | 65.45 | 72.60 |
+| CogVideoX + CoTracker3, fresh | 40.87 | 54.27 | 70.93 | 42.00 | 54.51 | 71.96 |
+| CogVideoX + CoTracker3, released | 51.69 | 68.66 | 74.77 | 54.40 | 71.07 | 75.69 |
+| CogVideoX + AllTracker, 4 px target | 31.69 | 55.08 | 61.00 | 31.64 | 55.19 | 60.25 |
+| CogVideoX + AllTracker, five radii | 31.01 | 55.01 | 61.04 | 31.10 | 54.77 | 61.45 |
+| Native AllTracker, VR continuation | 9.09 | 53.22 | 48.94 | 8.89 | 53.09 | 48.85 |
+| WAN + AllTracker, joint matching | 32.51 | 54.64 | 61.42 | 31.25 | 54.37 | 60.16 |
+| WAN + AllTracker, separate matching | 28.30 | 52.78 | 60.33 | 26.87 | 52.28 | 60.50 |
+| WAN + AllTracker, standard loss | 37.54 | 62.90 | 72.80 | 37.86 | 63.45 | 72.25 |
+| WAN + AllTracker, 2x hidden loss | 37.69 | 62.52 | 73.03 | 38.02 | 63.15 | 72.39 |
+| WAN + AllTracker, 4 px target | 36.69 | 62.83 | 70.12 | 37.54 | 63.92 | 69.71 |
+| WAN + AllTracker, five radii | 37.07 | 62.91 | 69.79 | 37.79 | 63.87 | 69.21 |
+| BootsTAPIR | 50.96 | 64.72 | 75.09 | 54.81 | 67.99 | 76.40 |
+| Track-On-R | 47.86 | 65.44 | 72.07 | 50.41 | 67.39 | 74.20 |
+| AllTracker | 47.59 | 61.60 | 72.65 | 50.25 | 66.56 | 72.88 |
+| CoTracker3 online | 45.45 | 63.46 | 76.03 | 50.04 | 66.22 | 76.68 |
+| TAPTRv3 R18 | 42.01 | 62.71 | 75.78 | 42.37 | 66.28 | 73.05 |
+| TAPNext++ | 39.97 | 60.00 | 70.57 | 42.42 | 63.72 | 72.26 |
+
+{
+  "selected_assets": 96,
+  "clip_status_counts": {
+    "matches_published": 192
+  },
+  "queued_jobs": 192,
+  "status_file": "/storage/ice1/8/2/rshi46/Deformable_Object_Tracking/results/vr_fair100_rebuild/rebuild_status.json"
+}
+{"model": "quick_control_256", "clip": "texture_05574_Tshirt_000722", "status": "completed", "process_seconds": 9.477833604003536}
+{"model": "quick_control_256", "clip": "uniform_05574_Tshirt_000722", "status": "completed", "process_seconds": 12.796048154006712}
+{"model": "quick_control_256", "clip": "texture_05660_Trousers_001149", "status": "completed", "process_seconds": 25.298057015999802}
+{"model": "quick_control_256", "clip": "uniform_05660_Trousers_001149", "status": "completed", "process_seconds": 10.278191042001708}
+{"model": "quick_control_256", "clip": "texture_01566_Top_000196", "status": "completed", "process_seconds": 7.675006478006253}
+{"model": "quick_control_256", "clip": "uniform_01566_Top_000196", "status": "completed", "process_seconds": 7.374892836000072}
+{"model": "quick_control_256", "clip": "texture_07149_Skirt_000436", "status": "completed", "process_seconds": 7.576558909990126}
+{"model": "quick_control_256", "clip": "uniform_07149_Skirt_000436", "status": "completed", "process_seconds": 7.576155000992003}
+{"model": "quick_control_256", "clip": "texture_07159_Tshirt_000927", "status": "completed", "process_seconds": 8.328010085999267}
+{"model": "quick_control_256", "clip": "uniform_07159_Tshirt_000927", "status": "completed", "process_seconds": 8.627282949993969}
+{"model": "quick_control_256", "clip": "texture_05411_Trousers_001096", "status": "completed", "process_seconds": 9.977806356997462}
+{"model": "quick_control_256", "clip": "uniform_05411_Trousers_001096", "status": "completed", "process_seconds": 9.977713501997641}
+{"model": "quick_control_256", "clip": "texture_05687_Top_000675", "status": "completed", "process_seconds": 7.625499531990499}
+{"model": "quick_control_256", "clip": "uniform_05687_Top_000675", "status": "completed", "process_seconds": 7.528230326002813}
+{"model": "quick_control_256", "clip": "texture_01383_Skirt_000109", "status": "completed", "process_seconds": 8.076566980991629}
+{"model": "quick_control_256", "clip": "uniform_01383_Skirt_000109", "status": "completed", "process_seconds": 7.842486363995704}
+{"model": "quick_control_256", "clip": "texture_07432_Tshirt_000963", "status": "completed", "process_seconds": 9.028366403988912}
+{"model": "quick_control_256", "clip": "uniform_07432_Tshirt_000963", "status": "completed", "process_seconds": 9.885435475007398}
+{"model": "quick_control_256", "clip": "texture_05813_Trousers_001178", "status": "completed", "process_seconds": 9.32735799800139}
+{"model": "quick_control_256", "clip": "uniform_05813_Trousers_001178", "status": "completed", "process_seconds": 7.977046401996631}
+{"model": "quick_control_256", "clip": "texture_04605_Top_000559", "status": "completed", "process_seconds": 7.475261850995594}
+{"model": "quick_control_256", "clip": "uniform_04605_Top_000559", "status": "completed", "process_seconds": 7.375346672008163}
+{"model": "quick_control_256", "clip": "texture_02615_Skirt_000170", "status": "completed", "process_seconds": 7.434137960008229}
+{"model": "quick_control_256", "clip": "uniform_02615_Skirt_000170", "status": "completed", "process_seconds": 7.47793429500598}
+{"model": "quick_control_256", "clip": "texture_03807_Tshirt_000476", "status": "completed", "process_seconds": 8.928121228003874}
+{"model": "quick_control_256", "clip": "uniform_03807_Tshirt_000476", "status": "completed", "process_seconds": 8.976447660999838}
+{"model": "quick_control_256", "clip": "texture_04841_Trousers_000987", "status": "completed", "process_seconds": 9.276795099998708}
+{"model": "quick_control_256", "clip": "uniform_04841_Trousers_000987", "status": "completed", "process_seconds": 8.125780401998782}
+{"model": "quick_control_256", "clip": "texture_06133_Top_000735", "status": "completed", "process_seconds": 7.575304389989469}
+{"model": "quick_control_256", "clip": "uniform_06133_Top_000735", "status": "completed", "process_seconds": 7.5287527949985815}
+{"model": "quick_control_256", "clip": "texture_00228_Skirt_000015", "status": "completed", "process_seconds": 8.09326370099734}
+{"model": "quick_control_256", "clip": "uniform_00228_Skirt_000015", "status": "completed", "process_seconds": 8.927515789997415}
+{"model": "quick_control_256", "clip": "texture_06852_Tshirt_000881", "status": "completed", "process_seconds": 9.427549591011484}
+{"model": "quick_control_256", "clip": "uniform_06852_Tshirt_000881", "status": "completed", "process_seconds": 9.177122989000054}
+{"model": "quick_control_256", "clip": "texture_00453_Trousers_000092", "status": "completed", "process_seconds": 8.126765795008396}
+{"model": "quick_control_256", "clip": "uniform_00453_Trousers_000092", "status": "completed", "process_seconds": 8.385574248008197}
+{"model": "quick_control_256", "clip": "texture_06983_Top_000832", "status": "completed", "process_seconds": 9.378427029994782}
+{"model": "quick_control_256", "clip": "uniform_06983_Top_000832", "status": "completed", "process_seconds": 12.882492267992347}
+{"model": "quick_control_256", "clip": "texture_01797_Skirt_000132", "status": "completed", "process_seconds": 9.077539115998661}
+{"model": "quick_control_256", "clip": "uniform_01797_Skirt_000132", "status": "completed", "process_seconds": 9.278708793004625}
+{"model": "quick_control_256", "clip": "texture_06021_Tshirt_000774", "status": "completed", "process_seconds": 8.879797587011126}
+{"model": "quick_control_256", "clip": "uniform_06021_Tshirt_000774", "status": "completed", "process_seconds": 8.88047254999401}
+{"model": "quick_control_256", "clip": "texture_04513_Trousers_000920", "status": "completed", "process_seconds": 7.927971843004343}
+{"model": "quick_control_256", "clip": "uniform_04513_Trousers_000920", "status": "completed", "process_seconds": 7.929943267998169}
+{"model": "quick_control_256", "clip": "texture_04930_Top_000588", "status": "completed", "process_seconds": 7.983002959997975}
+{"model": "quick_control_256", "clip": "uniform_04930_Top_000588", "status": "completed", "process_seconds": 13.390425764999236}
+{"model": "quick_control_256", "clip": "texture_05301_Skirt_000325", "status": "completed", "process_seconds": 11.232221209997078}
+{"model": "quick_control_256", "clip": "uniform_05301_Skirt_000325", "status": "completed", "process_seconds": 9.185332781999023}
+{"model": "quick_control_256", "clip": "texture_04104_Tshirt_000520", "status": "completed", "process_seconds": 8.329089418999502}
+{"model": "quick_control_256", "clip": "uniform_04104_Tshirt_000520", "status": "completed", "process_seconds": 8.230125806003343}
+{"model": "quick_control_256", "clip": "texture_05818_Trousers_001180", "status": "completed", "process_seconds": 7.934572557001957}
+{"model": "quick_control_256", "clip": "uniform_05818_Trousers_001180", "status": "completed", "process_seconds": 8.13867673400091}
+{"model": "quick_control_256", "clip": "texture_03721_Top_000442", "status": "completed", "process_seconds": 9.031649323005695}
+{"model": "quick_control_256", "clip": "uniform_03721_Top_000442", "status": "completed", "process_seconds": 9.63035738299368}
+{"model": "quick_control_256", "clip": "texture_06810_Skirt_000416", "status": "completed", "process_seconds": 9.680423019002774}
+{"model": "quick_control_256", "clip": "uniform_06810_Skirt_000416", "status": "completed", "process_seconds": 8.22817719601153}
+{"model": "quick_control_256", "clip": "texture_05683_Tshirt_000740", "status": "completed", "process_seconds": 8.488244561012834}
+{"model": "quick_control_256", "clip": "uniform_05683_Tshirt_000740", "status": "completed", "process_seconds": 8.646630130009726}
+{"model": "quick_control_256", "clip": "texture_03463_Trousers_000676", "status": "completed", "process_seconds": 9.930142828001408}
+{"model": "quick_control_256", "clip": "uniform_03463_Trousers_000676", "status": "completed", "process_seconds": 9.47924946899002}
+{"model": "quick_control_256", "clip": "texture_03529_Top_000420", "status": "completed", "process_seconds": 8.079859798002872}
+{"model": "quick_control_256", "clip": "uniform_03529_Top_000420", "status": "completed", "process_seconds": 7.978436210993095}
+{"model": "quick_control_256", "clip": "texture_03524_Skirt_000223", "status": "completed", "process_seconds": 7.842399809000199}
+{"model": "quick_control_256", "clip": "uniform_03524_Skirt_000223", "status": "completed", "process_seconds": 19.263375996000832}
+{"model": "quick_control_256", "clip": "texture_00874_Tshirt_000117", "status": "completed", "process_seconds": 14.790132627997082}
+{"model": "quick_control_256", "clip": "uniform_00874_Tshirt_000117", "status": "completed", "process_seconds": 8.278621981997276}
+{"model": "quick_control_256", "clip": "texture_02518_Trousers_000492", "status": "completed", "process_seconds": 7.776901685007033}
+{"model": "quick_control_256", "clip": "uniform_02518_Trousers_000492", "status": "completed", "process_seconds": 7.68392813000537}
+{"model": "quick_control_256", "clip": "texture_01371_Top_000169", "status": "completed", "process_seconds": 7.7312096009991365}
+{"model": "quick_control_256", "clip": "uniform_01371_Top_000169", "status": "completed", "process_seconds": 8.08104492801067}
+{"model": "quick_control_256", "clip": "texture_05245_Skirt_000320", "status": "completed", "process_seconds": 10.736609585001133}
+{"model": "quick_control_256", "clip": "uniform_05245_Skirt_000320", "status": "completed", "process_seconds": 10.832456087999162}
+{"model": "quick_control_256", "clip": "texture_07639_Tshirt_000990", "status": "completed", "process_seconds": 8.544320244996925}
+{"model": "quick_control_256", "clip": "uniform_07639_Tshirt_000990", "status": "completed", "process_seconds": 8.2314170840109}
+{"model": "quick_control_256", "clip": "texture_02392_Trousers_000465", "status": "completed", "process_seconds": 7.727994379994925}
+{"model": "quick_control_256", "clip": "uniform_02392_Trousers_000465", "status": "completed", "process_seconds": 7.881869950011605}
+{"model": "quick_control_256", "clip": "texture_04613_Top_000561", "status": "completed", "process_seconds": 11.843509369005915}
+{"model": "quick_control_256", "clip": "uniform_04613_Top_000561", "status": "completed", "process_seconds": 13.794545974000357}
+{"model": "quick_control_256", "clip": "texture_01066_Skirt_000084", "status": "completed", "process_seconds": 12.032576507001068}
+{"model": "quick_control_256", "clip": "uniform_01066_Skirt_000084", "status": "completed", "process_seconds": 9.23722796900256}
+{"model": "quick_control_256", "clip": "texture_01701_Tshirt_000235", "status": "completed", "process_seconds": 9.598736407002434}
+{"model": "quick_control_256", "clip": "uniform_01701_Tshirt_000235", "status": "completed", "process_seconds": 9.779284506003023}
+{"model": "quick_control_256", "clip": "texture_03989_Trousers_000800", "status": "completed", "process_seconds": 7.826354710996384}
+{"model": "quick_control_256", "clip": "uniform_03989_Trousers_000800", "status": "completed", "process_seconds": 7.727194661987596}
+{"model": "quick_control_256", "clip": "texture_01622_Top_000203", "status": "completed", "process_seconds": 7.578403993000393}
+{"model": "quick_control_256", "clip": "uniform_01622_Top_000203", "status": "completed", "process_seconds": 7.677977927000029}
+{"model": "quick_control_256", "clip": "texture_01141_Skirt_000091", "status": "completed", "process_seconds": 7.6794473430054495}
+{"model": "quick_control_256", "clip": "uniform_01141_Skirt_000091", "status": "completed", "process_seconds": 8.632800293999026}
+{"model": "quick_control_256", "clip": "texture_06668_Tshirt_000853", "status": "completed", "process_seconds": 13.886216406011954}
+{"model": "quick_control_256", "clip": "uniform_06668_Tshirt_000853", "status": "completed", "process_seconds": 10.58069095799874}
+{"model": "quick_control_256", "clip": "texture_06607_Trousers_001329", "status": "completed", "process_seconds": 9.07836598099675}
+{"model": "quick_control_256", "clip": "uniform_06607_Trousers_001329", "status": "completed", "process_seconds": 9.131100657992647}
+{"model": "quick_control_256", "clip": "texture_07201_Top_000856", "status": "completed", "process_seconds": 9.578069726005197}
+{"model": "quick_control_256", "clip": "uniform_07201_Top_000856", "status": "completed", "process_seconds": 8.130305732003762}
+{"model": "quick_control_256", "clip": "texture_06248_Skirt_000393", "status": "completed", "process_seconds": 7.826718723008526}
+{"model": "quick_control_256", "clip": "uniform_06248_Skirt_000393", "status": "completed", "process_seconds": 7.8800634530052776}
+{"model": "quick_control_256", "clip": "texture_00920_Tshirt_000124", "status": "completed", "process_seconds": 7.735733845998766}
+{"model": "quick_control_256", "clip": "uniform_00920_Tshirt_000124", "status": "completed", "process_seconds": 9.232348747987999}
+{"model": "quick_control_256", "clip": "texture_05281_Trousers_001070", "status": "completed", "process_seconds": 11.28858523099916}
+{"model": "quick_control_256", "clip": "uniform_05281_Trousers_001070", "status": "completed", "process_seconds": 9.829468683994492}
+{"model": "quick_control_256", "clip": "texture_04946_Top_000591", "status": "completed", "process_seconds": 7.92745612100407}
+{"model": "quick_control_256", "clip": "uniform_04946_Top_000591", "status": "completed", "process_seconds": 7.827068776008673}
+{"model": "quick_control_256", "clip": "texture_01478_Skirt_000118", "status": "completed", "process_seconds": 8.885091119998833}
+{"model": "quick_control_256", "clip": "uniform_01478_Skirt_000118", "status": "completed", "process_seconds": 12.033207569998922}
+{"model": "quick_control_256", "clip": "texture_03035_Tshirt_000379", "status": "completed", "process_seconds": 11.79515454400098}
+{"model": "quick_control_256", "clip": "uniform_03035_Tshirt_000379", "status": "completed", "process_seconds": 9.479470320991823}
+{"model": "quick_control_256", "clip": "texture_04652_Trousers_000960", "status": "completed", "process_seconds": 7.57616033499653}
+{"model": "quick_control_256", "clip": "uniform_04652_Trousers_000960", "status": "completed", "process_seconds": 7.526906200990197}
+{"model": "quick_control_256", "clip": "texture_02022_Top_000238", "status": "completed", "process_seconds": 7.877731068001594}
+{"model": "quick_control_256", "clip": "uniform_02022_Top_000238", "status": "completed", "process_seconds": 12.333752400008962}
+{"model": "quick_control_256", "clip": "texture_06954_Skirt_000428", "status": "completed", "process_seconds": 11.336773463001009}
+{"model": "quick_control_256", "clip": "uniform_06954_Skirt_000428", "status": "completed", "process_seconds": 7.79548588799662}
+{"model": "quick_control_256", "clip": "texture_06186_Tshirt_000797", "status": "completed", "process_seconds": 7.496732261002762}
+{"model": "quick_control_256", "clip": "uniform_06186_Tshirt_000797", "status": "completed", "process_seconds": 7.576189355997485}
+{"model": "quick_control_256", "clip": "texture_03370_Trousers_000656", "status": "completed", "process_seconds": 8.332705884997267}
+{"model": "quick_control_256", "clip": "uniform_03370_Trousers_000656", "status": "completed", "process_seconds": 11.642417767012375}
+{"model": "quick_control_256", "clip": "texture_01419_Top_000178", "status": "completed", "process_seconds": 10.333138410001993}
+{"model": "quick_control_256", "clip": "uniform_01419_Top_000178", "status": "completed", "process_seconds": 8.076661090002744}
+{"model": "quick_control_256", "clip": "texture_01682_Skirt_000126", "status": "completed", "process_seconds": 7.636902591999387}
+{"model": "quick_control_256", "clip": "uniform_01682_Skirt_000126", "status": "completed", "process_seconds": 7.625448211998446}
+{"model": "quick_control_256", "clip": "texture_03292_Tshirt_000407", "status": "completed", "process_seconds": 7.676305565008079}
+{"model": "quick_control_256", "clip": "uniform_03292_Tshirt_000407", "status": "completed", "process_seconds": 8.07935856700351}
+{"model": "quick_control_256", "clip": "texture_02578_Trousers_000507", "status": "completed", "process_seconds": 9.179051121987868}
+{"model": "quick_control_256", "clip": "uniform_02578_Trousers_000507", "status": "completed", "process_seconds": 8.876907297002617}
+{"model": "quick_control_256", "clip": "texture_02220_Top_000256", "status": "completed", "process_seconds": 7.945184560012422}
+{"model": "quick_control_256", "clip": "uniform_02220_Top_000256", "status": "completed", "process_seconds": 7.625039067992475}
+{"model": "quick_control_256", "clip": "texture_02664_Skirt_000174", "status": "completed", "process_seconds": 8.58984383099596}
+{"model": "quick_control_256", "clip": "uniform_02664_Skirt_000174", "status": "completed", "process_seconds": 12.14418013500108}
+{"model": "quick_control_256", "clip": "texture_04548_Tshirt_000577", "status": "completed", "process_seconds": 8.775986094988184}
+{"model": "quick_control_256", "clip": "uniform_04548_Tshirt_000577", "status": "completed", "process_seconds": 7.524952313004178}
+{"model": "quick_control_256", "clip": "texture_06048_Trousers_001219", "status": "completed", "process_seconds": 7.624752682997496}
+{"model": "quick_control_256", "clip": "uniform_06048_Trousers_001219", "status": "completed", "process_seconds": 8.12713194800017}
+{"model": "quick_control_256", "clip": "texture_01366_Top_000168", "status": "completed", "process_seconds": 10.229898858000524}
+{"model": "quick_control_256", "clip": "uniform_01366_Top_000168", "status": "completed", "process_seconds": 9.225842029001797}
+{"model": "quick_control_256", "clip": "texture_01754_Skirt_000128", "status": "completed", "process_seconds": 9.928004474000772}
+{"model": "quick_control_256", "clip": "uniform_01754_Skirt_000128", "status": "completed", "process_seconds": 9.376265114013222}
+{"model": "quick_control_256", "clip": "texture_01494_Tshirt_000203", "status": "completed", "process_seconds": 8.526822271000128}
+{"model": "quick_control_256", "clip": "uniform_01494_Tshirt_000203", "status": "completed", "process_seconds": 8.476667595998151}
+{"model": "quick_control_256", "clip": "texture_03603_Trousers_000701", "status": "completed", "process_seconds": 8.377692241003388}
+{"model": "quick_control_256", "clip": "uniform_03603_Trousers_000701", "status": "completed", "process_seconds": 9.42871364900202}
+{"model": "quick_control_256", "clip": "texture_02108_Top_000246", "status": "completed", "process_seconds": 8.676545630994951}
+{"model": "quick_control_256", "clip": "uniform_02108_Top_000246", "status": "completed", "process_seconds": 8.425030095007969}
+{"model": "quick_control_256", "clip": "texture_06869_Skirt_000421", "status": "completed", "process_seconds": 8.175022760013235}
+{"model": "quick_control_256", "clip": "uniform_06869_Skirt_000421", "status": "completed", "process_seconds": 7.3793565570085775}
+{"model": "quick_control_256", "clip": "texture_03055_Tshirt_000382", "status": "completed", "process_seconds": 7.775899957996444}
+{"model": "quick_control_256", "clip": "uniform_03055_Tshirt_000382", "status": "completed", "process_seconds": 7.675292243991862}
+{"model": "quick_control_256", "clip": "texture_06025_Trousers_001215", "status": "completed", "process_seconds": 8.578376495002885}
+{"model": "quick_control_256", "clip": "uniform_06025_Trousers_001215", "status": "completed", "process_seconds": 8.193864768007188}
+{"model": "quick_control_256", "clip": "texture_04603_Top_000558", "status": "completed", "process_seconds": 8.647158973006299}
+{"model": "quick_control_256", "clip": "uniform_04603_Top_000558", "status": "completed", "process_seconds": 8.374847906001378}
+{"model": "quick_control_256", "clip": "texture_05883_Skirt_000360", "status": "completed", "process_seconds": 7.980154457007302}
+{"model": "quick_control_256", "clip": "uniform_05883_Skirt_000360", "status": "completed", "process_seconds": 8.03083899700141}
+{"model": "quick_control_256", "clip": "texture_01808_Tshirt_000243", "status": "completed", "process_seconds": 12.08003295501112}
+{"model": "quick_control_256", "clip": "uniform_01808_Tshirt_000243", "status": "completed", "process_seconds": 10.287326318997657}
+{"model": "quick_control_256", "clip": "texture_02794_Trousers_000550", "status": "completed", "process_seconds": 7.7286875510035316}
+{"model": "quick_control_256", "clip": "uniform_02794_Trousers_000550", "status": "completed", "process_seconds": 7.424917683994863}
+{"model": "quick_control_256", "clip": "texture_05701_Top_000678", "status": "completed", "process_seconds": 7.525152913003694}
+{"model": "quick_control_256", "clip": "uniform_05701_Top_000678", "status": "completed", "process_seconds": 7.927683446003357}
+{"model": "quick_control_256", "clip": "texture_00881_Skirt_000071", "status": "completed", "process_seconds": 11.029732661001617}
+{"model": "quick_control_256", "clip": "uniform_00881_Skirt_000071", "status": "completed", "process_seconds": 11.228300330010825}
+{"model": "quick_control_256", "clip": "texture_06060_Tshirt_000781", "status": "completed", "process_seconds": 9.677457548998063}
+{"model": "quick_control_256", "clip": "uniform_06060_Tshirt_000781", "status": "completed", "process_seconds": 9.226871175997076}
+{"model": "quick_control_256", "clip": "texture_05927_Trousers_001199", "status": "completed", "process_seconds": 7.879003905996797}
+{"model": "quick_control_256", "clip": "uniform_05927_Trousers_001199", "status": "completed", "process_seconds": 9.476665102003608}
+{"model": "quick_control_256", "clip": "texture_04029_Top_000479", "status": "completed", "process_seconds": 8.876104452006985}
+{"model": "quick_control_256", "clip": "uniform_04029_Top_000479", "status": "completed", "process_seconds": 7.889103298002738}
+{"model": "quick_control_256", "clip": "texture_07596_Skirt_000458", "status": "completed", "process_seconds": 8.024924842000473}
+{"model": "quick_control_256", "clip": "uniform_07596_Skirt_000458", "status": "completed", "process_seconds": 8.782636953998008}
+{"model": "quick_control_256", "clip": "texture_06597_Tshirt_000846", "status": "completed", "process_seconds": 11.280041909994907}
+{"model": "quick_control_256", "clip": "uniform_06597_Tshirt_000846", "status": "completed", "process_seconds": 9.32642352100811}
+{"model": "quick_control_256", "clip": "texture_05184_Trousers_001052", "status": "completed", "process_seconds": 9.17640085601306}
+{"model": "quick_control_256", "clip": "uniform_05184_Trousers_001052", "status": "completed", "process_seconds": 7.781001972995}
+{"model": "quick_control_256", "clip": "texture_06096_Top_000728", "status": "completed", "process_seconds": 7.475864438005374}
+{"model": "quick_control_256", "clip": "uniform_06096_Top_000728", "status": "completed", "process_seconds": 7.526057369992486}
+{"model": "quick_control_256", "clip": "texture_06347_Skirt_000397", "status": "completed", "process_seconds": 8.980025539989583}
+{"model": "quick_control_256", "clip": "uniform_06347_Skirt_000397", "status": "completed", "process_seconds": 15.98377763699682}
+{"model": "quick_control_256", "clip": "texture_05617_Tshirt_000729", "status": "completed", "process_seconds": 8.676546114002122}
+{"model": "quick_control_256", "clip": "uniform_05617_Tshirt_000729", "status": "completed", "process_seconds": 7.67516275899834}
+{"model": "quick_control_256", "clip": "texture_06543_Trousers_001313", "status": "completed", "process_seconds": 8.081165736002731}
+{"model": "quick_control_256", "clip": "uniform_06543_Trousers_001313", "status": "completed", "process_seconds": 9.832684628010611}
+{"model": "quick_control_256", "clip": "texture_04285_Top_000511", "status": "completed", "process_seconds": 8.52540788600163}
+{"model": "quick_control_256", "clip": "uniform_04285_Top_000511", "status": "completed", "process_seconds": 8.677631369995652}
+{"model": "quick_control_256", "clip": "texture_03961_Skirt_000243", "status": "completed", "process_seconds": 8.875296926998999}
+{"model": "quick_control_256", "clip": "uniform_03961_Skirt_000243", "status": "completed", "process_seconds": 8.929691015990102}
+{"model": "quick_control_256", "clip": "texture_05866_Tshirt_000761", "status": "completed", "process_seconds": 7.824962628001231}
+{"model": "quick_control_256", "clip": "uniform_05866_Tshirt_000761", "status": "completed", "process_seconds": 7.836451262002811}
+{"model": "quick_control_256", "clip": "texture_05012_Trousers_001019", "status": "completed", "process_seconds": 10.63308568901266}
+{"model": "quick_control_256", "clip": "uniform_05012_Trousers_001019", "status": "completed", "process_seconds": 10.330910581003991}
+{"model": "quick_control_256", "clip": "texture_07277_Top_000861", "status": "completed", "process_seconds": 8.825455204001628}
+{"model": "quick_control_256", "clip": "uniform_07277_Top_000861", "status": "completed", "process_seconds": 9.077250606002053}
+{"model": "quick_control_256", "clip": "texture_06793_Skirt_000415", "status": "completed", "process_seconds": 8.527032336001866}
+{"model": "quick_control_256", "clip": "uniform_06793_Skirt_000415", "status": "completed", "process_seconds": 7.978895583990379}
+# VR-Folding: DiTallTracker against the team runs and the published systems
+
+Percentages on the 96-asset held-out cohort (192 clips, uniform and textured). Each condition is an equal-category mean over assets; a mean column averages the two conditions, as in the team table. Large motion: points at least 16 px (at 256x256) from their start. Reappearance: the first five visible frames after at least three hidden ones. Brackets: 95% asset-bootstrap interval of the paired mean-AJ difference (this checkpoint's 512 px row minus the row; 256 px if only that one ran).
+
+## alltracker_released
+
+96 held-out assets (Tshirt 24, Trousers 24, Top 24, Skirt 24) — the full cohort.
+
+| Model / training variant | Start → end step or setting | Mean AJ | Large motion PCK@4 | Reappearance PCK@4 | Reappearance correct + visible@4 | Mean AJ difference [95% CI] |
+|---|---|---:|---:|---:|---:|---:|
+| **AllTracker released (alltracker.pth), this adapter, 256 px** | 256 px (native), 4 iters | 46.97 | 6.95 | 18.97 | 11.87 | — |
+| CogVideoX + CoTracker3, fresh | 0 → 496 | 40.77 | 0.84 | 14.63 | 4.49 | 6.20 [+4.86, +7.54] |
+| CogVideoX + CoTracker3, released | 0 → 496 | 54.01 | 17.15 | 32.10 | 6.45 | -7.04 [-8.02, -6.02] |
+| CogVideoX + AllTracker, 4 px target | 0 → 496 | 31.49 | 2.93 | 13.00 | 9.90 | 15.48 [+14.31, +16.70] |
+| CogVideoX + AllTracker, five radii | 0 → 496 | 30.97 | 2.65 | 9.85 | 7.74 | 16.00 [+14.81, +17.24] |
+| Native AllTracker, VR continuation | 496 → 992 | 8.98 | 0.92 | 11.57 | 0.00 | 38.00 [+36.59, +39.42] |
+| WAN + AllTracker, joint matching | 496 → 992 | 31.99 | 2.62 | 13.01 | 8.23 | 14.98 [+13.89, +16.11] |
+| WAN + AllTracker, separate matching | 496 → 992 | 26.14 | 0.25 | 12.06 | 4.65 | 20.83 [+19.62, +22.16] |
+| WAN + AllTracker, standard loss | 25,600 → 26,096 | 37.79 | 12.04 | 27.53 | 23.83 | 9.18 [+7.80, +10.57] |
+| WAN + AllTracker, 2x hidden loss | 25,600 → 26,096 | 38.17 | 11.88 | 25.52 | 19.82 | 8.81 [+7.43, +10.23] |
+| WAN + AllTracker, 4 px target | 26,096 → 26,592 | 37.80 | 13.55 | 27.80 | 23.61 | 9.18 [+7.81, +10.50] |
+| WAN + AllTracker, five radii | 26,096 → 26,592 | 38.26 | 13.57 | 28.12 | 22.24 | 8.72 [+7.36, +10.03] |
+| BootsTAPIR | released checkpoint | 53.82 | 10.69 | 25.56 | 12.66 | -6.85 [-7.67, -6.05] |
+| AllTracker | released checkpoint | 50.06 | 8.30 | 21.53 | 11.25 | -3.09 [-3.74, -2.40] |
+| Track-On-R | released checkpoint | 48.68 | 7.69 | 26.81 | 12.44 | -1.71 [-2.82, -0.59] |
+| CoTracker3 online | released checkpoint | 47.66 | 3.44 | 24.00 | 19.41 | -0.69 [-1.79, +0.34] |
+| TAPTRv3 R18 | released checkpoint | 43.17 | 6.98 | 22.49 | 17.60 | 3.81 [+2.77, +4.85] |
+| TAPNext++ | released checkpoint | 41.96 | 8.02 | 24.27 | 7.67 | 5.01 [+3.90, +6.12] |
+
+| Model / training variant | Uniform AJ | Uniform delta avg | Uniform OA | Textured AJ | Textured delta avg | Textured OA |
+|---|---:|---:|---:|---:|---:|---:|
+| **AllTracker released (alltracker.pth), this adapter, 256 px** | 44.70 | 60.96 | 71.66 | 49.25 | 65.61 | 73.98 |
+| CogVideoX + CoTracker3, fresh | 40.16 | 53.32 | 71.51 | 41.39 | 53.63 | 72.47 |
+| CogVideoX + CoTracker3, released | 52.39 | 68.65 | 75.73 | 55.64 | 72.21 | 76.98 |
+| CogVideoX + AllTracker, 4 px target | 31.45 | 54.67 | 62.53 | 31.53 | 54.88 | 62.00 |
+| CogVideoX + AllTracker, five radii | 30.94 | 54.24 | 63.03 | 31.00 | 54.13 | 63.10 |
+| Native AllTracker, VR continuation | 9.07 | 53.17 | 49.29 | 8.88 | 53.14 | 49.19 |
+| WAN + AllTracker, joint matching | 32.28 | 54.83 | 62.28 | 31.71 | 54.78 | 61.83 |
+| WAN + AllTracker, separate matching | 26.46 | 52.29 | 60.78 | 25.81 | 52.18 | 60.55 |
+| WAN + AllTracker, standard loss | 37.56 | 63.50 | 73.42 | 38.02 | 64.23 | 73.25 |
+| WAN + AllTracker, 2x hidden loss | 37.86 | 63.05 | 74.08 | 38.47 | 63.81 | 74.28 |
+| WAN + AllTracker, 4 px target | 37.37 | 63.86 | 71.64 | 38.23 | 65.05 | 71.73 |
+| WAN + AllTracker, five radii | 37.79 | 64.08 | 71.58 | 38.73 | 65.16 | 71.82 |
+| BootsTAPIR | 50.99 | 64.78 | 76.78 | 56.64 | 68.95 | 78.90 |
+| AllTracker | 47.66 | 62.11 | 72.35 | 52.46 | 67.92 | 74.92 |
+| Track-On-R | 46.88 | 64.92 | 71.13 | 50.49 | 68.15 | 75.24 |
+| CoTracker3 online | 44.96 | 63.21 | 73.95 | 50.37 | 66.64 | 76.99 |
+| TAPTRv3 R18 | 43.05 | 63.36 | 77.27 | 43.28 | 67.30 | 74.92 |
+| TAPNext++ | 41.27 | 60.33 | 72.19 | 42.65 | 63.65 | 73.93 |
+
+## quick_control
+
+96 held-out assets (Tshirt 24, Trousers 24, Top 24, Skirt 24) — the full cohort.
+
+| Model / training variant | Start → end step or setting | Mean AJ | Large motion PCK@4 | Reappearance PCK@4 | Reappearance correct + visible@4 | Mean AJ difference [95% CI] |
+|---|---|---:|---:|---:|---:|---:|
+| **AllTracker control quick_control (step 2000), 256 px** | 256 px (native), 4 iters | 48.95 | 6.85 | 20.03 | 12.47 | — |
+| CogVideoX + CoTracker3, fresh | 0 → 496 | 40.77 | 0.84 | 14.63 | 4.49 | 8.18 [+6.87, +9.48] |
+| CogVideoX + CoTracker3, released | 0 → 496 | 54.01 | 17.15 | 32.10 | 6.45 | -5.06 [-6.00, -4.16] |
+| CogVideoX + AllTracker, 4 px target | 0 → 496 | 31.49 | 2.93 | 13.00 | 9.90 | 17.46 [+16.19, +18.67] |
+| CogVideoX + AllTracker, five radii | 0 → 496 | 30.97 | 2.65 | 9.85 | 7.74 | 17.98 [+16.79, +19.21] |
+| Native AllTracker, VR continuation | 496 → 992 | 8.98 | 0.92 | 11.57 | 0.00 | 39.97 [+38.52, +41.43] |
+| WAN + AllTracker, joint matching | 496 → 992 | 31.99 | 2.62 | 13.01 | 8.23 | 16.96 [+15.83, +18.05] |
+| WAN + AllTracker, separate matching | 496 → 992 | 26.14 | 0.25 | 12.06 | 4.65 | 22.81 [+21.63, +24.14] |
+| WAN + AllTracker, standard loss | 25,600 → 26,096 | 37.79 | 12.04 | 27.53 | 23.83 | 11.16 [+9.72, +12.56] |
+| WAN + AllTracker, 2x hidden loss | 25,600 → 26,096 | 38.17 | 11.88 | 25.52 | 19.82 | 10.78 [+9.38, +12.20] |
+| WAN + AllTracker, 4 px target | 26,096 → 26,592 | 37.80 | 13.55 | 27.80 | 23.61 | 11.16 [+9.75, +12.53] |
+| WAN + AllTracker, five radii | 26,096 → 26,592 | 38.26 | 13.57 | 28.12 | 22.24 | 10.69 [+9.30, +12.00] |
+| BootsTAPIR | released checkpoint | 53.82 | 10.69 | 25.56 | 12.66 | -4.87 [-5.64, -4.12] |
+| AllTracker | released checkpoint | 50.06 | 8.30 | 21.53 | 11.25 | -1.11 [-1.70, -0.46] |
+| Track-On-R | released checkpoint | 48.68 | 7.69 | 26.81 | 12.44 | 0.27 [-0.79, +1.38] |
+| CoTracker3 online | released checkpoint | 47.66 | 3.44 | 24.00 | 19.41 | 1.29 [+0.24, +2.30] |
+| TAPTRv3 R18 | released checkpoint | 43.17 | 6.98 | 22.49 | 17.60 | 5.78 [+4.81, +6.81] |
+| TAPNext++ | released checkpoint | 41.96 | 8.02 | 24.27 | 7.67 | 6.99 [+5.91, +8.06] |
+
+| Model / training variant | Uniform AJ | Uniform delta avg | Uniform OA | Textured AJ | Textured delta avg | Textured OA |
+|---|---:|---:|---:|---:|---:|---:|
+| **AllTracker control quick_control (step 2000), 256 px** | 47.03 | 62.03 | 72.86 | 50.87 | 66.51 | 75.09 |
+| CogVideoX + CoTracker3, fresh | 40.16 | 53.32 | 71.51 | 41.39 | 53.63 | 72.47 |
+| CogVideoX + CoTracker3, released | 52.39 | 68.65 | 75.73 | 55.64 | 72.21 | 76.98 |
+| CogVideoX + AllTracker, 4 px target | 31.45 | 54.67 | 62.53 | 31.53 | 54.88 | 62.00 |
+| CogVideoX + AllTracker, five radii | 30.94 | 54.24 | 63.03 | 31.00 | 54.13 | 63.10 |
+| Native AllTracker, VR continuation | 9.07 | 53.17 | 49.29 | 8.88 | 53.14 | 49.19 |
+| WAN + AllTracker, joint matching | 32.28 | 54.83 | 62.28 | 31.71 | 54.78 | 61.83 |
+| WAN + AllTracker, separate matching | 26.46 | 52.29 | 60.78 | 25.81 | 52.18 | 60.55 |
+| WAN + AllTracker, standard loss | 37.56 | 63.50 | 73.42 | 38.02 | 64.23 | 73.25 |
+| WAN + AllTracker, 2x hidden loss | 37.86 | 63.05 | 74.08 | 38.47 | 63.81 | 74.28 |
+| WAN + AllTracker, 4 px target | 37.37 | 63.86 | 71.64 | 38.23 | 65.05 | 71.73 |
+| WAN + AllTracker, five radii | 37.79 | 64.08 | 71.58 | 38.73 | 65.16 | 71.82 |
+| BootsTAPIR | 50.99 | 64.78 | 76.78 | 56.64 | 68.95 | 78.90 |
+| AllTracker | 47.66 | 62.11 | 72.35 | 52.46 | 67.92 | 74.92 |
+| Track-On-R | 46.88 | 64.92 | 71.13 | 50.49 | 68.15 | 75.24 |
+| CoTracker3 online | 44.96 | 63.21 | 73.95 | 50.37 | 66.64 | 76.99 |
+| TAPTRv3 R18 | 43.05 | 63.36 | 77.27 | 43.28 | 67.30 | 74.92 |
+| TAPNext++ | 41.27 | 60.33 | 72.19 | 42.65 | 63.65 | 73.93 |
+
+## quick_dit
+
+29 held-out assets (Tshirt 8, Trousers 7, Top 7, Skirt 7) — a subset of the 96; every row below is recomputed on these assets only.
+
+| Model / training variant | Start → end step or setting | Mean AJ | Large motion PCK@4 | Reappearance PCK@4 | Reappearance correct + visible@4 | Mean AJ difference [95% CI] |
+|---|---|---:|---:|---:|---:|---:|
+| **DiTallTracker quick_dit (step 2000), 256 px** | 256 px (native), 4 iters | 47.56 | 7.24 | 19.48 | 12.78 | — |
+| CogVideoX + CoTracker3, fresh | 0 → 496 | 39.23 | 1.12 | 16.44 | 5.74 | 8.32 [+6.23, +10.48] |
+| CogVideoX + CoTracker3, released | 0 → 496 | 52.09 | 17.22 | 36.01 | 10.35 | -4.54 [-6.11, -2.96] |
+| CogVideoX + AllTracker, 4 px target | 0 → 496 | 30.38 | 3.28 | 15.41 | 11.76 | 17.18 [+15.27, +19.21] |
+| CogVideoX + AllTracker, five radii | 0 → 496 | 29.60 | 2.74 | 11.19 | 8.57 | 17.95 [+16.02, +20.01] |
+| Native AllTracker, VR continuation | 496 → 992 | 8.68 | 1.11 | 9.26 | 0.00 | 38.88 [+36.44, +41.58] |
+| WAN + AllTracker, joint matching | 496 → 992 | 30.66 | 2.66 | 13.82 | 7.64 | 16.90 [+14.89, +18.94] |
+| WAN + AllTracker, separate matching | 496 → 992 | 24.93 | 0.41 | 10.46 | 4.44 | 22.63 [+20.27, +25.19] |
+| WAN + AllTracker, standard loss | 25,600 → 26,096 | 35.83 | 10.33 | 22.28 | 17.89 | 11.72 [+9.31, +14.18] |
+| WAN + AllTracker, 2x hidden loss | 25,600 → 26,096 | 36.21 | 11.02 | 23.81 | 19.51 | 11.35 [+8.91, +13.84] |
+| WAN + AllTracker, 4 px target | 26,096 → 26,592 | 35.53 | 10.63 | 24.29 | 21.60 | 12.03 [+9.81, +14.34] |
+| WAN + AllTracker, five radii | 26,096 → 26,592 | 35.87 | 10.23 | 24.64 | 21.82 | 11.69 [+9.50, +13.96] |
+| BootsTAPIR | released checkpoint | 52.11 | 11.14 | 23.20 | 14.41 | -4.55 [-5.87, -3.37] |
+| AllTracker | released checkpoint | 48.68 | 6.74 | 20.56 | 12.35 | -1.13 [-2.14, +0.07] |
+| Track-On-R | released checkpoint | 47.47 | 7.55 | 28.02 | 15.10 | 0.08 [-1.94, +2.07] |
+| CoTracker3 online | released checkpoint | 46.14 | 3.35 | 25.22 | 23.05 | 1.42 [-0.26, +3.11] |
+| TAPTRv3 R18 | released checkpoint | 41.93 | 7.10 | 20.78 | 18.34 | 5.63 [+4.20, +7.01] |
+| TAPNext++ | released checkpoint | 41.16 | 8.66 | 23.15 | 6.65 | 6.40 [+4.60, +8.26] |
+
+| Model / training variant | Uniform AJ | Uniform delta avg | Uniform OA | Textured AJ | Textured delta avg | Textured OA |
+|---|---:|---:|---:|---:|---:|---:|
+| **DiTallTracker quick_dit (step 2000), 256 px** | 45.79 | 61.25 | 72.22 | 49.32 | 65.12 | 74.05 |
+| CogVideoX + CoTracker3, fresh | 38.51 | 52.11 | 69.95 | 39.96 | 52.50 | 71.22 |
+| CogVideoX + CoTracker3, released | 50.54 | 67.76 | 74.48 | 53.65 | 70.93 | 75.49 |
+| CogVideoX + AllTracker, 4 px target | 30.27 | 52.80 | 60.96 | 30.49 | 52.91 | 60.78 |
+| CogVideoX + AllTracker, five radii | 29.48 | 52.39 | 61.44 | 29.72 | 52.31 | 61.61 |
+| Native AllTracker, VR continuation | 8.75 | 51.41 | 48.61 | 8.60 | 51.32 | 48.53 |
+| WAN + AllTracker, joint matching | 31.01 | 53.12 | 61.06 | 30.30 | 53.11 | 60.74 |
+| WAN + AllTracker, separate matching | 24.93 | 50.89 | 59.45 | 24.93 | 50.60 | 59.74 |
+| WAN + AllTracker, standard loss | 35.59 | 60.73 | 72.38 | 36.07 | 61.66 | 72.07 |
+| WAN + AllTracker, 2x hidden loss | 35.88 | 60.60 | 72.65 | 36.54 | 61.55 | 72.62 |
+| WAN + AllTracker, 4 px target | 34.97 | 60.94 | 69.92 | 36.08 | 62.59 | 69.85 |
+| WAN + AllTracker, five radii | 35.40 | 61.02 | 69.62 | 36.33 | 62.58 | 69.47 |
+| BootsTAPIR | 49.43 | 63.19 | 75.57 | 54.78 | 67.74 | 77.01 |
+| AllTracker | 46.76 | 60.76 | 71.64 | 50.61 | 65.96 | 73.41 |
+| Track-On-R | 45.99 | 63.79 | 70.15 | 48.96 | 66.88 | 72.49 |
+| CoTracker3 online | 43.60 | 61.67 | 75.13 | 48.68 | 65.54 | 76.10 |
+| TAPTRv3 R18 | 41.44 | 61.68 | 76.49 | 42.42 | 65.66 | 75.03 |
+| TAPNext++ | 40.27 | 59.20 | 72.12 | 42.04 | 62.66 | 73.52 |
+

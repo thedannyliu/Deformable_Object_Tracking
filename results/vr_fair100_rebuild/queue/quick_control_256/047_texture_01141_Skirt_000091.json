@@ -1,0 +1,14 @@
+{
+  "path": "data/vr_fair_20261028/prepared/texture_01141_Skirt_000091",
+  "clip": "texture_01141_Skirt_000091",
+  "source_group": "01141_Skirt_000091",
+  "category": "Skirt",
+  "condition": "texture",
+  "split": "evaluation",
+  "frames": 47,
+  "query_sha256": "0ed3768bf14c884e61f9e0fc5eebe096f01006b851c0ca98f99c79f9796ef8fa",
+  "metadata_sha256": "84fd05db49e100921d77ecd36965d816abbde1a5dd73952a507a9aded09d3747",
+  "gt_sha256": "4832eb5c47ad2fb5d0a7de309967a79dc90b15d5bb08e81495621832be7aea10",
+  "rgb_sha256": "0231f3aaa931fa242250e4447b19bedf78310fbfbd76928030dd125b556887e7",
+  "reference_check": "matches_published"
+}

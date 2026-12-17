@@ -1,0 +1,146 @@
+[
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "0",
+    "frame_id": 0,
+    "x": 71.8956197445582,
+    "y": 80.85709686043462
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "1693",
+    "frame_id": 0,
+    "x": 166.01900556289908,
+    "y": 185.00088428935484
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "2224",
+    "frame_id": 0,
+    "x": 197.26935198430104,
+    "y": 85.59934399686762
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "625",
+    "frame_id": 0,
+    "x": 98.0414415001268,
+    "y": 154.76248925290227
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "474",
+    "frame_id": 0,
+    "x": 133.17362160486783,
+    "y": 98.87164842031942
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "2457",
+    "frame_id": 0,
+    "x": 175.14830066540725,
+    "y": 132.94768351750008
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "706",
+    "frame_id": 0,
+    "x": 55.46850184750592,
+    "y": 129.24216299771882
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "145",
+    "frame_id": 0,
+    "x": 95.55192475282325,
+    "y": 113.4357348253596
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "2649",
+    "frame_id": 0,
+    "x": 138.17872111884964,
+    "y": 152.20549355467676
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "63",
+    "frame_id": 0,
+    "x": 107.33309157327065,
+    "y": 74.49227994107078
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "432",
+    "frame_id": 0,
+    "x": 162.60177732596526,
+    "y": 83.00139774078639
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "303",
+    "frame_id": 0,
+    "x": 122.38864788944339,
+    "y": 125.97945317410874
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "1771",
+    "frame_id": 0,
+    "x": 181.2687370331777,
+    "y": 160.84095258526708
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "1839",
+    "frame_id": 0,
+    "x": 196.55230563045924,
+    "y": 113.30018092378332
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "2599",
+    "frame_id": 0,
+    "x": 156.85234700246747,
+    "y": 112.05434142483337
+  },
+  {
+    "clip_id": "texture_01371_Top_000169",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "18ff701b901a07d05f556964f8dd77c2d6dd248bc79fa2d4408d8ad406f0911b",
+    "point_id": "907",
+    "frame_id": 0,
+    "x": 80.10252513613024,
+    "y": 137.01079214788564
+  }
+]

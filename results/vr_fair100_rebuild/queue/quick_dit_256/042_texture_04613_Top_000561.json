@@ -1,0 +1,14 @@
+{
+  "path": "data/vr_fair_20261028/prepared/texture_04613_Top_000561",
+  "clip": "texture_04613_Top_000561",
+  "source_group": "04613_Top_000561",
+  "category": "Top",
+  "condition": "texture",
+  "split": "evaluation",
+  "frames": 61,
+  "query_sha256": "351c63afd7e78f12d6c6e70af34114084d802ca1fb5449aa6de9c76754f2529f",
+  "metadata_sha256": "88d5652b0f8885d508d17556fe5299e3f9b3e40bdf5fc86d83b4b80ed9e70f60",
+  "gt_sha256": "bf487353a94f81236b2594700c862db476d3f7a5b2d2632877e94026c4ffac19",
+  "rgb_sha256": "37ca53987c471702f668c6d495725240c7c344dc61e6a12213f30e249aff24db",
+  "reference_check": "matches_published"
+}

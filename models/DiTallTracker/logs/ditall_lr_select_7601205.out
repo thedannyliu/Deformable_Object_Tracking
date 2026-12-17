@@ -1,0 +1,66 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-09-2026 03:02:09
+Job ID:    7601205
+User ID:   rshi46
+Account:   coc
+Job name:  ditall_lr_select
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+
+CondaError: Run 'conda init' before 'conda deactivate'
+
+/home/hice1/rshi46/.conda/envs/ditalltracker/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/home/hice1/rshi46/.conda/envs/ditalltracker/lib/python3.11/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+loading kubric S24 dataset...
+found 50 unique videos in /storage/ice-shared/cs8803dml/Deformable-Tracking/data/CoTracker3_Kubric/train
+checkpoint checkpoints/alltracker.pth
+init (no fine-tuning): AJ 90.6
+checkpoint checkpoints/ditalltracker/lr_search/alltracker/lr1e-4_constant/model-000000500.pth
+lr1e-4_constant: step 500/1824; AJ 90.6
+checkpoint checkpoints/ditalltracker/lr_search/alltracker/lr1e-4_linear/model-000000500.pth
+lr1e-4_linear: step 500/1855; AJ 90.6
+checkpoint checkpoints/ditalltracker/lr_search/alltracker/lr1e-4_onecycle/model-000000500.pth
+lr1e-4_onecycle: step 500/1852; AJ 90.6
+checkpoint checkpoints/ditalltracker/lr_search/alltracker/lr3e-4_constant/model-000000500.pth
+lr3e-4_constant: step 500/1857; AJ 90.7
+checkpoint checkpoints/ditalltracker/lr_search/alltracker/lr3e-4_linear/model-000000500.pth
+lr3e-4_linear: step 500/1842; AJ 90.7
+checkpoint checkpoints/ditalltracker/lr_search/alltracker/lr3e-4_onecycle/model-000000500.pth
+lr3e-4_onecycle: step 500/1852; AJ 90.7
+checkpoint checkpoints/ditalltracker/lr_search/alltracker/lr3e-5_constant/model-000000500.pth
+lr3e-5_constant: step 500/1852; AJ 90.5
+checkpoint checkpoints/ditalltracker/lr_search/alltracker/lr3e-5_linear/model-000000500.pth
+lr3e-5_linear: step 500/1852; AJ 90.5
+checkpoint checkpoints/ditalltracker/lr_search/alltracker/lr3e-5_onecycle/model-000000500.pth
+lr3e-5_onecycle: step 500/1846; AJ 90.5
+
+trial                          steps     AJ  d_avg     OA
+init (no fine-tuning)                  90.6   95.3   97.0
+lr1e-4_constant             500/1824   90.6   95.3   96.8
+lr1e-4_linear               500/1855   90.6   95.3   96.8
+lr1e-4_onecycle             500/1852   90.6   95.3   96.8
+lr3e-4_constant             500/1857   90.7   95.4   96.8
+lr3e-4_linear               500/1842   90.7   95.4   96.8
+lr3e-4_onecycle             500/1852   90.7   95.4   96.8
+lr3e-5_constant             500/1852   90.5   95.2   96.8
+lr3e-5_linear               500/1852   90.5   95.2   96.8
+lr3e-5_onecycle             500/1846   90.5   95.2   96.8
+Traceback (most recent call last):
+  File "/storage/ice1/8/2/rshi46/Deformable_Object_Tracking/models/DiTallTracker/training/hyperparameter_tuning/lr_search_select.py", line 59, in <module>
+    assert complete, "no trial reached its last step"
+AssertionError: no trial reached its last step
+---------------------------------------
+Begin Slurm Epilog: Dec-09-2026 03:30:29
+Job ID:        7601205
+User ID:       rshi46
+Account:       coc
+Job name:      ditall_lr_select
+Resources:     cpu=8,gres/gpu:l40s=1,mem=64G,node=1
+Rsrc Used:     cput=03:46:32,vmem=0,walltime=00:28:19,mem=15080968K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-21-0
+---------------------------------------

@@ -1,0 +1,14 @@
+{
+  "path": "data/vr_fair_20261028/prepared/uniform_01622_Top_000203",
+  "clip": "uniform_01622_Top_000203",
+  "source_group": "01622_Top_000203",
+  "category": "Top",
+  "condition": "uniform",
+  "split": "evaluation",
+  "frames": 39,
+  "query_sha256": "f83030257af38c27c795bfe03210bf62ffbe59c049d66ad28980ee7bbf4e113f",
+  "metadata_sha256": "1a424b2121e15a74afdb8f6c81c4ed53b7fc95eedd54274827e018509f2838c6",
+  "gt_sha256": "b2e0685b890573e206b4a44d299c3b9f8fe0af22af77a179c152289b70bb8b06",
+  "rgb_sha256": "944cadcb9fb96d551e67eab9ef50f8e32b903c64b770559d70b0c3e0453e60af",
+  "reference_check": "matches_published"
+}

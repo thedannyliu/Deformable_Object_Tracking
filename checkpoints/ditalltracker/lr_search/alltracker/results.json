@@ -1,0 +1,107 @@
+[
+ {
+  "trial": "init (no fine-tuning)",
+  "aj": 90.61843095943999,
+  "d_avg": 95.30931382166452,
+  "oa": 96.9763785099638
+ },
+ {
+  "trial": "lr1e-4_constant",
+  "lr": 0.0001,
+  "schedule": "constant",
+  "steps": 500,
+  "max_steps": 1824,
+  "complete": false,
+  "aj": 90.5714736934389,
+  "d_avg": 95.2982131018762,
+  "oa": 96.80020097373186
+ },
+ {
+  "trial": "lr1e-4_linear",
+  "lr": 0.0001,
+  "schedule": "linear",
+  "steps": 500,
+  "max_steps": 1855,
+  "complete": false,
+  "aj": 90.55559965475659,
+  "d_avg": 95.28784592017733,
+  "oa": 96.80129076086955
+ },
+ {
+  "trial": "lr1e-4_onecycle",
+  "lr": 0.0001,
+  "schedule": "onecycle",
+  "steps": 500,
+  "max_steps": 1852,
+  "complete": false,
+  "aj": 90.56573075252962,
+  "d_avg": 95.29298606035181,
+  "oa": 96.80365432518116
+ },
+ {
+  "trial": "lr3e-4_constant",
+  "lr": 0.0003,
+  "schedule": "constant",
+  "steps": 500,
+  "max_steps": 1857,
+  "complete": false,
+  "aj": 90.71681567453815,
+  "d_avg": 95.41150158584914,
+  "oa": 96.80552253170293
+ },
+ {
+  "trial": "lr3e-4_linear",
+  "lr": 0.0003,
+  "schedule": "linear",
+  "steps": 500,
+  "max_steps": 1842,
+  "complete": false,
+  "aj": 90.69292969353747,
+  "d_avg": 95.38558536161621,
+  "oa": 96.81763756793482
+ },
+ {
+  "trial": "lr3e-4_onecycle",
+  "lr": 0.0003,
+  "schedule": "onecycle",
+  "steps": 500,
+  "max_steps": 1852,
+  "complete": false,
+  "aj": 90.71249639293313,
+  "d_avg": 95.40427526963435,
+  "oa": 96.8147503396739
+ },
+ {
+  "trial": "lr3e-5_constant",
+  "lr": 3e-05,
+  "schedule": "constant",
+  "steps": 500,
+  "max_steps": 1852,
+  "complete": false,
+  "aj": 90.49557211679497,
+  "d_avg": 95.23262335146616,
+  "oa": 96.77984884510866
+ },
+ {
+  "trial": "lr3e-5_linear",
+  "lr": 3e-05,
+  "schedule": "linear",
+  "steps": 500,
+  "max_steps": 1852,
+  "complete": false,
+  "aj": 90.49717454361564,
+  "d_avg": 95.23092854676959,
+  "oa": 96.77914119112316
+ },
+ {
+  "trial": "lr3e-5_onecycle",
+  "lr": 3e-05,
+  "schedule": "onecycle",
+  "steps": 500,
+  "max_steps": 1846,
+  "complete": false,
+  "aj": 90.49832032861369,
+  "d_avg": 95.23320480078445,
+  "oa": 96.77806555706522
+ }
+]
