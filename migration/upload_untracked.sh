@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Before moving this repo to another cluster (README.md "Moving to another cluster"): check that every
+# file is either in git or covered by one of the routes below, then upload the checkpoints.
+#   git      results, logs, team-run predictions, configs and scripts: commit and push them
+#   hub      checkpoints/ditalltracker/ (weights + TensorBoard logs; its small run records are also in
+#            git) and checkpoints/cogvideox-2b/empty_prompt_embedding.pt -> private Hugging Face model
+#            repo <hf_user>/ditalltracker-checkpoints, at the same paths as in the repo
+#   rsync    large third-party / team data and prepared-clip copies: listed in RSYNC_LIST.txt
+#   skip     public or rebuilt (envs, caches, external/ repos, public weights and datasets)
+# It stops (exit 1) if any file is in none of these: an uncommitted file, or an ignored file no rule
+# covers. Commit it, or add it to a rule here.
+#
+# Usage, on the OLD cluster from anywhere (~1 min to check, no GPU):
+#   bash migration/upload_untracked.sh [OUT_DIR]            # check only; writes OUT_DIR/RSYNC_LIST.txt
+#   UPLOAD=1 bash migration/upload_untracked.sh [OUT_DIR]   # also upload (needs `hf auth login`, write token)
+# OUT_DIR defaults to ../deformable_tracking_migration. Re-running is safe: hf upload skips unchanged files.
+# ALLOW_UNCOVERED=1 uploads even if some files would be left behind.
+set -euo pipefail
+
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OUT="${1:-$REPO/../deformable_tracking_migration}"
+mkdir -p "$OUT"
+OUT="$(cd "$OUT" && pwd)"
+case "$OUT/" in "$REPO"/*) echo "OUT_DIR must be outside the repo ($REPO)" >&2; exit 1 ;; esac
+
+# Repo-relative extended regexes for ignored files.
+SKIP_RE='(^|/)(__pycache__|\.pytest_cache|\.cache)/|\.pyc$|^\.venv/|^external/'\
+'|^checkpoints/cogvideox-2b/(scheduler|text_encoder|tokenizer|transformer|vae)/'\
+'|^checkpoints/cogvideox-2b/([^/]*\.(json|md)|LICENSE|\.gitattributes|\.gitignore)$'\
+'|^checkpoints/(alltracker|alltracker_kub|scaled_online)\.pth$'\
+'|^data/(alltracker|robotap|tapvid_davis)/|^models/DiTallTracker/demo_video/monkey\.mp4$'
+HUB_RE='^checkpoints/ditalltracker/|^checkpoints/cogvideox-2b/empty_prompt_embedding\.pt$'
+RSYNC_RE='^data/DOT/|^data/vr_fair_20261028/prepared/|^results/[^/]+/data/'
+
+cd "$REPO"
+IGN="$(mktemp)"; trap 'rm -f "$IGN"' EXIT
+git ls-files --others --ignored --exclude-standard -z | tr '\0' '\n' >"$IGN"
+sizes() { tr '\n' '\0' | xargs -0 -r stat -c $'%s\t%n' --; }
+gb() { awk -F'\t' '{s+=$1} END {printf "%.2f GB, %d files", s/1e9, NR}' "$1"; }
+
+grep -vE "$SKIP_RE" "$IGN" | grep -E "$HUB_RE" | sizes >"$OUT/hub.tsv" || true
+grep -vE "$SKIP_RE" "$IGN" | grep -vE "$HUB_RE" | grep -E "$RSYNC_RE" | sizes >"$OUT/rsync.tsv" || true
+# rsync -r --files-from takes top-level paths: list each rsync root once.
+cut -f2 "$OUT/rsync.tsv" | sed -E 's#^(data/DOT|data/vr_fair_20261028/prepared|results/[^/]+/data)/.*#\1#' \
+    | sort -u >"$OUT/RSYNC_LIST.txt"
+{ grep -vE "$SKIP_RE" "$IGN" | grep -vE "$HUB_RE" | grep -vE "$RSYNC_RE" | sed 's/^/ignored, no route  /' || true
+  git ls-files --others --exclude-standard | sed 's/^/not committed      /'
+  git diff --name-only HEAD | sed 's/^/uncommitted edit   /'; } >"$OUT/LEFT_BEHIND.txt"
+
+echo "hub      $(gb "$OUT/hub.tsv")  checkpoints/ditalltracker/, empty_prompt_embedding.pt"
+echo "rsync    $(gb "$OUT/rsync.tsv")  $(tr '\n' ' ' <"$OUT/RSYNC_LIST.txt")"
+ahead="$(git rev-list --count '@{upstream}..HEAD' 2>/dev/null || echo '?')"
+echo "git      HEAD $(git rev-parse --short HEAD), $ahead commit(s) not pushed"
+if [[ -s "$OUT/LEFT_BEHIND.txt" ]]; then
+    echo
+    echo "$(wc -l <"$OUT/LEFT_BEHIND.txt") files would be left behind (all in $OUT/LEFT_BEHIND.txt):"
+    head -15 "$OUT/LEFT_BEHIND.txt" | sed 's/^/  /'
+    echo "Commit them (git add + commit + push), or add a rule to this script."
+    [[ "${ALLOW_UNCOVERED:-0}" == 1 ]] || exit 1
+fi
+[[ "$ahead" == 0 || "$ahead" == '?' ]] || echo "WARNING: push before cloning on the new cluster."
+
+if [[ "${UPLOAD:-0}" == 1 ]]; then
+    command -v hf >/dev/null || { echo "hf CLI not on PATH (source .venv/bin/activate)" >&2; exit 1; }
+    HF_USER="$(hf auth whoami | sed -nE 's/^(user=)?([^ ]+).*/\2/p' | head -1)"
+    [[ -n "$HF_USER" ]] || { echo "not logged in: hf auth login (with a WRITE token)" >&2; exit 1; }
+    HUB="$HF_USER/ditalltracker-checkpoints"
+    SHA="$(git rev-parse --short HEAD)"
+    hf upload "$HUB" checkpoints/ditalltracker checkpoints/ditalltracker --private \
+        --commit-message "checkpoints/ditalltracker @ $SHA"
+    hf upload "$HUB" checkpoints/cogvideox-2b/empty_prompt_embedding.pt \
+        checkpoints/cogvideox-2b/empty_prompt_embedding.pt --private \
+        --commit-message "CogVideoX-2B empty-prompt T5 embedding cache @ $SHA"
+    echo "uploaded (private): https://huggingface.co/$HUB"
+fi

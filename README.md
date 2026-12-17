@@ -51,8 +51,9 @@ provenance are saved alongside them. No separate eval command is needed.
 - [IWS boundary](docs/IWS_SCOPE.md): separate work, outside this tracking release.
 
 `scripts/` contains only setup, the public CLI and a clean-export helper. Model,
-data and evaluation implementations live in `tracking_benchmark/`. Raw data,
-weights, external repositories, local notes and agent files stay outside Git.
+data and evaluation implementations live in `tracking_benchmark/`. Results and
+logs are committed; raw data, weights, external repositories and local notes stay
+outside Git.
 Third-party models and datasets retain their original licenses. Metrics on custom
 query subsets are not official full-benchmark leaderboard results.
 
@@ -121,31 +122,33 @@ Not started.
 
 ## Moving to another cluster (SkyNet)
 
-Git holds the code and docs. [migration/pack_untracked.sh](migration/pack_untracked.sh) sorts every
-other file into four groups, and [migration/restore_untracked.sh](migration/restore_untracked.sh) puts
-them back into a fresh clone. Sizes were measured on PACE ICE on 2026-12-17. Placeholders: `<gt_user>` is
-your GT username, `<hf_user>` is your Hugging Face username, and `$SKY` is your directory in SkyNet lab
-storage. For hays-lab that is `/srv/hays-lab/scratch/<gt_user>`. Do not use your SkyNet home directory:
-it is about 30 GB ([SkyNet wiki](https://github.com/GeorgiaTechSkynet/userWiki)).
+Git holds the code, docs and results, including logs, evaluation outputs, team-run predictions and the
+small run records next to each checkpoint. Only large files leave Git. Trained checkpoints and the files
+that go with them are uploaded to a private Hugging Face model repo by
+[migration/upload_untracked.sh](migration/upload_untracked.sh). Large third-party and team data are
+copied by `rsync`. Public files are downloaded again.
+[migration/restore_untracked.sh](migration/restore_untracked.sh) fills a fresh clone back in. Sizes were
+measured on PACE ICE on 2026-12-17. Placeholders: `<gt_user>` is your GT username, `<hf_user>` is your
+Hugging Face username, and `$SKY` is your directory in SkyNet lab storage. For hays-lab that is
+`/srv/hays-lab/scratch/<gt_user>`. Do not use your SkyNet home directory: it is about 30 GB
+([SkyNet wiki](https://github.com/GeorgiaTechSkynet/userWiki)).
 
 ### What is not in Git, and how each part moves
 
 | Group | Paths | Size | Route |
 |---|---|---|---|
-| Trained weights (only copy) | `checkpoints/ditalltracker/` (`quick_dit`, `quick_control`, `lora_8h`, `lr_search`, with TensorBoard logs) | 5.4 GB | Private Hugging Face model repo `<hf_user>/ditalltracker-checkpoints` |
-| Small files (only copy) | `data/vr_fair_20261028/team_runs/` + `quality/` (Danny's team-run predictions, from his ICE shared folder); `results/vr_fair100_rebuild/`; `results/dot_C01/` except `data/`; `models/DiTallTracker/logs/` (`analysis/collect_eval.py` reads scores from them) and `analysis/results/`; `checkpoints/cogvideox-2b/empty_prompt_embedding.pt`; `configs/ditalltracker_models.json`; `tracking_benchmark/campaigns/dot_visualize.py` and `tracking_benchmark/templates/clip_viewer.html` (code that the allow-list `.gitignore` leaves out) | 70 MB, 4,760 files (46 MB as `.tar.gz`) | One tarball in the private Hugging Face dataset repo `<hf_user>/deformable-tracking-untracked` |
-| Large data, not re-hosted | `data/DOT/C01-10.zip` (third-party; manual [Dataverse](https://dataverse.orc.gmu.edu/dataset.xhtml?persistentId=doi:10.13021/orc2020/XXLVXM) download); `data/vr_fair_20261028/prepared/` (VR-Folding clips; can be re-rendered with `vr_fair_rebuild.sbatch` and checked against committed hashes); `results/dot_C01/data/` (re-created by the DOT run, see [docs/USAGE.md](docs/USAGE.md#raw-dot-release)) | 3.3 GB | `rsync` from ICE to SkyNet |
-| Public: re-download | see the table below | ~35 GB | Download commands (steps 4 and 6) |
+| Checkpoints and their files (only copy) | `checkpoints/ditalltracker/` (`quick_dit`, `quick_control`, `lora_8h`, `lr_search`: weights and TensorBoard logs; their `run.json`, `results.json` and `schedule.txt` are also in Git), `checkpoints/cogvideox-2b/empty_prompt_embedding.pt` (cache, re-created on first use by loading the 9.5 GB T5 on a GPU) | 5.4 GB | Private Hugging Face model repo `<hf_user>/ditalltracker-checkpoints`, at the same paths |
+| Large data, not re-hosted | `data/DOT/C01-10.zip` (third-party; manual [Dataverse](https://dataverse.orc.gmu.edu/dataset.xhtml?persistentId=doi:10.13021/orc2020/XXLVXM) download); `data/vr_fair_20261028/prepared/` (VR-Folding clips; can be re-rendered with `vr_fair_rebuild.sbatch` and checked against committed hashes); `results/*/data/` (prepared-clip copies, re-created by each run) | 3.3 GB | `rsync` from ICE to SkyNet |
+| Public: re-download | see the table below | ~35 GB | `restore_untracked.sh` and download commands (steps 4 and 6) |
 | Rebuild, do not copy | `.venv/` (5.6 GB), the `ditalltracker` conda env (`~/.conda/envs/`), `__pycache__/`, `.pytest_cache/` | | Setup scripts (step 5) |
 
-Any new untracked file that matches none of these patterns goes into the tarball, so nothing is dropped
-silently; the pack script prints the five largest bundled files. Nothing is on Hugging Face yet (checked
-2026-12-17).
+`upload_untracked.sh` stops if any file is in none of these groups and not committed, so nothing is left
+behind silently. Nothing was on Hugging Face as of 2026-12-17.
 
 | Public path | Size | Source | Restored by |
 |---|---|---|---|
 | `external/alltracker`, `tapnet`, `DiTracker`, `co-tracker` | 820 MB | GitHub, commits pinned in `configs/trackers.json` | `restore_untracked.sh` (the only local changes are build files and one stray character in a DiTracker comment) |
-| `checkpoints/cogvideox-2b/` | 13 GB | [zai-org/CogVideoX-2b](https://huggingface.co/zai-org/CogVideoX-2b) | `download.py --what cogvideox` |
+| `checkpoints/cogvideox-2b/` (except the embedding cache) | 13 GB | [zai-org/CogVideoX-2b](https://huggingface.co/zai-org/CogVideoX-2b) | `download.py --what cogvideox` |
 | `checkpoints/alltracker.pth`, `alltracker_kub.pth` | 126 MB | [aharley/alltracker](https://huggingface.co/aharley/alltracker) | `download.py --what weights` |
 | `checkpoints/scaled_online.pth` | 97 MB | Pinned in `configs/trackers.json` | `python scripts/tracking.py setup-model` |
 | `data/alltracker/kubric_au/` | 11 GB | [aharley/alltracker_data](https://huggingface.co/datasets/aharley/alltracker_data) | `download.py --what kubric24` |
@@ -154,27 +157,29 @@ silently; the pack script prints the five largest bundled files. Nothing is on H
 | `models/DiTallTracker/demo_video/monkey.mp4` | 9 MB | Dropbox | `download_video.sh` |
 | CoTracker3 Kubric, outside the repo at `/storage/ice-shared/cs8803dml/Deformable-Tracking/data/CoTracker3_Kubric/train` | 219 GB (160 GB of archives) | [facebook/CoTracker3_Kubric](https://huggingface.co/datasets/facebook/CoTracker3_Kubric) | Step 7 |
 
-Hugging Face holds the only-copy files because it keeps a copy after the ICE account ends, and
-uploads and downloads resume. A free account has 100 GB of private storage
+Hugging Face holds the checkpoints because the copy remains after the ICE account ends, and uploads and
+downloads resume. A free account has 100 GB of private storage
 ([Hub storage limits](https://huggingface.co/docs/hub/storage-limits)). The third-party and team data go
-by `rsync` instead, which the SkyNet wiki prefers to `scp`, so they are not re-hosted. `wget` alone
-cannot pull from ICE, which serves no HTTP. It can fetch a single file from the private Hub repo
-(`wget --header="Authorization: Bearer $HF_TOKEN" https://huggingface.co/datasets/<hf_user>/deformable-tracking-untracked/resolve/main/deformable_tracking_untracked.tar.gz`),
+by `rsync`, which the SkyNet wiki prefers to `scp`, so they are not re-hosted. `wget` cannot pull from
+ICE, which serves no HTTP. It can fetch one checkpoint from the Hub
+(`wget --header="Authorization: Bearer $HF_TOKEN" https://huggingface.co/<hf_user>/ditalltracker-checkpoints/resolve/main/<path>`),
 but `hf download` also resumes and checks hashes.
 
-### 1. On PACE ICE: pack and upload
+### 1. On PACE ICE: commit results, push, upload checkpoints
 
-Wait until no job is writing to `results/` or `models/DiTallTracker/logs/`; the restore check reports
-any file that changed during packing. Then, from the repo root (about 1 minute plus the upload):
+Wait until no job is writing to `results/` or `models/DiTallTracker/logs/`, then commit what they
+wrote. From the repo root:
 
 ```sh
+git add -A results data/vr_fair_20261028 models/*/logs models/*/analysis checkpoints/ditalltracker configs
+git commit -m "results: ..." && git push
 source .venv/bin/activate            # has the `hf` CLI
 hf auth login                        # needs a WRITE token; `hf auth whoami` to check
-UPLOAD=1 bash migration/pack_untracked.sh    # writes ../deformable_tracking_migration/, uploads both repos
+UPLOAD=1 bash migration/upload_untracked.sh    # checks coverage, writes ../deformable_tracking_migration/, uploads
 ```
 
-Re-run the same command to resume an interrupted upload or to pick up newer files. Then open both
-repos on huggingface.co and check that they say **Private**.
+The script lists any file that would be left behind and stops before uploading. Re-run it to resume an
+interrupted upload. Then open the repo on huggingface.co and check that it says **Private**.
 
 ### 2. On SkyNet: storage, GitHub key, clone, `hf` CLI
 
@@ -184,7 +189,7 @@ mkdir -p $SKY && ln -s $SKY ~/flash          # lab storage, linked from home as 
 ssh-keygen -t ed25519 && cat ~/.ssh/id_ed25519.pub   # add it at github.com/settings/keys
 cd $SKY
 git clone git@github.com:thedannyliu/Deformable_Object_Tracking.git && cd Deformable_Object_Tracking
-git checkout <your branch>
+git checkout <your branch>                    # brings the results, logs and team runs
 # Miniconda in lab storage, with caches kept out of home (add these lines to ~/.bashrc):
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh -b -p $SKY/miniconda3 && rm Miniconda3-latest-Linux-x86_64.sh
@@ -197,7 +202,7 @@ pip install -U huggingface_hub && hf auth login       # a READ token is enough h
 
 ICE nodes can reach `sky1` on port 22 (checked on 2026-12-17). There is no SSH key from ICE to SkyNet,
 so `rsync` asks for your GT password; to avoid that, run `ssh-copy-id <gt_user>@sky1.cc.gatech.edu` once.
-From the repo root on ICE:
+From the repo root on ICE, after step 1 has written `RSYNC_LIST.txt`:
 
 ```sh
 rsync -ahr --info=progress2 --files-from=../deformable_tracking_migration/RSYNC_LIST.txt \
@@ -206,24 +211,22 @@ rsync -ahr --info=progress2 --files-from=../deformable_tracking_migration/RSYNC_
 
 Re-run the command to resume. If ICE access is already gone, get DOT from Dataverse again, re-render the
 VR-Folding clips with `vr_fair_rebuild.sbatch` (it checks them against the committed hashes), and re-run
-the DOT benchmark for `results/dot_C01/data`.
-
-To skip Hugging Face entirely, add `--files-from` lines for `checkpoints/ditalltracker`, and copy the
-bundle as well: `rsync -ah ../deformable_tracking_migration/bundle <gt_user>@sky1.cc.gatech.edu:$SKY/`.
-In step 4, then run `BUNDLE_DIR=$SKY/bundle SKIP_WEIGHTS=1 bash migration/restore_untracked.sh`.
+the DOT benchmark for `results/dot_C01/data`. To skip Hugging Face entirely, add a
+`checkpoints/ditalltracker` line and a `checkpoints/cogvideox-2b/empty_prompt_embedding.pt` line to the
+list, and run step 4 with `SKIP_WEIGHTS=1`.
 
 ### 4. On SkyNet: restore
 
-The wiki asks for anything heavier than editing to run under Slurm, including untarring:
+The wiki asks for anything heavier than editing to run under Slurm:
 
 ```sh
 srun -p hays-lab -A hays-lab --qos=short -c 4 --mem=8G -t 2:00:00 bash migration/restore_untracked.sh
 ```
 
-It clones the four `external/` repos at their pinned commits, downloads and unpacks the tarball,
-checks every file against `MANIFEST.tsv`, downloads `checkpoints/ditalltracker/`, and lists any
-rsync data still missing. It never overwrites an existing file, so re-run it after step 3 if needed.
-If compute nodes have no internet, run it on `sky1` instead: it is network-bound and light.
+It clones the four `external/` repos at their pinned commits, downloads the checkpoints into
+`checkpoints/`, and lists any rsync data still missing. It keeps existing repos and files, so you can
+re-run it after step 3. If compute nodes have no internet, run it on `sky1` instead: it is
+network-bound and light.
 
 ### 5. Rebuild the environments
 

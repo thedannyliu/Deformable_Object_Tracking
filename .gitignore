@@ -2,14 +2,28 @@
 .venv/
 
 # External Models
-external/
+external/*
+!external/README.md
 
-# Data
-data/
+# Data: raw and prepared data stay local (re-downloaded, or rsync'd: README "Moving to another
+# cluster"); the small VR-Folding team-run predictions and quality checks are committed.
+/data/*
+!/data/vr_fair_20261028/
+/data/vr_fair_20261028/*
+!/data/vr_fair_20261028/team_runs/
+!/data/vr_fair_20261028/quality/
 
-# Outputs
-results/
-checkpoints/
+# Outputs: results are committed, except copies of prepared input clips (dataset copies).
+/results/*/data/
+
+# Checkpoints: weights and TensorBoard logs go to the Hugging Face Hub (migration/upload_untracked.sh);
+# the small run records (run.json, results.json, schedule.txt) are committed.
+/checkpoints/*
+!/checkpoints/ditalltracker/
+/checkpoints/ditalltracker/**
+!/checkpoints/ditalltracker/**/
+!/checkpoints/ditalltracker/**/*.json
+!/checkpoints/ditalltracker/**/*.txt
 
 # Local artifacts and research workspace remain on disk.
 
@@ -157,3 +171,8 @@ __pycache__/
 
 # DiTallTracker Slurm logs
 models/DiTallTracker/logs/
+
+# Local results config and the DOT clip viewer, committed with the results they produced
+!/configs/ditalltracker_models.json
+!/tracking_benchmark/campaigns/dot_visualize.py
+!/tracking_benchmark/templates/clip_viewer.html

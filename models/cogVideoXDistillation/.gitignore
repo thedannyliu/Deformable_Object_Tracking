@@ -1,2 +1,4 @@
 logs*
 __pycache__/
+# Slurm logs are results: committed
+!/logs/

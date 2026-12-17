@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clip Viewer</title>
+<style>
+:root{color-scheme:dark;--bg:#14171c;--panel:#1d222a;--fg:#e8ebf0;--mut:#9aa4b2;--line:#2c333d;--acc:#6ea8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}
+header{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:16px;margin:0}.mut{color:var(--mut)}
+main{padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.views{display:flex;gap:8px;flex-wrap:wrap}.views figure{margin:0;flex:1 1 320px;min-width:0}
+figcaption{font-size:12px;color:var(--mut);margin-bottom:4px}
+canvas{width:100%;height:auto;display:block;background:#000;border-radius:4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+button,select{background:#2a313c;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--acc)}input[type=range]{accent-color:var(--acc)}
+#seek{flex:1;min-width:200px}#tl{cursor:pointer;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:3px 4px;text-align:left;border-bottom:1px solid var(--line)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.leg span{display:inline-block;margin-right:10px;font-size:12px}.leg i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:middle}
+kbd{background:#2a313c;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+</style></head><body>
+<header><h1 id="title">Clip viewer</h1><span class="mut" id="sub"></span></header>
+<main>
+<div>
+ <div class="card"><div class="views" id="views"></div>
+  <canvas id="tl" height="1"></canvas>
+  <div class="row"><button id="play">Play</button>
+   <input id="seek" type="range" min="0" value="0">
+   <span id="fr" class="mut"></span></div>
+  <div class="row">
+   <label>Speed <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select></label>
+   <label>Trail <input id="trail" type="range" min="0" max="60" value="20"> <span id="trailv">20</span></label>
+   <label>View <select id="mode"><option value="split">GT | Prediction</option><option value="overlay">Overlay</option></select></label>
+   <label><input id="ids" type="checkbox" checked> IDs</label>
+   <label><input id="line" type="checkbox" checked> error lines</label>
+  </div>
+  <div class="row leg" id="legend"></div>
+  <div class="row mut"><span><kbd>Space</kbd> play/pause</span><span><kbd>&larr;</kbd><kbd>&rarr;</kbd> step (<kbd>Shift</kbd> = 10)</span><span>click timeline to seek</span></div>
+ </div></div>
+<aside class="card"><b>Points</b> <span class="mut">(click to toggle)</span>
+ <table id="pts"></table></aside>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const STATE_NAMES=['both_visible','false_hidden','false_visible','both_hidden','unlabeled','before_query'];
+const STATE_COL=['#3cbe5a','#e13c3c','#f0a028','#6e6e6e','#232337','#000'];
+let D,imgs=[],t=0,playing=false,last=0,acc=0,on=[],views=[];
+const PAL=['#1f77b4','#ff7f0e','#2ca02c','#d62728','#9467bd','#8c564b','#e377c2','#7f7f7f','#bcbd22','#17becf'];
+function img(i){if(!imgs[i]){imgs[i]=new Image();imgs[i].src=window.CLIP_EMBED?window.CLIP_EMBED.frames[i]:'frame/'+i+'.jpg';imgs[i].onload=()=>{if(i===t)draw()}}return imgs[i]}
+function mkView(label,kind){const f=document.createElement('figure');f.innerHTML='<figcaption>'+label+'</figcaption>';
+ const c=document.createElement('canvas');c.width=D.W;c.height=D.H;f.append(c);$('#views').append(f);return{kind,c,f,x:c.getContext('2d')}}
+function layout(){$('#views').innerHTML='';views=$('#mode').value==='split'?[mkView('Ground truth (ring = visible, grey ring = hidden, yellow x = unlabeled)','gt'),mkView('Prediction (square = visible, X = hidden)','pred')]:[mkView('GT rings + prediction markers','both')];draw()}
+function drawPts(v,kinds){const x=v.x,tr=+$('#trail').value;
+ D.ids.forEach((id,j)=>{if(!on[j]||t<D.queries[j])return;const col=PAL[j%PAL.length];
+  for(const k of kinds){const T=D[k+'_tracks'];
+   if(tr){x.strokeStyle=col;x.globalAlpha=.7;x.lineWidth=1;x.beginPath();let st=false;
+    for(let s=Math.max(D.queries[j],t-tr);s<=t;s++){const p=T[s][j];if(!p[0]&&p[0]!==0){st=false;continue}st?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);st=true}x.stroke();x.globalAlpha=1}
+   const p=T[t][j];if(p[0]==null)continue;x.lineWidth=2;x.strokeStyle=col;x.fillStyle=col;
+   if(k==='gt'){x.beginPath();if(D.gt_labeled[t][j]){x.arc(p[0],p[1],6,0,7);if(!D.gt_visible[t][j])x.strokeStyle='#999';x.stroke()}else{x.strokeStyle='#ffd200';cross(x,p,4);}}
+   else{if(D.pred_visible[t][j])x.fillRect(p[0]-3,p[1]-3,7,7);else cross(x,p,5)}}
+  if($('#line').checked&&kinds.length===2&&D.gt_labeled[t][j]&&D.gt_visible[t][j]){const a=D.gt_tracks[t][j],b=D.pred_tracks[t][j];if(a[0]!=null&&b[0]!=null){x.strokeStyle='#ff7a00';x.lineWidth=1;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}}
+  if($('#ids').checked){const p=(kinds[kinds.length-1]==='gt'?D.gt_tracks:D.pred_tracks)[t][j];if(p[0]!=null){x.fillStyle='#fff';x.font='11px sans-serif';x.fillText(id,p[0]+8,p[1]-6)}}})}
+function cross(x,p,r){x.beginPath();x.moveTo(p[0]-r,p[1]-r);x.lineTo(p[0]+r,p[1]+r);x.moveTo(p[0]-r,p[1]+r);x.lineTo(p[0]+r,p[1]-r);x.stroke()}
+function draw(){if(!D)return;const im=img(t);if(!im.complete)return;
+ for(const v of views){v.x.drawImage(im,0,0);drawPts(v,v.kind==='both'?['gt','pred']:[v.kind])}
+ drawTL();$('#seek').value=t;$('#fr').textContent=`export ${t}/${D.T-1} · source ${D.source_frames[t]}`;table();
+ for(let k=1;k<=3;k++)if(t+k<D.T)img(t+k)}
+function drawTL(){const c=$('#tl'),n=D.ids.length,w=c.clientWidth||800,rh=14;c.width=w;c.height=n*rh;const x=c.getContext('2d');
+ const cw=w/D.T;for(let j=0;j<n;j++){if(!on[j]){continue}for(let s=0;s<D.T;s++){x.fillStyle=STATE_COL[D.states[s][j]];x.fillRect(s*cw,j*rh,Math.ceil(cw),rh-1)}}
+ x.fillStyle='#fff';x.fillRect(t*cw,0,2,n*rh)}
+function table(){const rows=['<tr><th>pt<th>state<th>err px']
+ D.ids.forEach((id,j)=>{const e=D.err[t][j],s=STATE_NAMES[D.states[t][j]];
+  rows.push(`<tr style="opacity:${on[j]?1:.35};cursor:pointer" data-j="${j}"><td><span class="sw" style="background:${PAL[j%PAL.length]}"></span>${id}<td style="color:${STATE_COL[D.states[t][j]]==='#232337'?'#8a8aa8':STATE_COL[D.states[t][j]]}">${s.replace('_',' ')}<td>${e==null?'–':e.toFixed(1)}`)});
+ $('#pts').innerHTML=rows.join('');document.querySelectorAll('#pts tr[data-j]').forEach(r=>r.onclick=()=>{on[+r.dataset.j]=!on[+r.dataset.j];draw()})}
+function seek(i){t=Math.max(0,Math.min(D.T-1,i));draw()}
+function tick(ts){if(playing){acc+=(ts-last)/1000*D.fps*+$('#speed').value;const n=Math.floor(acc);if(n){acc-=n;t=(t+n)%D.T;draw()}}last=ts;requestAnimationFrame(tick)}
+function setPlay(p){playing=p;$('#play').textContent=p?'Pause':'Play'}
+(window.CLIP_EMBED?Promise.resolve(window.CLIP_EMBED.data):fetch('api/data').then(r=>r.json())).then(d=>{D=d;on=D.ids.map(()=>true);$('#title').textContent=D.title;$('#sub').textContent=D.subtitle;
+ $('#seek').max=D.T-1;$('#legend').innerHTML=STATE_NAMES.slice(0,5).map((n,i)=>`<span><i style="background:${STATE_COL[i]};outline:1px solid #444"></i>${n.replace('_',' ')}</span>`).join('');
+ layout();requestAnimationFrame(tick)});
+$('#play').onclick=()=>setPlay(!playing);$('#seek').oninput=e=>seek(+e.target.value);
+$('#mode').onchange=layout;$('#trail').oninput=e=>{$('#trailv').textContent=e.target.value;draw()};
+['ids','line'].forEach(i=>$('#'+i).onchange=draw);
+$('#tl').onclick=e=>{const r=e.target.getBoundingClientRect();seek(Math.round((e.clientX-r.left)/r.width*(D.T-1)))};
+addEventListener('resize',()=>D&&drawTL());
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.code==='Space'){e.preventDefault();setPlay(!playing)}
+ else if(e.key==='ArrowRight'){seek(t+(e.shiftKey?10:1))}else if(e.key==='ArrowLeft'){seek(t-(e.shiftKey?10:1))}});
+</script></body></html>

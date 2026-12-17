@@ -9,3 +9,7 @@ stock_videos/
 logs*
 *.mp4
 temp_*
+# Slurm logs are results (analysis/collect_eval.py reads the scores from them): committed
+!/logs/
+!/logs/*.out
+!/logs/*.err

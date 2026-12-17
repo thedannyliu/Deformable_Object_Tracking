@@ -1,0 +1,7 @@
+{
+  "_comment": "PACE ICE run of 2026-12-17 (256 px first). Copy of the .example format; see configs/ditalltracker_models.example.json.",
+  "quick_dit": {"label": "DiTallTracker quick_dit (step 2000)", "checkpoint": "checkpoints/ditalltracker/quick_dit/model-000002000.pth", "cogvideox": "checkpoints/cogvideox-2b"},
+  "lora_8h": {"label": "DiTallTracker lora_8h (step 5925)", "checkpoint": "checkpoints/ditalltracker/lora_8h/model-000005925.pth", "cogvideox": "checkpoints/cogvideox-2b"},
+  "quick_control": {"label": "AllTracker control quick_control (step 2000)", "checkpoint": "checkpoints/ditalltracker/quick_control/model-000002000.pth"},
+  "alltracker_released": {"label": "AllTracker released (alltracker.pth), this adapter", "checkpoint": "checkpoints/alltracker.pth"}
+}
