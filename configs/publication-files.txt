@@ -30,6 +30,7 @@ docs/experiments/2026-10-28-vr-fair100/publication_audit.json
 docs/experiments/2026-10-28-vr-fair100/results.json
 pytest.ini
 requirements-lock.txt
+requirements-vr-prep.txt
 requirements.txt
 scripts/README.md
 scripts/export_tracking.py
@@ -54,13 +55,16 @@ tracking_benchmark/campaigns/__init__.py
 tracking_benchmark/campaigns/run_public_gt_campaign.py
 tracking_benchmark/campaigns/vr_fair_expand.py
 tracking_benchmark/campaigns/vr_fair_prepare.py
+tracking_benchmark/campaigns/vr_fair_rebuild.py
 tracking_benchmark/campaigns/vr_fair_report.py
+tracking_benchmark/campaigns/vr_fair_score_extra.py
 tracking_benchmark/campaigns/vr_fair_taptr.py
 tracking_benchmark/campaigns/vr_fair_visualize.py
 tracking_benchmark/campaigns/vr_fair_worker.py
 tracking_benchmark/cli.py
 tracking_benchmark/core/__init__.py
 tracking_benchmark/core/event_diagnostics.py
+tracking_benchmark/core/extra_models.py
 tracking_benchmark/core/geometry_bridge.py
 tracking_benchmark/core/lift_cached_tracks.py
 tracking_benchmark/core/query_timeline.py

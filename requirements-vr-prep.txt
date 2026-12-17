@@ -1,0 +1,10 @@
+# VR-Folding cohort rebuild (tracking_benchmark.campaigns.vr_fair_rebuild), CPU only, Python 3.10.
+# numpy must be 1.26: the published gt.npz/queries.json SHA256s were produced with numpy 1.26 and
+# numpy 2.x renders bitwise-different query coordinates (checked on 04548_Tshirt_000577, 2026-12-16).
+# This differs from requirements-lock.txt (numpy 2.2.6), which is the inference environment.
+numpy==1.26.4
+scipy==1.15.3
+opencv-python-headless==4.10.0.84
+zarr==2.18.3
+numcodecs==0.13.1
+requests==2.34.2

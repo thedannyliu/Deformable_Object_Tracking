@@ -1,4 +1,5 @@
 from tracking_benchmark.dispatch import module_for_script
+from tracking_benchmark.core.extra_models import load_extra_models
 """One bounded Slurm GPU worker per released tracker; immutable queued attempts."""
 import argparse
 import fcntl
@@ -31,6 +32,10 @@ def write(path, value):
 
 
 def command(model, clip, output):
+    extra = load_extra_models()
+    if model in extra:  # locally trained models run in their own env (configs/ditalltracker_models.json)
+        return [extra[model]['python'] or sys.executable, '-m', module_for_script('run_ditalltracker.py'),
+                '--model', model, '--clip', str(clip), '--queries', str(clip / 'queries.json'), '--output', str(output)]
     script = ('run_relocalization_baseline.py' if model == 'tapnextpp' else
               'run_trackonr_baseline.py' if model == 'trackonr' else
               'vr_fair_taptr.py' if model == 'taptrv3' else 'run_rgb_tracker.py')
@@ -148,7 +153,7 @@ def _run(root, model, budget, reuse_root=None, max_jobs=0, exit_if_idle=False):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root', type=Path, required=True)
-    p.add_argument('--model', choices=MODELS, required=True)
+    p.add_argument('--model', choices=MODELS + sorted(load_extra_models()), required=True)
     p.add_argument('--budget-seconds', type=int, default=12000)
     p.add_argument('--reuse-root', type=Path)
     p.add_argument('--max-jobs',type=int,default=0)

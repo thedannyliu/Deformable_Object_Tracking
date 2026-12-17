@@ -36,3 +36,8 @@ A running list of items that need to be verified after code is added by agents. 
 
 15. `train_kubric_frac.sh` (8 array tasks x 2 L40S x 8 h): in the first log, check the `benchmark:` line and the `lr ... videos ...` line (LR and schedule from the search, video count = pct x 5)
 
+16. VR-Folding rebuild: after `vr_fair_rebuild.sbatch`, `results/vr_fair100_rebuild/rebuild_status.json` should show 192 `matches_published` + 8 `unpublished_development` clips; any `hash_mismatch` means that clip is not the published one and is not queued
+
+17. `run_ditalltracker.py` has only been run on plain AllTracker weights; on the first DiTallTracker checkpoint, check `run.json` says `lora_source: checkpoint` (not `none`), look at a few predicted tracks, and check the runtime/memory for the 147-frame clips (the whole clip goes through one forward pass)
+
+18. The DiTallTracker VR-Folding rows use the published AllTracker inference settings (512 px, 4 iterations, visibility*confidence >= 0.6), not the 384x512 DAVIS evaluation size; decide whether that is the comparison you want
