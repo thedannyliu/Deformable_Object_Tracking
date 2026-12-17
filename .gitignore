@@ -56,6 +56,8 @@ __pycache__/
 .pytest_cache/
 .env
 .env.*
+# e.g. from `hf download --local-dir .`
+.cache/
 
 !/scripts/export_tracking.py
 

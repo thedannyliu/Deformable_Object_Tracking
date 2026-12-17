@@ -11,7 +11,9 @@ import numpy as np
 
 from datasets.kubric_movif_dataset import KubricMovifDataset
 
-DATA_ROOT = "/storage/ice-shared/cs8803dml/Deformable-Tracking/data/CoTracker3_Kubric/train"
+# Shared PACE ICE copy by default; set COTRACKER_KUBRIC_ROOT on other clusters (see the README's "Moving to another cluster").
+DATA_ROOT = os.environ.get("COTRACKER_KUBRIC_ROOT",
+                           "/storage/ice-shared/cs8803dml/Deformable-Tracking/data/CoTracker3_Kubric/train")
 VAL_PCT = 10  # held out from every training subset
 
 

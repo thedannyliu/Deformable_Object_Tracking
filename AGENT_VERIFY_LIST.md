@@ -36,3 +36,5 @@ A running list of items that need to be verified after code is added by agents. 
 
 15. `train_kubric_frac.sh` (8 array tasks x 2 L40S x 8 h): in the first log, check the `benchmark:` line and the `lr ... videos ...` line (LR and schedule from the search, video count = pct x 5)
 
+
+16. Cluster move (README "Moving to another cluster"): after step 1, check that the Hugging Face repo is **private** and holds all of `checkpoints/ditalltracker/` (5.1 GB). On SkyNet, check that `nvidia-smi` on a GPU node reports CUDA 12.x before building the cu124 envs. Check that one extracted Kubric archive gives `train/0000/0000_trajs_2d.npy` and `0000_visibility.npy` (the archive layout was checked from the first tar entry only).
