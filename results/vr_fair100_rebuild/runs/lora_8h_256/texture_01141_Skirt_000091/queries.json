@@ -1,0 +1,146 @@
+[
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "0",
+    "frame_id": 0,
+    "x": 190.90896434166177,
+    "y": 157.6229247119426
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "678",
+    "frame_id": 0,
+    "x": 65.45523812813985,
+    "y": 84.91767725735976
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "1520",
+    "frame_id": 0,
+    "x": 84.27587616308728,
+    "y": 196.83802930619487
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "336",
+    "frame_id": 0,
+    "x": 148.68650347191206,
+    "y": 86.45786149450694
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "4597",
+    "frame_id": 0,
+    "x": 107.62674721184544,
+    "y": 136.8501293256185
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "1392",
+    "frame_id": 0,
+    "x": 140.9463810620404,
+    "y": 185.14264775752287
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "534",
+    "frame_id": 0,
+    "x": 107.0181259822816,
+    "y": 64.75438186645145
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "1796",
+    "frame_id": 0,
+    "x": 153.09502558636993,
+    "y": 131.02058666284472
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "4905",
+    "frame_id": 0,
+    "x": 71.41573983084731,
+    "y": 123.43185893640157
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "5181",
+    "frame_id": 0,
+    "x": 79.4289628417805,
+    "y": 159.99198228314714
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "3113",
+    "frame_id": 0,
+    "x": 113.59102015425795,
+    "y": 101.03110034711746
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "3356",
+    "frame_id": 0,
+    "x": 110.50033315460809,
+    "y": 170.61283984648068
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "1738",
+    "frame_id": 0,
+    "x": 159.50018532848492,
+    "y": 160.3967335992349
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "3271",
+    "frame_id": 0,
+    "x": 132.4493065687514,
+    "y": 152.2371101030855
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "3934",
+    "frame_id": 0,
+    "x": 86.56590675292269,
+    "y": 101.07428131517486
+  },
+  {
+    "clip_id": "texture_01141_Skirt_000091",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "b6c80558b430ebe34b86e658080f11fe13ac6313907e434f794719de6d9d1f91",
+    "point_id": "2114",
+    "frame_id": 0,
+    "x": 128.91654790936582,
+    "y": 121.38025700374725
+  }
+]

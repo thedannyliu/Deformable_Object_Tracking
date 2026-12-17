@@ -22,6 +22,7 @@ copied predictions, and exits with an error if any value differs.
 
 | File | What |
 |---|---|
+| [`results_256px.md`](results_256px.md) | Results at 256 px for the released AllTracker, `quick_control`, `quick_dit` and `lora_8h` (2026-12-17) |
 | `input_hashes.csv` | RGB, GT, query and metadata SHA256 of all 200 prepared clips (192 evaluation + 8 development). The published package records only GT and query hashes. The rebuild and the worker also enforce the RGB hash, because the model sees `rgb.npy` and a re-render with other library versions can change pixels while the GT still matches. The metadata hash is recorded only: `metadata.json` contains a machine path |
 | `team_runs.json` | The 11 team runs: table label, training steps, source folder on PACE ICE, and the team-table values |
 | `team_runs_per_clip.csv` | All six metrics for every clip of every team run, written by `vr_fair_team_runs.py`. `vr_fair_score_extra.py` reads it, so the comparison rows need no predictions |

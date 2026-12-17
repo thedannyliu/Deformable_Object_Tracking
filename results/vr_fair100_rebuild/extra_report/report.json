@@ -1,5 +1,5 @@
 {
-  "updated_unix": 1797512279.6707828,
+  "updated_unix": 1797521574.8029978,
   "root": "results/vr_fair100_rebuild",
   "checkpoints": {
     "alltracker_released": {
@@ -4583,6 +4583,4602 @@
             "ci95": [
               0.038986501288323934,
               0.061173898437503794
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        }
+      ]
+    },
+    "lora_8h": {
+      "models": [
+        "lora_8h_256"
+      ],
+      "assets": 96,
+      "assets_by_category": {
+        "Tshirt": 24,
+        "Trousers": 24,
+        "Top": 24,
+        "Skirt": 24
+      },
+      "groups": [
+        "00228_Skirt_000015",
+        "00453_Trousers_000092",
+        "00874_Tshirt_000117",
+        "00881_Skirt_000071",
+        "00920_Tshirt_000124",
+        "01066_Skirt_000084",
+        "01141_Skirt_000091",
+        "01366_Top_000168",
+        "01371_Top_000169",
+        "01383_Skirt_000109",
+        "01419_Top_000178",
+        "01478_Skirt_000118",
+        "01494_Tshirt_000203",
+        "01566_Top_000196",
+        "01622_Top_000203",
+        "01682_Skirt_000126",
+        "01701_Tshirt_000235",
+        "01754_Skirt_000128",
+        "01797_Skirt_000132",
+        "01808_Tshirt_000243",
+        "02022_Top_000238",
+        "02108_Top_000246",
+        "02220_Top_000256",
+        "02392_Trousers_000465",
+        "02518_Trousers_000492",
+        "02578_Trousers_000507",
+        "02615_Skirt_000170",
+        "02664_Skirt_000174",
+        "02794_Trousers_000550",
+        "03035_Tshirt_000379",
+        "03055_Tshirt_000382",
+        "03292_Tshirt_000407",
+        "03370_Trousers_000656",
+        "03463_Trousers_000676",
+        "03524_Skirt_000223",
+        "03529_Top_000420",
+        "03603_Trousers_000701",
+        "03721_Top_000442",
+        "03807_Tshirt_000476",
+        "03961_Skirt_000243",
+        "03989_Trousers_000800",
+        "04029_Top_000479",
+        "04104_Tshirt_000520",
+        "04285_Top_000511",
+        "04513_Trousers_000920",
+        "04548_Tshirt_000577",
+        "04603_Top_000558",
+        "04605_Top_000559",
+        "04613_Top_000561",
+        "04652_Trousers_000960",
+        "04841_Trousers_000987",
+        "04930_Top_000588",
+        "04946_Top_000591",
+        "05012_Trousers_001019",
+        "05184_Trousers_001052",
+        "05245_Skirt_000320",
+        "05281_Trousers_001070",
+        "05301_Skirt_000325",
+        "05411_Trousers_001096",
+        "05574_Tshirt_000722",
+        "05617_Tshirt_000729",
+        "05660_Trousers_001149",
+        "05683_Tshirt_000740",
+        "05687_Top_000675",
+        "05701_Top_000678",
+        "05813_Trousers_001178",
+        "05818_Trousers_001180",
+        "05866_Tshirt_000761",
+        "05883_Skirt_000360",
+        "05927_Trousers_001199",
+        "06021_Tshirt_000774",
+        "06025_Trousers_001215",
+        "06048_Trousers_001219",
+        "06060_Tshirt_000781",
+        "06096_Top_000728",
+        "06133_Top_000735",
+        "06186_Tshirt_000797",
+        "06248_Skirt_000393",
+        "06347_Skirt_000397",
+        "06543_Trousers_001313",
+        "06597_Tshirt_000846",
+        "06607_Trousers_001329",
+        "06668_Tshirt_000853",
+        "06793_Skirt_000415",
+        "06810_Skirt_000416",
+        "06852_Tshirt_000881",
+        "06869_Skirt_000421",
+        "06954_Skirt_000428",
+        "06983_Top_000832",
+        "07149_Skirt_000436",
+        "07159_Tshirt_000927",
+        "07201_Top_000856",
+        "07277_Top_000861",
+        "07432_Tshirt_000963",
+        "07596_Skirt_000458",
+        "07639_Tshirt_000990"
+      ],
+      "rows": [
+        {
+          "label": "**DiTallTracker lora_8h (step 5925), 256 px**",
+          "steps": "256 px (native), 4 iters",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.4780184408888921,
+              "ci95": [
+                0.46339280170693586,
+                0.49250088736731057
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.5172221685257901,
+              "ci95": [
+                0.5020449668775268,
+                0.5323965770818044
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.4976203047073411,
+            "uniform_delta_avg": {
+              "mean": 0.6202521347823584,
+              "ci95": [
+                0.6059226953441927,
+                0.6350655145198233
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.66520803032199,
+              "ci95": [
+                0.652612082325072,
+                0.6790545760661039
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.6427300825521742,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7355765410076994,
+              "ci95": [
+                0.723045489603997,
+                0.7477747635723698
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.7576372438337907,
+              "ci95": [
+                0.7427862718695932,
+                0.7714862934627601
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7466068924207451,
+            "uniform_moving_pck4": {
+              "mean": 0.04276770185376902,
+              "ci95": [
+                0.033740254624226425,
+                0.05278020447865607
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.09997406068159248,
+              "ci95": [
+                0.08101210152228398,
+                0.1197573386661422
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.07137088126768075,
+            "uniform_reappearance_pck4": {
+              "mean": 0.17305594708139171,
+              "ci95": [
+                0.13374435445291424,
+                0.2200787460793945
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.2099627581099913,
+              "ci95": [
+                0.16535280044052894,
+                0.25599223498513274
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.19150935259569152,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.09294372591432867,
+              "ci95": [
+                0.0630015993147169,
+                0.12836373602745885
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.14059445326120226,
+              "ci95": [
+                0.10485770945562818,
+                0.1784693436309975
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.11676908958776547,
+            "mean_average_jaccard_ci": {
+              "mean": 0.49762030470734103,
+              "ci95": [
+                0.48316470341713386,
+                0.5123798223471792
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": null
+        },
+        {
+          "label": "CogVideoX + CoTracker3, fresh",
+          "steps": "0 \u2192 496",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.4015565220778057,
+              "ci95": [
+                0.38425348604163284,
+                0.41840213602373516
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.41387731442848213,
+              "ci95": [
+                0.3966337211509257,
+                0.4304788164358329
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.40771691825314393,
+            "uniform_delta_avg": {
+              "mean": 0.5331771446672038,
+              "ci95": [
+                0.5171390519006391,
+                0.5492013689978302
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.5363323642670165,
+              "ci95": [
+                0.5208279205909072,
+                0.5518403250100976
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.5347547544671101,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7150611600834691,
+              "ci95": [
+                0.7027951298316438,
+                0.7265222602575486
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.7247381100540214,
+              "ci95": [
+                0.7122313147941537,
+                0.7366817076990155
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7198996350687452,
+            "uniform_moving_pck4": {
+              "mean": 0.008161947315934776,
+              "ci95": [
+                0.0051764283677558426,
+                0.012126256687728224
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.008588584505611532,
+              "ci95": [
+                0.005530774484642142,
+                0.012318736551454296
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.008375265910773155,
+            "uniform_reappearance_pck4": {
+              "mean": 0.1406314842382036,
+              "ci95": [
+                0.10731496010714144,
+                0.1771685802566174
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.1519889381771793,
+              "ci95": [
+                0.11672105896272152,
+                0.19086597290843216
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.14631021120769144,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.046959945659303365,
+              "ci95": [
+                0.027193274857553514,
+                0.07000558900160554
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.04276697487295314,
+              "ci95": [
+                0.02302829243522178,
+                0.06634637230221467
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.04486346026612825,
+            "mean_average_jaccard_ci": {
+              "mean": 0.4077169182531439,
+              "ci95": [
+                0.39039507327674666,
+                0.4242719531889968
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.0899033864541972,
+            "ci95": [
+              0.07732577661255786,
+              0.1025883496371353
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "CogVideoX + CoTracker3, released",
+          "steps": "0 \u2192 496",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.5238569177000533,
+              "ci95": [
+                0.5068587281455685,
+                0.540512731100574
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.5564358928744235,
+              "ci95": [
+                0.540154084999796,
+                0.5722852437288634
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.5401464052872385,
+            "uniform_delta_avg": {
+              "mean": 0.6864513406254497,
+              "ci95": [
+                0.6720245420289452,
+                0.7016471071752419
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.7220673867278692,
+              "ci95": [
+                0.7081147815328284,
+                0.7371509083739287
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.7042593636766594,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7573452876573574,
+              "ci95": [
+                0.7445562801693432,
+                0.7683393092278131
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.769764184163487,
+              "ci95": [
+                0.7581998438975917,
+                0.7802548500966554
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7635547359104222,
+            "uniform_moving_pck4": {
+              "mean": 0.1391363651521107,
+              "ci95": [
+                0.122181730072945,
+                0.15800491277578096
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.2037880154534804,
+              "ci95": [
+                0.17896402508068873,
+                0.2304638802719334
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.17146219030279555,
+            "uniform_reappearance_pck4": {
+              "mean": 0.28800367927344206,
+              "ci95": [
+                0.2400783819276902,
+                0.34039012278939396
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.3540566449360915,
+              "ci95": [
+                0.3040334424407115,
+                0.41091209766710024
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.32103016210476676,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.05813875984577565,
+              "ci95": [
+                0.03764282519399243,
+                0.0830930920850943
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.070916995096837,
+              "ci95": [
+                0.0484934706680013,
+                0.09803572227664366
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.06452787747130632,
+            "mean_average_jaccard_ci": {
+              "mean": 0.5401464052872385,
+              "ci95": [
+                0.5236789596941143,
+                0.5563462983719872
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": -0.04252610057989724,
+            "ci95": [
+              -0.05145239577548661,
+              -0.03392403941690081
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "CogVideoX + AllTracker, 4 px target",
+          "steps": "0 \u2192 496",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.3144924298010779,
+              "ci95": [
+                0.30175046582518084,
+                0.328418372846831
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.31530763350763097,
+              "ci95": [
+                0.3021286682594913,
+                0.3293763071795942
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.31490003165435443,
+            "uniform_delta_avg": {
+              "mean": 0.5467217110526275,
+              "ci95": [
+                0.5307790064435031,
+                0.5634349167571591
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.5487511576562872,
+              "ci95": [
+                0.5326826227565067,
+                0.5653062454586866
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.5477364343544573,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.6252862262055179,
+              "ci95": [
+                0.6135458575162794,
+                0.6372251652031009
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.6199925486917343,
+              "ci95": [
+                0.6076055678016934,
+                0.6323798328448541
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.622639387448626,
+            "uniform_moving_pck4": {
+              "mean": 0.02969703601498908,
+              "ci95": [
+                0.022050868301929493,
+                0.03866060694849854
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.02888836158126306,
+              "ci95": [
+                0.02201000446298827,
+                0.036703926122962686
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.02929269879812607,
+            "uniform_reappearance_pck4": {
+              "mean": 0.13086641221646161,
+              "ci95": [
+                0.09868533162119501,
+                0.16828139330202077
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.12920128788829383,
+              "ci95": [
+                0.09895695070945194,
+                0.16273814572353973
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.13003385005237772,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.10111302299296371,
+              "ci95": [
+                0.06943685374472182,
+                0.1385824398790987
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.09692436493202303,
+              "ci95": [
+                0.06936854687889149,
+                0.12974427408317601
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.09901869396249337,
+            "mean_average_jaccard_ci": {
+              "mean": 0.31490003165435443,
+              "ci95": [
+                0.30193671394108157,
+                0.3288520880145778
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.1827202730529867,
+            "ci95": [
+              0.1705428523151777,
+              0.19477944435966796
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "CogVideoX + AllTracker, five radii",
+          "steps": "0 \u2192 496",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.3093707816474531,
+              "ci95": [
+                0.29686786355623007,
+                0.32258010747535004
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.3100249840669148,
+              "ci95": [
+                0.2975262237843299,
+                0.3233866555388406
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.3096978828571839,
+            "uniform_delta_avg": {
+              "mean": 0.5423865014049023,
+              "ci95": [
+                0.5277178857492122,
+                0.5572074067519592
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.5413360571559662,
+              "ci95": [
+                0.5268110181322408,
+                0.5564450679802894
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.5418612792804343,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.6302560375852921,
+              "ci95": [
+                0.6190772424223254,
+                0.6418886375574058
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.6310428741961629,
+              "ci95": [
+                0.6204625773000579,
+                0.6426896448185052
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.6306494558907275,
+            "uniform_moving_pck4": {
+              "mean": 0.02467726959089765,
+              "ci95": [
+                0.018403627890933652,
+                0.03130692692560497
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.028397801945941156,
+              "ci95": [
+                0.02117952106655995,
+                0.036021633684884743
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.026537535768419402,
+            "uniform_reappearance_pck4": {
+              "mean": 0.10243650627296873,
+              "ci95": [
+                0.07397217534606368,
+                0.1317128568232199
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.0946612743043079,
+              "ci95": [
+                0.06946025841952844,
+                0.12133014637838008
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.09854889028863831,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.08175285166268369,
+              "ci95": [
+                0.05583293733673551,
+                0.10962542093483295
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.07296508100485373,
+              "ci95": [
+                0.04940842203265006,
+                0.09932502386584643
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.07735896633376871,
+            "mean_average_jaccard_ci": {
+              "mean": 0.3096978828571839,
+              "ci95": [
+                0.2971531845786397,
+                0.32293541495533884
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.18792242185015717,
+            "ci95": [
+              0.17640760673411784,
+              0.1998385526408353
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "Native AllTracker, VR continuation",
+          "steps": "496 \u2192 992",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.09071568150930409,
+              "ci95": [
+                0.08687028643860477,
+                0.09461988928043151
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.08880606770420375,
+              "ci95": [
+                0.08509883657334034,
+                0.09252047979083435
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.08976087460675392,
+            "uniform_delta_avg": {
+              "mean": 0.5316884940406207,
+              "ci95": [
+                0.5144530553997999,
+                0.5492219665932373
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.5314249061852286,
+              "ci95": [
+                0.5142573957182502,
+                0.5488885905863065
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.5315567001129247,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.4928795288839467,
+              "ci95": [
+                0.4755290794706839,
+                0.5105509844803159
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.4918559948654895,
+              "ci95": [
+                0.4744989877786181,
+                0.5094549230253996
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.4923677618747181,
+            "uniform_moving_pck4": {
+              "mean": 0.009156191937593643,
+              "ci95": [
+                0.006587636162837127,
+                0.012008429765285749
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.009322107738573827,
+              "ci95": [
+                0.006684073538183397,
+                0.012027217389833315
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.009239149838083735,
+            "uniform_reappearance_pck4": {
+              "mean": 0.11515016590238923,
+              "ci95": [
+                0.0829278005118235,
+                0.1489861671664414
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.11634818089610581,
+              "ci95": [
+                0.08386750817688934,
+                0.15025184232511923
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.11574917339924752,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.0,
+            "mean_average_jaccard_ci": {
+              "mean": 0.08976087460675393,
+              "ci95": [
+                0.08599487630385243,
+                0.09363041619114885
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.4078594301005872,
+            "ci95": [
+              0.39415240398692936,
+              0.4220747363221293
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "WAN + AllTracker, joint matching",
+          "steps": "496 \u2192 992",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.3227903110020527,
+              "ci95": [
+                0.3091072258652915,
+                0.33620606433417016
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.3170605158664444,
+              "ci95": [
+                0.30341157310858513,
+                0.3303929076999366
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.3199254134342485,
+            "uniform_delta_avg": {
+              "mean": 0.5483265325179587,
+              "ci95": [
+                0.5320495489712448,
+                0.5654537796072453
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.547757091740877,
+              "ci95": [
+                0.5315073852227475,
+                0.5649144372061387
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.5480418121294178,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.6227688643366569,
+              "ci95": [
+                0.6110186820108011,
+                0.63363806103212
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.6183468886520079,
+              "ci95": [
+                0.606858994376422,
+                0.6293296787907555
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.6205578764943325,
+            "uniform_moving_pck4": {
+              "mean": 0.02610597417179091,
+              "ci95": [
+                0.019275449086104134,
+                0.033622918425032136
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.026230275253207133,
+              "ci95": [
+                0.01910211444350337,
+                0.03415820537176165
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.02616812471249902,
+            "uniform_reappearance_pck4": {
+              "mean": 0.12415733718228776,
+              "ci95": [
+                0.09373593465713032,
+                0.15438531266575978
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.13604547320085858,
+              "ci95": [
+                0.10414848953015948,
+                0.17082895219487362
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.13010140519157318,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.07787710116885017,
+              "ci95": [
+                0.05337085110349686,
+                0.10521127264373928
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.0866649377741275,
+              "ci95": [
+                0.05901777172308917,
+                0.11706335664842951
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.08227101947148883,
+            "mean_average_jaccard_ci": {
+              "mean": 0.3199254134342486,
+              "ci95": [
+                0.3063900235620844,
+                0.3332350819061979
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.17769489127309257,
+            "ci95": [
+              0.1669238506829828,
+              0.188547781255755
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "WAN + AllTracker, separate matching",
+          "steps": "496 \u2192 992",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.2646226663561459,
+              "ci95": [
+                0.25068888739666234,
+                0.27796388194656674
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.2581419638648929,
+              "ci95": [
+                0.24614153824064866,
+                0.27000187095456785
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.2613823151105194,
+            "uniform_delta_avg": {
+              "mean": 0.5228632879150793,
+              "ci95": [
+                0.5057989314139708,
+                0.5409014260991374
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.5217709654040654,
+              "ci95": [
+                0.5050359496487612,
+                0.5393441241339283
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.5223171266595723,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.6077747371088315,
+              "ci95": [
+                0.5961741332934684,
+                0.6189232789879736
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.6054610327095815,
+              "ci95": [
+                0.5937116205727168,
+                0.616424880294332
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.6066178849092065,
+            "uniform_moving_pck4": {
+              "mean": 0.0030888970430395964,
+              "ci95": [
+                0.000977576801311234,
+                0.005947135793090633
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.0019815664737291034,
+              "ci95": [
+                0.0007886512538587741,
+                0.003794957313902887
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.00253523175838435,
+            "uniform_reappearance_pck4": {
+              "mean": 0.12095004011505987,
+              "ci95": [
+                0.084433977663659,
+                0.16012137644026844
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.12031689649649135,
+              "ci95": [
+                0.08362695511901909,
+                0.15846661747640625
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.12063346830577562,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.04858566668472795,
+              "ci95": [
+                0.026811044744808332,
+                0.0718019738665119
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.04445547073882054,
+              "ci95": [
+                0.025061689514783637,
+                0.06634476414994571
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.04652056871177425,
+            "mean_average_jaccard_ci": {
+              "mean": 0.26138231511051935,
+              "ci95": [
+                0.24864608240885894,
+                0.2735743772267908
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.2362379895968217,
+            "ci95": [
+              0.22438949852982384,
+              0.2487119391445867
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "WAN + AllTracker, standard loss",
+          "steps": "25,600 \u2192 26,096",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.3756452016096052,
+              "ci95": [
+                0.3598845006880312,
+                0.3922295003461639
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.38023914210042453,
+              "ci95": [
+                0.363312869133481,
+                0.39811074315870426
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.3779421718550149,
+            "uniform_delta_avg": {
+              "mean": 0.6349651171460049,
+              "ci95": [
+                0.6192850802991693,
+                0.6508764234151004
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.6422679647878331,
+              "ci95": [
+                0.6260974300680915,
+                0.6583151475863952
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.638616540966919,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7342112228409167,
+              "ci95": [
+                0.7183611139722715,
+                0.7502971789182764
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.7325140219430686,
+              "ci95": [
+                0.7162318247169365,
+                0.7496982788092926
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7333626223919927,
+            "uniform_moving_pck4": {
+              "mean": 0.10999833181175857,
+              "ci95": [
+                0.09421536643665351,
+                0.1260705274555652
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.13072942656545758,
+              "ci95": [
+                0.1110581820040212,
+                0.15186000008166714
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.12036387918860808,
+            "uniform_reappearance_pck4": {
+              "mean": 0.26617843454305906,
+              "ci95": [
+                0.2217436445821142,
+                0.3125878954262415
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.2843949945530973,
+              "ci95": [
+                0.23838551108737002,
+                0.3356463684433978
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.2752867145480782,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.23192630533169073,
+              "ci95": [
+                0.1906886814841669,
+                0.27700668466497275
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.24461791474884365,
+              "ci95": [
+                0.20182949706337797,
+                0.29191091564822413
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.2382721100402672,
+            "mean_average_jaccard_ci": {
+              "mean": 0.37794217185501483,
+              "ci95": [
+                0.3616185241908656,
+                0.39500886600478285
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.11967813285232624,
+            "ci95": [
+              0.10575023955177516,
+              0.13362396225276107
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "WAN + AllTracker, 2x hidden loss",
+          "steps": "25,600 \u2192 26,096",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.3786105843916808,
+              "ci95": [
+                0.3628375470433774,
+                0.39468225549156893
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.38472212019747254,
+              "ci95": [
+                0.36834677439114427,
+                0.4020069171827195
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.3816663522945767,
+            "uniform_delta_avg": {
+              "mean": 0.6304765154234763,
+              "ci95": [
+                0.6150287171409856,
+                0.6459749147097307
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.638109267914564,
+              "ci95": [
+                0.6224757502803873,
+                0.6537247828932388
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.6342928916690201,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7408173195569309,
+              "ci95": [
+                0.725944479658029,
+                0.7561147280934508
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.742823218865536,
+              "ci95": [
+                0.7276607668007148,
+                0.7592440296793613
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7418202692112335,
+            "uniform_moving_pck4": {
+              "mean": 0.11015121797313471,
+              "ci95": [
+                0.09504767407748163,
+                0.12559519535429317
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.12738088910802642,
+              "ci95": [
+                0.10963650282494543,
+                0.14639285836601665
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.11876605354058056,
+            "uniform_reappearance_pck4": {
+              "mean": 0.24741193282818774,
+              "ci95": [
+                0.2069067063147473,
+                0.2898767765707612
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.2629644952014023,
+              "ci95": [
+                0.2207625108842994,
+                0.3104903651076451
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.255188214014795,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.19009201391859495,
+              "ci95": [
+                0.15377844184183734,
+                0.2286093915314209
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.2063146700869033,
+              "ci95": [
+                0.16544885459086917,
+                0.24985092047783497
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.19820334200274914,
+            "mean_average_jaccard_ci": {
+              "mean": 0.3816663522945766,
+              "ci95": [
+                0.3654305246559904,
+                0.398257502446969
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.11595395241276447,
+            "ci95": [
+              0.1021767315483712,
+              0.12965826576984216
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "WAN + AllTracker, 4 px target",
+          "steps": "26,096 \u2192 26,592",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.3736512863189877,
+              "ci95": [
+                0.3573047949662268,
+                0.3902693554478875
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.38225852921677933,
+              "ci95": [
+                0.3653180984041051,
+                0.3999618043688998
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.37795490776788354,
+            "uniform_delta_avg": {
+              "mean": 0.6385699330695096,
+              "ci95": [
+                0.6224006535829504,
+                0.6543997561883728
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.6505270506909043,
+              "ci95": [
+                0.6348284997801095,
+                0.6662885695272779
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.6445484918802069,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7163858944331618,
+              "ci95": [
+                0.6996410372990376,
+                0.7331736030957842
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.7172892736753778,
+              "ci95": [
+                0.7004644172882215,
+                0.7344097499263428
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7168375840542698,
+            "uniform_moving_pck4": {
+              "mean": 0.12982169456822368,
+              "ci95": [
+                0.11078740968048865,
+                0.14918194688488276
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.14124913338359366,
+              "ci95": [
+                0.12105410263191042,
+                0.16223983450384927
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.13553541397590868,
+            "uniform_reappearance_pck4": {
+              "mean": 0.27737268637342744,
+              "ci95": [
+                0.2376169755324276,
+                0.3202463739449597
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.27868307938219006,
+              "ci95": [
+                0.23624314511931854,
+                0.32528743132553656
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.2780278828778088,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.2340558416843002,
+              "ci95": [
+                0.19553389256174586,
+                0.27587374753320903
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.23806731380718535,
+              "ci95": [
+                0.19558207302414318,
+                0.2837472728948149
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.23606157774574277,
+            "mean_average_jaccard_ci": {
+              "mean": 0.3779549077678835,
+              "ci95": [
+                0.36132121282070145,
+                0.39489491686740996
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.1196653969394576,
+            "ci95": [
+              0.10613886469626284,
+              0.13288964735733244
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "WAN + AllTracker, five radii",
+          "steps": "26,096 \u2192 26,592",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.3778738008324395,
+              "ci95": [
+                0.36132702420564444,
+                0.3943273123258194
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.3872628638469327,
+              "ci95": [
+                0.3701424480349786,
+                0.40476614190199633
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.3825683323396861,
+            "uniform_delta_avg": {
+              "mean": 0.640802645612538,
+              "ci95": [
+                0.6245610857212329,
+                0.6565539706488293
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.6516459919961707,
+              "ci95": [
+                0.6359616811540537,
+                0.6670863902582811
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.6462243188043544,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7158440532982032,
+              "ci95": [
+                0.6992649931025366,
+                0.7321002425721949
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.7181932692874435,
+              "ci95": [
+                0.701997052932149,
+                0.7347423084600435
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7170186612928233,
+            "uniform_moving_pck4": {
+              "mean": 0.1310885042001836,
+              "ci95": [
+                0.11263390631805885,
+                0.14928997123925292
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.14028955567824505,
+              "ci95": [
+                0.12003228041652206,
+                0.16045808704284967
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.13568902993921433,
+            "uniform_reappearance_pck4": {
+              "mean": 0.2873358467034357,
+              "ci95": [
+                0.24658883055807462,
+                0.33068454693568944
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.27500900687659585,
+              "ci95": [
+                0.23468962044808142,
+                0.32225904558358853
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.28117242679001575,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.22220060453015,
+              "ci95": [
+                0.18313940471972218,
+                0.2649052212792331
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.22260756622787256,
+              "ci95": [
+                0.18117518288831283,
+                0.26821645700428426
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.2224040853790113,
+            "mean_average_jaccard_ci": {
+              "mean": 0.3825683323396861,
+              "ci95": [
+                0.3658579706540646,
+                0.39969162563140714
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.11505197236765499,
+            "ci95": [
+              0.10183074156427233,
+              0.12775299777983606
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "BootsTAPIR",
+          "steps": "released checkpoint",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.5099436282271276,
+              "ci95": [
+                0.4953658418524996,
+                0.5252489159938185
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.566448460450304,
+              "ci95": [
+                0.5509890443234442,
+                0.5825006343577044
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.5381960443387157,
+            "uniform_delta_avg": {
+              "mean": 0.6477884952509209,
+              "ci95": [
+                0.6330711498012103,
+                0.6629767108906579
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.6894805717199355,
+              "ci95": [
+                0.6753483623295969,
+                0.7034826590654938
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.6686345334854282,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7677810541680429,
+              "ci95": [
+                0.757233746521106,
+                0.7779489902631658
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.7890256045715723,
+              "ci95": [
+                0.7786743157389151,
+                0.7987895995084893
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7784033293698076,
+            "uniform_moving_pck4": {
+              "mean": 0.08534938679263836,
+              "ci95": [
+                0.07380770985337498,
+                0.0985650203216851
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.12850129674766583,
+              "ci95": [
+                0.11067056272008934,
+                0.14755751808200676
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.10692534177015209,
+            "uniform_reappearance_pck4": {
+              "mean": 0.2299592189303158,
+              "ci95": [
+                0.18741900664251207,
+                0.27981610070092033
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.2811807522096553,
+              "ci95": [
+                0.23274587335333383,
+                0.3367174253920486
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.25556998556998556,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.11930679192166346,
+              "ci95": [
+                0.08609653262580633,
+                0.15749916925525242
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.13397394208411995,
+              "ci95": [
+                0.09903030450075288,
+                0.17484833521907372
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.12664036700289172,
+            "mean_average_jaccard_ci": {
+              "mean": 0.5381960443387158,
+              "ci95": [
+                0.5235526832629747,
+                0.5534365216162113
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": -0.04057573963137466,
+            "ci95": [
+              -0.047926451230966,
+              -0.033227129017090226
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "AllTracker",
+          "steps": "released checkpoint",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.4766417982585828,
+              "ci95": [
+                0.4628819233337688,
+                0.4915533491241829
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.5246152524455059,
+              "ci95": [
+                0.5103116972434723,
+                0.539130886762395
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.5006285253520444,
+            "uniform_delta_avg": {
+              "mean": 0.6211003400264823,
+              "ci95": [
+                0.6056665293571449,
+                0.6366035783668195
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.6792322732087231,
+              "ci95": [
+                0.6658863040327148,
+                0.6934906889877442
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.6501663066176027,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7234589983377594,
+              "ci95": [
+                0.7109122688475604,
+                0.7356137806549365
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.7491896620676021,
+              "ci95": [
+                0.7374483440909685,
+                0.7609311385145044
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7363243302026807,
+            "uniform_moving_pck4": {
+              "mean": 0.03363153040958129,
+              "ci95": [
+                0.02446444507005818,
+                0.043991205403336855
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.13227623231837804,
+              "ci95": [
+                0.10799419295651985,
+                0.1589706134100814
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.08295388136397966,
+            "uniform_reappearance_pck4": {
+              "mean": 0.1707267159169333,
+              "ci95": [
+                0.13399859964160235,
+                0.21386064546866176
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.2599483946371298,
+              "ci95": [
+                0.20622815477438133,
+                0.3153817234313776
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.21533755527703158,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.08075860952837238,
+              "ci95": [
+                0.0546736849900758,
+                0.11132947117454896
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.1442348735567609,
+              "ci95": [
+                0.10309507370191659,
+                0.1909515234573288
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.11249674154256664,
+            "mean_average_jaccard_ci": {
+              "mean": 0.5006285253520443,
+              "ci95": [
+                0.48751817544814613,
+                0.5149224204577482
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": -0.0030082206447032923,
+            "ci95": [
+              -0.008830021056327695,
+              0.003124051392415829
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "Track-On-R",
+          "steps": "released checkpoint",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.46879723640451043,
+              "ci95": [
+                0.4511564050297443,
+                0.4868376782500062
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.5048645712650007,
+              "ci95": [
+                0.4875999947694566,
+                0.5226332990844181
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.4868309038347556,
+            "uniform_delta_avg": {
+              "mean": 0.6491918834229542,
+              "ci95": [
+                0.6351440946685292,
+                0.663742213176864
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.6815284310746352,
+              "ci95": [
+                0.6688229431895187,
+                0.6955020375409895
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.6653601572487947,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7113192425511276,
+              "ci95": [
+                0.6967766329512134,
+                0.7253008998301416
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.7524246210491852,
+              "ci95": [
+                0.7397984878952485,
+                0.7649042671428335
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7318719318001563,
+            "uniform_moving_pck4": {
+              "mean": 0.05308848356596151,
+              "ci95": [
+                0.04308324040091789,
+                0.0636797714059588
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.10079981558291252,
+              "ci95": [
+                0.08286977094638999,
+                0.11953230244986805
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.07694414957443702,
+            "uniform_reappearance_pck4": {
+              "mean": 0.2517675644787799,
+              "ci95": [
+                0.2051394659290534,
+                0.3022375968892767
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.2843489216463525,
+              "ci95": [
+                0.2332155254371781,
+                0.3390211211256172
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.2680582430625662,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.1331040007880423,
+              "ci95": [
+                0.09650754648225623,
+                0.17693964225232742
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.11578929945036665,
+              "ci95": [
+                0.0835382539605304,
+                0.14922233495670995
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.12444665011920447,
+            "mean_average_jaccard_ci": {
+              "mean": 0.4868309038347555,
+              "ci95": [
+                0.4703745862258268,
+                0.5041942217042423
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.010789400872585538,
+            "ci95": [
+              -0.00026841746434159427,
+              0.022346763853597466
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "CoTracker3 online",
+          "steps": "released checkpoint",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.44955929526184496,
+              "ci95": [
+                0.4334111813636442,
+                0.46548535676362707
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.5036715748726318,
+              "ci95": [
+                0.4869399844901175,
+                0.521062270704573
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.47661543506723836,
+            "uniform_delta_avg": {
+              "mean": 0.6320852283686302,
+              "ci95": [
+                0.6170834424000596,
+                0.6473417931744413
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.6663790431153664,
+              "ci95": [
+                0.6525091621898435,
+                0.6809399862525218
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.6492321357419983,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7395489454874999,
+              "ci95": [
+                0.7283982586970591,
+                0.7506345175001067
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.769892445251353,
+              "ci95": [
+                0.7607933860558878,
+                0.7800996180826967
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7547206953694265,
+            "uniform_moving_pck4": {
+              "mean": 0.020181579113279932,
+              "ci95": [
+                0.014364776450380175,
+                0.027367303901325676
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.048580810417408186,
+              "ci95": [
+                0.03674547501283147,
+                0.06279581531610358
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.034381194765344056,
+            "uniform_reappearance_pck4": {
+              "mean": 0.21519121848543785,
+              "ci95": [
+                0.16948565726196657,
+                0.2680357880161487
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.264797606095778,
+              "ci95": [
+                0.21529047506758725,
+                0.31988485914338183
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.23999441229060792,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.1679281961816547,
+              "ci95": [
+                0.12903281898483235,
+                0.21765502193673505
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.22034328914022588,
+              "ci95": [
+                0.17481378708920087,
+                0.2751006270414002
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.1941357426609403,
+            "mean_average_jaccard_ci": {
+              "mean": 0.47661543506723847,
+              "ci95": [
+                0.46003431453512456,
+                0.4930331833359457
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.021004869640102702,
+            "ci95": [
+              0.010683205470512477,
+              0.031008020869596677
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "TAPTRv3 R18",
+          "steps": "released checkpoint",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.4304982436358467,
+              "ci95": [
+                0.41340353270874847,
+                0.44745222759670766
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.4328431416657826,
+              "ci95": [
+                0.41615185099505364,
+                0.4512257654897472
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.43167069265081465,
+            "uniform_delta_avg": {
+              "mean": 0.6336185964371559,
+              "ci95": [
+                0.6192855265203431,
+                0.6485118284483137
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.6729639298872113,
+              "ci95": [
+                0.6587857056060403,
+                0.6876744794814345
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.6532912631621837,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7727080039622489,
+              "ci95": [
+                0.7595142520923991,
+                0.7840032304262007
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.7491810642680481,
+              "ci95": [
+                0.734781130279096,
+                0.7634680648707521
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7609445341151485,
+            "uniform_moving_pck4": {
+              "mean": 0.04997483378290378,
+              "ci95": [
+                0.03869812965409853,
+                0.06359754718085668
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.08956188929324284,
+              "ci95": [
+                0.07291370403774723,
+                0.10734956577964767
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.06976836153807331,
+            "uniform_reappearance_pck4": {
+              "mean": 0.22009595175356045,
+              "ci95": [
+                0.176702508881517,
+                0.2697909682029926
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.22973290154984824,
+              "ci95": [
+                0.18860410403144473,
+                0.2793266093078346
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.22491442665170436,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.14902084497810783,
+              "ci95": [
+                0.11437161573741367,
+                0.19109543651684835
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.20291601491576788,
+              "ci95": [
+                0.16322676208014647,
+                0.2513060337042551
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.17596842994693784,
+            "mean_average_jaccard_ci": {
+              "mean": 0.4316706926508147,
+              "ci95": [
+                0.4155197257320666,
+                0.4480483863997064
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.06594961205652648,
+            "ci95": [
+              0.0557552548033492,
+              0.07728148177472952
+            ],
+            "assets": 96,
+            "category_counts": {
+              "Tshirt": 24,
+              "Trousers": 24,
+              "Top": 24,
+              "Skirt": 24
+            },
+            "scope": "equal category macro, asset-stratified descriptive bootstrap",
+            "seed": 0,
+            "resamples": 2000
+          }
+        },
+        {
+          "label": "TAPNext++",
+          "steps": "released checkpoint",
+          "summary": {
+            "uniform_average_jaccard": {
+              "mean": 0.41274056408039417,
+              "ci95": [
+                0.3968588840364293,
+                0.42997216512757946
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_average_jaccard": {
+              "mean": 0.4265053085823925,
+              "ci95": [
+                0.411511553005872,
+                0.44160744225732856
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_average_jaccard": 0.41962293633139336,
+            "uniform_delta_avg": {
+              "mean": 0.6033127508298378,
+              "ci95": [
+                0.5878297696769015,
+                0.6194321002266934
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_delta_avg": {
+              "mean": 0.6365208276478369,
+              "ci95": [
+                0.6218009930768773,
+                0.6520125922498367
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_delta_avg": 0.6199167892388373,
+            "uniform_occlusion_accuracy": {
+              "mean": 0.7218958928721918,
+              "ci95": [
+                0.7105219129182907,
+                0.734010801039394
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_occlusion_accuracy": {
+              "mean": 0.739322696642776,
+              "ci95": [
+                0.726746829788996,
+                0.7525302247112831
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_occlusion_accuracy": 0.7306092947574838,
+            "uniform_moving_pck4": {
+              "mean": 0.051020669148731476,
+              "ci95": [
+                0.0398743877829559,
+                0.06406055952192288
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_moving_pck4": {
+              "mean": 0.10930942833379301,
+              "ci95": [
+                0.09315843085369853,
+                0.12688574977229083
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_moving_pck4": 0.08016504874126223,
+            "uniform_reappearance_pck4": {
+              "mean": 0.22093567901868297,
+              "ci95": [
+                0.179908382152268,
+                0.2672030895755265
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_pck4": {
+              "mean": 0.2645529933486949,
+              "ci95": [
+                0.21741565893322934,
+                0.3173405120397462
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_pck4": 0.24274433618368896,
+            "uniform_reappearance_correct_visible4": {
+              "mean": 0.0637105557028976,
+              "ci95": [
+                0.042133175329784764,
+                0.08982368305324084
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "texture_reappearance_correct_visible4": {
+              "mean": 0.08966608074439103,
+              "ci95": [
+                0.05663659605655653,
+                0.12952569202637135
+              ],
+              "assets": 93,
+              "category_counts": {
+                "Tshirt": 22,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 23
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            },
+            "mean_reappearance_correct_visible4": 0.07668831822364432,
+            "mean_average_jaccard_ci": {
+              "mean": 0.4196229363313933,
+              "ci95": [
+                0.4047404829133737,
+                0.4349712871057123
+              ],
+              "assets": 96,
+              "category_counts": {
+                "Tshirt": 24,
+                "Trousers": 24,
+                "Top": 24,
+                "Skirt": 24
+              },
+              "scope": "equal category macro, asset-stratified descriptive bootstrap",
+              "seed": 0,
+              "resamples": 2000
+            }
+          },
+          "paired_mean_aj_difference": {
+            "mean": 0.07799736837594783,
+            "ci95": [
+              0.06783126874809275,
+              0.08820933373011033
             ],
             "assets": 96,
             "category_counts": {

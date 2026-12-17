@@ -1,0 +1,146 @@
+[
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "0",
+    "frame_id": 0,
+    "x": 72.03763970928944,
+    "y": 153.13188911868227
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "2212",
+    "frame_id": 0,
+    "x": 195.35084396177749,
+    "y": 185.8736001790415
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "5708",
+    "frame_id": 0,
+    "x": 82.0625527976525,
+    "y": 55.67327003517941
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "5840",
+    "frame_id": 0,
+    "x": 145.7227104567783,
+    "y": 123.59916269554088
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "1805",
+    "frame_id": 0,
+    "x": 123.75282613459709,
+    "y": 174.3407416996138
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "3247",
+    "frame_id": 0,
+    "x": 96.65123213118382,
+    "y": 106.17671066375225
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "4023",
+    "frame_id": 0,
+    "x": 162.48851298391784,
+    "y": 162.28918278997293
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "7522",
+    "frame_id": 0,
+    "x": 108.76525484056415,
+    "y": 140.8126460752113
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "200",
+    "frame_id": 0,
+    "x": 90.48053537758338,
+    "y": 183.58667455088045
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "3179",
+    "frame_id": 0,
+    "x": 72.65481670374355,
+    "y": 84.99181025884926
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "3862",
+    "frame_id": 0,
+    "x": 166.36022825011725,
+    "y": 193.23469442890078
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "5555",
+    "frame_id": 0,
+    "x": 125.96468991186964,
+    "y": 101.0243592571782
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "3694",
+    "frame_id": 0,
+    "x": 101.885481237461,
+    "y": 76.89503553349839
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "1598",
+    "frame_id": 0,
+    "x": 137.42299550634652,
+    "y": 150.10252212595225
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "6201",
+    "frame_id": 0,
+    "x": 84.4361513807099,
+    "y": 129.91217122263595
+  },
+  {
+    "clip_id": "texture_01494_Tshirt_000203",
+    "protocol_id": "public-material-gt-v1",
+    "source_sha256": "e3400c4ed59d232fae1d198a095388db1c4368d883cd64c9709840e6e7ce2d83",
+    "point_id": "6608",
+    "frame_id": 0,
+    "x": 97.09227622906577,
+    "y": 161.15574056513879
+  }
+]

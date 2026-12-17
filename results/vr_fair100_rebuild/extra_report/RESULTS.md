@@ -48,6 +48,52 @@ Percentages on the 96-asset held-out cohort (192 clips, uniform and textured). E
 | TAPTRv3 R18 | 43.05 | 63.36 | 77.27 | 43.28 | 67.30 | 74.92 |
 | TAPNext++ | 41.27 | 60.33 | 72.19 | 42.65 | 63.65 | 73.93 |
 
+## lora_8h
+
+96 held-out assets (Tshirt 24, Trousers 24, Top 24, Skirt 24) — the full cohort.
+
+| Model / training variant | Start → end step or setting | Mean AJ | Large motion PCK@4 | Reappearance PCK@4 | Reappearance correct + visible@4 | Mean AJ difference [95% CI] |
+|---|---|---:|---:|---:|---:|---:|
+| **DiTallTracker lora_8h (step 5925), 256 px** | 256 px (native), 4 iters | 49.76 | 7.14 | 19.15 | 11.68 | — |
+| CogVideoX + CoTracker3, fresh | 0 → 496 | 40.77 | 0.84 | 14.63 | 4.49 | 8.99 [+7.73, +10.26] |
+| CogVideoX + CoTracker3, released | 0 → 496 | 54.01 | 17.15 | 32.10 | 6.45 | -4.25 [-5.15, -3.39] |
+| CogVideoX + AllTracker, 4 px target | 0 → 496 | 31.49 | 2.93 | 13.00 | 9.90 | 18.27 [+17.05, +19.48] |
+| CogVideoX + AllTracker, five radii | 0 → 496 | 30.97 | 2.65 | 9.85 | 7.74 | 18.79 [+17.64, +19.98] |
+| Native AllTracker, VR continuation | 496 → 992 | 8.98 | 0.92 | 11.57 | 0.00 | 40.79 [+39.42, +42.21] |
+| WAN + AllTracker, joint matching | 496 → 992 | 31.99 | 2.62 | 13.01 | 8.23 | 17.77 [+16.69, +18.85] |
+| WAN + AllTracker, separate matching | 496 → 992 | 26.14 | 0.25 | 12.06 | 4.65 | 23.62 [+22.44, +24.87] |
+| WAN + AllTracker, standard loss | 25,600 → 26,096 | 37.79 | 12.04 | 27.53 | 23.83 | 11.97 [+10.58, +13.36] |
+| WAN + AllTracker, 2x hidden loss | 25,600 → 26,096 | 38.17 | 11.88 | 25.52 | 19.82 | 11.60 [+10.22, +12.97] |
+| WAN + AllTracker, 4 px target | 26,096 → 26,592 | 37.80 | 13.55 | 27.80 | 23.61 | 11.97 [+10.61, +13.29] |
+| WAN + AllTracker, five radii | 26,096 → 26,592 | 38.26 | 13.57 | 28.12 | 22.24 | 11.51 [+10.18, +12.78] |
+| BootsTAPIR | released checkpoint | 53.82 | 10.69 | 25.56 | 12.66 | -4.06 [-4.79, -3.32] |
+| AllTracker | released checkpoint | 50.06 | 8.30 | 21.53 | 11.25 | -0.30 [-0.88, +0.31] |
+| Track-On-R | released checkpoint | 48.68 | 7.69 | 26.81 | 12.44 | 1.08 [-0.03, +2.23] |
+| CoTracker3 online | released checkpoint | 47.66 | 3.44 | 24.00 | 19.41 | 2.10 [+1.07, +3.10] |
+| TAPTRv3 R18 | released checkpoint | 43.17 | 6.98 | 22.49 | 17.60 | 6.59 [+5.58, +7.73] |
+| TAPNext++ | released checkpoint | 41.96 | 8.02 | 24.27 | 7.67 | 7.80 [+6.78, +8.82] |
+
+| Model / training variant | Uniform AJ | Uniform delta avg | Uniform OA | Textured AJ | Textured delta avg | Textured OA |
+|---|---:|---:|---:|---:|---:|---:|
+| **DiTallTracker lora_8h (step 5925), 256 px** | 47.80 | 62.03 | 73.56 | 51.72 | 66.52 | 75.76 |
+| CogVideoX + CoTracker3, fresh | 40.16 | 53.32 | 71.51 | 41.39 | 53.63 | 72.47 |
+| CogVideoX + CoTracker3, released | 52.39 | 68.65 | 75.73 | 55.64 | 72.21 | 76.98 |
+| CogVideoX + AllTracker, 4 px target | 31.45 | 54.67 | 62.53 | 31.53 | 54.88 | 62.00 |
+| CogVideoX + AllTracker, five radii | 30.94 | 54.24 | 63.03 | 31.00 | 54.13 | 63.10 |
+| Native AllTracker, VR continuation | 9.07 | 53.17 | 49.29 | 8.88 | 53.14 | 49.19 |
+| WAN + AllTracker, joint matching | 32.28 | 54.83 | 62.28 | 31.71 | 54.78 | 61.83 |
+| WAN + AllTracker, separate matching | 26.46 | 52.29 | 60.78 | 25.81 | 52.18 | 60.55 |
+| WAN + AllTracker, standard loss | 37.56 | 63.50 | 73.42 | 38.02 | 64.23 | 73.25 |
+| WAN + AllTracker, 2x hidden loss | 37.86 | 63.05 | 74.08 | 38.47 | 63.81 | 74.28 |
+| WAN + AllTracker, 4 px target | 37.37 | 63.86 | 71.64 | 38.23 | 65.05 | 71.73 |
+| WAN + AllTracker, five radii | 37.79 | 64.08 | 71.58 | 38.73 | 65.16 | 71.82 |
+| BootsTAPIR | 50.99 | 64.78 | 76.78 | 56.64 | 68.95 | 78.90 |
+| AllTracker | 47.66 | 62.11 | 72.35 | 52.46 | 67.92 | 74.92 |
+| Track-On-R | 46.88 | 64.92 | 71.13 | 50.49 | 68.15 | 75.24 |
+| CoTracker3 online | 44.96 | 63.21 | 73.95 | 50.37 | 66.64 | 76.99 |
+| TAPTRv3 R18 | 43.05 | 63.36 | 77.27 | 43.28 | 67.30 | 74.92 |
+| TAPNext++ | 41.27 | 60.33 | 72.19 | 42.65 | 63.65 | 73.93 |
+
 ## quick_control
 
 96 held-out assets (Tshirt 24, Trousers 24, Top 24, Skirt 24) — the full cohort.
