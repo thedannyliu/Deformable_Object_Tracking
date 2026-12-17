@@ -16,7 +16,7 @@
 #   bash migration/upload_untracked.sh [OUT_DIR]            # check only; writes OUT_DIR/RSYNC_LIST.txt
 #   UPLOAD=1 bash migration/upload_untracked.sh [OUT_DIR]   # also upload (needs `hf auth login`, write token)
 # OUT_DIR defaults to ../deformable_tracking_migration. Re-running is safe: hf upload skips unchanged files.
-# ALLOW_UNCOVERED=1 uploads even if some files would be left behind.
+# ALLOW_UNCOVERED=1 uploads even if some files would be left behind. HF_USER=<name> sets the Hub account.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -64,8 +64,10 @@ fi
 
 if [[ "${UPLOAD:-0}" == 1 ]]; then
     command -v hf >/dev/null || { echo "hf CLI not on PATH (source .venv/bin/activate)" >&2; exit 1; }
-    HF_USER="$(hf auth whoami | sed -nE 's/^(user=)?([^ ]+).*/\2/p' | head -1)"
-    [[ -n "$HF_USER" ]] || { echo "not logged in: hf auth login (with a WRITE token)" >&2; exit 1; }
+    # HF_USER overrides the logged-in account; the Python API is used because `hf auth whoami` output
+    # differs between versions and terminals.
+    HF_USER="${HF_USER:-$(python3 -c 'from huggingface_hub import whoami; print(whoami()["name"])' 2>/dev/null || true)}"
+    [[ "$HF_USER" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "bad or missing Hub user '$HF_USER': hf auth login (WRITE token), or set HF_USER" >&2; exit 1; }
     HUB="$HF_USER/ditalltracker-checkpoints"
     SHA="$(git rev-parse --short HEAD)"
     hf upload "$HUB" checkpoints/ditalltracker checkpoints/ditalltracker --private \

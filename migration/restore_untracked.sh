@@ -34,7 +34,7 @@ done
 if [[ "${SKIP_WEIGHTS:-0}" != 1 ]]; then
     command -v hf >/dev/null || { echo "hf CLI not on PATH: pip install -U huggingface_hub" >&2; exit 1; }
     if [[ -z "${HF_USER:-}" ]]; then
-        HF_USER="$(hf auth whoami | sed -nE 's/^(user=)?([^ ]+).*/\2/p' | head -1)"
+        HF_USER="$(python3 -c 'from huggingface_hub import whoami; print(whoami()["name"])' 2>/dev/null || true)"
         [[ -n "$HF_USER" ]] || { echo "not logged in: run hf auth login, or set HF_USER" >&2; exit 1; }
     fi
     # Paths in the Hub repo match the repo, so download into the repo root; --include keeps the Hub's own
