@@ -16,7 +16,7 @@ REQUIRED = ['checkpoint']  # cogvideox is also needed for DiTAllTracker checkpoi
 DEFAULTS = dict(cogvideox=None, lora=None, python=None, temporal_access='window lookahead', label=None)
 
 # The benchmark clips are 256x256 RGB (metadata.json working_wh). Both settings keep DiTallTracker's
-# training iteration count (4, train_kubric_frac.py) and the published visibility rule, so they differ
+# training iteration count (4 refinements) and the published visibility rule, so they differ
 # only in input resolution. The resize itself is done in tracking_benchmark/adapters/run_ditalltracker.py.
 EVAL_SETTINGS = {
     '512': dict(width=512, iters=4, visibility_threshold=0.6, short='512 px (bilinear 2x upsampling), 4 iters',

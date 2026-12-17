@@ -1,5 +1,5 @@
 """Evaluate AllTracker or DiTAllTracker checkpoints on TAP-Vid-DAVIS, clean and corrupted, or on the CoTracker3
-Kubric videos held out from train_kubric_frac.py (--data kubric_val; one fixed 24-frame clip per video).
+Held-out Kubric videos (--data kubric_val; one fixed 24-frame clip per video).
 
 Reuses AllTracker's evaluation (test_dense_on_sparse.py) and its TAP-Vid metrics (utils/misc.py). Run from the repo root.
 """

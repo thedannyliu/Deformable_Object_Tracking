@@ -16,6 +16,7 @@ python models/DiTallTracker/scripts/download.py --what weights cogvideox kubric2
 The [matched training script](training/training_scripts/train_quick.sh) runs 2,000 Kubric updates each with and without released DiTracker features. Submit it from the repository root on Slurm, adjusting the account and partition for your cluster.
 
 ```sh
+mkdir -p models/DiTallTracker/logs
 sbatch models/DiTallTracker/training/training_scripts/train_quick.sh
 ```
 
@@ -28,4 +29,4 @@ bash models/DiTallTracker/scripts/eval_vr_folding.sh quick_control 256
 bash models/DiTallTracker/scripts/eval_vr_folding.sh quick_dit 256
 ```
 
-The [results table](../../docs/experiments/2026-12-17-vr-fair100-ditalltracker/results_256px.md) also includes the 5,925-step joint-LoRA run. Its longer schedule makes it a separate comparison. See the [model](ditalltracker/net.py) and [upstream AllTracker license](LICENSE).
+The [joint-LoRA training script](training/training_scripts/train_lora_8h.sh) implements the separate 5,925-step configuration. See the [model](ditalltracker/net.py) and [upstream AllTracker license](LICENSE).

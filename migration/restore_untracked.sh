@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Restore what git does not hold into a fresh clone on the NEW cluster (see migration/README.md). Results, logs, team-run predictions and configs come with the clone itself.
 #   1. external/ repos at the commits pinned in configs/trackers.json (alltracker, tapnet, DiTracker, co-tracker)
-#   2. from the private Hugging Face repos uploaded by upload_untracked.sh: checkpoints/ditalltracker/ and
+#   2. from the archived Hugging Face repositories: checkpoints/ditalltracker/ and
 #      the CogVideoX empty-prompt embedding (model repo), and the 200 prepared VR-Folding clips in
 #      data/vr_fair_20261028/prepared/ (dataset repo)
 #   3. reports whether the optional rsync data (results/dot_C01/data) is there

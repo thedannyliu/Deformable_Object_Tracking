@@ -18,4 +18,4 @@ python experiments/cloth_training/reproduce_team_table.py
 
 The [per-garment scores](evidence/cloth-event-per-asset.csv) cover 96 garments under two appearances. Each score averages garments within category, then gives equal weight to each category and appearance. For reappearance metrics, 93 garments have eligible events. Return PCK@4 measures position error below four pixels in the first five visible frames after an occlusion. The joint metric also requires the tracker to report the point as visible.
 
-See the [training setup and schedules](TRAINING.md), [ablation results and commands](REPRODUCE.md), and [raw-prediction scorer](course_project/score_cloth_events.py). Confidence intervals describe variation across test garments at fixed weights. Each long training configuration used one trajectory.
+See the [training setup and schedules](TRAINING.md) and [raw-prediction scorer](course_project/score_cloth_events.py). Confidence intervals describe variation across test garments at fixed weights. Each long training configuration used one trajectory.

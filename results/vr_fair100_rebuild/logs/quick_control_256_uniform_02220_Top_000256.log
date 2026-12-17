@@ -1,7 +1,0 @@
-/home/hice1/rshi46/.conda/envs/ditalltracker/lib/python3.11/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
-  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
-{
-  "model": "AllTracker control quick_control (step 2000), 256 px",
-  "architecture": "AllTracker Net(16)",
-  "wall_seconds": 4.345029905001866
-}
