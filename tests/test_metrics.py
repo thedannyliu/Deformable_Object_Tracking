@@ -1,10 +1,9 @@
-import sys,ast
+import sys
 from pathlib import Path
-from typing import Mapping
 import numpy as np
-import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from tracking_benchmark.evaluation.metrics import evaluate
+from tracking_benchmark.evaluation.vr_official_metrics import official_function
 
 def test_perfect_offset_missing_and_false_visible():
  g=np.zeros((4,1,2));v=np.array([[1],[1],[1],[0]],bool)
@@ -21,16 +20,11 @@ def test_ambiguous_unlabeled_query_and_scaling():
  assert r['position_count']==1 and r['delta_avg']==.4 # exactly 4 px; strict threshold
 
 def test_official_metric_parity_randomized():
- source=Path(__file__).resolve().parents[1]/'external/tapvid_evaluation_datasets.py'
- if not source.exists():source=source.parent/'tapnet/tapnet/tapvid/evaluation_datasets.py'
- if not source.exists():pytest.skip('Requires pinned external/tapnet metric source')
- tree=ast.parse(source.read_text());node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='compute_tapvid_metrics')
- ns={'np':np,'Mapping':Mapping};exec(compile(ast.Module(body=[node],type_ignores=[]),str(source),'exec'),ns)
  rng=np.random.default_rng(17);T,N=25,8;g=rng.uniform(0,256,(T,N,2));p=g+rng.normal(0,5,g.shape)
  v=rng.random((T,N))>.3;pv=rng.random((T,N))>.2;q=np.arange(N)
  ours=evaluate(g,v,p,pv,q,256,256)
  queries=np.stack([q,g[q,np.arange(N),1],g[q,np.arange(N),0]],-1)[None]
- ref=ns['compute_tapvid_metrics'](queries,~v.T[None],g.transpose(1,0,2)[None],~pv.T[None],p.transpose(1,0,2)[None],'first')
+ ref=official_function()(queries,~v.T[None],g.transpose(1,0,2)[None],~pv.T[None],p.transpose(1,0,2)[None],'first')
  assert np.isclose(ours['delta_avg'],ref['average_pts_within_thresh'][0])
  assert np.isclose(ours['average_jaccard'],ref['average_jaccard'][0])
  assert np.isclose(ours['occlusion_accuracy'],ref['occlusion_accuracy'][0])

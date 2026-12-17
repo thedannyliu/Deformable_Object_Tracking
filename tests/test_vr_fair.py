@@ -1,10 +1,6 @@
 import sys
 from pathlib import Path
 import numpy as np
-import pytest
-if not (Path(__file__).resolve().parents[1]/'external/tapnet/tapnet/tapvid/evaluation_datasets.py').exists():
-    pytest.skip('Requires pinned external/tapnet metric source', allow_module_level=True)
-
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from tracking_benchmark.campaigns.vr_fair_report import reappearance_windows,score_arrays,stratified
 from tracking_benchmark.campaigns.vr_fair_worker import command
