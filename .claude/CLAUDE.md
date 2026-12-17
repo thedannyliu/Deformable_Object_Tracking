@@ -41,3 +41,4 @@ Web visualizers must leave the page as-is when the user takes a screenshot: neve
 ## Version Control
 
 When moving files in a git repo, use `git mv`.
+Prioritize uploading results files and related scripts to git. Do not gitignore small files unless they are clearly being stored somewhere else as part of a dataset or checkpoint.
