@@ -2,10 +2,12 @@
 # Before moving this repo to another cluster (README.md "Moving to another cluster"): check that every
 # file is either in git or covered by one of the routes below, then upload the checkpoints.
 #   git      results, logs, team-run predictions, configs and scripts: commit and push them
-#   hub      checkpoints/ditalltracker/ (weights + TensorBoard logs; its small run records are also in
-#            git) and checkpoints/cogvideox-2b/empty_prompt_embedding.pt -> private Hugging Face model
-#            repo <hf_user>/ditalltracker-checkpoints, at the same paths as in the repo
-#   rsync    large third-party / team data and prepared-clip copies: listed in RSYNC_LIST.txt
+#   hub      two private Hugging Face repos, at the same paths as in this repo:
+#            model   <hf_user>/ditalltracker-checkpoints  <- checkpoints/ditalltracker/ (weights + TensorBoard
+#                    logs; its small run records are also in git), checkpoints/cogvideox-2b/empty_prompt_embedding.pt
+#            dataset <hf_user>/vr-fair-20261028-prepared  <- data/vr_fair_20261028/prepared/ (the 200 VR-Folding
+#                    benchmark clips; re-rendering them takes a vr_fair_rebuild.sbatch run)
+#   rsync    optional: prepared-clip copies under results/*/data/ (re-created by each run): RSYNC_LIST.txt
 #   skip     public or rebuilt (envs, caches, external/ repos, public weights and datasets)
 # It stops (exit 1) if any file is in none of these: an uncommitted file, or an ignored file no rule
 # covers. Commit it, or add it to a rule here.
@@ -29,8 +31,8 @@ SKIP_RE='(^|/)(__pycache__|\.pytest_cache|\.cache)/|\.pyc$|^\.venv/|^external/'\
 '|^checkpoints/cogvideox-2b/([^/]*\.(json|md)|LICENSE|\.gitattributes|\.gitignore)$'\
 '|^checkpoints/(alltracker|alltracker_kub|scaled_online)\.pth$'\
 '|^data/(alltracker|robotap|tapvid_davis)/|^models/DiTallTracker/demo_video/monkey\.mp4$'
-HUB_RE='^checkpoints/ditalltracker/|^checkpoints/cogvideox-2b/empty_prompt_embedding\.pt$'
-RSYNC_RE='^data/DOT/|^data/vr_fair_20261028/prepared/|^results/[^/]+/data/'
+HUB_RE='^checkpoints/ditalltracker/|^checkpoints/cogvideox-2b/empty_prompt_embedding\.pt$|^data/vr_fair_20261028/prepared/'
+RSYNC_RE='^results/[^/]+/data/'
 
 cd "$REPO"
 IGN="$(mktemp)"; trap 'rm -f "$IGN"' EXIT
@@ -41,14 +43,14 @@ gb() { awk -F'\t' '{s+=$1} END {printf "%.2f GB, %d files", s/1e9, NR}' "$1"; }
 grep -vE "$SKIP_RE" "$IGN" | grep -E "$HUB_RE" | sizes >"$OUT/hub.tsv" || true
 grep -vE "$SKIP_RE" "$IGN" | grep -vE "$HUB_RE" | grep -E "$RSYNC_RE" | sizes >"$OUT/rsync.tsv" || true
 # rsync -r --files-from takes top-level paths: list each rsync root once.
-cut -f2 "$OUT/rsync.tsv" | sed -E 's#^(data/DOT|data/vr_fair_20261028/prepared|results/[^/]+/data)/.*#\1#' \
+cut -f2 "$OUT/rsync.tsv" | sed -E 's#^(results/[^/]+/data)/.*#\1#' \
     | sort -u >"$OUT/RSYNC_LIST.txt"
 { grep -vE "$SKIP_RE" "$IGN" | grep -vE "$HUB_RE" | grep -vE "$RSYNC_RE" | sed 's/^/ignored, no route  /' || true
   git ls-files --others --exclude-standard | sed 's/^/not committed      /'
   git diff --name-only HEAD | sed 's/^/uncommitted edit   /'; } >"$OUT/LEFT_BEHIND.txt"
 
-echo "hub      $(gb "$OUT/hub.tsv")  checkpoints/ditalltracker/, empty_prompt_embedding.pt"
-echo "rsync    $(gb "$OUT/rsync.tsv")  $(tr '\n' ' ' <"$OUT/RSYNC_LIST.txt")"
+echo "hub      $(gb "$OUT/hub.tsv")  checkpoints/ditalltracker/, empty_prompt_embedding.pt, data/vr_fair_20261028/prepared/"
+echo "rsync    $(gb "$OUT/rsync.tsv") (optional)  $(tr '\n' ' ' <"$OUT/RSYNC_LIST.txt")"
 ahead="$(git rev-list --count '@{upstream}..HEAD' 2>/dev/null || echo '?')"
 echo "git      HEAD $(git rev-parse --short HEAD), $ahead commit(s) not pushed"
 if [[ -s "$OUT/LEFT_BEHIND.txt" ]]; then
@@ -71,5 +73,9 @@ if [[ "${UPLOAD:-0}" == 1 ]]; then
     hf upload "$HUB" checkpoints/cogvideox-2b/empty_prompt_embedding.pt \
         checkpoints/cogvideox-2b/empty_prompt_embedding.pt --private \
         --commit-message "CogVideoX-2B empty-prompt T5 embedding cache @ $SHA"
+    CLIPS="$HF_USER/vr-fair-20261028-prepared"
+    hf upload "$CLIPS" data/vr_fair_20261028/prepared data/vr_fair_20261028/prepared --repo-type dataset \
+        --private --commit-message "VR-Folding fair100 prepared clips @ $SHA"
     echo "uploaded (private): https://huggingface.co/$HUB"
+    echo "                    https://huggingface.co/datasets/$CLIPS"
 fi

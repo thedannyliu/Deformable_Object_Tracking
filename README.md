@@ -123,10 +123,10 @@ Not started.
 ## Moving to another cluster (SkyNet)
 
 Git holds the code, docs and results, including logs, evaluation outputs, team-run predictions and the
-small run records next to each checkpoint. Only large files leave Git. Trained checkpoints and the files
-that go with them are uploaded to a private Hugging Face model repo by
-[migration/upload_untracked.sh](migration/upload_untracked.sh). Large third-party and team data are
-copied by `rsync`. Public files are downloaded again.
+small run records next to each checkpoint. Only large files leave Git.
+[migration/upload_untracked.sh](migration/upload_untracked.sh) uploads them to two private Hugging Face
+repos: one model repo for the trained checkpoints and the files that go with them, and one dataset repo for
+the prepared VR-Folding clips. Public files are downloaded again.
 [migration/restore_untracked.sh](migration/restore_untracked.sh) fills a fresh clone back in. Sizes were
 measured on PACE ICE on 2026-12-17. Placeholders: `<gt_user>` is your GT username, `<hf_user>` is your
 Hugging Face username, and `$SKY` is your directory in SkyNet lab storage. For hays-lab that is
@@ -138,7 +138,8 @@ Hugging Face username, and `$SKY` is your directory in SkyNet lab storage. For h
 | Group | Paths | Size | Route |
 |---|---|---|---|
 | Checkpoints and their files (only copy) | `checkpoints/ditalltracker/` (`quick_dit`, `quick_control`, `lora_8h`, `lr_search`: weights and TensorBoard logs; their `run.json`, `results.json` and `schedule.txt` are also in Git), `checkpoints/cogvideox-2b/empty_prompt_embedding.pt` (cache, re-created on first use by loading the 9.5 GB T5 on a GPU) | 5.4 GB | Private Hugging Face model repo `<hf_user>/ditalltracker-checkpoints`, at the same paths |
-| Large data, not re-hosted | `data/DOT/C01-10.zip` (third-party; manual [Dataverse](https://dataverse.orc.gmu.edu/dataset.xhtml?persistentId=doi:10.13021/orc2020/XXLVXM) download); `data/vr_fair_20261028/prepared/` (VR-Folding clips; can be re-rendered with `vr_fair_rebuild.sbatch` and checked against committed hashes); `results/*/data/` (prepared-clip copies, re-created by each run) | 3.3 GB | `rsync` from ICE to SkyNet |
+| Prepared VR-Folding clips | `data/vr_fair_20261028/prepared/`: the 200 benchmark clips (`rgb.npy`, `gt.npz`, `queries.json`, `metadata.json`, `quality.json`), copied from Danny's ICE shared folder. Every VR-Folding evaluation reads them. Re-rendering them needs a `vr_fair_rebuild.sbatch` run, which checks them against the committed hashes | 2.1 GB, 1,000 files | Private Hugging Face dataset repo `<hf_user>/vr-fair-20261028-prepared`, at the same paths |
+| Optional | `results/dot_C01/data/` (prepared-clip copy of the DOT release; DOT is no longer used and its zip is deleted) | 0.4 GB | `rsync` from ICE, or leave behind |
 | Public: re-download | see the table below | ~35 GB | `restore_untracked.sh` and download commands (steps 4 and 6) |
 | Rebuild, do not copy | `.venv/` (5.6 GB), the `ditalltracker` conda env (`~/.conda/envs/`), `__pycache__/`, `.pytest_cache/` | | Setup scripts (step 5) |
 
@@ -157,11 +158,11 @@ behind silently. Nothing was on Hugging Face as of 2026-12-17.
 | `models/DiTallTracker/demo_video/monkey.mp4` | 9 MB | Dropbox | `download_video.sh` |
 | CoTracker3 Kubric, outside the repo at `/storage/ice-shared/cs8803dml/Deformable-Tracking/data/CoTracker3_Kubric/train` | 219 GB (160 GB of archives) | [facebook/CoTracker3_Kubric](https://huggingface.co/datasets/facebook/CoTracker3_Kubric) | Step 7 |
 
-Hugging Face holds the checkpoints because the copy remains after the ICE account ends, and uploads and
-downloads resume. A free account has 100 GB of private storage
-([Hub storage limits](https://huggingface.co/docs/hub/storage-limits)). The third-party and team data go
-by `rsync`, which the SkyNet wiki prefers to `scp`, so they are not re-hosted. `wget` cannot pull from
-ICE, which serves no HTTP. It can fetch one checkpoint from the Hub
+Hugging Face holds the checkpoints and clips because the copy remains after the ICE account ends, and
+uploads and downloads resume. Both repos together are 7.5 GB; a free account has 100 GB of private
+storage ([Hub storage limits](https://huggingface.co/docs/hub/storage-limits)). `rsync`, which the
+SkyNet wiki prefers to `scp`, is left for the optional copy. `wget` cannot pull from ICE, which serves no
+HTTP. It can fetch one file from the Hub
 (`wget --header="Authorization: Bearer $HF_TOKEN" https://huggingface.co/<hf_user>/ditalltracker-checkpoints/resolve/main/<path>`),
 but `hf download` also resumes and checks hashes.
 
@@ -179,7 +180,7 @@ UPLOAD=1 bash migration/upload_untracked.sh    # checks coverage, writes ../defo
 ```
 
 The script lists any file that would be left behind and stops before uploading. Re-run it to resume an
-interrupted upload. Then open the repo on huggingface.co and check that it says **Private**.
+interrupted upload. Then open both repos on huggingface.co and check that they say **Private**.
 
 ### 2. On SkyNet: storage, GitHub key, clone, `hf` CLI
 
@@ -198,7 +199,7 @@ export HF_HOME=$SKY/.cache/huggingface PIP_CACHE_DIR=$SKY/.cache/pip
 pip install -U huggingface_hub && hf auth login       # a READ token is enough here
 ```
 
-### 3. On PACE ICE: rsync the large data
+### 3. Optional, on PACE ICE: rsync the DOT clip copy
 
 ICE nodes can reach `sky1` on port 22 (checked on 2026-12-17). There is no SSH key from ICE to SkyNet,
 so `rsync` asks for your GT password; to avoid that, run `ssh-copy-id <gt_user>@sky1.cc.gatech.edu` once.
@@ -209,11 +210,10 @@ rsync -ahr --info=progress2 --files-from=../deformable_tracking_migration/RSYNC_
   . <gt_user>@sky1.cc.gatech.edu:$SKY/Deformable_Object_Tracking/    # write $SKY out in full
 ```
 
-Re-run the command to resume. If ICE access is already gone, get DOT from Dataverse again, re-render the
-VR-Folding clips with `vr_fair_rebuild.sbatch` (it checks them against the committed hashes), and re-run
-the DOT benchmark for `results/dot_C01/data`. To skip Hugging Face entirely, add a
-`checkpoints/ditalltracker` line and a `checkpoints/cogvideox-2b/empty_prompt_embedding.pt` line to the
-list, and run step 4 with `SKIP_WEIGHTS=1`.
+Re-run the command to resume. To skip Hugging Face entirely, add `checkpoints/ditalltracker`,
+`checkpoints/cogvideox-2b/empty_prompt_embedding.pt` and `data/vr_fair_20261028/prepared` lines to the list,
+and run step 4 with `SKIP_WEIGHTS=1`. If both ICE and the Hub copy are lost, re-render the VR-Folding clips
+with `vr_fair_rebuild.sbatch`.
 
 ### 4. On SkyNet: restore
 
@@ -224,7 +224,8 @@ srun -p hays-lab -A hays-lab --qos=short -c 4 --mem=8G -t 2:00:00 bash migration
 ```
 
 It clones the four `external/` repos at their pinned commits, downloads the checkpoints into
-`checkpoints/`, and lists any rsync data still missing. It keeps existing repos and files, so you can
+`checkpoints/` and the clips into `data/vr_fair_20261028/prepared/` (and checks that all 200 are there),
+and says whether the optional DOT copy is present. It keeps existing repos and files, so you can
 re-run it after step 3. If compute nodes have no internet, run it on `sky1` instead: it is
 network-bound and light.
 
