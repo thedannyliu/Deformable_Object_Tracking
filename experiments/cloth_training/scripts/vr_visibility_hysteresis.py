@@ -1,4 +1,5 @@
 """Fit separate disappearance and reappearance cutoffs on reserved development garments."""
+from cloth_paths import CLOTH_BENCHMARK, CLOTH_STORAGE
 import csv
 from hashlib import sha256
 from itertools import combinations_with_replacement
@@ -8,11 +9,11 @@ import sys
 
 import numpy as np
 
-AUDIT = Path(__file__).resolve().parents[2] / 'mu_zero_tracking_audit'
-sys.path.insert(0, str(AUDIT/'scripts'))
-from vr_official_metrics import score
+AUDIT = CLOTH_BENCHMARK
 
-ROOT = Path('/storage/ice-shared/cs8803dml/Deformable-Tracking')
+from tracking_benchmark.evaluation.vr_official_metrics import score
+
+ROOT = CLOTH_STORAGE
 FINAL = ROOT/'results/wan_domain_comparison/score_25600'
 CALIBRATION = FINAL/'final_report/calibration'
 OUT = ROOT/'results/vr_adaptation_496/wan_hysteresis'

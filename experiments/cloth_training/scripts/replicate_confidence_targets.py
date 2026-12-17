@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from replicate_visibility import AUDIT, RESULT, read, sha
 from vr_adaptation import make_model, model_state
-from vr_official_metrics import score
+from tracking_benchmark.evaluation.vr_official_metrics import score
 from vr_wan_alltracker import inputs, predict
 from vr_visibility_hysteresis import visibility
 

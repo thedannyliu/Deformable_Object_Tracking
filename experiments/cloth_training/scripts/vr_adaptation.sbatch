@@ -8,9 +8,9 @@
 #SBATCH --time=04:00:00
 #SBATCH --output=logs/adapt-%x-%j.log
 set -euo pipefail
-cd /storage/ice1/2/9/eliu354/Projects/Deformable-Tracking
+cd "${CLOTH_EXPERIMENT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1
-py=../WM/.venv-wan/bin/python
+py="${CLOTH_PYTHON:-python3}"
 for arm in "$@"; do
     "$py" -u scripts/vr_adaptation.py "$arm" train
 done

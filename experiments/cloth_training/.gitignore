@@ -1,0 +1,6 @@
+/logs/
+/.venv/
+/data/
+/checkpoints/
+/results/
+/external/

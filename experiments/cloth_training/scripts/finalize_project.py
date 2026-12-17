@@ -1,4 +1,5 @@
 """Finalize project documentation only after complete preparation and parser checks."""
+from cloth_paths import CLOTH_EXPERIMENT, CLOTH_STORAGE
 from pathlib import Path
 from datetime import datetime, timezone
 import hashlib
@@ -6,8 +7,8 @@ import json
 import os
 import shutil
 
-P = Path('/storage/ice1/2/9/eliu354/Projects/Deformable-Tracking')
-D = Path('/storage/ice-shared/cs8803dml/Deformable-Tracking')
+P = CLOTH_EXPERIMENT
+D = CLOTH_STORAGE
 root = D/'data/CoTracker3_Kubric/train'
 meta = D/'metadata'
 selection = json.loads((meta/'source_selection.json').read_text())
@@ -72,7 +73,7 @@ quality['official_loader_check'] = 'official_loader_check_0249_0488_0499.json'
 quality_path.write_text(json.dumps(quality,indent=2)+'\n')
 (P/'metadata/source_quality_0488.json').write_text(quality_path.read_text())
 
-assert (P/'data').is_symlink() and (P/'data').resolve() == D/'data'
+assert (D/'data').is_dir()
 parser_source = json.loads((P/'metadata/official_parser_source.json').read_text())
 (meta/'official_parser_source.json').write_text(json.dumps(parser_source,indent=2)+'\n')
 usage = {'dataset_root': str(root), 'subset': '0000-0499', 'sequence_count':500,
@@ -97,7 +98,7 @@ audit = {'status':'ready', 'checked_at':datetime.now(timezone.utc).isoformat(),
          'dataset_root':str(root),'scratch_workspace':str(P),
          'training_or_inference_run':False,'persistent_archive_copies':False,
          'slurm_job_ids':{n:(P/'metadata'/n).read_text().strip() for n in
-             ['pilot_job_id.txt','full_job_id.txt','resume_job_id.txt','diagnostic_job_id.txt','loader_first_job_id.txt','loader_final_job_id.txt']}}
+             ['pilot_job_id.txt','full_job_id.txt','resume_job_id.txt','diagnostic_job_id.txt','loader_first_job_id.txt','loader_final_job_id.txt'] if (P/'metadata'/n).is_file()}}
 (meta/'final_audit.json').write_text(json.dumps(audit,indent=2)+'\n')
 (P/'metadata/final_audit.json').write_text(json.dumps(audit,indent=2)+'\n')
 readme = f'''# Deformable-Tracking
@@ -126,7 +127,7 @@ Keep code, Git repositories, Python environments, credentials and Slurm logs in 
 
 Preparation scripts and CPU Slurm templates are in the scratch workspace's `scripts/`; metadata records the job IDs. To inspect provenance, read `metadata/dataset_config.json`. Existing validated sequences are reused by `scripts/prepare_kubric.py --limit 500 --workers 4` when run with the preparation environment in a CPU Slurm job.
 '''
-(P/'README.md').write_text(readme)
-(D/'README.txt').write_text(readme)
+(P/'metadata/dataset_summary.md').write_text(readme)
+(meta/'dataset_summary.md').write_text(readme)
 print('FINAL AUDIT PASSED',json.dumps({k:v for k,v in audit.items() if k!='sequence_receipt_sha256'}),flush=True)
 

@@ -1,6 +1,6 @@
-# Deformable-Tracking
+# Cloth training records on PACE
 
-The course report tests how training data, tracking initialization and visibility decisions affect RGB tracking on folding cloth. The research methods inventory links each applied skill to a result or an audit. [Report](course_project/report.pdf) · [Skills and evidence](course_project/SKILLS.md) · [Review-driven experiments](course_project/reviewer_evidence/SELF_REVIEW.md) · [Accompanying code](course_project/accompanying-code.zip)
+The paths and job commands below describe the original experiments. For the merged repository, use the [current setup instructions](README.md).
 
 Ready: **500 CoTracker3 Kubric sequences (0000-0499)**, 60,000 original RGB frames, 120 frames per sequence at 512 x 512. This is a deterministic subset, without an artificial train/validation split.
 

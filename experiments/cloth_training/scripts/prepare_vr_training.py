@@ -1,4 +1,5 @@
 """Materialize paired RGB/trajectory clips exclusively from GarmentTracking training instances."""
+from cloth_paths import CLOTH_BENCHMARK, CLOTH_STORAGE
 import argparse
 from collections import defaultdict, Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -13,14 +14,13 @@ from pathlib import Path
 import numpy as np
 
 PROJECT = Path(__file__).resolve().parents[1]
-AUDIT = PROJECT.parent / 'mu_zero_tracking_audit'
-sys.path.insert(0, str(AUDIT/'scripts'))
-from vr_fair_prepare import CENTRAL, CENTRAL_SHA, CATEGORIES, REVISION, extract, prepare_one
-from vr_fair_worker import write, sha
+AUDIT = CLOTH_BENCHMARK
 
-# prepare_one records paths relative to the audit checkout. The symlink in PROJECT/data
-# resolves to our team's shared directory; source files belong to this project.
-DATA = AUDIT/'..'/PROJECT.name/'data/VR_Folding_train'
+from tracking_benchmark.campaigns.vr_fair_prepare import CENTRAL_SHA, CATEGORIES, REVISION, extract, prepare_one
+from tracking_benchmark.campaigns.vr_fair_worker import write, sha
+
+DATA = CLOTH_STORAGE / 'data/VR_Folding_train'
+CENTRAL = CLOTH_BENCHMARK / 'data/vr_folding/subset_v1/central_directory.bin'
 META = DATA/'manifest'
 N_PER_CATEGORY = 62
 RESERVES = 6
@@ -96,7 +96,7 @@ def plan():
 
 def download(c):
     candidate=json.loads((META/'groups'/(c['group']+'.json')).read_text())
-    extract(candidate,DATA/'source')
+    extract(candidate, DATA/'source', inventory_root=AUDIT)
 
 
 def prepare(c):
@@ -112,7 +112,7 @@ def prepare(c):
             archive.mkdir(exist_ok=True)
             quality.replace(archive/quality.name)
     assert (DATA/'source/downloads'/(c['group']+'.json')).is_file()
-    row=prepare_one(candidate,str(DATA))
+    row=prepare_one(candidate, str(DATA), artifact_root=CLOTH_STORAGE)
     print(c['group'],row['status'],row.get('error',''),flush=True)
     return row
 

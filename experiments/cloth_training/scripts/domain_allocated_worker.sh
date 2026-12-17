@@ -1,9 +1,9 @@
 #!/bin/bash
 set -eu
-cd /storage/ice1/2/9/eliu354/Projects/Deformable-Tracking
+cd "${CLOTH_EXPERIMENT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
-py=../WM/.venv-wan/bin/python
-root=/storage/ice-shared/cs8803dml/Deformable-Tracking
+py="${CLOTH_PYTHON:-python3}"
+root="${CLOTH_STORAGE:-/storage/ice-shared/cs8803dml/Deformable-Tracking}"
 task=$1
 # Replay one fixed held-out clip per garment category against the stored parent
 # predictions before using another accelerator for either training or evaluation.

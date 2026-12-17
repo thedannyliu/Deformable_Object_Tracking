@@ -9,11 +9,11 @@
 #SBATCH --requeue
 #SBATCH --output=logs/native-%j.log
 set -euo pipefail
-cd /storage/ice1/2/9/eliu354/Projects/Deformable-Tracking
+cd "${CLOTH_EXPERIMENT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 export TORCH_HOME="$HOME/.cache/torch"
-out=/storage/ice-shared/cs8803dml/Deformable-Tracking/results/native_alltracker_matched
-py=../WM/.venv-wan/bin/python
+out="${CLOTH_STORAGE:-/storage/ice-shared/cs8803dml/Deformable-Tracking}"/results/native_alltracker_matched
+py="${CLOTH_PYTHON:-python3}"
 if [[ ${1:-} == eval ]]; then exec "$py" -u scripts/native_alltracker_eval.py "$2"; fi
 # The warm-up can already be running in a separate Slurm allocation.
 mkdir -p "$out/warmup"

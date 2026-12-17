@@ -9,11 +9,11 @@
 #SBATCH --output=logs/cog-confidence-%A-%a.log
 #SBATCH --array=0-2
 set -euo pipefail
-cd /storage/ice1/2/9/eliu354/Projects/Deformable-Tracking
+cd "${CLOTH_EXPERIMENT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1
 arms=(cog_alltracker_five cog_alltracker_seed43 cog_alltracker_five_seed43)
 arm=${arms[${SLURM_ARRAY_TASK_ID}]}
-py=../WM/.venv-wan/bin/python
+py="${CLOTH_PYTHON:-python3}"
 "$py" -u scripts/vr_adaptation.py "$arm" train
 if [[ $arm == cog_alltracker_seed43 ]]; then
     "$py" -u scripts/vr_adaptation.py "$arm" before

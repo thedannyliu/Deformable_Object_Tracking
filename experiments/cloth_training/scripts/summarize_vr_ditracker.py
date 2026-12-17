@@ -1,4 +1,5 @@
 """Compare finished DiTracker runs with paired AllTracker scores on all 96 assets."""
+from cloth_paths import CLOTH_EXTERNAL, CLOTH_BENCHMARK, CLOTH_STORAGE
 from pathlib import Path
 from collections import Counter
 import csv
@@ -10,9 +11,9 @@ import sys
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
-AUDIT=ROOT.parent/"mu_zero_tracking_audit"
+AUDIT=CLOTH_BENCHMARK
 FROZEN=AUDIT/"results/vr_fair100_20261028"
-OUT=Path("/storage/ice-shared/cs8803dml/Deformable-Tracking/results/vr_ditracker_open")
+OUT=CLOTH_STORAGE / 'results/vr_ditracker_open'
 METRICS={"AJ":"average_jaccard","delta_avg":"average_pts_within_thresh","OA":"occlusion_accuracy"}
 
 
@@ -21,8 +22,8 @@ def sha(path):
 
 
 def main():
-    sys.path.insert(0,str(AUDIT/"scripts"))
-    from vr_official_metrics import score
+
+    from tracking_benchmark.evaluation.vr_official_metrics import score
     rows=[]
     for frozen in sorted((FROZEN/"queue/alltracker").glob("*.json")):
         item=json.loads(frozen.read_text())
@@ -72,10 +73,10 @@ def main():
             delta=dit-alltracker
             summary[condition][name]=dict(DiTracker=dit.mean(),AllTracker=alltracker.mean(),
                 difference_pp=delta.mean(),paired_ci95_pp=np.quantile(delta[idx].mean(1),[.025,.975]).tolist())
-    hashes={p.name:sha(p) for p in (ROOT/"external/DiTracker/checkpoint").glob("*") if p.is_file()}
+    hashes={p.name:sha(p) for p in (CLOTH_EXTERNAL/"DiTracker/checkpoint").glob("*") if p.is_file()}
     result=dict(assets=96,clips=192,categories_per_condition={c:24 for c in ("Tshirt","Trousers","Top","Skirt")},
                 bootstrap_replicates=2000,bootstrap_seed=0,summary_percent=summary,
-                upstream_commit=subprocess.check_output(["git","-C",ROOT/"external/DiTracker","rev-parse","HEAD"],text=True).strip(),
+                upstream_commit=subprocess.check_output(["git","-C",CLOTH_EXTERNAL/"DiTracker","rev-parse","HEAD"],text=True).strip(),
                 backbone_revision="1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01",checkpoint_sha256=hashes,
                 script_sha256=sha(ROOT/"scripts/vr_ditracker.py"),paired_scores_sha256=sha(OUT/"paired_scores.csv"),
                 model_settings=dict(resolution=[480,720],iterations=6,support_grid=5,seed_per_clip=0,

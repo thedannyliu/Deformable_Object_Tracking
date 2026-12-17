@@ -1,4 +1,5 @@
 """Score the released DiTracker checkpoint on the frozen VR-Folding RGB cohort."""
+from cloth_paths import CLOTH_BENCHMARK, CLOTH_EXTERNAL, CLOTH_STORAGE
 import argparse
 import fcntl
 import hashlib
@@ -14,13 +15,13 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
-AUDIT = ROOT.parent / "mu_zero_tracking_audit"
-SHARED = Path("/storage/ice-shared/cs8803dml/Deformable-Tracking")
-DIT = ROOT / "external/DiTracker"
-sys.path[:0] = [str(DIT), str(DIT / "diffusers/src"), str(AUDIT / "scripts")]
+AUDIT = CLOTH_BENCHMARK
+SHARED = CLOTH_STORAGE
+DIT = CLOTH_EXTERNAL / "DiTracker"
+sys.path[:0] = [str(DIT), str(DIT / "diffusers/src")]
 from cotracker.models.build_cotracker import build_dit_cotracker
 from cotracker.models.evaluation_predictor import EvaluationPredictor
-from vr_official_metrics import score
+from tracking_benchmark.evaluation.vr_official_metrics import score
 
 
 def predictor():

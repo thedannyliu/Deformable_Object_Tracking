@@ -1,4 +1,5 @@
 """Compare a development-calibrated causal three-frame mean with fixed visibility hysteresis."""
+from cloth_paths import CLOTH_REPOSITORY
 import csv
 import hashlib
 import json
@@ -9,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from vr_visibility_hysteresis import AUDIT, CALIBRATION, FINAL, OUT, ROOT, score, visibility
-from vr_official_metrics import SOURCE as TAPVID_SOURCE
+from tracking_benchmark.evaluation.vr_official_metrics import SOURCE as TAPVID_SOURCE
 
 DEST = OUT.parent / "temporal_control"
 TRIAL = ROOT / "results/wan_vr_occlusion_trial"
@@ -217,7 +218,7 @@ def main():
         writer.writerows(rows)
     paired.with_suffix(".tmp").replace(paired)
     sources = [SCRIPT, SCRIPT.with_name("vr_visibility_hysteresis.py"), SCRIPT.with_name("score_visibility_reappearance.py"),
-               SCRIPT.with_name("vr_wan_alltracker.py"), AUDIT / "scripts/vr_official_metrics.py", TAPVID_SOURCE,
+               SCRIPT.with_name("vr_wan_alltracker.py"), CLOTH_REPOSITORY / "tracking_benchmark/evaluation/vr_official_metrics.py", TAPVID_SOURCE,
                OUT / "development_selection.json", evt_path, *aj_paths.values(), saved, FINAL / "comparison.json", train_manifest]
     summary = dict(
         job=os.environ.get("SLURM_JOB_ID"), numpy=np.__version__,

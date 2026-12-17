@@ -1,7 +1,7 @@
 # Reproducing the cloth-tracking comparisons
 
 ## Offline check
-Unzip accompanying-code.zip, enter its top-level directory, install NumPy and run `python reproduce_tables.py`. The offline command is also available below.
+From this directory with NumPy installed, rerun the paired ablations:
 
 ```bash
 python reproduce_tables.py
@@ -10,9 +10,7 @@ python reproduce_tables.py
 This reads the included per-clip score files. It prints the domain, training-recipe, visibility-weight and threshold contrasts in AJ points for each appearance, with 2,000 paired garment bootstrap resamples stratified by category. One-pass contrasts appear when both contributing 192-clip evaluations are complete. The frozen evaluation manifest and training manifest identify the units.
 
 ## Rerunning predictions on PACE
-The GPU training entry points use the existing Deformable-Tracking project layout. The top level contains the scripts directory and external/DiTracker. A sibling mu_zero_tracking_audit checkout supplies the prepared fixed evaluation queue, meshes, reference renderer, AllTracker source and upstream metric source. These GPU commands use those existing dependencies, the public checkpoints, and the project team storage tree. The ZIP includes local adapters and Slurm scripts. Large models, inputs and Python environments are provided separately on course storage.
-
-From the Deformable-Tracking root, run the following for the new one-pass experiments in a clean result directory or to resume their recorded states.
+See the [environment and asset layout](README.md#running-with-full-assets) for the integrated code. From this experiment directory, run the following for the new one-pass experiments in a clean result directory or to resume their recorded states.
 
 ```bash
 sbatch scripts/vr_adaptation.sbatch wan_hard4 wan_five_radii

@@ -1,4 +1,5 @@
 """Export the course's aggregate tracking tables from the frozen evaluation outputs."""
+from cloth_paths import CLOTH_BENCHMARK, CLOTH_STORAGE
 import csv
 from datetime import datetime
 import json
@@ -9,10 +10,10 @@ import sys
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 
-ROOT = Path('/storage/ice-shared/cs8803dml/Deformable-Tracking/results')
-AUDIT = Path(__file__).resolve().parents[2]/'mu_zero_tracking_audit'
-sys.path.insert(0,str(AUDIT/'scripts'))
-from vr_official_metrics import score
+ROOT = CLOTH_STORAGE / 'results'
+AUDIT = CLOTH_BENCHMARK
+
+from tracking_benchmark.evaluation.vr_official_metrics import score
 import numpy as np
 
 DOMAIN = ROOT/'wan_domain_comparison'

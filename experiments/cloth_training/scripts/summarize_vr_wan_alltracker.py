@@ -1,4 +1,5 @@
 """Score the first-frame VR-Folding predictions saved by vr_wan_alltracker.py."""
+from cloth_paths import CLOTH_REPOSITORY
 from collections import Counter
 import csv
 import json
@@ -9,8 +10,7 @@ import numpy as np
 
 from summarize_vr_ditracker import AUDIT, FROZEN, METRICS, OUT as OPEN, sha
 
-sys.path.insert(0, str(AUDIT / "scripts"))
-from vr_official_metrics import provenance, score
+from tracking_benchmark.evaluation.vr_official_metrics import provenance, score
 
 OUT = OPEN.parent / "vr_wan_alltracker_epoch_16f"
 TRAIN = OPEN.parent / "wan_alltracker_epoch_16f"

@@ -1,3 +1,4 @@
+from cloth_paths import CLOTH_EXPERIMENT, CLOTH_STORAGE
 #!/usr/bin/env python3
 """Download, checksum, safely extract and validate the pinned CoTracker3 subset."""
 import argparse
@@ -22,8 +23,8 @@ import uuid
 import numpy as np
 from PIL import Image
 
-WORK = Path('/storage/ice1/2/9/eliu354/Projects/Deformable-Tracking')
-SHARED = Path('/storage/ice-shared/cs8803dml/Deformable-Tracking')
+WORK = CLOTH_EXPERIMENT
+SHARED = CLOTH_STORAGE
 DATA = SHARED/'data/CoTracker3_Kubric/train'
 META = SHARED/'metadata'
 LOCK = threading.Lock()

@@ -96,11 +96,12 @@ def inventory(root, data, target_per_category=6, reserves=2, source_selection_na
     return plan
 
 
-def extract(candidate, source):
+def extract(candidate, source, inventory_root=None):
     import requests
     marker=source/'downloads'/f"{candidate['group']}.json"
     if marker.exists():return
-    files=json.loads((ROOT/'results/public_gt_20261013/vr_archive_inventory.json').read_text())
+    inventory_root = ROOT if inventory_root is None else Path(inventory_root)
+    files=json.loads((inventory_root/'results/public_gt_20261013/vr_archive_inventory.json').read_text())
     files=sorted([x for x in files if re.search(r'folding_dataset\.(?:z\d+|zip)$',x['path'])],
                  key=lambda x:int(x['path'].rsplit('.z',1)[1]) if not x['path'].endswith('.zip') else 99999)
     base=f'https://huggingface.co/datasets/robotflow/vr-folding/resolve/{REVISION}/'
@@ -150,7 +151,8 @@ def extract(candidate, source):
           revision=REVISION,numeric_crc_verified=True,completed_unix=time.time()))
 
 
-def prepare_one(candidate, data_text):
+def prepare_one(candidate, data_text, artifact_root=None):
+    artifact_root = ROOT if artifact_root is None else Path(artifact_root)
     import numpy as np
     import zarr
     from tracking_benchmark.data.public_gt_data import raster, select_spread, save_clip
@@ -223,10 +225,10 @@ def prepare_one(candidate, data_text):
                       dict(initial_selection='16spatially spread first-frame-visible unique material IDs',
                            source_mesh_sha256=source_hash,canonical_mesh_sha256=canonical_hash,
                            reference_adapter_sha256=sha(__file__),member_hashes=hashes))
-            paths.append(str(repository_relative_path(out, ROOT)))
-        a=np.load(ROOT/paths[0]/'gt.npz');b=np.load(ROOT/paths[1]/'gt.npz')
+            paths.append(str(repository_relative_path(out, artifact_root)))
+        a=np.load(artifact_root/paths[0]/'gt.npz');b=np.load(artifact_root/paths[1]/'gt.npz')
         for key in a.files:np.testing.assert_array_equal(a[key],b[key])
-        assert sha(ROOT/paths[0]/'gt.npz')==sha(ROOT/paths[1]/'gt.npz')
+        assert sha(artifact_root/paths[0]/'gt.npz')==sha(artifact_root/paths[1]/'gt.npz')
         row=dict(group=group,category=category,asset=candidate['asset'],status='reference_valid',
                  paths=paths,frames=len(frames),queries=16,source_frame_ids=frames,
                  canonical_mesh_sha256=canonical_hash,preparation_seconds=time.monotonic()-start)

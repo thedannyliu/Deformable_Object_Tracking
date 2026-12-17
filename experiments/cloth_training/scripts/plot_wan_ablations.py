@@ -1,4 +1,5 @@
 """Make report figures from completed ablations, with garment-paired intervals."""
+from cloth_paths import CLOTH_STORAGE
 import csv
 import json
 from pathlib import Path
@@ -8,7 +9,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path('/storage/ice-shared/cs8803dml/Deformable-Tracking/results/wan_vr_ablations')
+ROOT = CLOTH_STORAGE / 'results/wan_vr_ablations'
 
 
 def draw(ax, rows, methods, title, xlabel):

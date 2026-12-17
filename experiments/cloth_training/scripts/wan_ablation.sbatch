@@ -8,9 +8,9 @@
 #SBATCH --time=03:00:00
 #SBATCH --output=logs/wan-ablation-%j.log
 set -euo pipefail
-cd /storage/ice1/2/9/eliu354/Projects/Deformable-Tracking
+cd "${CLOTH_EXPERIMENT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export PATH=/opt/slurm/current/bin:$PATH OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
-py=../WM/.venv-wan/bin/python
+py="${CLOTH_PYTHON:-python3}"
 if [[ $1 == relay ]]; then
     gpu=$2
     shift 2

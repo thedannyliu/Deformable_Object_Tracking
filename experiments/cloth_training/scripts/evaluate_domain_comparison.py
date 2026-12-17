@@ -13,7 +13,7 @@ import numpy as np
 from train_domain_comparison import OUT, BASE, FIRST, digest
 from train_wan_alltracker import NATIVE, Net
 from vr_wan_alltracker import AUDIT, QUEUE, OUT as ORIGINAL, SlidingTracker, inputs, predict
-from vr_official_metrics import score
+from tracking_benchmark.evaluation.vr_official_metrics import score
 import torch
 
 METRICS={'AJ':'average_jaccard','delta_avg':'average_pts_within_thresh','OA':'occlusion_accuracy'}

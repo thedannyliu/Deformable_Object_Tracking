@@ -1,4 +1,5 @@
 """CPU-only loading checks against the pinned, unmodified official dataset parser."""
+from cloth_paths import CLOTH_EXPERIMENT, CLOTH_EXTERNAL, CLOTH_STORAGE
 import argparse
 import hashlib
 import json
@@ -7,9 +8,9 @@ from pathlib import Path
 import sys
 import time
 
-P = Path('/storage/ice1/2/9/eliu354/Projects/Deformable-Tracking')
-D = Path('/storage/ice-shared/cs8803dml/Deformable-Tracking')
-sys.path.insert(0, str(P/'external/co-tracker'))
+P = CLOTH_EXPERIMENT
+D = CLOTH_STORAGE
+sys.path.insert(0, str(CLOTH_EXTERNAL/'co-tracker'))
 import torch
 from cotracker.datasets.kubric_movif_dataset import KubricMovifDataset
 

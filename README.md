@@ -4,6 +4,17 @@ Benchmark material-point tracking through deformation, folding, occlusion and
 reappearance. Dataset adapters, tracker inference and independent evaluation are
 packaged behind one command.
 
+## Final project experiments
+
+| Report experiment | Code and evidence |
+| --- | --- |
+| 1. Does adding CogVideoX attention improve dense tracking? | [DiTallTracker training and setup](models/DiTallTracker/README_rachel.md) · [256-pixel checkpoint results](docs/experiments/2026-12-17-vr-fair100-ditalltracker/results_256px.md) |
+| 2. Can learned gates recover a lost point? | [Train the temporal and neighborhood gates and run recovery](docs/LEARNED_RECOVERY.md) · [Fitted models](configs/models/) |
+| 3. Does training directly on cloth improve tracking through folds? | [WAN and CogVideoX training, raw scoring, and offline Table 3 reproduction](experiments/cloth_training/README.md) |
+
+Reproduce final-report Table 3 on CPU with `python experiments/cloth_training/reproduce_team_table.py`.
+For the full benchmark test suite, use the benchmark environment and run `python -m pytest -q tests`.
+
 ## First-time setup
 
 Python 3.10 and a CUDA GPU are required for inference. Run from the repository root:

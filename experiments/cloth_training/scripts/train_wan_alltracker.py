@@ -1,4 +1,5 @@
 """Kubric pilot for a WAN-1.3B query/key backbone and the AllTracker update head."""
+from cloth_paths import CLOTH_EXTERNAL, CLOTH_STORAGE
 import argparse
 import fcntl
 import json
@@ -15,11 +16,11 @@ from torch import nn
 from safetensors.torch import load_file
 
 ROOT = Path(__file__).resolve().parents[1]
-SHARED = Path("/storage/ice-shared/cs8803dml/Deformable-Tracking")
+SHARED = CLOTH_STORAGE
 NATIVE = SHARED/"results/native_alltracker_matched"
 WAN = SHARED / "checkpoints/Wan2.1-1.3B-Diffusers"
-DIT = ROOT / "external/DiTracker"
-sys.path[:0] = [str(DIT), str(DIT/"diffusers/src"), str(ROOT.parent/"mu_zero_tracking_audit/external/alltracker")]
+DIT = CLOTH_EXTERNAL / "DiTracker"
+sys.path[:0] = [str(DIT), str(DIT/"diffusers/src"), str(CLOTH_EXTERNAL/"alltracker")]
 from diffusers import AutoencoderKLWan, WanTransformer3DModel
 from cotracker.datasets.kubric_movif_dataset import KubricMovifDataset
 from nets.alltracker import Net

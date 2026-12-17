@@ -1,4 +1,5 @@
 """Select a reporting threshold on four development garments for one-pass DiTracker."""
+from cloth_paths import CLOTH_BENCHMARK, CLOTH_STORAGE
 import csv
 import hashlib
 import json
@@ -8,11 +9,11 @@ import sys
 import numpy as np
 
 PROJECT = Path(__file__).resolve().parents[1]
-AUDIT = PROJECT.parent/'mu_zero_tracking_audit'
-sys.path.insert(0, str(AUDIT/'scripts'))
-from vr_official_metrics import score
+AUDIT = CLOTH_BENCHMARK
 
-ROOT = Path('/storage/ice-shared/cs8803dml/Deformable-Tracking/results')
+from tracking_benchmark.evaluation.vr_official_metrics import score
+
+ROOT = CLOTH_STORAGE / 'results'
 CUTS = (.4, .5, .6, .7, .8, .9)
 
 

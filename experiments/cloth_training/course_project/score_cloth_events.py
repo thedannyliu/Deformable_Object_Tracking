@@ -1,19 +1,20 @@
-"""Replay the slide-5 VR-Folding protocol on stored model predictions."""
+"""Score saved predictions on the held-out VR-Folding material-point queries."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from cloth_paths import CLOTH_BENCHMARK, CLOTH_STORAGE
 import csv
 import hashlib
 import json
-from pathlib import Path
-import sys
 
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
-AUDIT = HERE.parents[1] / 'mu_zero_tracking_audit'
+HERE = Path(__file__).resolve().parents[1]
+AUDIT = CLOTH_BENCHMARK
 BENCH = AUDIT / 'results/vr_fair100_20261028'
-RESULTS = Path('/storage/ice-shared/cs8803dml/Deformable-Tracking/results')
-sys.path.insert(0, str(AUDIT / 'scripts'))
-from vr_fair_report import score_arrays, stratified
-sys.path.insert(0, str(HERE.parent / 'scripts'))
+RESULTS = CLOTH_STORAGE / 'results'
+
+from tracking_benchmark.campaigns.vr_fair_report import score_arrays, stratified
 from vr_visibility_hysteresis import visibility
 
 RUNS = {

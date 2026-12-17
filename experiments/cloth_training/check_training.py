@@ -1,11 +1,15 @@
 """Audit the four one-pass training records without loading an optimizer onto a GPU."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+from cloth_paths import CLOTH_STORAGE
 import hashlib
 import json
-from pathlib import Path
+
 import numpy as np
 import torch
 
-RESULTS=Path('/storage/ice-shared/cs8803dml/Deformable-Tracking/results/vr_adaptation_496')
+RESULTS=CLOTH_STORAGE / 'results/vr_adaptation_496'
 manifest=json.loads((RESULTS.parents[1]/'data/VR_Folding_train/manifest/train.json').read_text())['clips']
 expected=[manifest[i] for i in np.random.default_rng(42).permutation(496)]
 reference=None

@@ -6,10 +6,10 @@
 #SBATCH --time=04:00:00
 #SBATCH --output=logs/occlusion-%j.log
 set -euo pipefail
-cd /storage/ice1/2/9/eliu354/Projects/Deformable-Tracking
+cd "${CLOTH_EXPERIMENT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 a100=${1:?A100 allocation required}
 l40s=${2:?L40S allocation required}
-out=/storage/ice-shared/cs8803dml/Deformable-Tracking/results/wan_vr_occlusion_trial
+out="${CLOTH_STORAGE:-/storage/ice-shared/cs8803dml/Deformable-Tracking}"/results/wan_vr_occlusion_trial
 mkdir -p "$out"
 exec 9>"$out/controller.lock"
 flock -n 9 || exit 0
@@ -18,7 +18,7 @@ run_gpu() {
     local allocation=$1
     shift
     srun --jobid="$allocation" --overlap -N1 -n1 -c2 --mem=32G --export=ALL \
-        ../WM/.venv-wan/bin/python -u "$@"
+        "${CLOTH_PYTHON:-python3}" -u "$@"
 }
 train() {
     local allocation=$1 arm=$2 target=$3

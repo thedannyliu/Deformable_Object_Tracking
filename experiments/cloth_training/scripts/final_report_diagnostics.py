@@ -1,4 +1,5 @@
 """Generate report figures from the existing held-out trajectories and milestone scores."""
+from cloth_paths import CLOTH_REPOSITORY
 import csv
 import json
 from pathlib import Path
@@ -10,8 +11,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from summarize_vr_ditracker import AUDIT, FROZEN, OUT as RELEASE
-sys.path.insert(0, str(AUDIT/'scripts'))
-from vr_official_metrics import score
+
+from tracking_benchmark.evaluation.vr_official_metrics import score
 
 RUNS = RELEASE.parent/'wan_domain_comparison'
 FINAL = RUNS/'score_25600'

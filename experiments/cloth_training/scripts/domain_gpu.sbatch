@@ -7,12 +7,12 @@
 #SBATCH --time=12:00:00
 #SBATCH --output=logs/domain-%j.log
 set -eu
-cd /storage/ice1/2/9/eliu354/Projects/Deformable-Tracking
+cd "${CLOTH_EXPERIMENT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
-../WM/.venv-wan/bin/python -u "scripts/$1.py" "${@:2}"
+"${CLOTH_PYTHON:-python3}" -u "scripts/$1.py" "${@:2}"
 if [[ $1 == evaluate_domain_comparison && ${3:-} == 25600 && ${2:-} != score ]]; then
-  final=/storage/ice-shared/cs8803dml/Deformable-Tracking/results/wan_domain_comparison/score_25600
+  final="${CLOTH_STORAGE:-/storage/ice-shared/cs8803dml/Deformable-Tracking}"/results/wan_domain_comparison/score_25600
   if (( $(find "$final" -name '*.npz' | wc -l) == 384 )); then
-    /usr/bin/flock "$final/score.lock" ../WM/.venv-wan/bin/python -u scripts/evaluate_domain_comparison.py score 25600
+    /usr/bin/flock "$final/score.lock" "${CLOTH_PYTHON:-python3}" -u scripts/evaluate_domain_comparison.py score 25600
   fi
 fi

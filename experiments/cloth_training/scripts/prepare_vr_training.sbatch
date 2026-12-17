@@ -6,8 +6,8 @@
 #SBATCH --time=03:00:00
 #SBATCH --output=logs/vr-train-data-%A-%a.log
 set -eu
-cd /storage/ice1/2/9/eliu354/Projects/Deformable-Tracking
+cd "${CLOTH_EXPERIMENT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-audit=$(realpath ../mu_zero_tracking_audit)
+audit="${CLOTH_BENCHMARK_ROOT:-$(realpath ../..)}"
 export PYTHONPATH="$audit/results/public_gt_deps:$audit/results/relocalization_deps"
-exec "$audit/.venv/bin/python" -u scripts/prepare_vr_training.py "$@"
+exec "${CLOTH_CPU_PYTHON:-python3}" -u scripts/prepare_vr_training.py "$@"

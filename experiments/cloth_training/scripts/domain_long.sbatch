@@ -7,10 +7,10 @@
 #SBATCH --time=12:00:00
 #SBATCH --output=logs/domain-long-%j.log
 set -euo pipefail
-cd /storage/ice1/2/9/eliu354/Projects/Deformable-Tracking
+cd "${CLOTH_EXPERIMENT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 domain=$1
 case "$domain" in kubric|vr) ;; *) exit 2;; esac
-out=/storage/ice-shared/cs8803dml/Deformable-Tracking/results/wan_domain_comparison
+out="${CLOTH_STORAGE:-/storage/ice-shared/cs8803dml/Deformable-Tracking}"/results/wan_domain_comparison
 test -s "$out/score_992/comparison.json"
 if [[ -s "$out/$domain/step_25600.pt" ]]; then
   # A predecessor can end after writing the milestone, before submitting evaluation.

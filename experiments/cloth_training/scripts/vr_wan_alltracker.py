@@ -1,4 +1,5 @@
 """Evaluate the two one-epoch Kubric checkpoints on frozen VR-Folding RGB."""
+from cloth_paths import CLOTH_BENCHMARK
 import argparse
 import fcntl
 import hashlib
@@ -13,12 +14,12 @@ from torch.nn import functional as F
 
 from train_wan_alltracker import ROOT, SHARED, WanAllTracker
 
-AUDIT = ROOT.parent / "mu_zero_tracking_audit"
+AUDIT = CLOTH_BENCHMARK
 QUEUE = AUDIT / "results/vr_fair100_20261028/queue/alltracker"
 OUT = SHARED / "results/vr_wan_alltracker_epoch_16f"
 TRAIN = SHARED / "results/wan_alltracker_epoch_16f"
-sys.path.insert(0, str(AUDIT / "scripts"))
-from vr_official_metrics import score
+
+from tracking_benchmark.evaluation.vr_official_metrics import score
 
 
 class SlidingTracker(WanAllTracker):

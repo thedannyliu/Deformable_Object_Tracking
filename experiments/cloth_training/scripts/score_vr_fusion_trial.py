@@ -1,4 +1,5 @@
 """Frozen paired VR evaluation of the separate-cost adapter before and after training."""
+from cloth_paths import CLOTH_STORAGE
 import argparse
 import csv
 import fcntl
@@ -10,7 +11,7 @@ from pathlib import Path
 import numpy as np
 from summarize_vr_wan_alltracker import AUDIT, FROZEN, score
 
-ROOT=Path('/storage/ice-shared/cs8803dml/Deformable-Tracking/results')
+ROOT=CLOTH_STORAGE / 'results'
 OUT=ROOT/'vr_wan_separate_cost_496'
 CONTROL=ROOT/'wan_domain_comparison/score_992'
 METRICS={'AJ':'average_jaccard','delta_avg':'average_pts_within_thresh','OA':'occlusion_accuracy'}

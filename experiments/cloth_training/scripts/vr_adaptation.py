@@ -16,7 +16,7 @@ from vr_ditracker import predictor, run, AUDIT, DIT, EvaluationPredictor
 from vr_wan_alltracker import SlidingTracker, inputs, predict
 from cotracker.models.core.cotracker.ditracker import DiTracker
 from cotracker.models.core.cotracker.losses import sequence_loss, sequence_prob_loss, sequence_BCE_loss
-from vr_official_metrics import score
+from tracking_benchmark.evaluation.vr_official_metrics import score
 
 DST=SHARED/'results/vr_adaptation_496'
 QUEUE=AUDIT/'results/vr_fair100_20261028/queue/alltracker'

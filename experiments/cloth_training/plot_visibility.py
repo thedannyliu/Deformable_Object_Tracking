@@ -1,6 +1,10 @@
 """Plot paired AJ contrasts from the archived garment-level predictions."""
-import csv
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+from cloth_paths import CLOTH_BENCHMARK
+import csv
+
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -23,7 +27,7 @@ ax.legend(loc='upper center',bbox_to_anchor=(.53,1.33),ncol=2,frameon=False,font
 ax.spines[['top','right','left']].set_visible(False);ax.grid(axis='x',alpha=.14)
 fig.savefig(HERE/'visibility-transfer.png',dpi=200)
 import json
-audit=HERE.parents[1]/'mu_zero_tracking_audit'
+audit=CLOTH_BENCHMARK
 queue=audit/'results/vr_fair100_20261028/queue/alltracker'
 garment='06060_Tshirt_000781'
 fig,axes=plt.subplots(1,2,figsize=(5.2,2.5),layout='constrained')

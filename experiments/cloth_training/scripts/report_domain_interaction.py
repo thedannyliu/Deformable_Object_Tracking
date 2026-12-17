@@ -1,4 +1,5 @@
 """Estimate the paired architecture-by-training-domain interaction at a common step."""
+from cloth_paths import CLOTH_STORAGE
 import argparse
 import csv
 import json
@@ -6,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT=Path('/storage/ice-shared/cs8803dml/Deformable-Tracking/results')
+ROOT=CLOTH_STORAGE / 'results'
 
 
 def main(step):

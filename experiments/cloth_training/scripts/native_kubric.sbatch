@@ -10,10 +10,10 @@
 #SBATCH --output=logs/native-kubric-%j.log
 set -euo pipefail
 export PATH=/opt/slurm/current/bin:$PATH
-cd /storage/ice1/2/9/eliu354/Projects/Deformable-Tracking
+cd "${CLOTH_EXPERIMENT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
-py=../WM/.venv-wan/bin/python
-out=/storage/ice-shared/cs8803dml/Deformable-Tracking/results/native_alltracker_matched
+py="${CLOTH_PYTHON:-python3}"
+out="${CLOTH_STORAGE:-/storage/ice-shared/cs8803dml/Deformable-Tracking}"/results/native_alltracker_matched
 if [[ ${1:-} == relay ]]; then
     exec srun --jobid="${2:?GPU allocation}" --overlap -N1 -n1 -c2 --mem=32G \
         /bin/bash scripts/native_kubric.sbatch allocated

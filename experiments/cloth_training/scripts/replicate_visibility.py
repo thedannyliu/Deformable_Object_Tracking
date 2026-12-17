@@ -1,4 +1,5 @@
 """Freeze an unused cohort before inference and replicate the preselected visibility contrast."""
+from cloth_paths import CLOTH_BENCHMARK, CLOTH_STORAGE
 import argparse
 from collections import Counter
 import csv
@@ -8,8 +9,8 @@ from pathlib import Path
 import numpy as np
 
 PROJECT=Path(__file__).resolve().parents[1]
-AUDIT=PROJECT.parent/'mu_zero_tracking_audit'
-TEAM=Path('/storage/ice-shared/cs8803dml/Deformable-Tracking')
+AUDIT=CLOTH_BENCHMARK
+TEAM=CLOTH_STORAGE
 DATA=TEAM/'data/VR_Folding_train'
 RESULT=TEAM/'results/vr_adaptation_496/unused_garments'
 CKPT=TEAM/'results/wan_vr_occlusion_trial/weighted/step_26096.pt'
@@ -63,7 +64,7 @@ def measure(challenger=False):
     import torch
     from vr_wan_alltracker import inputs,predict,SlidingTracker
     from vr_visibility_hysteresis import visibility
-    from vr_official_metrics import score
+    from tracking_benchmark.evaluation.vr_official_metrics import score
     from audit_temporal_control import trailing_mean, reappearance
     p=RESULT/'frozen_plan.json'
     design=read(p)

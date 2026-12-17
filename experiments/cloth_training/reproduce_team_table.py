@@ -4,6 +4,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean
+from math import isfinite
 
 MODELS = [
     ("Native AllTracker", "Kubric", "25,600", "Native AllTracker / Kubric 25600"),
@@ -21,15 +22,30 @@ def main():
     root = Path(__file__).resolve().parent
     values = defaultdict(list)
     seen = set()
+    cohorts = defaultdict(dict)
+    categories = {"Tshirt", "Trousers", "Top", "Skirt"}
     with (root / "evidence" / "cloth-event-per-asset.csv").open() as f:
         for r in csv.DictReader(f):
             key = (r["model"], r["condition"], r["asset"])
             if key in seen:
                 raise ValueError(f"Duplicate garment result: {key}")
             seen.add(key)
+            if r["condition"] not in {"uniform", "texture"} or r["category"] not in categories:
+                raise ValueError(f"Unrecognized evaluation group: {key}")
+            cohorts[r["model"], r["condition"]][r["asset"]] = r["category"]
             for metric in METRICS:
                 if r[metric]:
-                    values[r["model"], metric, r["condition"], r["category"]].append(float(r[metric]))
+                    value = float(r[metric])
+                    if not isfinite(value) or not 0 <= value <= 1:
+                        raise ValueError(f"Invalid {metric} for {key}")
+                    values[r["model"], metric, r["condition"], r["category"]].append(value)
+    reference = cohorts[MODELS[0][3], "uniform"]
+    if any(list(reference.values()).count(cat) != 24 for cat in categories):
+        raise ValueError("Expected 24 test garments in each category")
+    for _, _, _, model in MODELS:
+        for condition in ("uniform", "texture"):
+            if cohorts[model, condition] != reference:
+                raise ValueError(f"Different test garments or categories: {model}, {condition}")
     out = csv.writer(sys.stdout)
     out.writerow(["Tracker", "Training", "Steps", *METRICS])
     for display, setting, steps, key in MODELS:
