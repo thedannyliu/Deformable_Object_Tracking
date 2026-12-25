@@ -42,3 +42,7 @@ Web visualizers must leave the page as-is when the user takes a screenshot: neve
 
 When moving files in a git repo, use `git mv`.
 Prioritize uploading results files and related scripts to git. Do not gitignore small files unless they are clearly being stored somewhere else as part of a dataset or checkpoint.
+
+## Hallucination
+
+Never speculate about code you have not opened, and never make claims about code before investigating: speculation produces hallucinations and wastes the user's time debugging phantom issues.

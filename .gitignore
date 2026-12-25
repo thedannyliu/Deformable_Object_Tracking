@@ -177,3 +177,6 @@ models/DiTallTracker/logs/
 !/configs/ditalltracker_models.json
 !/tracking_benchmark/campaigns/dot_visualize.py
 !/tracking_benchmark/templates/clip_viewer.html
+
+# Claude Code: personal settings stay local; .claude/settings.json is shared.
+.claude/settings.local.json
